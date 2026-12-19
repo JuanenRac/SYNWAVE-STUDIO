@@ -7,7 +7,7 @@
 // runs src/server.e2e.test.ts against it. The tokens are made for this run only.
 import { spawn, spawnSync } from "node:child_process";
 import { createHash, randomBytes } from "node:crypto";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -44,10 +44,19 @@ try {
     ready = await fetch(`${base}/api/health`).then((response) => response.ok, () => false);
   }
   if (!ready) throw new Error(`no server answered at ${base}; build ${serverDir} first (npm ci && npm run build)`);
-  const result = spawnSync(process.execPath, ["node_modules/vitest/vitest.mjs", "run", "src/server.e2e.test.ts"], {
-    cwd: root, stdio: "inherit", env: { ...process.env, ...env, SYNWAVE_E2E_URL: base },
-  });
+  const report = join(folder, "report.json");
+  const result = spawnSync(
+    process.execPath,
+    ["node_modules/vitest/vitest.mjs", "run", "src/server.e2e.test.ts", "--reporter=default", "--reporter=json", `--outputFile.json=${report}`],
+    { cwd: root, stdio: "inherit", env: { ...process.env, ...env, SYNWAVE_E2E_URL: base } },
+  );
   status = result.status ?? 1;
+  // The tests skip themselves without a server: a run in which nothing ran must not pass.
+  const counts = JSON.parse(readFileSync(report, "utf8"));
+  if (status === 0 && (counts.numPassedTests === 0 || counts.numPendingTests > 0)) {
+    console.error("the tests against the server did not all run");
+    status = 1;
+  }
 } finally {
   server.kill();
   rmSync(folder, { recursive: true, force: true });
