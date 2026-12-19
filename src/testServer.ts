@@ -6,7 +6,7 @@
 // For the tests only: answers shaped like those of SYNWAVE-SERVER, and a live
 // channel driven by hand. The real server is exercised in server.e2e.test.ts.
 import type { Socket } from "./api/live";
-import type { Alarm, Reading, SystemView, Transaction } from "./api/types";
+import { ACTIONS, type Action, type Alarm, type Reading, type SystemView, type Transaction } from "./api/types";
 
 export const reading: Reading = {
   metric_id: "sim.supply.voltage", source_id: "simulator", value: 12, unit: "V", quality: "VALID", sample_period_ms: 1000, age_ms: 0,
@@ -27,6 +27,10 @@ export const system: SystemView = {
 export class FakeServer {
   readonly requests: { method: string; path: string; authorization: string; body?: Record<string, unknown> }[] = [];
   token = "good-token";
+  boot = "boot-1";
+  role = "engineer";
+  /** Everything by default, so that a test narrows it to the case it looks at. */
+  permissions: Action[] = [...ACTIONS];
   alarms: Alarm[] = [alarm];
   transaction: Transaction | null = null;
   /** path fragment -> error code to answer with. */
@@ -38,7 +42,7 @@ export class FakeServer {
     const body = typeof init.body === "string" ? (JSON.parse(init.body) as Record<string, unknown>) : undefined;
     this.requests.push({ method: init.method ?? "GET", path, authorization: headers.Authorization ?? "", ...(body ? { body } : {}) });
     const answer = (status: number, rest: Record<string, unknown>) =>
-      new Response(JSON.stringify({ system_boot_id: "boot-1", config_generation: 0, status: status < 300 ? "ok" : "error", ...rest }), { status });
+      new Response(JSON.stringify({ system_boot_id: this.boot, config_generation: 0, status: status < 300 ? "ok" : "error", ...rest }), { status });
     if (headers.Authorization !== `Bearer ${this.token}`) return answer(401, { error: { code: "UNAUTHENTICATED" } });
     const refused = Object.entries(this.refuse).find(([part]) => path.includes(part));
     if (refused) return answer(403, { error: { code: refused[1], details: { blockers: ["MUTE_CONFIRMED"] } } });
@@ -46,6 +50,12 @@ export class FakeServer {
   }) as typeof fetch;
 
   private data(path: string, body?: Record<string, unknown>): unknown {
+    if (path.endsWith("/me")) return { actor: "maria", role: this.role, permissions: this.permissions };
+    if (path.endsWith("/rf/inhibit")) return { resource: system.transmitter };
+    if (path.endsWith("/clear-fault")) {
+      this.alarms = this.alarms.map((item) => (item.alarm_id === body?.target ? { ...item, active: false } : item));
+      return { resource: this.alarms[0] };
+    }
     if (path.endsWith("/system")) return system;
     if (path.endsWith("/telemetry")) return { readings: [reading] };
     if (path.endsWith("/alarms")) return { alarms: this.alarms };

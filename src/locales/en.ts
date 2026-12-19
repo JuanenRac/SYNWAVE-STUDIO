@@ -4,14 +4,20 @@ export const en = {
   pa: "Power amplifier", sync: "Synchronisation", power: "Power supply", network: "Network", alarms: "Alarms", maintenance: "Maintenance",
   security: "Security", pending: "Not implemented yet", language: "Language",
 
-  loginTitle: "Sign in", loginIntro: "Use a user name and token from the security file of the server.", userName: "User name", token: "Token",
+  loginTitle: "Sign in", loginIntro: "Use a token from the security file of the server.", token: "Token",
+  serverTooOld: "This server cannot say who the token belongs to. Update SYNWAVE-SERVER.",
   remember: "Remember me in this browser", rememberHint: "Unchecked, the token stays in memory only and is gone when the page closes.",
   signIn: "Sign in", signingIn: "Signing in…", signOut: "Sign out",
 
   connected: "Live", reconnecting: "Live channel closed; asking every 2 s", offline: "No answer from the server",
   simulated: "Simulated subsystem: nothing here is real hardware.", noTransmit: "Transmission inhibited. No action here starts transmission.",
-  transmitterState: "Transmitter", rfCondition: "RF condition", user: "User", roleNote: "The server decides what your role may do.",
+  transmitterState: "Transmitter", rfCondition: "RF condition", user: "User", roleNote: "Only what your role may do is offered; the server checks every order.",
   criticalAlarms: "Critical alarms",
+  role_viewer: "Viewer", role_operator: "Operator", role_engineer: "Engineer", role_service: "Service", role_administrator: "Administrator",
+  muteRequest: "Request RF mute", muteConfirm: "Ask the server to mute RF? This only mutes; it never starts transmission.",
+  muteSent: "Mute requested. Check the RF condition.", clearFault: "Clear fault",
+  clearConfirm: "Clear this latched fault? The server does it only if the cause is gone.",
+  noConfigure: "Your role may not change the configuration.",
 
   tx_STOPPED: "Stopped", tx_VALIDATING: "Validating", tx_PREPARING: "Preparing", tx_READY_MUTED: "Ready, muted", tx_TX_ACTIVE: "Transmitting",
   tx_STOPPING: "Stopping", tx_FAULT_MUTED: "Muted by a fault", tx_RECOVERY_REQUIRED: "Recovery required",
@@ -52,7 +58,7 @@ export const en = {
 
   err_INVALID_SCHEMA: "The server did not accept the content of the request.", err_PAYLOAD_TOO_LARGE: "The request is too large.",
   err_UNAUTHENTICATED: "The token was not accepted.",
-  err_PERMISSION_DENIED: "Refused: your role may not do this, or the user name is not the one of the token.",
+  err_PERMISSION_DENIED: "Refused: your role may not do this.",
   err_NOT_FOUND: "The server does not have it.", err_STALE_REVISION: "The configuration changed meanwhile. Start again.",
   err_STALE_COMMAND: "Refused by its time. Check the clock of this computer.", err_ID_CONFLICT: "That identifier was already used.",
   err_INVALID_STATE: "The current state does not allow it.", err_INCOMPATIBLE_HARDWARE: "The validation did not pass.",

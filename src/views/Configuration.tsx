@@ -10,7 +10,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ApiFailure, newId, type Client, type TransactionStep } from "../api/client";
 import type { Settings, Transaction } from "../api/types";
 import { label, type Texts } from "../i18n";
-import { isFresh, settingsFrom, stepsFor, type SettingRow, type SettingType } from "../model";
+import { isFresh, may, settingsFrom, stepsFor, type SettingRow, type SettingType } from "../model";
 import type { StudioState } from "../useStudio";
 
 const NEW_ROW: SettingRow = { name: "", type: "number", value: "" };
@@ -116,7 +116,7 @@ export function Configuration({ text, language, client, state, now, onChanged }:
           )}
         </div>
       )}
-      {txn === null ? (
+      {!may(state.me, "configure") ? <p data-testid="no-configure">{text.noConfigure}</p> : txn === null ? (
         <form onSubmit={(event) => { event.preventDefault(); create(); }}>
           <h2>{text.newTransaction}</h2>
           {rows.map((row, index) => (

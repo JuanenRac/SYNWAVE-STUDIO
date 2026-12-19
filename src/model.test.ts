@@ -66,10 +66,13 @@ describe("remembered session", () => {
 
   it("keeps the token only on request and ignores damaged content", () => {
     const store = storage();
-    keep({ actor: "a", token: "t" }, false, store);
+    keep({ token: "t" }, false, store);
     expect(remembered(store)).toBeNull();
-    keep({ actor: "a", token: "t" }, true, store);
-    expect(remembered(store)).toEqual({ actor: "a", token: "t" });
+    keep({ token: "t" }, true, store);
+    expect(remembered(store)).toEqual({ token: "t" });
+    // What an earlier Studio stored also had a user name, which is no longer read.
+    store.setItem(SESSION_KEY, JSON.stringify({ actor: "old", token: "t" }));
+    expect(remembered(store)).toEqual({ token: "t" });
     forget(store);
     expect(remembered(store)).toBeNull();
     store.setItem(SESSION_KEY, "{");
@@ -78,7 +81,7 @@ describe("remembered session", () => {
 });
 
 describe("client", () => {
-  const session = { actor: "maria", token: "secret" };
+  const session = { token: "secret" };
 
   it("reports the code of the server and the loss of the network", async () => {
     const refused = new Client(session, "", async () => new Response(JSON.stringify({ status: "error", error: { code: "STALE_REVISION" } }), { status: 409 }));
@@ -89,15 +92,22 @@ describe("client", () => {
     await expect(odd.system()).rejects.toMatchObject({ code: "NETWORK" });
   });
 
-  it("gives every order its own identifier", async () => {
-    const ids: string[] = [];
-    const client = new Client(session, "", async (_url, init) => {
-      ids.push((JSON.parse(String(init?.body)) as { command_id: string }).command_id);
+  it("asks who the token is before the first order and gives every order its own identifier", async () => {
+    const orders: { command_id: string; actor: string }[] = [];
+    let asked = 0;
+    const client = new Client(session, "", async (url, init) => {
+      if (String(url).endsWith("/api/v1/me")) {
+        asked += 1;
+        return new Response(JSON.stringify({ status: "ok", data: { actor: "maria", role: "engineer", permissions: [] } }));
+      }
+      orders.push(JSON.parse(String(init?.body)) as { command_id: string; actor: string });
       return new Response(JSON.stringify({ status: "ok", data: { resource: {} } }));
     });
     await client.step("t1", "stage");
     await client.step("t1", "stage");
-    expect(new Set(ids).size).toBe(2);
+    expect(asked).toBe(1);
+    expect(orders.map((order) => order.actor)).toEqual(["maria", "maria"]);
+    expect(new Set(orders.map((order) => order.command_id)).size).toBe(2);
   });
 });
 

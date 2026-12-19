@@ -47,7 +47,6 @@ async function start() {
 
 async function signIn(remember = false, token = "good-token") {
   await start();
-  type('input[name="actor"]', "maria");
   type('input[name="token"]', token);
   if (remember) await click('input[name="remember"]');
   await click('button[type="submit"]');
@@ -134,6 +133,128 @@ describe("access", () => {
     });
     expect(host.textContent).toContain(TEXT.en.loginTitle);
     expect(host.textContent).toContain(TEXT.en.err_UNAUTHENTICATED);
+  });
+});
+
+describe("identity and roles", () => {
+  const offered = () => ({
+    mute: host.querySelector('[data-action="mute"]') !== null,
+    acknowledge: host.querySelector('[data-action="acknowledge"]') !== null,
+    clear: host.querySelector('[data-action="clear-fault"]') !== null,
+    configure: host.querySelector('[data-testid="no-configure"]') === null,
+  });
+  const latched = { ...alarm, severity: "CRITICAL" as const, latched: true };
+
+  it("asks only for the token and shows the user and role the server says", async () => {
+    server.role = "operator";
+    await signIn();
+    expect(host.querySelector('input[name="actor"]')).toBeNull();
+    expect(find('[data-testid="user"]').textContent).toBe(`${TEXT.en.user}: maria (${TEXT.en.role_operator})`);
+  });
+
+  it("offers nothing the role may not do", async () => {
+    server.alarms = [latched];
+    server.role = "viewer";
+    server.permissions = ["read"];
+    await signIn();
+    await click('[data-area="alarms"]');
+    expect(offered()).toEqual({ mute: false, acknowledge: false, clear: false, configure: false });
+    expect(find('[data-area="profiles"]').textContent).toBe(TEXT.en.profiles);
+    expect(host.querySelector('[data-testid="no-configure"]')?.textContent).toBe(TEXT.en.noConfigure);
+    expect(host.querySelector("form")).toBeNull();
+  });
+
+  it("offers each action with its own permission", async () => {
+    server.alarms = [latched];
+    server.permissions = ["read", "clear_fault"];
+    await signIn();
+    await click('[data-area="alarms"]');
+    expect(offered()).toEqual({ mute: false, acknowledge: false, clear: true, configure: false });
+  });
+
+  it("asks who the token is again when the server has started again", async () => {
+    await signIn();
+    expect(offered().mute).toBe(true);
+    server.boot = "boot-2";
+    server.role = "viewer";
+    server.permissions = ["read"];
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(2100);
+    });
+    expect(offered().mute).toBe(false);
+    expect(find('[data-testid="user"]').textContent).toContain(TEXT.en.role_viewer);
+  });
+
+  it("says that a server without that question is too old", async () => {
+    server.refuse = { "/me": "NOT_FOUND" };
+    await signIn();
+    expect(find('[role="alert"]').textContent).toBe(TEXT.en.serverTooOld);
+  });
+});
+
+describe("RF mute request", () => {
+  const sent = () => server.requests.filter((request) => request.path.endsWith("/api/v1/rf/inhibit"));
+
+  it("is sent only after a confirmation, with the user of the token", async () => {
+    await signIn();
+    await click('[data-action="mute"]');
+    await click('[data-action="mute-cancel"]');
+    await click('[data-action="mute"]');
+    expect(sent()).toHaveLength(0);
+    await click('[data-action="mute-confirm"]');
+    expect(sent()).toHaveLength(1);
+    expect(sent()[0]!.body).toMatchObject({ actor: "maria", action: "rf.inhibit", target: "rf" });
+    expect(find('[data-testid="rf-mute"]').textContent).toContain(TEXT.en.muteSent);
+    // Every order Studio sent: none of them leads towards transmission.
+    expect(server.requests.some((request) => /\/(arm|tx|transmit|start|activate)\b/.test(request.path))).toBe(false);
+  });
+
+  it("stays offered when the server stops answering, and says when it was not applied", async () => {
+    await signIn();
+    server.refuse = { "/system": "BUSY", "/rf/inhibit": "INTERNAL_FAULT" };
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(8000);
+    });
+    await click('[data-action="mute"]');
+    await click('[data-action="mute-confirm"]');
+    const shown = find('[data-testid="rf-mute"]').textContent;
+    expect(shown).toContain(TEXT.en.err_INTERNAL_FAULT);
+    expect(shown).not.toContain(TEXT.en.muteSent);
+  });
+});
+
+describe("clearing a latched fault", () => {
+  const sent = () => server.requests.filter((request) => request.path.endsWith("/maintenance/clear-fault"));
+  const open = async () => {
+    server.alarms = [{ ...alarm, severity: "CRITICAL", latched: true }];
+    await signIn();
+    await click('[data-area="alarms"]');
+  };
+
+  it("is sent only after a confirmation and names the alarm", async () => {
+    await open();
+    await click('[data-action="clear-fault"]');
+    await click('[data-action="clear-cancel"]');
+    await click('[data-action="clear-fault"]');
+    expect(sent()).toHaveLength(0);
+    await click('[data-action="clear-confirm"]');
+    expect(sent()[0]!.body).toMatchObject({ actor: "maria", action: "fault.clear", target: "a1", parameters: { alarm_id: "a1" } });
+    expect(host.querySelector('[data-action="clear-fault"]')).toBeNull();
+  });
+
+  it("says why the server kept it", async () => {
+    await open();
+    server.refuse = { "/clear-fault": "INTERLOCK_OPEN" };
+    await click('[data-action="clear-fault"]');
+    await click('[data-action="clear-confirm"]');
+    expect(host.textContent).toContain(TEXT.en.err_INTERLOCK_OPEN);
+    expect(host.querySelector('[data-action="clear-fault"]')).not.toBeNull();
+  });
+
+  it("is not offered for an alarm that is not latched", async () => {
+    await signIn();
+    await click('[data-area="alarms"]');
+    expect(host.querySelector('[data-action="clear-fault"]')).toBeNull();
   });
 });
 

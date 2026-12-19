@@ -7,7 +7,7 @@ import { useState } from "react";
 import { ApiFailure, type Client, type FailureCode } from "../api/client";
 import type { Alarm } from "../api/types";
 import { label, type Texts } from "../i18n";
-import { isFresh, sortAlarms } from "../model";
+import { isFresh, may, sortAlarms } from "../model";
 import type { StudioState } from "../useStudio";
 import { SeverityMark } from "./Marks";
 
@@ -25,13 +25,16 @@ export function Alarms({ text, language, client, state, now, onChanged }: {
 }) {
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<FailureCode | null>(null);
+  const [clearing, setClearing] = useState<string | null>(null);
   const alarms = sortAlarms(state.alarms);
+  const fresh = isFresh(state.systemAt, now) && !state.offline;
 
-  const acknowledge = async (id: string) => {
+  const order = async (id: string, send: () => Promise<unknown>) => {
     setBusy(id);
     setError(null);
+    setClearing(null);
     try {
-      await client.acknowledge(id);
+      await send();
     } catch (failure) {
       setError(failure instanceof ApiFailure ? failure.code : "INTERNAL_FAULT");
     }
@@ -52,9 +55,21 @@ export function Alarms({ text, language, client, state, now, onChanged }: {
               {alarm.latched && <span className="tag">{text.latched}</span>}
               {alarm.acknowledged_by !== undefined
                 ? <span>{text.acknowledgedBy} {alarm.acknowledged_by}</span>
-                : alarm.active && (
-                  <button type="button" disabled={busy !== null} onClick={() => void acknowledge(alarm.alarm_id)}>{text.acknowledge}</button>
+                : alarm.active && may(state.me, "acknowledge") && (
+                  <button type="button" data-action="acknowledge" disabled={busy !== null}
+                    onClick={() => void order(alarm.alarm_id, () => client.acknowledge(alarm.alarm_id))}>{text.acknowledge}</button>
                 )}
+              {alarm.active && alarm.latched && may(state.me, "clear_fault") && (clearing === alarm.alarm_id ? (
+                <span className="confirm" role="alertdialog" aria-label={text.clearConfirm}>
+                  <span>{text.clearConfirm}</span>
+                  <button type="button" data-action="clear-confirm" disabled={busy !== null || !fresh}
+                    onClick={() => void order(alarm.alarm_id, () => client.clearFault(alarm.alarm_id))}>{text.confirm}</button>
+                  <button type="button" data-action="clear-cancel" onClick={() => setClearing(null)}>{text.cancel}</button>
+                </span>
+              ) : (
+                <button type="button" data-action="clear-fault" disabled={busy !== null || !fresh}
+                  onClick={() => setClearing(alarm.alarm_id)}>{text.clearFault}</button>
+              ))}
             </li>
           ))}
         </ul>
@@ -65,7 +80,7 @@ export function Alarms({ text, language, client, state, now, onChanged }: {
   return (
     <>
       <h1>{text.alarms}</h1>
-      {(!isFresh(state.systemAt, now) || state.offline) && <p role="alert" className="problem">{text.notFresh}</p>}
+      {!fresh && <p role="alert" className="problem">{text.notFresh}</p>}
       <p className="hint">{text.roleNote}</p>
       {error && <p role="alert" className="problem">{label(text, "err", error)}</p>}
       {list(text.activeAlarms, alarms.filter((alarm) => alarm.active))}

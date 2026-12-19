@@ -6,7 +6,7 @@ All notable changes to this project are documented here.
 
 ### Added
 
-- Sign-in with a user name and a token. The token stays in memory unless "remember me" is ticked; sign out removes it.
+- Sign-in with a token. The token stays in memory unless "remember me" is ticked; sign out removes it.
 - Permanent header with the connection, the transmitter state, the RF condition, the user and the critical alarms.
 - Dashboard: subsystem health, configuration generation, transmit conditions not met and telemetry with quality, age and freshness. What stops
   arriving is shown as stale or unknown.
@@ -16,11 +16,15 @@ All notable changes to this project are documented here.
 - Live channel `/ws` with reconnection and recovery of missed events; the views keep working by asking while it is closed.
 - Development proxy to SYNWAVE-SERVER (`SYNWAVE_SERVER_URL`) and `docs/USAGE.md`.
 - Tests of the views and the client, and a test against SYNWAVE-SERVER with its simulated subsystem (`npm run test:server`), also in CI.
+- Request to mute RF in the header and clearing of latched faults in the alarms, both after a confirmation. Neither leads to transmission.
+- The user and the role are asked to the server (`GET /api/v1/me`): sign-in takes only the token, and an action the role may not do is not offered.
+  It needs a SYNWAVE-SERVER that has that route.
 
 ### Changed
 
 - README (eight languages): SYNWAVE-UPDATER added to the related repositories.
 - The workflows use the newer pinned versions of the actions they call.
+- README (eight languages) and architecture note: what Studio does today. The CI tests against the SYNWAVE-SERVER that has `GET /api/v1/me`.
 
 ## [0.0.1]
 
