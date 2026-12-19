@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "ecosystem": "SYNWAVE",
+  "name": "SYNWAVE-STUDIO",
+  "version": "0.0.1",
+  "role": "Configuration and operation from a computer",
+  "stack": "React 19, TypeScript, Vite",
+  "technologies": [
+    "React",
+    "TypeScript",
+    "Vite",
+    "Web"
+  ],
+  "deployment_target": "Web browser",
+  "maturity": "scaffolding",
+  "evidence": "none",
+  "hardware_bound": false,
+  "family": "Clients",
+  "parent": "SYNWAVE-CORE",
+  "native_version": "0.0.1",
+  "build": "npm ci && npm run build && npm test",
+  "notes": "Repository skeleton. React and TypeScript shell with thirteen empty areas in eight languages; tests. Nothing has run on SYNWAVE hardware."
+}
