@@ -74,7 +74,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: JuanenRac/SYNWAVE-SERVER
-          ref: 9af3e33e08d3d28420944e517339aacd7292cc0a
+          ref: b327dfaa1bda8a24ea5dcc0bd2e9479fdb16e383
           path: synwave-server
           persist-credentials: false
       - name: Set up Node.js
