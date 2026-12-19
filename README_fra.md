@@ -56,7 +56,7 @@ Elle ne dialogue qu'avec SYNWAVE-SERVER. Elle ne peut pas activer la RF seule : 
 
 ## 🔧 Ce qui existe aujourd'hui
 
-Un premier Studio sur l'API à l'état de brouillon de SYNWAVE-SERVER, essayé contre son sous-système simulé : connexion par jeton, tableau de bord avec qualité et fraîcheur de la télémétrie, alarmes avec acquittement selon le rôle, événements et transaction de configuration avec ses gardes, en huit langues. Les autres domaines du menu sont encore vides. Aucune action ne mène à l'émission. Le lancement est décrit dans docs/USAGE.md.
+Un premier Studio sur l'API à l'état de brouillon de SYNWAVE-SERVER, essayé contre son sous-système simulé : connexion par jeton, seul ce que le rôle de l'utilisateur permet est proposé, tableau de bord avec qualité et fraîcheur de la télémétrie, alarmes avec acquittement et effacement des défauts verrouillés, demande de coupure RF, événements et transaction de configuration avec ses gardes, en huit langues. Les autres domaines du menu sont encore vides. Aucune action ne mène à l'émission. Le lancement est décrit dans docs/USAGE.md.
 
 ## 📊 État du projet
 

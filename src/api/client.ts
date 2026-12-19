@@ -6,7 +6,8 @@
 // Reads and orders of the server. The token travels only in the Authorization
 // header, never in an address. No order here leads to transmission.
 import {
-  API_CODES, type Alarm, type Answer, type ApiCode, type Reading, type ServerEvent, type Settings, type SystemView, type Transaction,
+  API_CODES, type Alarm, type Answer, type ApiCode, type Identity, type Reading, type ServerEvent, type Settings, type SystemView,
+  type Transaction, type Transmitter,
 } from "./types";
 
 export type FailureCode = ApiCode | "NETWORK";
@@ -23,8 +24,6 @@ export class ApiFailure extends Error {
 }
 
 export interface Session {
-  /** The user name of the token in the security file of the server: every order has to carry it. */
-  actor: string;
   token: string;
 }
 
@@ -47,6 +46,9 @@ interface Envelope {
 
 export class Client {
   readonly session: Session;
+  /** What the server last said about the token, and the start of the server that said it. */
+  identity: Identity | null = null;
+  identityBoot = "";
   private readonly base: string;
   private readonly transport: typeof fetch;
 
@@ -81,9 +83,11 @@ export class Client {
   }
 
   private async order<T>(path: string, action: string, target: string, parameters?: Record<string, unknown>): Promise<T> {
+    // Every order has to name the user of the token: the server says which one it is.
+    const { actor } = this.identity ?? (await this.identify()).data;
     const command = {
       command_id: newId(),
-      actor: this.session.actor,
+      actor,
       target,
       action,
       timestamp_utc: new Date().toISOString(),
@@ -91,6 +95,13 @@ export class Client {
     };
     const answer = await this.request<{ resource: T }>("POST", path, command);
     return answer.data.resource;
+  }
+
+  async identify() {
+    const answer = await this.request<Identity>("GET", "/api/v1/me");
+    this.identity = answer.data;
+    this.identityBoot = answer.boot_id;
+    return answer;
   }
 
   system() {
@@ -120,6 +131,16 @@ export class Client {
 
   acknowledge(alarmId: string) {
     return this.order<Alarm>(`/api/v1/alarms/${encodeURIComponent(alarmId)}/acknowledge`, "alarm.acknowledge", alarmId);
+  }
+
+  /** Asks to mute. It can only ever take RF away. */
+  inhibit() {
+    return this.order<Transmitter>("/api/v1/rf/inhibit", "rf.inhibit", "rf");
+  }
+
+  /** Closes a latched alarm; the server does it only when the cause is verified gone. */
+  clearFault(alarmId: string) {
+    return this.order<Alarm>("/api/v1/maintenance/clear-fault", "fault.clear", alarmId, { alarm_id: alarmId });
   }
 
   createTransaction(txnId: string, baseGeneration: number, settings: Settings) {

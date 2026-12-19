@@ -12,7 +12,7 @@ import type { Snapshot } from "./api/types";
 
 const env = (globalThis as unknown as { process: { env: Record<string, string | undefined> } }).process.env;
 const base = env.SYNWAVE_E2E_URL ?? "";
-const client = (role: "engineer" | "operator" | "viewer") => new Client({ actor: role, token: env[`SYNWAVE_E2E_${role.toUpperCase()}`] ?? "" }, base);
+const client = (role: "engineer" | "operator" | "service" | "viewer") => new Client({ token: env[`SYNWAVE_E2E_${role.toUpperCase()}`] ?? "" }, base);
 
 /** An order only the simulator knows; Studio itself has no way to send it. */
 async function fault(name: string, active: boolean) {
@@ -34,6 +34,24 @@ describe.skipIf(base === "")("against SYNWAVE-SERVER", () => {
     const readings = (await client("viewer").telemetry()).data.readings;
     expect(readings.length).toBeGreaterThan(0);
     expect(readings.every((reading) => reading.quality === "VALID" && typeof reading.age_ms === "number")).toBe(true);
+  });
+
+  it("learns the user, role and permissions of each token", async () => {
+    expect((await client("viewer").identify()).data).toEqual({ actor: "viewer", role: "viewer", permissions: ["read"] });
+    expect((await client("operator").identify()).data.permissions).toEqual(["read", "acknowledge", "inhibit"]);
+    expect((await client("service").identify()).data.permissions).toContain("clear_fault");
+  });
+
+  it("asks to mute and clears a latched fault according to the role", async () => {
+    await expect(client("viewer").inhibit()).rejects.toMatchObject({ code: "PERMISSION_DENIED" });
+    expect(await client("operator").inhibit()).toMatchObject({ transmit: "inhibited" });
+    await fault("critical_fault", true);
+    const alarm = (await client("viewer").alarms()).data.alarms.find((item) => item.active && item.code === "SIM_CRITICAL_FAULT")!;
+    await expect(client("operator").clearFault(alarm.alarm_id)).rejects.toMatchObject({ code: "PERMISSION_DENIED" });
+    await expect(client("service").clearFault(alarm.alarm_id)).rejects.toMatchObject({ code: "INTERLOCK_OPEN" });
+    await fault("critical_fault", false);
+    expect((await client("service").clearFault(alarm.alarm_id)).active).toBe(false);
+    expect((await client("viewer").system()).data.transmitter).toMatchObject({ state: "STOPPED", transmit: "inhibited" });
   });
 
   it("acknowledges an alarm according to the role", async () => {

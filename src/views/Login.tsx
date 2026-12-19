@@ -13,21 +13,16 @@ export function Login({ text, busy, error, onSignIn }: {
   error: FailureCode | null;
   onSignIn: (session: Session, remember: boolean) => void;
 }) {
-  const [actor, setActor] = useState("");
   const [token, setToken] = useState("");
   const [remember, setRemember] = useState(false);
   const submit = (event: FormEvent) => {
     event.preventDefault();
-    if (actor.trim() && token.trim()) onSignIn({ actor: actor.trim(), token: token.trim() }, remember);
+    if (token.trim()) onSignIn({ token: token.trim() }, remember);
   };
   return (
     <form className="login" onSubmit={submit}>
       <h1>{text.loginTitle}</h1>
       <p>{text.loginIntro}</p>
-      <label>
-        {text.userName}
-        <input name="actor" value={actor} autoComplete="username" required onChange={(event) => setActor(event.target.value)} />
-      </label>
       <label>
         {text.token}
         <input name="token" type="password" value={token} autoComplete="current-password" required onChange={(event) => setToken(event.target.value)} />
@@ -37,7 +32,8 @@ export function Login({ text, busy, error, onSignIn }: {
         {text.remember}
       </label>
       <p className="hint">{text.rememberHint}</p>
-      {error && <p role="alert" className="problem">{label(text, "err", error)}</p>}
+      {/* Signing in only asks who the token is: a server that does not have that question is too old. */}
+      {error && <p role="alert" className="problem">{error === "NOT_FOUND" ? text.serverTooOld : label(text, "err", error)}</p>}
       <button type="submit" disabled={busy}>{busy ? text.signingIn : text.signIn}</button>
     </form>
   );

@@ -12,7 +12,7 @@ export const SESSION_KEY = "synwave.studio.session";
 export function remembered(storage: Storage | undefined = globalThis.localStorage): Session | null {
   try {
     const stored = JSON.parse(storage?.getItem(SESSION_KEY) ?? "null") as Partial<Session> | null;
-    return typeof stored?.actor === "string" && typeof stored.token === "string" ? { actor: stored.actor, token: stored.token } : null;
+    return typeof stored?.token === "string" ? { token: stored.token } : null;
   } catch {
     return null;
   }
@@ -28,5 +28,5 @@ export function keep(session: Session, remember: boolean, storage: Storage | und
 }
 
 export function forget(storage: Storage | undefined = globalThis.localStorage): void {
-  keep({ actor: "", token: "" }, false, storage);
+  keep({ token: "" }, false, storage);
 }

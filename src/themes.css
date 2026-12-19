@@ -52,4 +52,6 @@ td.old { color: var(--silver); font-style: italic; }
 .tag { border: 1px solid var(--white); border-radius: 4px; padding: 0 0.4rem; }
 .row { display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center; margin-bottom: 0.5rem; }
 .confirm { border: 3px double var(--white); border-radius: 6px; padding: 0.5rem 1rem; max-width: 30rem; }
+span.confirm { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+span.confirm button { margin: 0; }
 @media (max-width: 40rem) { .shell { grid-template-columns: 1fr; } nav { flex-direction: row; flex-wrap: wrap; border-right: 0; } .spacer { margin-left: 0; } }

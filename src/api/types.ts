@@ -42,6 +42,16 @@ export const API_CODES = [
 ] as const;
 export type ApiCode = (typeof API_CODES)[number];
 
+export const ACTIONS = ["read", "acknowledge", "configure", "inhibit", "clear_fault", "audit", "simulate"] as const;
+export type Action = (typeof ACTIONS)[number];
+
+/** Who the token belongs to and what that role may do (GET /api/v1/me). */
+export interface Identity {
+  actor: string;
+  role: string;
+  permissions: Action[];
+}
+
 export interface Reading {
   metric_id: string;
   source_id: string;

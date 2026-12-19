@@ -7,7 +7,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import { ApiFailure, Client, type FailureCode, type Session } from "./api/client";
 import type { SocketFactory } from "./api/live";
 import { AREAS, label, LANGUAGE_NAMES, savedLanguage, saveLanguage, TEXT, type Area, type Language, type Texts } from "./i18n";
-import { isFresh } from "./model";
+import { isFresh, may } from "./model";
 import { forget, keep, remembered } from "./session";
 import { useStudio } from "./useStudio";
 import { Alarms } from "./views/Alarms";
@@ -15,6 +15,7 @@ import { Configuration } from "./views/Configuration";
 import { Dashboard } from "./views/Dashboard";
 import { Login } from "./views/Login";
 import { Mark, RfMark, SeverityMark } from "./views/Marks";
+import { RfMute } from "./views/RfMute";
 
 interface Connections {
   base?: string;
@@ -66,7 +67,8 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected }: 
         <span data-testid="transmitter">{text.transmitterState}: {transmitter ? label(text, "tx", transmitter.state) : "—"}</span>
         <span data-testid="rf">{text.rfCondition}: <RfMark condition={condition} text={label(text, "rf", condition)} /></span>
         {critical > 0 && <SeverityMark severity="CRITICAL" text={`${text.criticalAlarms}: ${critical}`} />}
-        <span className="spacer">{text.user}: {client.session.actor}</span>
+        {may(state.me, "inhibit") && <RfMute text={text} client={client} onChanged={changed} />}
+        {state.me && <span className="spacer" data-testid="user">{text.user}: {state.me.actor} ({label(text, "role", state.me.role)})</span>}
         {picker}
         <button type="button" data-testid="sign-out" onClick={onSignOut}>{text.signOut}</button>
       </header>
@@ -120,7 +122,7 @@ export function App({ initial, connections = {} }: { initial?: Language; connect
     setError(null);
     const candidate = new Client(session, connections.base, connections.transport);
     try {
-      await candidate.system();
+      await candidate.identify();
       keep(session, remember);
       setClient(candidate);
     } catch (failure) {

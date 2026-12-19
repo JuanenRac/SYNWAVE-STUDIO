@@ -5,7 +5,7 @@
 // =============================================================================
 // The rules of the views, without React: what may still be believed, which
 // order makes sense in each state and what a valid setting is.
-import type { Alarm, ConfigState, Quality, Reading, ServerEvent, Settings, SettingValue } from "./api/types";
+import type { Action, Alarm, ConfigState, Identity, Quality, Reading, ServerEvent, Settings, SettingValue } from "./api/types";
 import type { TransactionStep } from "./api/client";
 
 /** Display rules of Studio, not limits of the equipment: after this long without news, what is shown is old. */
@@ -39,7 +39,12 @@ export function isFresh(receivedAt: number | null, now: number): boolean {
   return receivedAt !== null && now - receivedAt <= STATE_STALE_MS;
 }
 
-const RANK = { CRITICAL: 3, ERROR: 2, WARNING: 1, INFO: 0 } as const;
+/** Whether an action is offered: only when the server said the role may do it. The server still checks. */
+export function may(identity: Identity | null, action: Action): boolean {
+  return identity?.permissions.includes(action) ?? false;
+}
+
+const RANK ={ CRITICAL: 3, ERROR: 2, WARNING: 1, INFO: 0 } as const;
 
 /** Active alarms first, the most severe and newest at the top; then the closed ones. */
 export function sortAlarms(alarms: Alarm[]): Alarm[] {

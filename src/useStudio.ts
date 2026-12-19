@@ -9,12 +9,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ApiFailure, type Client } from "./api/client";
 import { connectLive, liveUrl, type SocketFactory } from "./api/live";
-import type { Alarm, Reading, ServerEvent, SystemView } from "./api/types";
+import type { Alarm, Identity, Reading, ServerEvent, SystemView } from "./api/types";
 import { mergeEvents } from "./model";
 
 export const POLL_MS = 2000;
 
 export interface StudioState {
+  me: Identity | null;
   system: SystemView | null;
   systemAt: number | null;
   alarms: Alarm[];
@@ -28,11 +29,11 @@ export interface StudioState {
 }
 
 const EMPTY: StudioState = {
-  system: null, systemAt: null, alarms: [], readings: [], readingsAt: null, events: [], eventsGap: false, bootId: null, live: false, offline: false,
+  me: null, system: null, systemAt: null, alarms: [], readings: [], readingsAt: null, events: [], eventsGap: false, bootId: null, live: false, offline: false,
 };
 
 export function useStudio(client: Client, onRejected: () => void, socket?: SocketFactory) {
-  const [state, setState] = useState<StudioState>(EMPTY);
+  const [state, setState] = useState<StudioState>(() => ({ ...EMPTY, me: client.identity }));
   const [now, setNow] = useState(() => Date.now());
   const seen = useRef<{ boot: string; sequence: number } | null>(null);
   const live = useRef(false);
@@ -76,6 +77,11 @@ export function useStudio(client: Client, onRejected: () => void, socket?: Socke
       again.current = false;
       try {
         const [system, alarms] = await Promise.all([client.system(), client.alarms()]);
+        // A new start of the server may give the token another user or role.
+        if (system.boot_id !== client.identityBoot) {
+          const me = await client.identify();
+          setState((old) => ({ ...old, me: me.data }));
+        }
         boot(system.boot_id);
         const at = Date.now();
         setState((old) => ({ ...old, system: system.data, systemAt: at, alarms: alarms.data.alarms, offline: false }));

@@ -56,7 +56,7 @@ Solo habla con SYNWAVE-SERVER. No puede habilitar RF por sí misma: el permiso l
 
 ## 🔧 Qué hay hoy
 
-Un primer Studio sobre la API en borrador de SYNWAVE-SERVER, probado contra su subsistema simulado: acceso con token, panel con calidad y frescura de la telemetría, alarmas con reconocimiento según el rol, eventos y la transacción de configuración con sus guardas, en ocho idiomas. Las demás áreas del menú siguen vacías. Ninguna acción lleva a transmitir. Cómo ponerlo en marcha está en docs/USAGE.md.
+Un primer Studio sobre la API en borrador de SYNWAVE-SERVER, probado contra su subsistema simulado: acceso con token, ofreciendo solo lo que el rol del usuario puede hacer, panel con calidad y frescura de la telemetría, alarmas con reconocimiento y borrado de fallos enclavados, petición de silencio RF, eventos y la transacción de configuración con sus guardas, en ocho idiomas. Las demás áreas del menú siguen vacías. Ninguna acción lleva a transmitir. Cómo ponerlo en marcha está en docs/USAGE.md.
 
 ## 📊 Estado del proyecto
 

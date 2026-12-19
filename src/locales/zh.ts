@@ -6,13 +6,19 @@ export const zh: Texts = {
   pa: "功率放大器", sync: "同步", power: "电源", network: "网络", alarms: "告警", maintenance: "维护",
   security: "安全", pending: "尚未实现", language: "语言",
 
-  loginTitle: "登录", loginIntro: "使用服务器安全文件中的用户名和令牌。", userName: "用户名", token: "令牌",
+  loginTitle: "登录", loginIntro: "使用服务器安全文件中的令牌。", token: "令牌",
+  serverTooOld: "此服务器无法说明令牌属于谁。请更新 SYNWAVE-SERVER。",
   remember: "在此浏览器中记住我", rememberHint: "不勾选时，令牌只保存在内存中，关闭页面即消失。",
   signIn: "登录", signingIn: "正在登录…", signOut: "退出",
 
   connected: "实时", reconnecting: "实时通道已断开，每 2 秒查询一次", offline: "服务器没有响应",
   simulated: "这是模拟子系统，并非真实硬件。", noTransmit: "发射已禁止。这里的任何操作都不会开始发射。",
-  transmitterState: "发射机", rfCondition: "射频状态", user: "用户", roleNote: "角色能做什么由服务器决定。", criticalAlarms: "严重告警",
+  transmitterState: "发射机", rfCondition: "射频状态", user: "用户", roleNote: "只提供你的角色可以执行的操作；每条命令都由服务器检查。", criticalAlarms: "严重告警",
+  role_viewer: "查看者", role_operator: "操作员", role_engineer: "工程师", role_service: "维修人员", role_administrator: "管理员",
+  muteRequest: "请求射频静音", muteConfirm: "要求服务器将射频静音吗？这只会静音，绝不会开始发射。",
+  muteSent: "已请求静音。请检查射频状态。", clearFault: "清除故障",
+  clearConfirm: "清除这个锁存故障吗？只有原因消失后服务器才会清除。",
+  noConfigure: "你的角色无权修改配置。",
 
   tx_STOPPED: "已停止", tx_VALIDATING: "验证中", tx_PREPARING: "准备中", tx_READY_MUTED: "就绪（静音）", tx_TX_ACTIVE: "发射中",
   tx_STOPPING: "停止中", tx_FAULT_MUTED: "因故障静音", tx_RECOVERY_REQUIRED: "需要恢复",
@@ -50,7 +56,7 @@ export const zh: Texts = {
   guard_NO_LATCHED_FAULT: "没有锁存故障",
 
   err_INVALID_SCHEMA: "服务器未接受请求内容。", err_PAYLOAD_TOO_LARGE: "请求过大。", err_UNAUTHENTICATED: "令牌未被接受。",
-  err_PERMISSION_DENIED: "已拒绝：你的角色无权执行，或用户名与令牌不符。",
+  err_PERMISSION_DENIED: "已拒绝：你的角色无权执行。",
   err_NOT_FOUND: "服务器上没有该项。", err_STALE_REVISION: "配置在此期间已更改，请重新开始。",
   err_STALE_COMMAND: "因时间不符被拒绝。请检查本机时钟。", err_ID_CONFLICT: "该标识符已被使用。",
   err_INVALID_STATE: "当前状态不允许此操作。", err_INCOMPATIBLE_HARDWARE: "验证未通过。", err_INTERLOCK_OPEN: "某项安全条件不成立。",

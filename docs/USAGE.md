@@ -25,8 +25,8 @@ Without `SYNWAVE_ALLOWED_ORIGINS` Studio still works by asking every 2 s, but it
 
 ## Sign in
 
-The user name is the `actor` of the token in the security file: the server refuses an order that names another. The API does not tell a client its role,
-so Studio offers the actions and shows the refusal when the role may not.
+Sign in with a token of the security file. Studio asks the server who it is (`GET /api/v1/me`), so no user name is typed, and offers only what the role may
+do; the server still checks every order. A SYNWAVE-SERVER without that route is too old for this Studio.
 
 The token stays in memory only. With "remember me" it is written to the storage of the browser until sign out; do not use it on a shared computer.
 
@@ -34,12 +34,16 @@ The token stays in memory only. With "remember me" it is written to the storage 
 
 | Area | Content |
 |---|---|
-| Header | Connection, transmitter state, RF condition, user, critical alarms |
+| Header | Connection, transmitter state, RF condition, user and role, critical alarms, request to mute RF |
 | Dashboard | Subsystem health, configuration generation, transmit conditions not met, telemetry |
 | Profiles | Configuration transaction. Profiles themselves are not implemented |
-| Alarms | Active and closed alarms, acknowledgement, events since the session started |
+| Alarms | Active and closed alarms, acknowledgement, clearing of latched faults, events since the session started |
 
-The other areas are empty. Clearing a latched fault and the mute request are not in Studio yet.
+The other areas are empty.
+
+The request to mute RF and the clearing of a latched fault are sent only after a confirmation, and only offered to a role that may do them. Neither leads to
+transmission. The mute request stays offered when the server does not answer; the RF condition, not the request, says what the RF does. The server clears a
+fault only when its cause is verified gone.
 
 Freshness is also judged in the browser: a reading that stops arriving is shown as stale after 3 s (or three sample periods), and state older than 6 s as
 unknown. These are display rules, not limits of the equipment.
