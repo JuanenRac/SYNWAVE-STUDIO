@@ -56,14 +56,14 @@ It talks only to SYNWAVE-SERVER. It cannot enable RF by itself: permission is de
 
 ## 🔧 What is here today
 
-A React and TypeScript shell with the thirteen areas in the menu, eight languages, the brand colours and tests. The areas are empty placeholders.
+A first Studio over the draft API of SYNWAVE-SERVER, tried against its simulated subsystem: sign-in with a token, dashboard with telemetry quality and freshness, alarms with acknowledgement according to the role, events and the configuration transaction with its guards, in eight languages. The other areas of the menu are still empty. No action leads to transmission. Running it is described in docs/USAGE.md.
 
 ## 📊 Project status
 
 | Item | State |
 |---|---|
 | Skeleton, tests and CI | 🟡 |
-| Features | 💡 |
+| Features | 🟡 |
 | Validation on real hardware | 🔴 |
 
 🟡 started, 💡 planned, 🔴 not done.

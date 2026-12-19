@@ -1,0 +1,124 @@
+// =============================================================================
+// SYNWAVE - src/api/types.ts
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D)
+// GPL-3.0-or-later - see LICENSE
+// =============================================================================
+// The shapes of the SYNWAVE-SERVER API (draft, docs/API.md of the server).
+
+export const QUALITIES = ["VALID", "STALE", "INVALID", "UNAVAILABLE", "SENSOR_FAULT", "OUT_OF_RANGE", "SATURATED"] as const;
+export type Quality = (typeof QUALITIES)[number];
+
+export const HEALTHS = ["UNKNOWN", "STARTING", "ONLINE", "DEGRADED", "WARNING", "ERROR", "CRITICAL", "MAINTENANCE", "OFFLINE"] as const;
+export type Health = (typeof HEALTHS)[number];
+
+export const SEVERITIES = ["INFO", "WARNING", "ERROR", "CRITICAL"] as const;
+export type Severity = (typeof SEVERITIES)[number];
+
+export const TRANSMITTER_STATES = [
+  "STOPPED", "VALIDATING", "PREPARING", "READY_MUTED", "TX_ACTIVE", "STOPPING", "FAULT_MUTED", "RECOVERY_REQUIRED",
+] as const;
+export type TransmitterState = (typeof TRANSMITTER_STATES)[number];
+
+export const RF_CONDITIONS = ["MUTED", "ACTIVE", "FAULT-MUTED", "UNKNOWN"] as const;
+export type RfCondition = (typeof RF_CONDITIONS)[number];
+
+export const CONFIG_STATES = [
+  "CREATED", "STAGED", "VALIDATED", "PREPARED", "COMMITTED", "COMPLETE", "REJECTED", "ABORTED", "EXPIRED", "ROLLBACK_REQUIRED",
+] as const;
+export type ConfigState = (typeof CONFIG_STATES)[number];
+
+export const RULE_RESULTS = ["PASS", "WARNING", "BLOCK", "NOT_APPLICABLE", "NOT_EVALUATED"] as const;
+export type RuleResult = (typeof RULE_RESULTS)[number];
+
+export const COMMIT_GUARDS = [
+  "VALIDATED_AND_PREPARED", "NOT_EXPIRED", "SAME_BOOT", "BASE_GENERATION", "TARGET_GENERATION", "SAME_DIGEST", "MUTE_CONFIRMED", "DISARMED",
+  "HARDWARE_COMPATIBLE", "NO_LATCHED_FAULT",
+] as const;
+export type CommitGuard = (typeof COMMIT_GUARDS)[number];
+
+export const API_CODES = [
+  "INVALID_SCHEMA", "PAYLOAD_TOO_LARGE", "UNAUTHENTICATED", "PERMISSION_DENIED", "NOT_FOUND", "STALE_REVISION", "STALE_COMMAND", "ID_CONFLICT",
+  "INVALID_STATE", "INCOMPATIBLE_HARDWARE", "INTERLOCK_OPEN", "RESOURCE_EXHAUSTED", "RATE_LIMITED", "BUSY", "INTERNAL_FAULT",
+] as const;
+export type ApiCode = (typeof API_CODES)[number];
+
+export interface Reading {
+  metric_id: string;
+  source_id: string;
+  value: number | string | boolean | null;
+  unit: string;
+  quality: Quality;
+  sample_period_ms?: number;
+  age_ms?: number;
+  timestamp?: string;
+  sequence?: number;
+}
+
+export interface Transmitter {
+  state: TransmitterState;
+  rf_condition: RfCondition;
+  transmit: string;
+  blockers: string[];
+}
+
+export interface SystemView {
+  health: Health;
+  transmitter: Transmitter;
+  config_generation: number;
+  simulated: boolean;
+}
+
+export interface Alarm {
+  alarm_id: string;
+  code: string;
+  severity: Severity;
+  source: string;
+  started_at: string;
+  updated_at: string;
+  active: boolean;
+  latched: boolean;
+  acknowledged_by?: string;
+}
+
+export interface ServerEvent {
+  event_id: string;
+  event_type: string;
+  severity: Severity;
+  source: string;
+  timestamp_utc: string;
+  boot_id: string;
+  config_generation: number;
+  sequence: number;
+  payload?: Record<string, unknown>;
+}
+
+export type SettingValue = number | string | boolean;
+export type Settings = Record<string, SettingValue>;
+
+export interface Transaction {
+  txn_id: string;
+  boot_id: string;
+  base_generation: number;
+  target_generation: number;
+  payload_digest: string;
+  state: ConfigState;
+  deadline?: string;
+  error_code?: string | null;
+  report: { rule: string; result: RuleResult }[];
+}
+
+export interface Snapshot {
+  boot_id: string;
+  config_generation: number;
+  health: Health;
+  transmitter: Transmitter;
+  alarms: Alarm[];
+  telemetry: Reading[];
+}
+
+/** What every answer of /api/v1 carries around its data. */
+export interface Answer<T> {
+  data: T;
+  boot_id: string;
+  config_generation: number;
+}

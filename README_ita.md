@@ -56,14 +56,14 @@ Parla solo con SYNWAVE-SERVER. Non può abilitare la RF da sola: il permesso è 
 
 ## 🔧 Cosa c'è oggi
 
-Una struttura React e TypeScript con le tredici aree nel menu, otto lingue, i colori del marchio e test. Le aree sono segnaposto vuoti.
+Un primo Studio sull'API in bozza di SYNWAVE-SERVER, provato contro il suo sottosistema simulato: accesso con token, pannello con qualità e attualità della telemetria, allarmi con riconoscimento secondo il ruolo, eventi e transazione di configurazione con le sue protezioni, in otto lingue. Le altre aree del menu sono ancora vuote. Nessuna azione porta a trasmettere. Come avviarlo è descritto in docs/USAGE.md.
 
 ## 📊 Stato del progetto
 
 | Voce | Stato |
 |---|---|
 | Scheletro, test e CI | 🟡 |
-| Funzioni | 💡 |
+| Funzioni | 🟡 |
 | Validazione su hardware reale | 🔴 |
 
 🟡 avviato, 💡 previsto, 🔴 non fatto.

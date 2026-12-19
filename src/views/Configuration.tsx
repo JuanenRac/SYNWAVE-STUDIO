@@ -1,0 +1,205 @@
+// =============================================================================
+// SYNWAVE - src/views/Configuration.tsx
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D)
+// GPL-3.0-or-later - see LICENSE
+// =============================================================================
+// The configuration transaction: create, stage, validate, prepare, commit or
+// abort. The server holds the guards; a completed transaction changes
+// parameters only and never arms or transmits.
+import { useCallback, useEffect, useRef, useState } from "react";
+import { ApiFailure, newId, type Client, type TransactionStep } from "../api/client";
+import type { Settings, Transaction } from "../api/types";
+import { label, type Texts } from "../i18n";
+import { isFresh, settingsFrom, stepsFor, type SettingRow, type SettingType } from "../model";
+import type { StudioState } from "../useStudio";
+
+const NEW_ROW: SettingRow = { name: "", type: "number", value: "" };
+
+export function Configuration({ text, language, client, state, now, onChanged }: {
+  text: Texts;
+  language: string;
+  client: Client;
+  state: StudioState;
+  now: number;
+  onChanged: () => void;
+}) {
+  const [settings, setSettings] = useState<Settings>({});
+  const [rows, setRows] = useState<SettingRow[]>([NEW_ROW]);
+  const [invalid, setInvalid] = useState(false);
+  const [txn, setTxn] = useState<Transaction | null>(null);
+  const [error, setError] = useState<ApiFailure | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [confirming, setConfirming] = useState(false);
+  // Kept until the server has the transaction, so that asking again cannot create a second one.
+  const txnId = useRef(`studio-${newId().slice(0, 16)}`);
+  const fresh = isFresh(state.systemAt, now) && !state.offline;
+  const generation = state.system?.config_generation;
+  const latest = state.events[0]?.sequence;
+
+  useEffect(() => {
+    void client.configuration().then((answer) => setSettings(answer.data.settings)).catch(() => undefined);
+  }, [client, generation, state.bootId]);
+
+  // A new start of the server forgets its transactions.
+  useEffect(() => {
+    setTxn((old) => (old !== null && state.bootId !== null && old.boot_id !== state.bootId ? null : old));
+  }, [state.bootId]);
+
+  const reload = useCallback(async (id: string) => {
+    try {
+      const answer = await client.transaction(id);
+      setTxn(answer.data);
+    } catch {
+      // Unknown to the server or unreachable: what is shown stays until it answers.
+    }
+  }, [client]);
+
+  // Expiry and the loss of the subsystem end a transaction from the server's side.
+  const openId = txn !== null && stepsFor(txn.state).length > 0 ? txn.txn_id : null;
+  useEffect(() => {
+    if (openId !== null) void reload(openId);
+  }, [openId, latest, reload]);
+
+  const run = async (order: () => Promise<Transaction>, id: string) => {
+    setBusy(true);
+    setError(null);
+    setConfirming(false);
+    try {
+      setTxn(await order());
+    } catch (failure) {
+      setError(failure instanceof ApiFailure ? failure : new ApiFailure("INTERNAL_FAULT"));
+      await reload(id);
+    }
+    setBusy(false);
+    onChanged();
+  };
+
+  const create = () => {
+    const values = settingsFrom(rows);
+    setInvalid(values === null);
+    if (values === null || generation === undefined) return;
+    const id = txnId.current;
+    void run(() => client.createTransaction(id, generation, values), id);
+  };
+
+  const step = (name: TransactionStep, id: string) => {
+    if (name === "commit" && !confirming) setConfirming(true);
+    else void run(() => client.step(id, name), id);
+  };
+
+  const change = (index: number, patch: Partial<SettingRow>) =>
+    setRows((old) => old.map((row, at) => (at === index ? { ...row, ...patch } : row)));
+
+  const blockers = Array.isArray(error?.details.blockers) ? (error.details.blockers as string[]) : [];
+  const entries = Object.entries(settings);
+
+  return (
+    <>
+      <h1>{text.configTitle}</h1>
+      <p>{text.configIntro}</p>
+      <p className="hint">{text.roleNote}</p>
+      {!fresh && <p role="alert" className="problem">{text.notFresh}</p>}
+      <h2>{text.currentSettings}</h2>
+      {entries.length === 0 ? <p>{text.noSettings}</p> : (
+        <dl className="facts">
+          {entries.map(([name, value]) => [<dt key={`${name}-name`}><code>{name}</code></dt>, <dd key={`${name}-value`}>{String(value)}</dd>])}
+        </dl>
+      )}
+      {error && (
+        <div role="alert" className="problem">
+          <p>{label(text, "err", error.code)}</p>
+          {blockers.length > 0 && (
+            <>
+              <p>{text.blockedBy}:</p>
+              <ul>{blockers.map((guard) => <li key={guard}>{label(text, "guard", guard)}</li>)}</ul>
+            </>
+          )}
+        </div>
+      )}
+      {txn === null ? (
+        <form onSubmit={(event) => { event.preventDefault(); create(); }}>
+          <h2>{text.newTransaction}</h2>
+          {rows.map((row, index) => (
+            <div className="row" key={index}>
+              <label>
+                {text.settingName}
+                <input name="setting-name" value={row.name} onChange={(event) => change(index, { name: event.target.value })} />
+              </label>
+              <label>
+                {text.settingType}
+                <select name="setting-type" value={row.type} onChange={(event) => change(index, { type: event.target.value as SettingType, value: event.target.value === "boolean" ? "false" : "" })}>
+                  <option value="number">{text.type_number}</option>
+                  <option value="text">{text.type_text}</option>
+                  <option value="boolean">{text.type_boolean}</option>
+                </select>
+              </label>
+              <label>
+                {text.value}
+                {row.type === "boolean" ? (
+                  <select name="setting-value" value={row.value} onChange={(event) => change(index, { value: event.target.value })}>
+                    <option value="false">false</option>
+                    <option value="true">true</option>
+                  </select>
+                ) : (
+                  <input name="setting-value" value={row.value} inputMode={row.type === "number" ? "decimal" : "text"} onChange={(event) => change(index, { value: event.target.value })} />
+                )}
+              </label>
+              {rows.length > 1 && <button type="button" onClick={() => setRows((old) => old.filter((_row, at) => at !== index))}>{text.removeRow}</button>}
+            </div>
+          ))}
+          {invalid && <p role="alert" className="problem">{text.invalidSettings}</p>}
+          <button type="button" onClick={() => setRows((old) => [...old, NEW_ROW])}>{text.addRow}</button>
+          <button type="submit" disabled={busy || !fresh}>{text.create}</button>
+        </form>
+      ) : (
+        <section>
+          <h2>{text.transaction} <code>{txn.txn_id}</code></h2>
+          <dl className="facts">
+            <dt>{text.state}</dt>
+            <dd data-testid="txn-state" data-state={txn.state}>{label(text, "cfg", txn.state)}</dd>
+            <dt>{text.baseGeneration}</dt>
+            <dd>{txn.base_generation}</dd>
+            <dt>{text.targetGeneration}</dt>
+            <dd>{txn.target_generation}</dd>
+            {txn.deadline !== undefined && stepsFor(txn.state).length > 0 && (
+              <>
+                <dt>{text.deadline}</dt>
+                <dd>{new Date(txn.deadline).toLocaleTimeString(language)}</dd>
+              </>
+            )}
+          </dl>
+          {txn.report.length > 0 && (
+            <>
+              <h3>{text.report}</h3>
+              <ul>{txn.report.map((line) => <li key={line.rule}><code>{line.rule}</code>: {label(text, "result", line.result)}</li>)}</ul>
+            </>
+          )}
+          {confirming ? (
+            <div className="confirm" role="alertdialog" aria-label={text.commitConfirm}>
+              <p>{text.commitConfirm}</p>
+              <button type="button" data-step="confirm" disabled={busy || !fresh} onClick={() => step("commit", txn.txn_id)}>{text.confirm}</button>
+              <button type="button" onClick={() => setConfirming(false)}>{text.cancel}</button>
+            </div>
+          ) : (
+            <div className="steps">
+              {stepsFor(txn.state).map((name) => (
+                <button key={name} type="button" data-step={name} disabled={busy || (name !== "abort" && !fresh)} onClick={() => step(name, txn.txn_id)}>
+                  {label(text, "step", name)}
+                </button>
+              ))}
+              {stepsFor(txn.state).length === 0 && (
+                <button type="button" data-step="new" onClick={() => {
+                  txnId.current = `studio-${newId().slice(0, 16)}`;
+                  setError(null);
+                  setTxn(null);
+                }}>
+                  {text.newTransaction}
+                </button>
+              )}
+            </div>
+          )}
+        </section>
+      )}
+    </>
+  );
+}

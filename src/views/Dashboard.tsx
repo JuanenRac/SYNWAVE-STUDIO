@@ -1,0 +1,53 @@
+// =============================================================================
+// SYNWAVE - src/views/Dashboard.tsx
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D)
+// GPL-3.0-or-later - see LICENSE
+// =============================================================================
+import { label, type Texts } from "../i18n";
+import { isFresh, shownReading, shownValue } from "../model";
+import type { StudioState } from "../useStudio";
+import { QualityMark } from "./Marks";
+
+export function Dashboard({ text, state, now }: { text: Texts; state: StudioState; now: number }) {
+  const fresh = isFresh(state.systemAt, now) && !state.offline;
+  const system = state.system;
+  const since = state.readingsAt === null ? Number.POSITIVE_INFINITY : now - state.readingsAt;
+  return (
+    <>
+      <h1>{text.dashboard}</h1>
+      {!fresh && <p role="alert" className="problem">{text.notFresh}</p>}
+      <dl className="facts">
+        <dt>{text.health}</dt>
+        <dd data-testid="health">{label(text, "health", fresh && system ? system.health : "UNKNOWN")}</dd>
+        <dt>{text.generation}</dt>
+        <dd>{system ? system.config_generation : "—"}</dd>
+        <dt>{text.blockers}</dt>
+        <dd>
+          {!fresh || !system ? "—" : system.transmitter.blockers.length === 0 ? text.noBlockers : (
+            <ul className="codes">{system.transmitter.blockers.map((blocker) => <li key={blocker}><code>{blocker}</code></li>)}</ul>
+          )}
+        </dd>
+      </dl>
+      <h2>{text.telemetry}</h2>
+      <table>
+        <thead>
+          <tr><th>{text.metric}</th><th>{text.value}</th><th>{text.quality}</th><th>{text.age}</th></tr>
+        </thead>
+        <tbody>
+          {state.readings.map((reading) => {
+            const shown = shownReading(reading, since);
+            const value = shownValue(shown);
+            return (
+              <tr key={reading.metric_id} data-quality={shown.quality}>
+                <td><code>{reading.metric_id}</code></td>
+                <td className={shown.quality === "VALID" ? undefined : "old"}>{value === null ? "—" : `${value} ${reading.unit}`}</td>
+                <td><QualityMark quality={shown.quality} text={label(text, "q", shown.quality)} /></td>
+                <td>{shown.ageMs === null || !Number.isFinite(shown.ageMs) ? "—" : `${Math.round(shown.ageMs / 1000)} s`}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </>
+  );
+}

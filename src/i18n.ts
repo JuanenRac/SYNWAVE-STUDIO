@@ -3,10 +3,19 @@
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D)
 // GPL-3.0-or-later - see LICENSE
 // =============================================================================
+import { de } from "./locales/de";
+import { en, type Key, type Texts } from "./locales/en";
+import { es } from "./locales/es";
+import { fr } from "./locales/fr";
+import { it } from "./locales/it";
+import { ja } from "./locales/ja";
+import { pt } from "./locales/pt";
+import { zh } from "./locales/zh";
+
+export type { Key, Texts };
 
 export const AREAS = ["dashboard", "broadcast", "profiles", "validation", "rf", "analyzer", "pa", "sync", "power", "network", "alarms", "maintenance", "security"] as const;
-
-export type Key = (typeof AREAS)[number] | "offline" | "pending" | "language";
+export type Area = (typeof AREAS)[number];
 
 export const LANGUAGE_NAMES = {
   en: "English",
@@ -21,149 +30,32 @@ export const LANGUAGE_NAMES = {
 
 export type Language = keyof typeof LANGUAGE_NAMES;
 
-export const TEXT: Record<Language, Record<Key, string>> = {
-  en: {
-    dashboard: "Dashboard",
-    broadcast: "Broadcast",
-    profiles: "Profiles",
-    validation: "Validation",
-    rf: "RF",
-    analyzer: "Analyzer",
-    pa: "Power amplifier",
-    sync: "Synchronisation",
-    power: "Power supply",
-    network: "Network",
-    alarms: "Alarms",
-    maintenance: "Maintenance",
-    security: "Security",
-    offline: "Not connected to a server",
-    pending: "Not implemented yet",
-    language: "Language",
-  },
-  es: {
-    dashboard: "Panel",
-    broadcast: "Emisión",
-    profiles: "Perfiles",
-    validation: "Validación",
-    rf: "RF",
-    analyzer: "Analizador",
-    pa: "Amplificador",
-    sync: "Sincronización",
-    power: "Alimentación",
-    network: "Red",
-    alarms: "Alarmas",
-    maintenance: "Mantenimiento",
-    security: "Seguridad",
-    offline: "Sin conexión con un servidor",
-    pending: "Todavía sin implementar",
-    language: "Idioma",
-  },
-  de: {
-    dashboard: "Übersicht",
-    broadcast: "Ausstrahlung",
-    profiles: "Profile",
-    validation: "Prüfung",
-    rf: "HF",
-    analyzer: "Analysator",
-    pa: "Endstufe",
-    sync: "Synchronisation",
-    power: "Stromversorgung",
-    network: "Netzwerk",
-    alarms: "Alarme",
-    maintenance: "Wartung",
-    security: "Sicherheit",
-    offline: "Keine Verbindung zu einem Server",
-    pending: "Noch nicht umgesetzt",
-    language: "Sprache",
-  },
-  fr: {
-    dashboard: "Tableau de bord",
-    broadcast: "Diffusion",
-    profiles: "Profils",
-    validation: "Validation",
-    rf: "RF",
-    analyzer: "Analyseur",
-    pa: "Amplificateur",
-    sync: "Synchronisation",
-    power: "Alimentation",
-    network: "Réseau",
-    alarms: "Alarmes",
-    maintenance: "Maintenance",
-    security: "Sécurité",
-    offline: "Non connecté à un serveur",
-    pending: "Pas encore implémenté",
-    language: "Langue",
-  },
-  it: {
-    dashboard: "Pannello",
-    broadcast: "Trasmissione",
-    profiles: "Profili",
-    validation: "Validazione",
-    rf: "RF",
-    analyzer: "Analizzatore",
-    pa: "Amplificatore",
-    sync: "Sincronizzazione",
-    power: "Alimentazione",
-    network: "Rete",
-    alarms: "Allarmi",
-    maintenance: "Manutenzione",
-    security: "Sicurezza",
-    offline: "Non connesso a un server",
-    pending: "Non ancora implementato",
-    language: "Lingua",
-  },
-  ja: {
-    dashboard: "ダッシュボード",
-    broadcast: "放送",
-    profiles: "プロファイル",
-    validation: "検証",
-    rf: "RF",
-    analyzer: "アナライザー",
-    pa: "電力増幅器",
-    sync: "同期",
-    power: "電源",
-    network: "ネットワーク",
-    alarms: "アラーム",
-    maintenance: "保守",
-    security: "セキュリティ",
-    offline: "サーバーに接続していません",
-    pending: "まだ実装されていません",
-    language: "言語",
-  },
-  zh: {
-    dashboard: "仪表板",
-    broadcast: "播出",
-    profiles: "配置档",
-    validation: "验证",
-    rf: "射频",
-    analyzer: "分析仪",
-    pa: "功率放大器",
-    sync: "同步",
-    power: "电源",
-    network: "网络",
-    alarms: "告警",
-    maintenance: "维护",
-    security: "安全",
-    offline: "未连接服务器",
-    pending: "尚未实现",
-    language: "语言",
-  },
-  pt: {
-    dashboard: "Painel",
-    broadcast: "Emissão",
-    profiles: "Perfis",
-    validation: "Validação",
-    rf: "RF",
-    analyzer: "Analisador",
-    pa: "Amplificador",
-    sync: "Sincronização",
-    power: "Alimentação",
-    network: "Rede",
-    alarms: "Alarmes",
-    maintenance: "Manutenção",
-    security: "Segurança",
-    offline: "Sem ligação a um servidor",
-    pending: "Ainda por implementar",
-    language: "Idioma",
-  },
-};
+export const TEXT: Record<Language, Texts> = { en, es, de, fr, it, ja, zh, pt };
+
+const LANGUAGE_KEY = "synwave.studio.language";
+
+export function isLanguage(value: unknown): value is Language {
+  return typeof value === "string" && Object.hasOwn(LANGUAGE_NAMES, value);
+}
+
+export function savedLanguage(): Language {
+  try {
+    const stored = globalThis.localStorage?.getItem(LANGUAGE_KEY);
+    return isLanguage(stored) ? stored : "en";
+  } catch {
+    return "en";
+  }
+}
+
+export function saveLanguage(language: Language): void {
+  try {
+    globalThis.localStorage?.setItem(LANGUAGE_KEY, language);
+  } catch {
+    // The choice then lasts for this page only.
+  }
+}
+
+/** The text of a code of the server (state, quality, severity…); the code itself when there is none. */
+export function label(texts: Texts, prefix: string, code: string): string {
+  return (texts as Record<string, string>)[`${prefix}_${code}`] ?? code;
+}
