@@ -8,6 +8,6 @@ Flow: Operator (web browser) -> SYNWAVE-STUDIO (views and languages) -> SYNWAVE-
 
 ## Today
 
-A React and TypeScript shell with the thirteen areas in the menu, eight languages, the brand colours and tests. The areas are empty placeholders.
+A first Studio over the draft API of SYNWAVE-SERVER, tried against its simulated subsystem: sign-in with a token, dashboard with telemetry quality and freshness, alarms with acknowledgement according to the role, events and the configuration transaction with its guards, in eight languages. The other areas of the menu are still empty. No action leads to transmission. Running it is described in docs/USAGE.md.
 
 ![Architecture](../images/architecture.svg)

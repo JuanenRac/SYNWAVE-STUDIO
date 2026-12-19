@@ -3,40 +3,165 @@
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D)
 // GPL-3.0-or-later - see LICENSE
 // =============================================================================
-import { useState } from "react";
-import { AREAS, LANGUAGE_NAMES, TEXT, type Language } from "./i18n";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { ApiFailure, Client, type FailureCode, type Session } from "./api/client";
+import type { SocketFactory } from "./api/live";
+import { AREAS, label, LANGUAGE_NAMES, savedLanguage, saveLanguage, TEXT, type Area, type Language, type Texts } from "./i18n";
+import { isFresh } from "./model";
+import { forget, keep, remembered } from "./session";
+import { useStudio } from "./useStudio";
+import { Alarms } from "./views/Alarms";
+import { Configuration } from "./views/Configuration";
+import { Dashboard } from "./views/Dashboard";
+import { Login } from "./views/Login";
+import { Mark, RfMark, SeverityMark } from "./views/Marks";
 
-/** The shell of Studio: the menu of the areas. No area does anything yet and no server is contacted. */
-export function App({ initial = "en" }: { initial?: Language }) {
-  const [language, setLanguage] = useState<Language>(initial);
-  const [area, setArea] = useState<(typeof AREAS)[number]>("dashboard");
+interface Connections {
+  base?: string;
+  transport?: typeof fetch;
+  socket?: SocketFactory;
+}
+
+function LanguagePicker({ text, language, onChange }: { text: Texts; language: Language; onChange: (language: Language) => void }) {
+  return (
+    <label>
+      {text.language}
+      <select name="language" value={language} onChange={(event) => onChange(event.target.value as Language)}>
+        {Object.entries(LANGUAGE_NAMES).map(([code, name]) => <option key={code} value={code}>{name}</option>)}
+      </select>
+    </label>
+  );
+}
+
+const Brand = () => <strong>SYN<span>WAVE</span> Studio</strong>;
+
+/** The signed-in page: the permanent header, the menu of the areas and the area chosen. */
+function Workspace({ client, language, picker, socket, onSignOut, onRejected }: {
+  client: Client;
+  language: Language;
+  picker: ReactNode;
+  socket: SocketFactory | undefined;
+  onSignOut: () => void;
+  onRejected: () => void;
+}) {
   const text = TEXT[language];
+  const [area, setArea] = useState<Area>("dashboard");
+  const { state, now, refresh } = useStudio(client, onRejected, socket);
+  const fresh = isFresh(state.systemAt, now) && !state.offline;
+  const transmitter = fresh ? state.system?.transmitter : undefined;
+  const condition = transmitter?.rf_condition ?? "UNKNOWN";
+  const critical = state.alarms.filter((alarm) => alarm.active && alarm.severity === "CRITICAL").length;
+  const changed = useCallback(() => void refresh(), [refresh]);
+  const views = { text, language, client, state, now, onChanged: changed };
+
   return (
     <div className="shell">
       <header>
-        <strong>SYN<span>WAVE</span> Studio</strong>
-        <p role="status">{text.offline}</p>
-        <label>
-          {text.language}
-          <select value={language} onChange={(event) => setLanguage(event.target.value as Language)}>
-            {Object.entries(LANGUAGE_NAMES).map(([code, name]) => (
-              <option key={code} value={code}>
-                {name}
-              </option>
-            ))}
-          </select>
-        </label>
+        <Brand />
+        <span role="status" data-testid="connection">
+          {state.offline ? <Mark shape="octagon" sign="×" tone="alarm" text={text.offline} />
+            : state.live ? <Mark shape="circle" sign="✓" text={text.connected} />
+              : <Mark shape="dashed" sign="…" tone="attention" text={text.reconnecting} />}
+        </span>
+        <span data-testid="transmitter">{text.transmitterState}: {transmitter ? label(text, "tx", transmitter.state) : "—"}</span>
+        <span data-testid="rf">{text.rfCondition}: <RfMark condition={condition} text={label(text, "rf", condition)} /></span>
+        {critical > 0 && <SeverityMark severity="CRITICAL" text={`${text.criticalAlarms}: ${critical}`} />}
+        <span className="spacer">{text.user}: {client.session.actor}</span>
+        {picker}
+        <button type="button" data-testid="sign-out" onClick={onSignOut}>{text.signOut}</button>
       </header>
+      <p className="banner">
+        {state.system?.simulated && <Mark shape="triangle" sign="!" tone="attention" text={text.simulated} />}
+        <span>{text.noTransmit}</span>
+      </p>
       <nav>
         {AREAS.map((id) => (
-          <button key={id} type="button" aria-current={id === area ? "page" : undefined} onClick={() => setArea(id)}>
+          <button key={id} type="button" data-area={id} aria-current={id === area ? "page" : undefined} onClick={() => setArea(id)}>
             {text[id]}
           </button>
         ))}
       </nav>
       <main>
-        <h1>{text[area]}</h1>
-        <p>{text.pending}</p>
+        {area === "dashboard" && <Dashboard text={text} state={state} now={now} />}
+        {area === "alarms" && <Alarms {...views} />}
+        {/* Stays mounted, so that leaving the area does not lose an open transaction. */}
+        <div hidden={area !== "profiles"}><Configuration {...views} /></div>
+        {area !== "dashboard" && area !== "alarms" && area !== "profiles" && (
+          <>
+            <h1>{text[area]}</h1>
+            <p>{text.pending}</p>
+          </>
+        )}
+      </main>
+    </div>
+  );
+}
+
+export function App({ initial, connections = {} }: { initial?: Language; connections?: Connections }) {
+  const [language, setLanguage] = useState<Language>(() => initial ?? savedLanguage());
+  const [client, setClient] = useState<Client | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<FailureCode | null>(null);
+  const text = TEXT[language];
+  const started = useRef(false);
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
+
+  const chooseLanguage = (next: Language) => {
+    setLanguage(next);
+    saveLanguage(next);
+  };
+
+  /** A session is accepted only after the server has answered to its token. */
+  const signIn = async (session: Session, remember: boolean) => {
+    setBusy(true);
+    setError(null);
+    const candidate = new Client(session, connections.base, connections.transport);
+    try {
+      await candidate.system();
+      keep(session, remember);
+      setClient(candidate);
+    } catch (failure) {
+      const code = failure instanceof ApiFailure ? failure.code : "INTERNAL_FAULT";
+      if (code === "UNAUTHENTICATED") forget();
+      setError(code);
+    }
+    setBusy(false);
+  };
+
+  // Once at start: a remembered user signs in again.
+  useEffect(() => {
+    if (started.current) return;
+    started.current = true;
+    const session = remembered();
+    if (session !== null) void signIn(session, true);
+  });
+
+  const leave = (reason: FailureCode | null) => {
+    forget();
+    setClient(null);
+    setError(reason);
+  };
+
+  const picker = <LanguagePicker text={text} language={language} onChange={chooseLanguage} />;
+
+  if (client !== null) {
+    return (
+      <Workspace client={client} language={language} picker={picker} socket={connections.socket}
+        onSignOut={() => leave(null)} onRejected={() => leave("UNAUTHENTICATED")} />
+    );
+  }
+  return (
+    <div className="welcome">
+      <header>
+        <Brand />
+        <span className="spacer" />
+        {picker}
+      </header>
+      <main>
+        <Login text={text} busy={busy} error={error} onSignIn={(session, remember) => void signIn(session, remember)} />
       </main>
     </div>
   );

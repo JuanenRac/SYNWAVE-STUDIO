@@ -56,14 +56,14 @@ Só fala com o SYNWAVE-SERVER. Não consegue ativar RF sozinha: a permissão é 
 
 ## 🔧 O que existe hoje
 
-Uma estrutura em React e TypeScript com as treze áreas no menu, oito idiomas, as cores da marca e testes. As áreas são marcadores vazios.
+Um primeiro Studio sobre a API em rascunho do SYNWAVE-SERVER, experimentado contra o seu subsistema simulado: acesso com token, painel com qualidade e frescura da telemetria, alarmes com reconhecimento segundo a função, eventos e a transação de configuração com as suas guardas, em oito idiomas. As restantes áreas do menu continuam vazias. Nenhuma ação leva a emitir. Como o pôr a funcionar está em docs/USAGE.md.
 
 ## 📊 Estado do projeto
 
 | Item | Estado |
 |---|---|
 | Esqueleto, testes e CI | 🟡 |
-| Funcionalidades | 💡 |
+| Funcionalidades | 🟡 |
 | Validação em hardware real | 🔴 |
 
 🟡 iniciado, 💡 previsto, 🔴 por fazer.

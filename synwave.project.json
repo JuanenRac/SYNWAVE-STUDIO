@@ -19,5 +19,5 @@
   "parent": "SYNWAVE-CORE",
   "native_version": "0.0.1",
   "build": "npm ci && npm run build && npm test",
-  "notes": "Repository skeleton. React and TypeScript shell with thirteen empty areas in eight languages; tests. Nothing has run on SYNWAVE hardware."
+  "notes": "First Studio over the draft API of SYNWAVE-SERVER: token sign-in, dashboard with telemetry quality and freshness, alarms, events and configuration transaction, in eight languages; tests against the simulated subsystem. No action leads to transmission. Nothing has run on SYNWAVE hardware."
 }

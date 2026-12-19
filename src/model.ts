@@ -1,0 +1,99 @@
+// =============================================================================
+// SYNWAVE - src/model.ts
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D)
+// GPL-3.0-or-later - see LICENSE
+// =============================================================================
+// The rules of the views, without React: what may still be believed, which
+// order makes sense in each state and what a valid setting is.
+import type { Alarm, ConfigState, Quality, Reading, ServerEvent, Settings, SettingValue } from "./api/types";
+import type { TransactionStep } from "./api/client";
+
+/** Display rules of Studio, not limits of the equipment: after this long without news, what is shown is old. */
+export const STATE_STALE_MS = 6000;
+export const TELEMETRY_STALE_MS = 3000;
+export const EVENTS_SHOWN = 200;
+export const SETTINGS_MAX = 64;
+
+export interface ShownReading {
+  reading: Reading;
+  quality: Quality;
+  /** Age of the value now, or null when it has none. */
+  ageMs: number | null;
+}
+
+/** A reading as it may be shown after `sinceReceivedMs`: a good value that stops arriving becomes STALE. */
+export function shownReading(reading: Reading, sinceReceivedMs: number): ShownReading {
+  const limit = Math.max(TELEMETRY_STALE_MS, 3 * (reading.sample_period_ms ?? 0));
+  const quality: Quality = reading.quality === "VALID" && sinceReceivedMs > limit ? "STALE" : reading.quality;
+  const ageMs = reading.age_ms === undefined ? null : reading.age_ms + Math.max(0, sinceReceivedMs);
+  return { reading, quality, ageMs };
+}
+
+/** Only a good or an old value is written; any other quality has no value to show. */
+export function shownValue({ reading, quality }: ShownReading): string | null {
+  if ((quality !== "VALID" && quality !== "STALE") || reading.value === null) return null;
+  return String(reading.value);
+}
+
+export function isFresh(receivedAt: number | null, now: number): boolean {
+  return receivedAt !== null && now - receivedAt <= STATE_STALE_MS;
+}
+
+const RANK = { CRITICAL: 3, ERROR: 2, WARNING: 1, INFO: 0 } as const;
+
+/** Active alarms first, the most severe and newest at the top; then the closed ones. */
+export function sortAlarms(alarms: Alarm[]): Alarm[] {
+  return [...alarms].sort((a, b) =>
+    Number(b.active) - Number(a.active) || RANK[b.severity] - RANK[a.severity] || b.started_at.localeCompare(a.started_at));
+}
+
+/** Newest first, without repeats, bounded. Events of another boot are dropped. */
+export function mergeEvents(known: ServerEvent[], incoming: ServerEvent[], bootId: string): ServerEvent[] {
+  const bySequence = new Map<number, ServerEvent>();
+  for (const event of [...known, ...incoming]) if (event.boot_id === bootId) bySequence.set(event.sequence, event);
+  return [...bySequence.values()].sort((a, b) => b.sequence - a.sequence).slice(0, EVENTS_SHOWN);
+}
+
+/** The steps the server accepts from each state; a commit also has its guards, which only the server can judge. */
+const STEPS: Partial<Record<ConfigState, TransactionStep[]>> = {
+  CREATED: ["stage", "abort"],
+  STAGED: ["validate", "abort"],
+  VALIDATED: ["prepare", "abort"],
+  PREPARED: ["commit", "abort"],
+};
+
+export function stepsFor(state: ConfigState): TransactionStep[] {
+  return STEPS[state] ?? [];
+}
+
+export type SettingType = "number" | "text" | "boolean";
+
+export interface SettingRow {
+  name: string;
+  type: SettingType;
+  value: string;
+}
+
+const NAME = /^[a-z][a-z0-9_.]{0,63}$/;
+
+/** The settings of the rows, or null when a name or a value is not accepted by the API. */
+export function settingsFrom(rows: SettingRow[]): Settings | null {
+  if (rows.length === 0 || rows.length > SETTINGS_MAX) return null;
+  const settings: Settings = {};
+  for (const row of rows) {
+    let value: SettingValue;
+    if (row.type === "number") {
+      value = Number(row.value);
+      if (row.value.trim() === "" || !Number.isFinite(value)) return null;
+    } else if (row.type === "boolean") {
+      if (row.value !== "true" && row.value !== "false") return null;
+      value = row.value === "true";
+    } else {
+      if (row.value.length > 256) return null;
+      value = row.value;
+    }
+    if (!NAME.test(row.name) || Object.hasOwn(settings, row.name)) return null;
+    settings[row.name] = value;
+  }
+  return settings;
+}

@@ -56,14 +56,14 @@ Elle ne dialogue qu'avec SYNWAVE-SERVER. Elle ne peut pas activer la RF seule : 
 
 ## 🔧 Ce qui existe aujourd'hui
 
-Une ossature React et TypeScript avec les treize domaines au menu, huit langues, les couleurs de la marque et des tests. Les domaines sont vides.
+Un premier Studio sur l'API à l'état de brouillon de SYNWAVE-SERVER, essayé contre son sous-système simulé : connexion par jeton, tableau de bord avec qualité et fraîcheur de la télémétrie, alarmes avec acquittement selon le rôle, événements et transaction de configuration avec ses gardes, en huit langues. Les autres domaines du menu sont encore vides. Aucune action ne mène à l'émission. Le lancement est décrit dans docs/USAGE.md.
 
 ## 📊 État du projet
 
 | Élément | État |
 |---|---|
 | Ossature, tests et CI | 🟡 |
-| Fonctions | 💡 |
+| Fonctions | 🟡 |
 | Validation sur matériel réel | 🔴 |
 
 🟡 commencé, 💡 prévu, 🔴 non fait.

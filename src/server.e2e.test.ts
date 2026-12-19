@@ -1,0 +1,87 @@
+// =============================================================================
+// SYNWAVE - src/server.e2e.test.ts
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D)
+// GPL-3.0-or-later - see LICENSE
+// =============================================================================
+// The client of Studio against a running SYNWAVE-SERVER and its simulated
+// subsystem. Skipped unless tools/server_check.mjs has started one.
+import { describe, expect, it } from "vitest";
+import { Client, newId } from "./api/client";
+import { connectLive } from "./api/live";
+import type { Snapshot } from "./api/types";
+
+const env = (globalThis as unknown as { process: { env: Record<string, string | undefined> } }).process.env;
+const base = env.SYNWAVE_E2E_URL ?? "";
+const client = (role: "engineer" | "operator" | "viewer") => new Client({ actor: role, token: env[`SYNWAVE_E2E_${role.toUpperCase()}`] ?? "" }, base);
+
+/** An order only the simulator knows; Studio itself has no way to send it. */
+async function fault(name: string, active: boolean) {
+  const response = await fetch(`${base}/api/v1/sim/faults`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${env.SYNWAVE_E2E_ENGINEER}`,"Content-Type": "application/json" },
+    body: JSON.stringify({
+      command_id: newId(), actor: "engineer", target: "simulator", action: "sim.fault", timestamp_utc: new Date().toISOString(),
+      parameters: { fault: name, active },
+    }),
+  });
+  expect(response.status).toBe(200);
+}
+
+describe.skipIf(base === "")("against SYNWAVE-SERVER", () => {
+  it("reads a simulated, muted subsystem and its telemetry", async () => {
+    const system = (await client("viewer").system()).data;
+    expect(system).toMatchObject({ simulated: true, health: "ONLINE", transmitter: { state: "STOPPED", rf_condition: "MUTED", transmit: "inhibited" } });
+    const readings = (await client("viewer").telemetry()).data.readings;
+    expect(readings.length).toBeGreaterThan(0);
+    expect(readings.every((reading) => reading.quality === "VALID" && typeof reading.age_ms === "number")).toBe(true);
+  });
+
+  it("acknowledges an alarm according to the role", async () => {
+    await fault("sensor_fault", true);
+    const alarm = (await client("viewer").alarms()).data.alarms.find((item) => item.active && item.code === "SIM_SENSOR_FAULT")!;
+    await expect(client("viewer").acknowledge(alarm.alarm_id)).rejects.toMatchObject({ code: "PERMISSION_DENIED" });
+    expect((await client("operator").acknowledge(alarm.alarm_id)).acknowledged_by).toBe("operator");
+    await fault("sensor_fault", false);
+  });
+
+  it("completes a transaction, and reports the guards of a blocked one", async () => {
+    const engineer = client("engineer");
+    await expect(client("operator").createTransaction("e2e-0", 0, { "test.level": 1 })).rejects.toMatchObject({ code: "PERMISSION_DENIED" });
+    const run = async (id: string) => {
+      const generation = (await engineer.configuration()).data.generation;
+      await engineer.createTransaction(id, generation, { "test.level": generation + 1 });
+      for (const step of ["stage", "validate", "prepare"] as const) await engineer.step(id, step);
+    };
+    await run("e2e-1");
+    expect((await engineer.step("e2e-1", "commit")).state).toBe("COMPLETE");
+    expect((await engineer.configuration()).data.settings).toEqual({ "test.level": 1 });
+    await run("e2e-2");
+    await fault("armed", true);
+    await expect(engineer.step("e2e-2", "commit")).rejects.toMatchObject({ code: "INTERLOCK_OPEN", details: { blockers: ["DISARMED"] } });
+    await fault("armed", false);
+    expect((await engineer.step("e2e-2", "abort")).state).toBe("ABORTED");
+    expect((await engineer.transaction("e2e-2")).data.state).toBe("ABORTED");
+  });
+
+  it("gets a snapshot, events and telemetry on the live channel, and the events it missed", async () => {
+    let snapshot: Snapshot | null = null;
+    const events: number[] = [];
+    let telemetry = 0;
+    const close = connectLive(`${base.replace(/^http/, "ws")}/ws`, env.SYNWAVE_E2E_VIEWER ?? "", {
+      connected: () => undefined,
+      snapshot: (data) => { snapshot = data; },
+      event: (event) => events.push(event.sequence),
+      telemetry: () => { telemetry += 1; },
+    });
+    await expect.poll(() => snapshot).not.toBeNull();
+    await client("operator").system();
+    await fault("sensor_fault", true);
+    await expect.poll(() => events.length).toBeGreaterThan(0);
+    await expect.poll(() => telemetry).toBeGreaterThan(0);
+    close();
+    await fault("sensor_fault", false);
+    const missed = (await client("viewer").eventsAfter(snapshot!.boot_id, events[0]!)).data;
+    expect(missed.snapshot_required).toBe(false);
+    expect(missed.events.some((event) => event.event_type === "FAULT_CLEARED")).toBe(true);
+  });
+});
