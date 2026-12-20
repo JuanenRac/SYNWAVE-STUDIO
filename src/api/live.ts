@@ -1,6 +1,6 @@
 // =============================================================================
 // SYNWAVE - src/api/live.ts
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D)
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // GPL-3.0-or-later - see LICENSE
 // =============================================================================
 // The /ws channel: the token is the first message; then a snapshot, events and

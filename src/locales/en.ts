@@ -1,3 +1,6 @@
+// SYNWAVE-STUDIO - src/locales/en.ts
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
 // SYNWAVE - Studio texts, English (the reference for the keys). GPL-3.0-or-later.
 export const en = {
   dashboard: "Dashboard", broadcast: "Broadcast", profiles: "Profiles", validation: "Validation", rf: "RF", analyzer: "Analyzer",

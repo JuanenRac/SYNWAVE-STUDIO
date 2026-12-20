@@ -1,6 +1,6 @@
 // =============================================================================
 // SYNWAVE - tools/server_check.mjs
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D)
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // GPL-3.0-or-later - see LICENSE
 // =============================================================================
 // Starts a built SYNWAVE-SERVER (SYNWAVE_SERVER_DIR) with throwaway users and

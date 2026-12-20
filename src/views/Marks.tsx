@@ -1,6 +1,6 @@
 // =============================================================================
 // SYNWAVE - src/views/Marks.tsx
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D)
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // GPL-3.0-or-later - see LICENSE
 // =============================================================================
 // Red is the brand colour, so no state is told by colour alone: every mark is

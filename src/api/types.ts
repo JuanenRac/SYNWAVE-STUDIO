@@ -1,6 +1,6 @@
 // =============================================================================
 // SYNWAVE - src/api/types.ts
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D)
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // GPL-3.0-or-later - see LICENSE
 // =============================================================================
 // The shapes of the SYNWAVE-SERVER API (draft, docs/API.md of the server).

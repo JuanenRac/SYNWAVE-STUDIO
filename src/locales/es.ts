@@ -1,3 +1,6 @@
+// SYNWAVE-STUDIO - src/locales/es.ts
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
 // SYNWAVE - Studio texts, Spanish. GPL-3.0-or-later.
 import type { Texts } from "./en";
 

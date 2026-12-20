@@ -1,6 +1,6 @@
 // =============================================================================
 // SYNWAVE - src/api/client.ts
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D)
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // GPL-3.0-or-later - see LICENSE
 // =============================================================================
 // Reads and orders of the server. The token travels only in the Authorization

@@ -22,6 +22,7 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- The name and e-mail of the author are now in the file headers and in an author section of the README in the eight languages.
 - README (eight languages): SYNWAVE-UPDATER added to the related repositories.
 - The workflows use the newer pinned versions of the actions they call.
 - README (eight languages) and architecture note: what Studio does today. The CI tests against the SYNWAVE-SERVER that has `GET /api/v1/me`.
