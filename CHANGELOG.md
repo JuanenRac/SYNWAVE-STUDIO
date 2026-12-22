@@ -6,6 +6,7 @@ All notable changes to this project are documented here.
 
 ### Added
 
+- Two-step verification: a QR code of the new secret, drawn in the page without any service or new dependency, and recovery codes: shown once, their number left, new ones with the password, and accepted at sign-in. Eight languages and tests; not tried with a real authenticator application or camera. The recovery codes need a SYNWAVE-SERVER that has them.
 - Security area: sign in with a user and password, own password and optional two-step verification, users and roles for an administrator, and the audit; in eight languages.
 - Backup and restore of the server in the Maintenance area, with a passphrase.
 - Program updates in the Maintenance area, for an administrator: the newest release from GitHub or a package and its signature uploaded directly, checked first and installed only after a confirmation (an older version needs its own), with the installed versions, the last report and the return to the previous version. It needs a SYNWAVE-SERVER with `/api/admin/update`; both ways are off there by default. Eight languages and tests.

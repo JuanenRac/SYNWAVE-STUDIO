@@ -67,3 +67,7 @@ npm run test:server
 ```
 
 It starts the server on port 8479 with users and tokens made for that run only.
+
+## Two-step verification and recovery codes
+
+In the Security area, "Switch on" asks for your password and shows a QR code and the secret. Scan the code with an authenticator application (or type the secret) and enter the code it gives. The QR code is made in the browser; nothing is sent to other services. Ten recovery codes are then shown once: keep them away from the device with the authenticator. At sign-in, a recovery code goes in the same field as the one-time code and works once. The area says how many are left and makes new ones with your password, which cancels the old ones. Without codes or application, an administrator can reset the two-step verification of a user.
