@@ -6,7 +6,11 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";
+import { applyTheme, savedTheme } from "./theme";
 import "./themes.css";
+
+// Before the first drawing, so the page does not flash in the main theme when another one was chosen.
+applyTheme(savedTheme());
 
 const root = document.getElementById("root");
 if (root) {

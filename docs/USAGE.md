@@ -30,6 +30,13 @@ do; the server still checks every order. A SYNWAVE-SERVER without that route is 
 
 The token stays in memory only. With "remember me" it is written to the storage of the browser until sign out; do not use it on a shared computer.
 
+## Themes
+
+The header has a theme list, also on the sign-in page. The main theme, SYNWAVE, is made of the white, silver, red and black of the logo; there are more dark
+and light ones, two of high contrast, and "Follow the system", which takes SYNWAVE or SYNWAVE light by the setting of the computer. The choice is kept in the
+browser. A theme only changes colour tokens (`src/themes.css`, catalogue in `src/themes.json`, shared with SYNWAVE-ANDROID): alarm, RF and data-quality states
+keep their shapes, signs, words and patterns in all of them.
+
 ## What is shown
 
 | Area | Content |
