@@ -206,6 +206,7 @@ try {
     return { x: 0, y: 0, width: 1280, height: Math.ceil(box.y + await page.evaluate(() => window.scrollY)) - 8 };
   };
   const covered = async (name, ...secrets) => {
+    await page.evaluate(() => window.scrollTo(0, 0));
     await page.waitForTimeout(400);
     await page.screenshot({ path: join(output, `${name}.png`), fullPage: true, clip: await upToUsers(), mask: secrets, maskColor: "#5e656e" });
   };
