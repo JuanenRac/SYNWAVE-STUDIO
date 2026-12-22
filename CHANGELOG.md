@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Changed
+
+- CI checks Studio against the SYNWAVE-SERVER commit with persistence and users.
+
 ### Added
 
 - Two-step verification: a QR code of the new secret, drawn in the page without any service or new dependency, and recovery codes: shown once, their number left, new ones with the password, and accepted at sign-in. Eight languages and tests; not tried with a real authenticator application or camera. The recovery codes need a SYNWAVE-SERVER that has them.
