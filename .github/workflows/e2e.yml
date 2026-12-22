@@ -1,0 +1,70 @@
+# =============================================================================
+# SYNWAVE - Studio against its server in a real browser
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+# GPL-3.0-or-later - see LICENSE
+# =============================================================================
+# Builds the server (a fixed commit, with its simulated subsystem) and Studio, and runs the Playwright tests of tools/e2e/ with the
+# Chromium of Playwright. Every test file starts its own server in a temporary folder; no secret and no hardware is used.
+name: Browser tests against the server
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  e2e:
+    name: Studio, server and browser
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check out SYNWAVE-SERVER
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: JuanenRac/SYNWAVE-SERVER
+          ref: baea763a88652f8ca5b76a87f9f2e5f67940b023
+          path: synwave-server
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+      - name: Build the server
+        working-directory: synwave-server
+        run: |
+          npm ci
+          npm run build
+      - name: Build Studio
+        run: |
+          npm ci
+          npm run build
+      - name: Install the browser tests
+        working-directory: tools/e2e
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: Run the tests
+        working-directory: tools/e2e
+        env:
+          SYNWAVE_SERVER_DIR: ${{ github.workspace }}/synwave-server
+        run: npx playwright test
+      - name: Keep the traces of a failure
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: e2e-test-results
+          path: tools/e2e/test-results
+          retention-days: 7
+          if-no-files-found: ignore

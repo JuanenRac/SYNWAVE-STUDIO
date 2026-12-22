@@ -122,6 +122,54 @@ Aufgenommen aus dem laufenden Studio gegen SYNWAVE-SERVER mit seinem simulierten
   <sub>Übersicht auf einem schmalen Bildschirm (simuliert)</sub>
 </p>
 
+<p align="center">
+  <img src="docs/screenshots/sign-in-password.png" alt="Anmeldung mit Benutzername und Passwort" width="80%">
+  <br>
+  <sub>Anmeldung mit Benutzername und Passwort</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/security-users.png" alt="Sicherheit: eigenes Konto, Benutzer mit ihren Rollen und das Protokoll (Uhrzeiten abgedeckt)" width="90%">
+  <br>
+  <sub>Sicherheit: eigenes Konto, Benutzer mit ihren Rollen und das Protokoll (Uhrzeiten abgedeckt)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/two-factor-setup.png" alt="Einschalten der Zwei-Schritt-Prüfung (QR-Code und Geheimnis sind abgedeckt)" width="90%">
+  <br>
+  <sub>Einschalten der Zwei-Schritt-Prüfung (QR-Code und Geheimnis sind abgedeckt)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/two-factor-recovery-codes.png" alt="Wiederherstellungscodes, nur einmal angezeigt (hier abgedeckt)" width="90%">
+  <br>
+  <sub>Wiederherstellungscodes, nur einmal angezeigt (hier abgedeckt)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/maintenance.png" alt="Wartung: ein signiertes, geprüftes und wartendes Paket (simulierte Aktualisierung, Paket für die Aufnahme erzeugt) und die Sicherung" width="90%">
+  <br>
+  <sub>Wartung: ein signiertes, geprüftes und wartendes Paket (simulierte Aktualisierung, Paket für die Aufnahme erzeugt) und die Sicherung</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/theme-synwave-light.png" alt="Übersicht im hellen Markendesign (simuliert)" width="90%">
+  <br>
+  <sub>Übersicht im hellen Markendesign (simuliert)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/theme-midnight.png" alt="Übersicht im Design Midnight (simuliert)" width="90%">
+  <br>
+  <sub>Übersicht im Design Midnight (simuliert)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/theme-contrast-dark.png" alt="Übersicht im dunklen Design mit hohem Kontrast (simuliert)" width="90%">
+  <br>
+  <sub>Übersicht im dunklen Design mit hohem Kontrast (simuliert)</sub>
+</p>
+
 ## 📊 Projektstatus
 
 | Punkt | Stand |

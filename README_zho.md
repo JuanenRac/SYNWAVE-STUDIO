@@ -122,6 +122,54 @@ SYNWAVE 是一个数字 FM（87-108 MHz）与 DAB（174-230 MHz）发射机/激�
   <sub>窄屏仪表板（模拟）</sub>
 </p>
 
+<p align="center">
+  <img src="docs/screenshots/sign-in-password.png" alt="使用用户名和密码登录" width="80%">
+  <br>
+  <sub>使用用户名和密码登录</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/security-users.png" alt="安全：本人账户、带角色的用户以及审计记录（时间已遮盖）" width="90%">
+  <br>
+  <sub>安全：本人账户、带角色的用户以及审计记录（时间已遮盖）</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/two-factor-setup.png" alt="启用两步验证（二维码和密钥已遮盖）" width="90%">
+  <br>
+  <sub>启用两步验证（二维码和密钥已遮盖）</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/two-factor-recovery-codes.png" alt="仅显示一次的恢复代码（此处已遮盖）" width="90%">
+  <br>
+  <sub>仅显示一次的恢复代码（此处已遮盖）</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/maintenance.png" alt="维护：已校验、等待安装的签名包（模拟更新，软件包为截图而制作）以及备份" width="90%">
+  <br>
+  <sub>维护：已校验、等待安装的签名包（模拟更新，软件包为截图而制作）以及备份</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/theme-synwave-light.png" alt="品牌浅色主题下的仪表板（模拟）" width="90%">
+  <br>
+  <sub>品牌浅色主题下的仪表板（模拟）</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/theme-midnight.png" alt="Midnight 主题下的仪表板（模拟）" width="90%">
+  <br>
+  <sub>Midnight 主题下的仪表板（模拟）</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/theme-contrast-dark.png" alt="深色高对比度主题下的仪表板（模拟）" width="90%">
+  <br>
+  <sub>深色高对比度主题下的仪表板（模拟）</sub>
+</p>
+
 ## 📊 项目状态
 
 | 项目 | 状态 |

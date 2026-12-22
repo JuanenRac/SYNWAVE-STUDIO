@@ -122,6 +122,54 @@ Tomadas del Studio en marcha contra SYNWAVE-SERVER con su subsistema simulado: t
   <sub>Panel en una pantalla estrecha (simulado)</sub>
 </p>
 
+<p align="center">
+  <img src="docs/screenshots/sign-in-password.png" alt="Inicio de sesión con usuario y contraseña" width="80%">
+  <br>
+  <sub>Inicio de sesión con usuario y contraseña</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/security-users.png" alt="Seguridad: cuenta propia, usuarios con sus roles y la auditoría (con las horas tapadas)" width="90%">
+  <br>
+  <sub>Seguridad: cuenta propia, usuarios con sus roles y la auditoría (con las horas tapadas)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/two-factor-setup.png" alt="Activar la verificación en dos pasos (el código QR y el secreto van tapados)" width="90%">
+  <br>
+  <sub>Activar la verificación en dos pasos (el código QR y el secreto van tapados)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/two-factor-recovery-codes.png" alt="Códigos de recuperación, que solo se muestran una vez (aquí tapados)" width="90%">
+  <br>
+  <sub>Códigos de recuperación, que solo se muestran una vez (aquí tapados)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/maintenance.png" alt="Mantenimiento: un paquete firmado, comprobado y en espera (actualización simulada, paquete creado para la captura), y la copia de seguridad" width="90%">
+  <br>
+  <sub>Mantenimiento: un paquete firmado, comprobado y en espera (actualización simulada, paquete creado para la captura), y la copia de seguridad</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/theme-synwave-light.png" alt="Panel en el tema claro de la marca (simulado)" width="90%">
+  <br>
+  <sub>Panel en el tema claro de la marca (simulado)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/theme-midnight.png" alt="Panel en el tema Midnight (simulado)" width="90%">
+  <br>
+  <sub>Panel en el tema Midnight (simulado)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/theme-contrast-dark.png" alt="Panel en el tema oscuro de alto contraste (simulado)" width="90%">
+  <br>
+  <sub>Panel en el tema oscuro de alto contraste (simulado)</sub>
+</p>
+
 ## 📊 Estado del proyecto
 
 | Elemento | Estado |

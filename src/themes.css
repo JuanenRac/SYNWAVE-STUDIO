@@ -88,5 +88,8 @@ span.confirm button { margin: 0; }
 @media (max-width: 40rem) { .shell { grid-template-columns: minmax(0, 1fr); } nav { flex-direction: row; flex-wrap: wrap; border-right: 0; } .spacer { margin-left: 0; } }
 /* A narrow screen: the telemetry table fits, its long metric names break instead of pushing the last column out. */
 @media (max-width: 40rem) { main { padding: 0.75rem; } table { width: 100%; } th, td { padding-right: 0.5rem; } td code { overflow-wrap: anywhere; } td:last-child { white-space: nowrap; } }
+/* A phone: a header that stayed in view would cover half of the screen. It scrolls away with the page, and only the request
+   to mute RF stays, at the bottom. */
+@media (max-width: 40rem) { header { position: static; } .shell [data-testid="rf-mute"] { position: fixed; right: 0.5rem; bottom: 0.5rem; max-width: calc(100vw - 1rem); z-index: 10; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.4rem; } [data-testid="rf-mute"] > * { background: var(--surface); } [data-testid="rf-mute"] > button { margin: 0; } .shell:has([data-testid="rf-mute"]) { padding-bottom: 4rem; } }
 /* Colours forced by the system (Windows contrast themes): the drawings of the marks follow them too. */
 @media (forced-colors: active) { .mark svg path, .mark-alarm svg path { fill: none; stroke: CanvasText; } .mark svg text, .mark-alarm svg text { fill: CanvasText; } }

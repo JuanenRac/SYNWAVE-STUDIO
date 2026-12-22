@@ -122,6 +122,54 @@ Obtidas do Studio em execução contra o SYNWAVE-SERVER com o seu subsistema sim
   <sub>Painel num ecrã estreito (simulado)</sub>
 </p>
 
+<p align="center">
+  <img src="docs/screenshots/sign-in-password.png" alt="Início de sessão com utilizador e palavra-passe" width="80%">
+  <br>
+  <sub>Início de sessão com utilizador e palavra-passe</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/security-users.png" alt="Segurança: a própria conta, os utilizadores com as suas funções e o registo de auditoria (horas tapadas)" width="90%">
+  <br>
+  <sub>Segurança: a própria conta, os utilizadores com as suas funções e o registo de auditoria (horas tapadas)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/two-factor-setup.png" alt="Ativar a verificação em dois passos (o código QR e o segredo estão tapados)" width="90%">
+  <br>
+  <sub>Ativar a verificação em dois passos (o código QR e o segredo estão tapados)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/two-factor-recovery-codes.png" alt="Códigos de recuperação, mostrados uma única vez (aqui tapados)" width="90%">
+  <br>
+  <sub>Códigos de recuperação, mostrados uma única vez (aqui tapados)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/maintenance.png" alt="Manutenção: um pacote assinado, verificado e à espera (atualização simulada, pacote criado para a captura) e a cópia de segurança" width="90%">
+  <br>
+  <sub>Manutenção: um pacote assinado, verificado e à espera (atualização simulada, pacote criado para a captura) e a cópia de segurança</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/theme-synwave-light.png" alt="Painel no tema claro da marca (simulado)" width="90%">
+  <br>
+  <sub>Painel no tema claro da marca (simulado)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/theme-midnight.png" alt="Painel no tema Midnight (simulado)" width="90%">
+  <br>
+  <sub>Painel no tema Midnight (simulado)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/theme-contrast-dark.png" alt="Painel no tema escuro de alto contraste (simulado)" width="90%">
+  <br>
+  <sub>Painel no tema escuro de alto contraste (simulado)</sub>
+</p>
+
 ## 📊 Estado do projeto
 
 | Item | Estado |
