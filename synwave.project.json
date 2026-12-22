@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "ecosystem": "SYNWAVE",
   "name": "SYNWAVE-STUDIO",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "role": "Configuration and operation from a computer",
   "stack": "React 19, TypeScript, Vite",
   "technologies": [
@@ -17,7 +17,7 @@
   "hardware_bound": false,
   "family": "Clients",
   "parent": "SYNWAVE-CORE",
-  "native_version": "0.0.1",
+  "native_version": "0.0.2",
   "build": "npm ci && npm run build && npm test",
   "notes": "First Studio over the draft API of SYNWAVE-SERVER: token sign-in, dashboard with telemetry quality and freshness, alarms, events and configuration transaction, in eight languages; tests against the simulated subsystem. No action leads to transmission. Nothing has run on SYNWAVE hardware."
 }
