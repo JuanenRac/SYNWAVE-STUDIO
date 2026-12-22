@@ -67,4 +67,4 @@ span.confirm { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 
 span.confirm button { margin: 0; }
 @media (max-width: 40rem) { .shell { grid-template-columns: minmax(0, 1fr); } nav { flex-direction: row; flex-wrap: wrap; border-right: 0; } .spacer { margin-left: 0; } }
 /* A narrow screen: the telemetry table fits, its long metric names break instead of pushing the last column out. */
-@media (max-width: 40rem) { main { padding: 0.75rem; } table { width: 100%; } th, td { padding-right: 0.5rem; } th, td code { overflow-wrap: anywhere; } }
+@media (max-width: 40rem) { main { padding: 0.75rem; } table { width: 100%; } th, td { padding-right: 0.5rem; } td code { overflow-wrap: anywhere; } td:last-child { white-space: nowrap; } }

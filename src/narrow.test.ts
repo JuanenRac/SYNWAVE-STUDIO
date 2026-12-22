@@ -20,7 +20,8 @@ describe("the telemetry table on a narrow screen", () => {
     expect(NARROW).toMatch(/(^|\s)table \{[^}]*width: 100%/);
   });
 
-  it("breaks long metric names and headings instead of growing", () => {
-    expect(NARROW).toMatch(/th, td code \{[^}]*overflow-wrap: anywhere/);
+  it("breaks long metric names instead of growing, and keeps the age on one line", () => {
+    expect(NARROW).toMatch(/td code \{[^}]*overflow-wrap: anywhere/);
+    expect(NARROW).toMatch(/td:last-child \{[^}]*white-space: nowrap/);
   });
 });
