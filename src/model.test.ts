@@ -3,6 +3,7 @@
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // GPL-3.0-or-later - see LICENSE
 // =============================================================================
+import "fake-indexeddb/auto";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ApiFailure, Client } from "./api/client";
 import { connectLive, liveUrl } from "./api/live";
@@ -78,19 +79,54 @@ describe("remembered session", () => {
     } as Storage;
   };
 
-  it("keeps the token only on request and ignores damaged content", () => {
+  it("keeps the token only on request, never in clear text, and ignores damaged content", async () => {
     const store = storage();
-    keep({ token: "t" }, false, store);
-    expect(remembered(store)).toBeNull();
-    keep({ token: "t" }, true, store);
-    expect(remembered(store)).toEqual({ token: "t" });
-    // What an earlier Studio stored also had a user name, which is no longer read.
-    store.setItem(SESSION_KEY, JSON.stringify({ actor: "old", token: "t" }));
-    expect(remembered(store)).toEqual({ token: "t" });
+    await keep({ token: "a-token" }, false, store);
+    expect(await remembered(store)).toBeNull();
+    await keep({ token: "a-token" }, true, store);
+    const written = store.getItem(SESSION_KEY) ?? "";
+    expect(written).not.toContain("a-token");
+    expect(written).not.toContain(btoa("a-token"));
+    expect(await remembered(store)).toEqual({ token: "a-token" });
+    // Every write has its own initialisation vector.
+    await keep({ token: "a-token" }, true, store);
+    expect(store.getItem(SESSION_KEY)).not.toBe(written);
     forget(store);
-    expect(remembered(store)).toBeNull();
-    store.setItem(SESSION_KEY, "{");
-    expect(remembered(store)).toBeNull();
+    expect(store.getItem(SESSION_KEY)).toBeNull();
+    for (const damaged of ["{", "null", '{"iv":"AAAA","data":"AAAA"}', '{"iv":1}']) {
+      store.setItem(SESSION_KEY, damaged);
+      expect(await remembered(store)).toBeNull();
+    }
+  });
+
+  it("encrypts what an earlier Studio stored as it was", async () => {
+    const store = storage();
+    // It also had a user name, which is no longer read.
+    store.setItem(SESSION_KEY, JSON.stringify({ actor: "old", token: "a-token" }));
+    expect(await remembered(store)).toEqual({ token: "a-token" });
+    expect(store.getItem(SESSION_KEY)).not.toContain("a-token");
+    expect(await remembered(store)).toEqual({ token: "a-token" });
+  });
+
+  it("does not bring back a token forgotten while it was being written", async () => {
+    const store = storage();
+    const writing = keep({ token: "a-token" }, true, store);
+    forget(store);
+    await writing;
+    expect(store.getItem(SESSION_KEY)).toBeNull();
+  });
+
+  it("remembers nothing in a browser that offers no key", async () => {
+    const store = storage();
+    store.setItem(SESSION_KEY, JSON.stringify({ token: "a-token" }));
+    vi.stubGlobal("indexedDB", undefined);
+    try {
+      await keep({ token: "a-token" }, true, store);
+      expect(store.getItem(SESSION_KEY)).toBeNull();
+      expect(await remembered(store)).toBeNull();
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });
 
