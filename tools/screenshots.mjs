@@ -185,12 +185,14 @@ try {
   await page.fill('input[name="password"]', password);
   await shot("sign-in-password");
   await page.click('button[type="submit"]');
-  await page.locator('[data-testid="health"]').filter({ hasText: /online/i }).waitFor();
+  await page.locator('[data-testid="sign-out"]').waitFor();
 
   await area("security");
   await page.locator('[data-user="demo-viewer"]').waitFor();
   await page.locator('[data-testid="audit"]').waitFor();
-  await shot("security-users");
+  // The times of the audit are the ones of this run: they are covered.
+  await page.waitForTimeout(400);
+  await page.screenshot({ path: join(output, "security-users.png"), fullPage: true, mask: [page.locator('[data-testid="audit"] td:first-child')], maskColor: "#5e656e" });
 
   // Second factor: what is secret is covered before the picture is taken.
   const security = page.locator('[data-testid="security"]');
