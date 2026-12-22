@@ -62,7 +62,7 @@ Parla solo con SYNWAVE-SERVER. Non può abilitare la RF da sola: il permesso è 
 
 ## 🔧 Cosa c'è oggi
 
-Un primo Studio sull'API in bozza di SYNWAVE-SERVER, provato contro il suo sottosistema simulato: accesso con token, è offerto solo ciò che il ruolo dell'utente può fare, pannello con qualità e attualità della telemetria, allarmi con riconoscimento e cancellazione dei guasti memorizzati, richiesta di silenziamento RF, eventi e transazione di configurazione con le sue protezioni, in otto lingue. Le altre aree del menu sono ancora vuote. Nessuna azione porta a trasmettere. Come avviarlo è descritto in docs/USAGE.md.
+Un primo Studio sull'API in bozza di SYNWAVE-SERVER, provato contro il suo sottosistema simulato: accesso con token, è offerto solo ciò che il ruolo dell'utente può fare, pannello con qualità e attualità della telemetria, allarmi con riconoscimento e cancellazione dei guasti memorizzati, richiesta di silenziamento RF, eventi e transazione di configurazione con le sue protezioni, in otto lingue. Un'intestazione permanente resta in vista con un pannello di stato del trasmettitore (stato, condizione RF, riepilogo della telemetria che avvisa quando le letture sono vecchie, e allarmi attivi), e la richiesta di silenziamento RF è sempre a portata di mano. Un test di contratto verifica che ogni percorso, corpo e codice di errore usato dal client sia nel contratto di SYNWAVE-CORE e nel client TypeScript di SYNWAVE-SDK. Le altre aree del menu sono ancora vuote. Nessuna azione porta a trasmettere. Come avviarlo è descritto in docs/USAGE.md.
 
 ## 📊 Stato del progetto
 
