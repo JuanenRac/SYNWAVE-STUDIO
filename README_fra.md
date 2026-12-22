@@ -122,6 +122,54 @@ Prises sur le Studio en fonctionnement face à SYNWAVE-SERVER et son sous-systè
   <sub>Tableau de bord sur un écran étroit (simulé)</sub>
 </p>
 
+<p align="center">
+  <img src="docs/screenshots/sign-in-password.png" alt="Connexion avec un nom d&#x27;utilisateur et un mot de passe" width="80%">
+  <br>
+  <sub>Connexion avec un nom d'utilisateur et un mot de passe</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/security-users.png" alt="Sécurité : son propre compte, les utilisateurs et leurs rôles, et le journal (heures masquées)" width="90%">
+  <br>
+  <sub>Sécurité : son propre compte, les utilisateurs et leurs rôles, et le journal (heures masquées)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/two-factor-setup.png" alt="Activation de la vérification en deux étapes (le code QR et le secret sont masqués)" width="90%">
+  <br>
+  <sub>Activation de la vérification en deux étapes (le code QR et le secret sont masqués)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/two-factor-recovery-codes.png" alt="Codes de récupération, affichés une seule fois (masqués ici)" width="90%">
+  <br>
+  <sub>Codes de récupération, affichés une seule fois (masqués ici)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/maintenance.png" alt="Maintenance : un paquet signé, vérifié et en attente (mise à jour simulée, paquet créé pour la capture) et la sauvegarde" width="90%">
+  <br>
+  <sub>Maintenance : un paquet signé, vérifié et en attente (mise à jour simulée, paquet créé pour la capture) et la sauvegarde</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/theme-synwave-light.png" alt="Tableau de bord dans le thème clair de la marque (simulé)" width="90%">
+  <br>
+  <sub>Tableau de bord dans le thème clair de la marque (simulé)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/theme-midnight.png" alt="Tableau de bord dans le thème Midnight (simulé)" width="90%">
+  <br>
+  <sub>Tableau de bord dans le thème Midnight (simulé)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/theme-contrast-dark.png" alt="Tableau de bord dans le thème sombre à contraste élevé (simulé)" width="90%">
+  <br>
+  <sub>Tableau de bord dans le thème sombre à contraste élevé (simulé)</sub>
+</p>
+
 ## 📊 État du projet
 
 | Élément | État |

@@ -10,6 +10,7 @@ All notable changes to this project are documented here.
 
 ### Added
 
+- Pictures of the sign-in with a password, the users and audit, two-step verification (secrets covered), updates and backup, and three themes, against the simulated server; the earlier pictures are taken again.
 - Two-step verification: a QR code of the new secret, drawn in the page without any service or new dependency, and recovery codes: shown once, their number left, new ones with the password, and accepted at sign-in. Eight languages and tests; not tried with a real authenticator application or camera. The recovery codes need a SYNWAVE-SERVER that has them.
 - Security area: sign in with a user and password, own password and optional two-step verification, users and roles for an administrator, and the audit; in eight languages.
 - Backup and restore of the server in the Maintenance area, with a passphrase.

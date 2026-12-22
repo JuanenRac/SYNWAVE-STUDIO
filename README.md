@@ -122,6 +122,54 @@ Taken from the running Studio against SYNWAVE-SERVER with its simulated subsyste
   <sub>Dashboard on a narrow screen (simulated)</sub>
 </p>
 
+<p align="center">
+  <img src="docs/screenshots/sign-in-password.png" alt="Sign-in with a user name and password" width="80%">
+  <br>
+  <sub>Sign-in with a user name and password</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/security-users.png" alt="Security: own account, users with their roles and the audit (its times are covered)" width="90%">
+  <br>
+  <sub>Security: own account, users with their roles and the audit (its times are covered)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/two-factor-setup.png" alt="Switching on two-step verification (the QR code and the secret are covered)" width="90%">
+  <br>
+  <sub>Switching on two-step verification (the QR code and the secret are covered)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/two-factor-recovery-codes.png" alt="Recovery codes, shown only once (covered here)" width="90%">
+  <br>
+  <sub>Recovery codes, shown only once (covered here)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/maintenance.png" alt="Maintenance: a signed package checked and waiting (simulated update, package made for the capture), and the backup" width="90%">
+  <br>
+  <sub>Maintenance: a signed package checked and waiting (simulated update, package made for the capture), and the backup</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/theme-synwave-light.png" alt="Dashboard in the light brand theme (simulated)" width="90%">
+  <br>
+  <sub>Dashboard in the light brand theme (simulated)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/theme-midnight.png" alt="Dashboard in the Midnight theme (simulated)" width="90%">
+  <br>
+  <sub>Dashboard in the Midnight theme (simulated)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/theme-contrast-dark.png" alt="Dashboard in the dark high-contrast theme (simulated)" width="90%">
+  <br>
+  <sub>Dashboard in the dark high-contrast theme (simulated)</sub>
+</p>
+
 ## 📊 Project status
 
 | Item | State |
