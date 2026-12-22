@@ -219,3 +219,34 @@ export interface Answer<T> {
   boot_id: string;
   config_generation: number;
 }
+
+/** GET /api/info */
+export interface ServerInfo {
+  ecosystem: string;
+  name: string;
+  version: string;
+}
+
+/** GET /api/admin/system */
+export interface SystemInfo {
+  version: string;
+  health: string;
+  active_alarms: number;
+  critical_alarms: number;
+  node: string;
+  platform: string;
+  arch: string;
+  uptime_s: number;
+  host_uptime_s: number;
+  memory: { process_bytes: number; free_bytes: number; total_bytes: number };
+  load: number[];
+  data: { persisted: boolean; save_failed: boolean; disk: { free_bytes: number; total_bytes: number } | null };
+  mqtt: { configured: boolean; connected: boolean };
+  restart_available: boolean;
+}
+
+export interface LogLine {
+  timestamp_utc: string;
+  level: "info" | "warning" | "error";
+  message: string;
+}

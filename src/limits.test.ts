@@ -138,6 +138,7 @@ describe("language choice", () => {
   });
 
   it("falls back to English for nothing stored, an unknown value or a storage that throws", () => {
+    vi.stubGlobal("navigator", { language: "ru-RU" });
     vi.stubGlobal("localStorage", memory(null));
     expect(savedLanguage()).toBe("en");
     vi.stubGlobal("localStorage", memory("klingon"));
@@ -150,6 +151,14 @@ describe("language choice", () => {
     vi.stubGlobal("localStorage", undefined);
     expect(savedLanguage()).toBe("en");
     expect(() => saveLanguage("de")).not.toThrow();
+  });
+
+  it("follows the language of the browser on a first visit, when Studio has it", () => {
+    vi.stubGlobal("localStorage", memory(null));
+    vi.stubGlobal("navigator", { language: "pt-PT" });
+    expect(savedLanguage()).toBe("pt");
+    vi.stubGlobal("navigator", { language: "ru-RU" });
+    expect(savedLanguage()).toBe("en");
   });
 
   it("stores the choice under one key", () => {

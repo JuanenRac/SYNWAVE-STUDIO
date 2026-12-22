@@ -6,7 +6,7 @@ import type { Texts } from "./en";
 
 export const fr: Texts = {
   dashboard: "Tableau de bord", broadcast: "Diffusion", profiles: "Profils", validation: "Validation", rf: "RF", analyzer: "Analyseur",
-  pa: "Amplificateur", sync: "Synchronisation", power: "Alimentation", network: "Réseau", alarms: "Alarmes", maintenance: "Maintenance",
+  pa: "Amplificateur", sync: "Synchronisation", power: "Alimentation", network: "Réseau", alarms: "Alarmes", maintenance: "Maintenance", help: "Aide",
   security: "Sécurité", pending: "Pas encore implémenté", language: "Langue",
 
   loginTitle: "Connexion", loginIntro: "Utilisez un jeton du fichier de sécurité du serveur.",
