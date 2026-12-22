@@ -4,7 +4,7 @@
 // GPL-3.0-or-later - see LICENSE
 // =============================================================================
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { ApiFailure, Client, type FailureCode, type Session } from "./api/client";
+import { ApiFailure, Client, passwordToken, type FailureCode, type Session } from "./api/client";
 import type { SocketFactory } from "./api/live";
 import { AREAS, label, LANGUAGE_NAMES, savedLanguage, saveLanguage, TEXT, type Area, type Language, type Texts } from "./i18n";
 import { isFresh, may, muteState } from "./model";
@@ -14,7 +14,9 @@ import { useStudio } from "./useStudio";
 import { Alarms } from "./views/Alarms";
 import { Configuration } from "./views/Configuration";
 import { Dashboard } from "./views/Dashboard";
-import { Login } from "./views/Login";
+import { Login, type Credentials } from "./views/Login";
+import { Backup } from "./views/Backup";
+import { Security } from "./views/Security";
 import { Mark, MuteMark, RfMark, SeverityMark } from "./views/Marks";
 import { RfMute } from "./views/RfMute";
 import { Updates } from "./views/Updates";
@@ -98,10 +100,16 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected }: 
         {area === "maintenance" && (
           <>
             <h1>{text.maintenance}</h1>
-            {state.me?.role === "administrator" ? <Updates text={text} client={client} /> : <p>{text.updAdminOnly}</p>}
+            {state.me?.role === "administrator" ? (
+              <>
+                <Updates text={text} client={client} />
+                <Backup text={text} client={client} />
+              </>
+            ) : <p>{text.updAdminOnly}</p>}
           </>
         )}
-        {area !== "dashboard" && area !== "alarms" && area !== "profiles" && area !== "maintenance" && (
+        {area === "security" && <Security text={text} client={client} me={state.me} />}
+        {area !== "dashboard" && area !== "alarms" && area !== "profiles" && area !== "maintenance" && area !== "security" && (
           <>
             <h1>{text[area]}</h1>
             <p>{text.pending}</p>
@@ -118,6 +126,7 @@ export function App({ initial, connections = {} }: { initial?: Language; connect
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<FailureCode | null>(null);
   const text = TEXT[language];
+  const [reason, setReason] = useState<string | null>(null);
   const [theme, chooseTheme] = useTheme();
   const started = useRef(false);
 
@@ -147,6 +156,21 @@ export function App({ initial, connections = {} }: { initial?: Language; connect
     setBusy(false);
   };
 
+  const signInWithPassword = async ({ user, password, code }: Credentials, remember: boolean) => {
+    setBusy(true);
+    setError(null);
+    setReason(null);
+    try {
+      const token = await passwordToken(user, password, code, connections.base, connections.transport);
+      await signIn({ token }, remember);
+    } catch (failure) {
+      const known = failure instanceof ApiFailure ? failure : null;
+      setError(known?.code ?? "INTERNAL_FAULT");
+      setReason(typeof known?.details.reason === "string" ? known.details.reason : null);
+      setBusy(false);
+    }
+  };
+
   // Once at start: a remembered user signs in again.
   useEffect(() => {
     if (started.current) return;
@@ -171,7 +195,11 @@ export function App({ initial, connections = {} }: { initial?: Language; connect
   if (client !== null) {
     return (
       <Workspace client={client} language={language} picker={picker} socket={connections.socket}
-        onSignOut={() => leave(null)} onRejected={() => leave("UNAUTHENTICATED")} />
+        onSignOut={() => {
+          // The server forgets a session; a token of the security file has none.
+          if (client.session.token.startsWith("s.")) void client.logout().catch(() => undefined);
+          leave(null);
+        }} onRejected={() => leave("UNAUTHENTICATED")} />
     );
   }
   return (
@@ -182,7 +210,8 @@ export function App({ initial, connections = {} }: { initial?: Language; connect
         {picker}
       </header>
       <main>
-        <Login text={text} busy={busy} error={error} onSignIn={(session, remember) => void signIn(session, remember)} />
+        <Login text={text} busy={busy} error={error} reason={reason}
+          onPassword={(credentials, remember) => void signInWithPassword(credentials, remember)} onSignIn={(session, remember) => void signIn(session, remember)} />
       </main>
     </div>
   );

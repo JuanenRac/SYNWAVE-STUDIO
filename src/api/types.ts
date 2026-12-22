@@ -168,6 +168,49 @@ export interface UpdateView {
   report: { state: "done" | "failed" | "rolled_back"; component: UpdateComponent | null; version: string | null; error?: string } | null;
 }
 
+export const ROLES = ["viewer", "operator", "engineer", "service", "administrator"] as const;
+
+/** Why signing in, a user or a backup was refused (docs/API.md of the server). */
+export const ACCOUNT_REASONS = [
+  "bad_credentials", "code_required", "bad_code", "too_many_attempts", "busy", "weak_password", "wrong_password", "bad_role", "bad_name",
+  "name_taken", "too_many_users", "own_account", "no_such_user", "no_data_folder", "not_a_user", "two_factor_on", "not_started",
+  "bad_request", "confirmation_missing", "weak_passphrase", "bad_backup", "wrong_passphrase",
+] as const;
+
+export interface Account {
+  actor: string;
+  role: string;
+  /** "token": a token of the security file, which has no password here. */
+  kind: "user" | "token";
+  two_factor: boolean;
+}
+
+export interface UserList {
+  /** false: the server has no data folder, so it keeps no users. */
+  available: boolean;
+  users: { name: string; role: string; disabled: boolean; two_factor: boolean }[];
+}
+
+export interface AuditEntry {
+  timestamp_utc: string;
+  actor: string;
+  role: string;
+  action: string;
+  target: string;
+  outcome: string;
+  reason?: string;
+}
+
+/** An encrypted backup; the Studio only stores it and sends it back. */
+export interface BackupDocument {
+  format: string;
+  version: number;
+  salt: string;
+  iv: string;
+  tag: string;
+  data: string;
+}
+
 /** What every answer of /api/v1 carries around its data. */
 export interface Answer<T> {
   data: T;
