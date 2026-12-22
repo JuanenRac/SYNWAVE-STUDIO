@@ -49,7 +49,10 @@ export function connectLive(
     socket.onmessage = ({ data }) => {
       let message: { type?: string; data?: Snapshot; event?: ServerEvent; readings?: Reading[] };
       try {
-        message = JSON.parse(String(data)) as typeof message;
+        const parsed: unknown = JSON.parse(String(data));
+        // JSON also reads as null, a number, a text or a list: none of those is a message.
+        if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) return;
+        message = parsed as typeof message;
       } catch {
         return;
       }

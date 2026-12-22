@@ -32,6 +32,10 @@ All notable changes to this project are documented here.
 - Tests of the panel (acknowledgement by role, old telemetry, unknown state when the server is silent, mute reachable from every area) and of the
   telemetry summary.
 
+### Fixed
+
+- A message of the live channel that is valid JSON but not an object (`null`, a number, a text or a list) is ignored instead of throwing in the message handler; covered by a test.
+
 ### Changed
 
 - READMEs regenerated from the shared source.

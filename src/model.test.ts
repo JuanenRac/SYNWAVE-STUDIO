@@ -140,6 +140,7 @@ describe("live channel", () => {
     expect(first.sent).toEqual([JSON.stringify({ type: "auth", token: "secret" })]);
     first.receive({ service: "SYNWAVE-SERVER" });
     first.onmessage?.({ data: "not json" });
+    for (const odd of ["null", "5", "true", '"text"', "[1]"]) expect(() => first.onmessage?.({ data: odd })).not.toThrow();
     first.receive({ type: "event", event: { sequence: 1 } });
     expect(events).toHaveBeenCalledTimes(1);
     first.onclose?.();
