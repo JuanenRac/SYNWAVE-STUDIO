@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Changed
+
+- CI checks Studio against the SYNWAVE-SERVER commit with persistence and users.
+
 ### Added
 
 - Security area: sign in with a user and password, own password and optional two-step verification, users and roles for an administrator, and the audit; in eight languages.
