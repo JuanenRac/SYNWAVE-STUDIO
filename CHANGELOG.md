@@ -11,6 +11,7 @@ All notable changes to this project are documented here.
 
 ### Added
 
+- Browser tests of Studio against SYNWAVE-SERVER with its simulated subsystem: first users, sign-in, roles, password, two-step verification, backup and restore, updates, themes, the eight languages and narrow and phone windows. They run in GitHub Actions (`e2e.yml`).
 - For an administrator, in the Maintenance area: information and health of the server, its log (to read and to download), a diagnostics document without secrets and a restart with a confirmation, offered only when the server has it switched on. A Help area with the help of each area and the versions of Studio and server. Eight languages and tests.
 
 ### Added
@@ -25,6 +26,8 @@ All notable changes to this project are documented here.
 
 ### Fixed
 
+- On a first visit Studio shows the language of the browser when it has it (it was always English).
+- On a phone the header no longer stays over half of the screen: it scrolls away and only the request to mute RF stays, at the bottom.
 - On a narrow screen (390 px) the telemetry table no longer runs past the page and cuts the Age column: metric names break and the spacing is smaller (`src/narrow.test.ts`).
 
 ### Changed
