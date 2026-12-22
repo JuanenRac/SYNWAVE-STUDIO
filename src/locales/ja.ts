@@ -21,6 +21,8 @@ export const ja: Texts = {
   transmitterState: "送信機", rfCondition: "RF の状態", user: "ユーザー", roleNote: "ロールで実行できる操作だけを表示します。命令はすべてサーバーが確認します。",
   criticalAlarms: "重大アラーム",
   role_viewer: "閲覧者", role_operator: "オペレーター", role_engineer: "エンジニア", role_service: "保守担当", role_administrator: "管理者",
+  muteState: "ミュート要求", mute_REQUESTED: "要求中・未確認", mute_CONFIRMED: "測定値で確認済み", mute_UNCONFIRMED: "未確認：RFがミュートされていない可能性があります",
+  mute_NO_REPORT: "ミュート確認の報告なし", mute_UNKNOWN: "不明",
   muteRequest: "RF ミュートを要求", muteConfirm: "サーバーに RF のミュートを要求しますか。ミュートするだけで、送信が始まることはありません。",
   muteSent: "ミュートを要求しました。RF の状態を確認してください。", clearFault: "故障を解除",
   clearConfirm: "保持されたこの故障を解除しますか。原因がなくなっている場合にのみ、サーバーが解除します。",

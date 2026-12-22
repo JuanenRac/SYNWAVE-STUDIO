@@ -22,6 +22,8 @@ export const it: Texts = {
   criticalAlarms: "Allarmi critici",
   role_viewer: "Osservatore", role_operator: "Operatore", role_engineer: "Ingegnere", role_service: "Assistenza tecnica",
   role_administrator: "Amministratore",
+  muteState: "Richiesta di silenziamento", mute_REQUESTED: "Richiesto, non confermato", mute_CONFIRMED: "Confermato da una lettura", mute_UNCONFIRMED: "Non confermato: la RF potrebbe non essere silenziata",
+  mute_NO_REPORT: "Nessuna conferma del silenziamento segnalata", mute_UNKNOWN: "Sconosciuto",
   muteRequest: "Richiedi silenziamento RF",
   muteConfirm: "Chiedere al server di silenziare la RF? Silenzia soltanto; non avvia mai la trasmissione.",
   muteSent: "Silenziamento richiesto. Controlla la condizione RF.", clearFault: "Cancella guasto",

@@ -17,6 +17,8 @@ export const en = {
   transmitterState: "Transmitter", rfCondition: "RF condition", user: "User", roleNote: "Only what your role may do is offered; the server checks every order.",
   criticalAlarms: "Critical alarms",
   role_viewer: "Viewer", role_operator: "Operator", role_engineer: "Engineer", role_service: "Service", role_administrator: "Administrator",
+  muteState: "Mute request", mute_REQUESTED: "Requested, not confirmed", mute_CONFIRMED: "Confirmed by a reading", mute_UNCONFIRMED: "Not confirmed: RF may not be muted",
+  mute_NO_REPORT: "No mute confirmation reported", mute_UNKNOWN: "Unknown",
   muteRequest: "Request RF mute", muteConfirm: "Ask the server to mute RF? This only mutes; it never starts transmission.",
   muteSent: "Mute requested. Check the RF condition.", clearFault: "Clear fault",
   clearConfirm: "Clear this latched fault? The server does it only if the cause is gone.",

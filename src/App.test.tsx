@@ -432,3 +432,25 @@ describe("configuration transaction", () => {
     expect(server.requests.some((request) => request.method === "POST")).toBe(false);
   });
 });
+
+describe("the request to mute in the page", () => {
+  const panel = () => find('[data-testid="panel-mute"]');
+
+  it("says that nothing is reported by a server that does not track it", async () => {
+    await signIn();
+    expect(panel().getAttribute("data-mute")).toBe("NO_REPORT");
+    expect(host.querySelector('[data-testid="mute-state"]')).toBeNull();
+  });
+
+  it("tells a request from a confirmation", async () => {
+    const before = system.transmitter;
+    try {
+      system.transmitter = { ...before, mute_request: { status: "REQUESTED", requested_at: "", deadline: "" } };
+      await signIn();
+      expect(panel().textContent).toContain(TEXT.en.mute_REQUESTED);
+      expect(find('[data-testid="mute-state"]').getAttribute("data-mute")).toBe("REQUESTED");
+    } finally {
+      system.transmitter = before;
+    }
+  });
+});
