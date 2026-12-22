@@ -9,6 +9,7 @@ import {
   API_CODES, type Alarm, type Answer, type ApiCode, type Identity, type Reading, type ServerEvent, type Settings, type SystemView,
   type Transaction, type Transmitter,
   type UpdateComponent, type UpdateView,
+  type Account, type AuditEntry, type BackupDocument, type UserList,
 } from "./types";
 
 export type FailureCode = ApiCode | "NETWORK";
@@ -159,6 +160,58 @@ export class Client {
     return this.request<UpdateView>("POST", "/api/admin/update/rollback", { component, confirm: true });
   }
 
+  account() {
+    return this.request<Account>("GET", "/api/auth/account");
+  }
+
+  logout() {
+    return this.request<object>("POST", "/api/auth/logout", {});
+  }
+
+  changePassword(current: string, password: string) {
+    return this.request<object>("POST", "/api/auth/password", { current, password });
+  }
+
+  startTwoFactor(password: string) {
+    return this.request<{ secret: string; uri: string }>("POST", "/api/auth/two-factor/start", { password });
+  }
+
+  confirmTwoFactor(code: string) {
+    return this.request<object>("POST", "/api/auth/two-factor/confirm", { code });
+  }
+
+  stopTwoFactor(password: string) {
+    return this.request<object>("POST", "/api/auth/two-factor/off", { password });
+  }
+
+  users() {
+    return this.request<UserList>("GET", "/api/admin/users");
+  }
+
+  createUser(name: string, role: string, password: string) {
+    return this.request<UserList>("POST", "/api/admin/users", { name, role, password });
+  }
+
+  changeUser(name: string, changes: { role?: string; disabled?: boolean; password?: string; reset_two_factor?: boolean }) {
+    return this.request<UserList>("POST", `/api/admin/users/${encodeURIComponent(name)}`, changes);
+  }
+
+  deleteUser(name: string) {
+    return this.request<UserList>("POST", `/api/admin/users/${encodeURIComponent(name)}/delete`, { confirm: true });
+  }
+
+  audit() {
+    return this.request<{ entries: AuditEntry[] }>("GET", "/api/v1/audit/events");
+  }
+
+  createBackup(passphrase: string) {
+    return this.request<BackupDocument>("POST", "/api/admin/backup", { passphrase });
+  }
+
+  restoreBackup(passphrase: string, backup: unknown) {
+    return this.request<{ config_generation: number }>("POST", "/api/admin/backup/restore", { passphrase, backup, confirm: true });
+  }
+
   /** Asks to mute. It can only ever take RF away. */
   inhibit() {
     return this.order<Transmitter>("/api/v1/rf/inhibit", "rf.inhibit", "rf");
@@ -178,4 +231,27 @@ export class Client {
   step(txnId: string, step: TransactionStep) {
     return this.order<Transaction>(`/api/v1/config-transactions/${encodeURIComponent(txnId)}/${step}`, `config.${step}`, txnId);
   }
+}
+
+/** Signs in with a user and a password; the token it gives is used like any other. */
+export async function passwordToken(
+  user: string, password: string, code: string, base = "", transport: typeof fetch = (...args) => fetch(...args),
+): Promise<string> {
+  let envelope: Envelope;
+  try {
+    const response = await transport(`${base}/api/auth/login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ user, password, ...(code === "" ? {} : { code }) }),
+      cache: "no-store",
+      signal: AbortSignal.timeout(20_000),
+    });
+    envelope = (await response.json()) as Envelope;
+  } catch {
+    throw new ApiFailure("NETWORK");
+  }
+  const token = (envelope.data as { token?: unknown } | undefined)?.token;
+  if (envelope.status === "ok" && typeof token === "string") return token;
+  const failure = API_CODES.find((known) => known === envelope.error?.code) ?? "INTERNAL_FAULT";
+  throw new ApiFailure(failure, envelope.error?.message, envelope.error?.details);
 }
