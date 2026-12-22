@@ -32,6 +32,8 @@ export const zh: Texts = {
   generation: "配置代次", blockers: "未满足的发射条件", noBlockers: "未报告",
   telemetry: "遥测", metric: "指标", value: "数值", quality: "质量", age: "时效",
   notFresh: "近期没有收到服务器消息：显示内容已过时或未知。",
+  statusPanel: "发射机状态", moreAlarms: "更多活动告警请见“告警”区域", readingsBad: "不可用", lastTelemetry: "最近一次遥测",
+  noTelemetry: "尚未收到遥测", telemetryOld: "遥测已过时：请勿依赖这些数值。",
   q_VALID: "有效", q_STALE: "过期", q_INVALID: "无效", q_UNAVAILABLE: "不可用", q_SENSOR_FAULT: "传感器故障",
   q_OUT_OF_RANGE: "超出范围", q_SATURATED: "饱和",
 

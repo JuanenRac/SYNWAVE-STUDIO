@@ -36,6 +36,8 @@ export const es: Texts = {
   generation: "Generación de la configuración", blockers: "Condiciones de emisión que no se cumplen", noBlockers: "Ninguna",
   telemetry: "Telemetría", metric: "Medida", value: "Valor", quality: "Calidad", age: "Edad",
   notFresh: "Sin noticias recientes del servidor: lo que se ve es antiguo o desconocido.",
+  statusPanel: "Estado del transmisor", moreAlarms: "Más alarmas activas en el área de Alarmas", readingsBad: "No utilizable", lastTelemetry: "Última telemetría",
+  noTelemetry: "No se ha recibido telemetría", telemetryOld: "La telemetría es antigua: no te fíes de estos valores.",
   q_VALID: "Válido", q_STALE: "Caducado", q_INVALID: "No válido", q_UNAVAILABLE: "No disponible", q_SENSOR_FAULT: "Fallo de sensor",
   q_OUT_OF_RANGE: "Fuera de rango", q_SATURATED: "Saturado",
 

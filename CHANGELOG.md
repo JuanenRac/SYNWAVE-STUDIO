@@ -20,6 +20,12 @@ All notable changes to this project are documented here.
 - The user and the role are asked to the server (`GET /api/v1/me`): sign-in takes only the token, and an action the role may not do is not offered.
   It needs a SYNWAVE-SERVER that has that route.
 
+- Transmitter status panel at the top of the dashboard: state, RF condition, a summary of the telemetry (valid, stale, not usable, seconds since the last
+  one, and a warning when it is old or none arrived) and the active alarms with acknowledgement. Texts in the eight languages.
+- The permanent header stays in view while scrolling, and the request to mute RF in it is drawn in the brand red so it is always within reach.
+- Tests of the panel (acknowledgement by role, old telemetry, unknown state when the server is silent, mute reachable from every area) and of the
+  telemetry summary.
+
 ### Changed
 
 - The name and e-mail of the author are now in the file headers and in an author section of the README in the eight languages.

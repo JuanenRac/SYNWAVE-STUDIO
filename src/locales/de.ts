@@ -38,6 +38,8 @@ export const de: Texts = {
   generation: "Konfigurationsgeneration", blockers: "Nicht erfüllte Sendebedingungen", noBlockers: "Keine gemeldet",
   telemetry: "Telemetrie", metric: "Messgröße", value: "Wert", quality: "Qualität", age: "Alter",
   notFresh: "Keine aktuellen Meldungen vom Server: die Anzeige ist alt oder unbekannt.",
+  statusPanel: "Senderstatus", moreAlarms: "Weitere aktive Alarme im Bereich Alarme", readingsBad: "Nicht verwendbar", lastTelemetry: "Letzte Telemetrie",
+  noTelemetry: "Keine Telemetrie empfangen", telemetryOld: "Die Telemetrie ist alt: diesen Werten nicht vertrauen.",
   q_VALID: "Gültig", q_STALE: "Veraltet", q_INVALID: "Ungültig", q_UNAVAILABLE: "Nicht verfügbar", q_SENSOR_FAULT: "Sensorfehler",
   q_OUT_OF_RANGE: "Außerhalb des Bereichs", q_SATURATED: "Übersteuert",
 

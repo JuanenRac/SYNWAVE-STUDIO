@@ -35,7 +35,7 @@ The token stays in memory only. With "remember me" it is written to the storage 
 | Area | Content |
 |---|---|
 | Header | Connection, transmitter state, RF condition, user and role, critical alarms, request to mute RF |
-| Dashboard | Subsystem health, configuration generation, transmit conditions not met, telemetry |
+| Dashboard | Transmitter status panel (state, RF condition, telemetry summary, active alarms with acknowledgement), subsystem health, configuration generation, transmit conditions not met, telemetry |
 | Profiles | Configuration transaction. Profiles themselves are not implemented |
 | Alarms | Active and closed alarms, acknowledgement, clearing of latched faults, events since the session started |
 
