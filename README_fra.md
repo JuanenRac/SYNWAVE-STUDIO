@@ -64,6 +64,64 @@ Elle ne dialogue qu'avec SYNWAVE-SERVER. Elle ne peut pas activer la RF seule : 
 
 Un premier Studio sur l'API à l'état de brouillon de SYNWAVE-SERVER, essayé contre son sous-système simulé : connexion par jeton, seul ce que le rôle de l'utilisateur permet est proposé, tableau de bord avec qualité et fraîcheur de la télémétrie, alarmes avec acquittement et effacement des défauts verrouillés, demande de coupure RF, événements et transaction de configuration avec ses gardes, en huit langues. Un en-tête permanent reste visible avec un panneau d'état de l'émetteur (état, condition RF, résumé de la télémétrie qui avertit quand les mesures sont anciennes, et alarmes actives), et la demande de coupure RF est toujours à portée. Un test de contrat vérifie que chaque route, corps et code d'erreur utilisé par le client figure dans le contrat de SYNWAVE-CORE et dans le client TypeScript de SYNWAVE-SDK. Les autres domaines du menu sont encore vides. Aucune action ne mène à l'émission. Le lancement est décrit dans docs/USAGE.md.
 
+## 📸 Captures d'écran
+
+Prises sur le Studio en fonctionnement face à SYNWAVE-SERVER et son sous-système simulé : toutes les valeurs sont simulées, ce ne sont pas des mesures sur du matériel. `tools/screenshots.mjs` (workflow `Screenshots`) les reprend.
+
+<p align="center">
+  <img src="docs/screenshots/sign-in.png" alt="Connexion avec un jeton" width="80%">
+  <br>
+  <sub>Connexion avec un jeton</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/dashboard.png" alt="Tableau de bord : état de l&#x27;émetteur et télémétrie (simulés)" width="90%">
+  <br>
+  <sub>Tableau de bord : état de l'émetteur et télémétrie (simulés)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/dashboard-alarms.png" alt="Tableau de bord avec des défauts simulés : alarmes et RF coupée par un défaut" width="90%">
+  <br>
+  <sub>Tableau de bord avec des défauts simulés : alarmes et RF coupée par un défaut</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/alarms.png" alt="Alarmes et événements (simulés)" width="90%">
+  <br>
+  <sub>Alarmes et événements (simulés)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/mute-request.png" alt="Demande de coupure de la RF avec confirmation" width="90%">
+  <br>
+  <sub>Demande de coupure de la RF avec confirmation</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/configuration-transaction.png" alt="Transaction de configuration, avant validation finale" width="90%">
+  <br>
+  <sub>Transaction de configuration, avant validation finale</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/configuration-complete.png" alt="Transaction de configuration terminée" width="90%">
+  <br>
+  <sub>Transaction de configuration terminée</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/area-pending.png" alt="L&#x27;une des zones encore vides" width="90%">
+  <br>
+  <sub>L'une des zones encore vides</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/dashboard-narrow.png" alt="Tableau de bord sur un écran étroit (simulé)" width="40%">
+  <br>
+  <sub>Tableau de bord sur un écran étroit (simulé)</sub>
+</p>
+
 ## 📊 État du projet
 
 | Élément | État |

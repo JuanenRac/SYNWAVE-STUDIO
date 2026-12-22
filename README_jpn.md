@@ -64,6 +64,64 @@ SYNWAVE は、外部増幅器向けの小信号 RF 出力を持つデジタル F
 
 SYNWAVE-SERVER の草案 API を使う最初の Studio で、シミュレーションしたサブシステムで試しています。トークンによるサインイン（ユーザーのロールで実行できる操作だけを表示）、テレメトリの品質と鮮度を示すダッシュボード、アラームの確認と保持された故障の解除、RF ミュートの要求、イベント、ガード付きの設定トランザクションを 8 言語で備えます。常時表示のヘッダーに送信機のステータスパネル（状態、RF 条件、測定値が古いと警告するテレメトリの要約、有効なアラーム）があり、RF ミュートの要求はいつでも押せます。契約テストにより、クライアントが使う全ルート、ボディ、エラーコードが SYNWAVE-CORE の契約と SYNWAVE-SDK の TypeScript クライアントに存在することを確認します。メニューの他の領域はまだ空です。どの操作も送信にはつながりません。起動方法は docs/USAGE.md にあります。
 
+## 📸 スクリーンショット
+
+シミュレートされたサブシステムを持つ SYNWAVE-SERVER に接続して実行中の Studio から撮影したものです。表示される値はすべてシミュレーションであり、ハードウェアの測定値ではありません。`tools/screenshots.mjs`（ワークフロー `Screenshots`）で撮り直せます。
+
+<p align="center">
+  <img src="docs/screenshots/sign-in.png" alt="トークンによるサインイン" width="80%">
+  <br>
+  <sub>トークンによるサインイン</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/dashboard.png" alt="ダッシュボード：送信機の状態とテレメトリ（シミュレーション）" width="90%">
+  <br>
+  <sub>ダッシュボード：送信機の状態とテレメトリ（シミュレーション）</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/dashboard-alarms.png" alt="模擬障害のダッシュボード：アラームと障害による RF ミュート" width="90%">
+  <br>
+  <sub>模擬障害のダッシュボード：アラームと障害による RF ミュート</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/alarms.png" alt="アラームとイベント（シミュレーション）" width="90%">
+  <br>
+  <sub>アラームとイベント（シミュレーション）</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/mute-request.png" alt="確認を求める RF ミュート要求" width="90%">
+  <br>
+  <sub>確認を求める RF ミュート要求</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/configuration-transaction.png" alt="コミット前の設定トランザクション" width="90%">
+  <br>
+  <sub>コミット前の設定トランザクション</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/configuration-complete.png" alt="完了した設定トランザクション" width="90%">
+  <br>
+  <sub>完了した設定トランザクション</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/area-pending.png" alt="まだ空のエリアの例" width="90%">
+  <br>
+  <sub>まだ空のエリアの例</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/dashboard-narrow.png" alt="狭い画面のダッシュボード（シミュレーション）" width="40%">
+  <br>
+  <sub>狭い画面のダッシュボード（シミュレーション）</sub>
+</p>
+
 ## 📊 プロジェクトの状況
 
 | 項目 | 状態 |
