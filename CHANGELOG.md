@@ -15,6 +15,10 @@ All notable changes to this project are documented here.
 
 - On a narrow screen (390 px) the telemetry table no longer runs past the page and cuts the Age column: metric names break and the spacing is smaller (`src/narrow.test.ts`).
 
+### Changed
+
+- README (eight languages) and architecture page brought up to date from the shared sources: themes, the state of a request to mute RF and program updates.
+
 ## [0.0.2] - First release
 
 ### Added
