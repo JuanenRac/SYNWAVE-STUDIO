@@ -73,6 +73,28 @@ export const en = {
   err_RATE_LIMITED: "Too many failed attempts. Wait a minute.", err_BUSY: "The subsystem is not answering.",
   err_INTERNAL_FAULT: "Internal fault of the server.",
   err_NETWORK: "No answer from the server. It is not known whether the order was applied; check the state.",
+
+  theme: "Theme", themeAuto: "Follow the system", themeDark: "Dark", themeLight: "Light", themeContrast: "High contrast",
+  "theme_synwave": "SYNWAVE",
+  "theme_synwave-light": "SYNWAVE light",
+  "theme_silver": "Silver",
+  "theme_silver-light": "Silver light",
+  "theme_crimson": "Crimson",
+  "theme_crimson-light": "Crimson light",
+  "theme_midnight": "Midnight",
+  "theme_daylight": "Daylight",
+  "theme_ocean": "Ocean",
+  "theme_ocean-light": "Ocean light",
+  "theme_forest": "Forest",
+  "theme_meadow": "Meadow",
+  "theme_amber": "Amber",
+  "theme_sand": "Sand",
+  "theme_violet": "Violet",
+  "theme_lavender": "Lavender",
+  "theme_terminal": "Terminal",
+  "theme_mono": "Monochrome",
+  "theme_contrast-dark": "High contrast, dark",
+  "theme_contrast-light": "High contrast, light",
 };
 
 export type Texts = typeof en;
