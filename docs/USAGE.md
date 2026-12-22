@@ -47,7 +47,8 @@ keep their shapes, signs, words and patterns in all of them.
 | Dashboard | Transmitter status panel (state, RF condition, telemetry summary, active alarms with acknowledgement), subsystem health, configuration generation, transmit conditions not met, telemetry |
 | Profiles | Configuration transaction. Profiles themselves are not implemented |
 | Alarms | Active and closed alarms, acknowledgement, clearing of latched faults, events since the session started |
-| Maintenance | For an administrator: program updates from GitHub or from a package with its signature, and the return to the previous version |
+| Help | What each area does, safety notes, and the versions of Studio and server |
+| Maintenance | For an administrator: server information, health, log and diagnostics to download, restart when switched on; program updates from GitHub or from a package with its signature, and the return to the previous version |
 
 The other areas are empty.
 

@@ -6,7 +6,7 @@ import type { Texts } from "./en";
 
 export const ja: Texts = {
   dashboard: "ダッシュボード", broadcast: "放送", profiles: "プロファイル", validation: "検証", rf: "RF", analyzer: "アナライザー",
-  pa: "電力増幅器", sync: "同期", power: "電源", network: "ネットワーク", alarms: "アラーム", maintenance: "保守",
+  pa: "電力増幅器", sync: "同期", power: "電源", network: "ネットワーク", alarms: "アラーム", maintenance: "保守", help: "ヘルプ",
   security: "セキュリティ", pending: "まだ実装されていません", language: "言語",
 
   loginTitle: "サインイン", loginIntro: "サーバーのセキュリティファイルにあるトークンを使います。",
