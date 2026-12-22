@@ -5,7 +5,8 @@
 // =============================================================================
 // The rules of the views, without React: what may still be believed, which
 // order makes sense in each state and what a valid setting is.
-import type { Action, Alarm, ConfigState, Identity, Quality, Reading, ServerEvent, Settings, SettingValue } from "./api/types";
+import { MUTE_STATUSES } from "./api/types";
+import type { Action, Alarm, ConfigState, Identity, MuteStatus, Quality, Reading, ServerEvent, Settings, SettingValue, Transmitter } from "./api/types";
 import type { TransactionStep } from "./api/client";
 
 /** Display rules of Studio, not limits of the equipment: after this long without news, what is shown is old. */
@@ -63,6 +64,23 @@ export function summarizeReadings(readings: Reading[], sinceReceivedMs: number):
     else summary.unusable += 1;
   }
   return summary;
+}
+
+/** What may be said of a request to mute. NO_REPORT: none was made, or the server does not track it. */
+export type MuteState = MuteStatus | "NO_REPORT" | "UNKNOWN";
+
+/**
+ * The state of the request to mute, from a transmitter view that is still fresh (undefined when it is not). A confirmation
+ * is shown only while the RF condition says muted too; anything not understood is UNKNOWN.
+ */
+export function muteState(transmitter: Transmitter | undefined): MuteState {
+  if (transmitter === undefined) return "UNKNOWN";
+  const request = transmitter.mute_request;
+  if (request === undefined) return "NO_REPORT";
+  const status = MUTE_STATUSES.find((known) => known === request?.status);
+  if (status === undefined) return "UNKNOWN";
+  if (status === "CONFIRMED" && transmitter.rf_condition !== "MUTED" && transmitter.rf_condition !== "FAULT-MUTED") return "UNCONFIRMED";
+  return status;
 }
 
 /** Whether an action is offered: only when the server said the role may do it. The server still checks. */

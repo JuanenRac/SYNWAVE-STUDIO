@@ -21,6 +21,8 @@ export const pt: Texts = {
   roleNote: "Só se apresenta o que a sua função pode fazer; o servidor verifica cada ordem.", criticalAlarms: "Alarmes críticos",
   role_viewer: "Observador", role_operator: "Operador", role_engineer: "Engenheiro", role_service: "Assistência técnica",
   role_administrator: "Administrador",
+  muteState: "Pedido de silenciamento", mute_REQUESTED: "Pedido, por confirmar", mute_CONFIRMED: "Confirmado por uma leitura", mute_UNCONFIRMED: "Não confirmado: a RF pode não estar silenciada",
+  mute_NO_REPORT: "Sem indicação de confirmação do silenciamento", mute_UNKNOWN: "Desconhecido",
   muteRequest: "Pedir silêncio de RF", muteConfirm: "Pedir ao servidor que silencie a RF? Apenas silencia; nunca inicia a emissão.",
   muteSent: "Silêncio pedido. Verifique a condição de RF.", clearFault: "Limpar avaria",
   clearConfirm: "Limpar esta avaria retida? O servidor só o faz se a causa tiver desaparecido.",

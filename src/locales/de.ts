@@ -22,6 +22,8 @@ export const de: Texts = {
   criticalAlarms: "Kritische Alarme",
   role_viewer: "Betrachter", role_operator: "Bediener", role_engineer: "Ingenieur", role_service: "Service",
   role_administrator: "Administrator",
+  muteState: "Stummschaltanforderung", mute_REQUESTED: "Angefordert, nicht bestätigt", mute_CONFIRMED: "Durch einen Messwert bestätigt", mute_UNCONFIRMED: "Nicht bestätigt: HF möglicherweise nicht stumm",
+  mute_NO_REPORT: "Keine Bestätigung der Stummschaltung gemeldet", mute_UNKNOWN: "Unbekannt",
   muteRequest: "HF-Stummschaltung anfordern",
   muteConfirm: "Den Server bitten, die HF stummzuschalten? Das schaltet nur stumm und startet nie das Senden.",
   muteSent: "Stummschaltung angefordert. Prüfen Sie den HF-Zustand.", clearFault: "Fehler löschen",

@@ -7,14 +7,14 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import { ApiFailure, Client, type FailureCode, type Session } from "./api/client";
 import type { SocketFactory } from "./api/live";
 import { AREAS, label, LANGUAGE_NAMES, savedLanguage, saveLanguage, TEXT, type Area, type Language, type Texts } from "./i18n";
-import { isFresh, may } from "./model";
+import { isFresh, may, muteState } from "./model";
 import { forget, keep, remembered } from "./session";
 import { useStudio } from "./useStudio";
 import { Alarms } from "./views/Alarms";
 import { Configuration } from "./views/Configuration";
 import { Dashboard } from "./views/Dashboard";
 import { Login } from "./views/Login";
-import { Mark, RfMark, SeverityMark } from "./views/Marks";
+import { Mark, MuteMark, RfMark, SeverityMark } from "./views/Marks";
 import { RfMute } from "./views/RfMute";
 
 interface Connections {
@@ -51,6 +51,7 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected }: 
   const fresh = isFresh(state.systemAt, now) && !state.offline;
   const transmitter = fresh ? state.system?.transmitter : undefined;
   const condition = transmitter?.rf_condition ?? "UNKNOWN";
+  const mute = muteState(transmitter);
   const critical = state.alarms.filter((alarm) => alarm.active && alarm.severity === "CRITICAL").length;
   const changed = useCallback(() => void refresh(), [refresh]);
   const views = { text, language, client, state, now, onChanged: changed };
@@ -66,6 +67,9 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected }: 
         </span>
         <span data-testid="transmitter">{text.transmitterState}: {transmitter ? label(text, "tx", transmitter.state) : "—"}</span>
         <span data-testid="rf">{text.rfCondition}: <RfMark condition={condition} text={label(text, "rf", condition)} /></span>
+        {mute !== "NO_REPORT" && mute !== "UNKNOWN" && (
+          <span data-testid="mute-state" data-mute={mute}>{text.muteState}: <MuteMark state={mute} text={label(text, "mute", mute)} /></span>
+        )}
         {critical > 0 && <SeverityMark severity="CRITICAL" text={`${text.criticalAlarms}: ${critical}`} />}
         {may(state.me, "inhibit") && <RfMute text={text} client={client} onChanged={changed} />}
         {state.me && <span className="spacer" data-testid="user">{text.user}: {state.me.actor} ({label(text, "role", state.me.role)})</span>}
