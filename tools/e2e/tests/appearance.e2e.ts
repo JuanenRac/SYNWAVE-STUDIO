@@ -1,13 +1,14 @@
 // SYNWAVE-STUDIO - browser tests: themes, the eight languages and narrow windows.
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import { devices, expect, test, type Page } from "@playwright/test";
+import { randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { startStack, type Stack } from "../stack";
 
 const themes = (JSON.parse(readFileSync(new URL("../../../src/themes.json", import.meta.url), "utf8")) as { themes: { id: string; tokens: { bg: string } }[] }).themes;
 const LANGUAGES = ["en", "es", "de", "fr", "it", "ja", "zh", "pt"];
 const AREAS = ["dashboard", "broadcast", "profiles", "validation", "rf", "analyzer", "pa", "sync", "power", "network", "alarms", "maintenance", "security"];
-const PASSWORD = `Run-${Math.random().toString(36).slice(2)}-phrase`;
+const PASSWORD = `Run-${randomUUID()}-phrase`;
 const rgb = (hex: string) => `rgb(${[1, 3, 5].map((at) => Number.parseInt(hex.slice(at, at + 2), 16)).join(", ")})`;
 
 let stack: Stack;

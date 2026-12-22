@@ -7,6 +7,7 @@ All notable changes to this project are documented here.
 ### Security
 
 - The token of "remember me" is no longer written to the browser as it is: it is encrypted (AES-GCM) with a non-extractable key kept in IndexedDB, and one stored by an earlier Studio is encrypted on the next visit. A browser without that key (for example over plain HTTP from another computer) remembers nothing. It does not protect against a script running in the page or against someone using the same browser.
+- The browser tests make their throwaway passwords with a cryptographic random generator (code scanning alerts).
 
 ### Changed
 

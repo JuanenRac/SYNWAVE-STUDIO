@@ -1,6 +1,7 @@
 // SYNWAVE-STUDIO - browser tests: first user, signing in, users and roles, two-step verification, backup and restore.
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import { expect, test, type Page } from "@playwright/test";
+import { randomUUID } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { startStack, totp, type Stack } from "../stack";
 
@@ -10,7 +11,7 @@ let stack: Stack;
 let page: Page;
 const failures: string[] = [];
 // Made for the run: nothing here is a real password.
-const PASSWORD = `Run-${Math.random().toString(36).slice(2)}-phrase`;
+const PASSWORD = `Run-${randomUUID()}-phrase`;
 const NEW_PASSWORD = `${PASSWORD}-changed`;
 
 test.beforeAll(async ({ browser }) => {
