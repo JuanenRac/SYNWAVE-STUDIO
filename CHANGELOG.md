@@ -6,6 +6,8 @@ All notable changes to this project are documented here.
 
 ### Added
 
+- Test of the eight languages (`src/locales.test.ts`): every code of the server (quality, health, severity, transmitter state, configuration state, rule result, commit guard, error, step, RF condition) has a text in each language, no text is left over, empty or unfinished, the script of each language is the right one, most texts differ from the English one, and the Portuguese is the one of Portugal.
+- Test of the colour tokens (`src/theme.test.ts`): the style sheet holds only the eight tokens of white, silver, red and black, with no colour outside them, text reaches 4.5:1 and lines and the alarm shape reach 3:1 on the black page and on the cards, and the focus ring and the disabled style do not depend on colour.
 - Contract test of the Studio client (`src/contract.test.ts`): every route, method, query, command body (action, target, parameters) and error code it uses is checked against the routes of the SYNWAVE-CORE OpenAPI contract and, when a SYNWAVE-SDK checkout sits next to this repository (or `SYNWAVE_SDK_DIR` points at it), against the TypeScript client of the SDK; it fails when the two clients diverge. `SYNWAVE_CORE_DIR` selects the contract file.
 - Sign-in with a token. The token stays in memory unless "remember me" is ticked; sign out removes it.
 - Permanent header with the connection, the transmitter state, the RF condition, the user and the critical alarms.
