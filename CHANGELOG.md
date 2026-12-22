@@ -9,6 +9,10 @@ All notable changes to this project are documented here.
 - The status panel shows the request to mute as the server reports it (`mute_request`): requested, confirmed by a reading, or not confirmed; the header shows it too once there is a request. A confirmation is only shown while the news is fresh and the RF condition also says muted. With a server that does not report it, or with old data, the panel says that nothing is reported or that it is unknown, never that it is confirmed. Eight languages and tests.
 - Screenshots of the running Studio against the simulated server in the README files (`docs/screenshots`), with the script `tools/screenshots.mjs` and the `Screenshots` workflow that take them again.
 
+### Fixed
+
+- On a narrow screen (390 px) the telemetry table no longer runs past the page and cuts the Age column: metric names break and the spacing is smaller (`src/narrow.test.ts`).
+
 ## [0.0.2] - First release
 
 ### Added
