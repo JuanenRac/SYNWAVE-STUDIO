@@ -14,6 +14,8 @@ import { useStudio } from "./useStudio";
 import { Alarms } from "./views/Alarms";
 import { Configuration } from "./views/Configuration";
 import { Dashboard } from "./views/Dashboard";
+import { Help } from "./views/Help";
+import { SystemPanel } from "./views/SystemPanel";
 import { Login, type Credentials } from "./views/Login";
 import { Backup } from "./views/Backup";
 import { Security } from "./views/Security";
@@ -102,6 +104,7 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected }: 
             <h1>{text.maintenance}</h1>
             {state.me?.role === "administrator" ? (
               <>
+                <SystemPanel language={language} text={text} client={client} />
                 <Updates text={text} client={client} />
                 <Backup text={text} client={client} />
               </>
@@ -109,7 +112,8 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected }: 
           </>
         )}
         {area === "security" && <Security text={text} client={client} me={state.me} />}
-        {area !== "dashboard" && area !== "alarms" && area !== "profiles" && area !== "maintenance" && area !== "security" && (
+        {area === "help" && <Help language={language} text={text} client={client} />}
+        {area !== "dashboard" && area !== "alarms" && area !== "profiles" && area !== "maintenance" && area !== "security" && area !== "help" && (
           <>
             <h1>{text[area]}</h1>
             <p>{text.pending}</p>

@@ -1,0 +1,14 @@
+{
+  "name": "synwave-studio-e2e",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Browser tests of SYNWAVE-STUDIO against SYNWAVE-SERVER with its simulated subsystem.",
+  "scripts": {
+    "install-browser": "playwright install chromium",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1"
+  }
+}

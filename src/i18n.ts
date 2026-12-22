@@ -14,7 +14,7 @@ import { zh } from "./locales/zh";
 
 export type { Key, Texts };
 
-export const AREAS = ["dashboard", "broadcast", "profiles", "validation", "rf", "analyzer", "pa", "sync", "power", "network", "alarms", "maintenance", "security"] as const;
+export const AREAS = ["dashboard", "broadcast", "profiles", "validation", "rf", "analyzer", "pa", "sync", "power", "network", "alarms", "maintenance", "security", "help"] as const;
 export type Area = (typeof AREAS)[number];
 
 export const LANGUAGE_NAMES = {
@@ -38,12 +38,19 @@ export function isLanguage(value: unknown): value is Language {
   return typeof value === "string" && Object.hasOwn(LANGUAGE_NAMES, value);
 }
 
+/** The language of the browser when Studio has it, otherwise English. */
+function browserLanguage(): Language {
+  const short = globalThis.navigator?.language?.slice(0, 2).toLowerCase();
+  return isLanguage(short) ? short : "en";
+}
+
+/** The language chosen before; on a first visit, the one of the browser. */
 export function savedLanguage(): Language {
   try {
     const stored = globalThis.localStorage?.getItem(LANGUAGE_KEY);
-    return isLanguage(stored) ? stored : "en";
+    return isLanguage(stored) ? stored : browserLanguage();
   } catch {
-    return "en";
+    return browserLanguage();
   }
 }
 
