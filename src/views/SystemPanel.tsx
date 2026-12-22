@@ -1,0 +1,136 @@
+// =============================================================================
+// SYNWAVE - src/views/SystemPanel.tsx
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
+// =============================================================================
+// The program of the server, for an administrator: how it is, its log, a
+// diagnostics file and a restart with a confirmation.
+import { useCallback, useEffect, useState } from "react";
+import { ApiFailure, type Client } from "../api/client";
+import type { LogLine, SystemInfo } from "../api/types";
+import { label, type Language, type Texts } from "../i18n";
+import { SYSTEM_TEXT, type SystemTexts } from "../systemText";
+
+function save(name: string, content: string, type: string): void {
+  const url = URL.createObjectURL(new Blob([content], { type }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = name;
+  link.click();
+  URL.revokeObjectURL(url);
+}
+
+const stamp = () => new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
+
+export function duration(seconds: number): string {
+  const days = Math.floor(seconds / 86_400);
+  const rest = new Date((seconds % 86_400) * 1000).toISOString().slice(11, 19);
+  return days > 0 ? `${days} d ${rest}` : rest;
+}
+
+const size = (bytes: number) => (bytes >= 1024 ** 3 ? `${(bytes / 1024 ** 3).toFixed(1)} GiB` : `${Math.round(bytes / 1024 ** 2)} MiB`);
+
+const line = (entry: LogLine) => `${entry.timestamp_utc} ${entry.level.toUpperCase()} ${entry.message}`;
+
+function problem(own: SystemTexts, text: Texts, failure: unknown): string {
+  if (!(failure instanceof ApiFailure)) return text.err_INTERNAL_FAULT;
+  if (failure.code === "NOT_FOUND") return own.tooOld;
+  if (failure.details.reason === "restart_disabled") return own.restartOff;
+  return `${own.refused} ${label(text, "err", failure.code)}`;
+}
+
+export function SystemPanel({ language, text, client }: { language: Language; text: Texts; client: Client }) {
+  const own = SYSTEM_TEXT[language];
+  const [info, setInfo] = useState<SystemInfo | null>(null);
+  const [log, setLog] = useState<LogLine[] | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [asked, setAsked] = useState(false);
+  const [restarting, setRestarting] = useState(false);
+
+  const order = useCallback(async (run: () => Promise<void>) => {
+    setBusy(true);
+    setError(null);
+    setAsked(false);
+    try {
+      await run();
+    } catch (failure) {
+      setError(problem(own, text, failure));
+    }
+    setBusy(false);
+  }, [own, text]);
+
+  const read = useCallback(() => order(async () => {
+    setInfo((await client.systemInfo()).data);
+    setRestarting(false);
+  }), [client, order]);
+
+  useEffect(() => {
+    void read();
+  }, [read]);
+
+  const rows: [string, string][] = info === null ? [] : [
+    [own.version, info.version],
+    [own.health, label(text, "health", info.health)],
+    [own.alarms, `${info.active_alarms} (${info.critical_alarms})`],
+    [own.uptime, duration(info.uptime_s)],
+    [own.hostUptime, duration(info.host_uptime_s)],
+    [own.platform, `${info.platform} ${info.arch}`],
+    [own.node, info.node],
+    [own.memory, `${size(info.memory.process_bytes)} / ${size(info.memory.free_bytes)} / ${size(info.memory.total_bytes)}`],
+    [own.load, info.load.map((value) => value.toFixed(2)).join(" ")],
+    ...(info.data.disk === null ? [] : [[own.disk, `${size(info.data.disk.free_bytes)} / ${size(info.data.disk.total_bytes)}`] as [string, string]]),
+    [own.data, !info.data.persisted ? own.dataMemory : info.data.save_failed ? own.dataFailing : own.dataKept],
+    [own.mqtt, !info.mqtt.configured ? own.mqttNone : info.mqtt.connected ? own.mqttOn : own.mqttOff],
+  ];
+
+  return (
+    <section data-testid="server">
+      <h2>{own.title}</h2>
+      <p className="hint">{own.intro}</p>
+      {error && <p role="alert" className="problem">{error}</p>}
+      {restarting && <p role="status">{own.restarting}</p>}
+      <table>
+        <tbody>
+          {rows.map(([name, value]) => <tr key={name}><th scope="row">{name}</th><td>{value}</td></tr>)}
+        </tbody>
+      </table>
+      <p>
+        <button type="button" data-action="server-refresh" disabled={busy} onClick={() => void read()}>{own.refresh}</button>
+        <button type="button" data-action="server-log" disabled={busy} onClick={() => void order(async () => setLog((await client.systemLog()).data.entries))}>{own.showLog}</button>
+        <button type="button" data-action="server-diagnostics" disabled={busy}
+          onClick={() => void order(async () => save(`synwave-diagnostics-${stamp()}.json`, JSON.stringify((await client.diagnostics()).data, null, 2), "application/json"))}>
+          {own.diagnostics}
+        </button>
+        {info?.restart_available && (asked ? (
+          <span className="confirm" role="alertdialog" aria-label={own.restartConfirm}>
+            <span>{own.restartConfirm}</span>
+            <button type="button" data-action="server-restart-confirm" disabled={busy}
+              onClick={() => void order(async () => {
+                await client.restartServer();
+                setRestarting(true);
+              })}>{text.confirm}</button>
+            <button type="button" onClick={() => setAsked(false)}>{text.cancel}</button>
+          </span>
+        ) : (
+          <button type="button" data-action="server-restart" disabled={busy || restarting} onClick={() => setAsked(true)}>{own.restart}</button>
+        ))}
+      </p>
+      <p className="hint">{own.diagnosticsHint}</p>
+      {info && !info.restart_available && <p className="hint">{own.restartOff}</p>}
+      {log && (
+        <div data-testid="server-log">
+          <h3>{own.logs}</h3>
+          {log.length === 0 ? <p>{own.noLog}</p> : (
+            <>
+              <button type="button" data-action="server-log-download" onClick={() => save(`synwave-log-${stamp()}.txt`, log.map(line).join("\n") + "\n", "text/plain")}>
+                {own.downloadLog}
+              </button>
+              <pre style={{ maxHeight: "20rem", overflow: "auto", whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{log.map(line).join("\n")}</pre>
+            </>
+          )}
+        </div>
+      )}
+    </section>
+  );
+}

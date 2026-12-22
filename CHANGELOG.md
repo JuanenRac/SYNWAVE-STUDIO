@@ -4,9 +4,18 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Changed
+
+- CI tests Studio against the current `main` of SYNWAVE-SERVER instead of a fixed commit.
+- CI checks Studio against the SYNWAVE-SERVER commit with persistence and users.
+
 ### Added
 
 - Browser tests of Studio against SYNWAVE-SERVER with its simulated subsystem: first users, sign-in, roles, password, two-step verification, backup and restore, updates, themes, the eight languages and narrow and phone windows. They run in GitHub Actions (`e2e.yml`).
+- For an administrator, in the Maintenance area: information and health of the server, its log (to read and to download), a diagnostics document without secrets and a restart with a confirmation, offered only when the server has it switched on. A Help area with the help of each area and the versions of Studio and server. Eight languages and tests.
+
+### Added
+
 - Two-step verification: a QR code of the new secret, drawn in the page without any service or new dependency, and recovery codes: shown once, their number left, new ones with the password, and accepted at sign-in. Eight languages and tests; not tried with a real authenticator application or camera. The recovery codes need a SYNWAVE-SERVER that has them.
 - Security area: sign in with a user and password, own password and optional two-step verification, users and roles for an administrator, and the audit; in eight languages.
 - Backup and restore of the server in the Maintenance area, with a passphrase.
@@ -15,16 +24,15 @@ All notable changes to this project are documented here.
 - The status panel shows the request to mute as the server reports it (`mute_request`): requested, confirmed by a reading, or not confirmed; the header shows it too once there is a request. A confirmation is only shown while the news is fresh and the RF condition also says muted. With a server that does not report it, or with old data, the panel says that nothing is reported or that it is unknown, never that it is confirmed. Eight languages and tests.
 - Screenshots of the running Studio against the simulated server in the README files (`docs/screenshots`), with the script `tools/screenshots.mjs` and the `Screenshots` workflow that take them again.
 
-### Changed
-
-- CI checks Studio against the SYNWAVE-SERVER commit with persistence and users.
-- README (eight languages) and architecture page brought up to date from the shared sources: the security area and server backups, themes, the state of a request to mute RF and program updates.
-
 ### Fixed
 
-- On a phone the header no longer stays over half of the screen: it scrolls away and only the request to mute RF stays, at the bottom.
 - On a first visit Studio shows the language of the browser when it has it (it was always English).
+- On a phone the header no longer stays over half of the screen: it scrolls away and only the request to mute RF stays, at the bottom.
 - On a narrow screen (390 px) the telemetry table no longer runs past the page and cuts the Age column: metric names break and the spacing is smaller (`src/narrow.test.ts`).
+
+### Changed
+
+- README (eight languages) and architecture page brought up to date from the shared sources: the security area and server backups, themes, the state of a request to mute RF and program updates.
 
 ## [0.0.2] - First release
 
