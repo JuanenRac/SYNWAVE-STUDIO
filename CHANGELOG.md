@@ -6,6 +6,7 @@ All notable changes to this project are documented here.
 
 ### Added
 
+- Contract test of the Studio client (`src/contract.test.ts`): every route, method, query, command body (action, target, parameters) and error code it uses is checked against the routes of the SYNWAVE-CORE OpenAPI contract and, when a SYNWAVE-SDK checkout sits next to this repository (or `SYNWAVE_SDK_DIR` points at it), against the TypeScript client of the SDK; it fails when the two clients diverge. `SYNWAVE_CORE_DIR` selects the contract file.
 - Sign-in with a token. The token stays in memory unless "remember me" is ticked; sign out removes it.
 - Permanent header with the connection, the transmitter state, the RF condition, the user and the critical alarms.
 - Dashboard: subsystem health, configuration generation, transmit conditions not met and telemetry with quality, age and freshness. What stops
