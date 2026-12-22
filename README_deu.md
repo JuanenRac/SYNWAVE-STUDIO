@@ -64,6 +64,64 @@ Sie spricht nur mit SYNWAVE-SERVER. Sie kann HF nicht selbst freigeben: Die Erla
 
 Ein erstes Studio über dem API-Entwurf von SYNWAVE-SERVER, gegen dessen simuliertes Teilsystem erprobt: Anmeldung mit Token, angeboten wird nur, was die Rolle des Benutzers darf, Übersicht mit Qualität und Aktualität der Telemetrie, Alarme mit Quittierung und Löschen gespeicherter Fehler, Anforderung der HF-Stummschaltung, Ereignisse und die Konfigurationstransaktion mit ihren Schutzbedingungen, in acht Sprachen. Eine dauerhafte Kopfzeile bleibt im Blick, mit einem Statuspanel des Senders (Zustand, HF-Bedingung, eine Telemetriezusammenfassung, die vor veralteten Messwerten warnt, und die aktiven Alarme); die Anforderung der HF-Stummschaltung ist immer erreichbar. Ein Vertragstest prüft, dass jede Route, jeder Body und jeder Fehlercode des Clients im Vertrag von SYNWAVE-CORE und im TypeScript-Client von SYNWAVE-SDK steht. Die übrigen Bereiche des Menüs sind noch leer. Keine Aktion führt zum Senden. Der Start ist in docs/USAGE.md beschrieben.
 
+## 📸 Bildschirmfotos
+
+Aufgenommen aus dem laufenden Studio gegen SYNWAVE-SERVER mit seinem simulierten Teilsystem: alle Werte sind simuliert, keine Messungen an Hardware. `tools/screenshots.mjs` (Workflow `Screenshots`) nimmt sie neu auf.
+
+<p align="center">
+  <img src="docs/screenshots/sign-in.png" alt="Anmeldung mit einem Token" width="80%">
+  <br>
+  <sub>Anmeldung mit einem Token</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/dashboard.png" alt="Übersicht: Senderstatus und Telemetrie (simuliert)" width="90%">
+  <br>
+  <sub>Übersicht: Senderstatus und Telemetrie (simuliert)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/dashboard-alarms.png" alt="Übersicht mit simulierten Fehlern: Alarme und durch Fehler stummgeschaltete HF" width="90%">
+  <br>
+  <sub>Übersicht mit simulierten Fehlern: Alarme und durch Fehler stummgeschaltete HF</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/alarms.png" alt="Alarme und Ereignisse (simuliert)" width="90%">
+  <br>
+  <sub>Alarme und Ereignisse (simuliert)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/mute-request.png" alt="Anforderung zum Stummschalten der HF mit Bestätigung" width="90%">
+  <br>
+  <sub>Anforderung zum Stummschalten der HF mit Bestätigung</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/configuration-transaction.png" alt="Konfigurationstransaktion vor dem Übernehmen" width="90%">
+  <br>
+  <sub>Konfigurationstransaktion vor dem Übernehmen</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/configuration-complete.png" alt="Abgeschlossene Konfigurationstransaktion" width="90%">
+  <br>
+  <sub>Abgeschlossene Konfigurationstransaktion</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/area-pending.png" alt="Einer der noch leeren Bereiche" width="90%">
+  <br>
+  <sub>Einer der noch leeren Bereiche</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/dashboard-narrow.png" alt="Übersicht auf einem schmalen Bildschirm (simuliert)" width="40%">
+  <br>
+  <sub>Übersicht auf einem schmalen Bildschirm (simuliert)</sub>
+</p>
+
 ## 📊 Projektstatus
 
 | Punkt | Stand |

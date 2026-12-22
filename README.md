@@ -64,6 +64,64 @@ It talks only to SYNWAVE-SERVER. It cannot enable RF by itself: permission is de
 
 A first Studio over the draft API of SYNWAVE-SERVER, tried against its simulated subsystem: sign-in with a token, offering only what the role of the user may do, dashboard with telemetry quality and freshness, alarms with acknowledgement and clearing of latched faults, a request to mute RF, events and the configuration transaction with its guards, in eight languages. A permanent header stays in view with a transmitter status panel (state, RF condition, a telemetry summary that warns when readings are old, and the active alarms), and the request to mute RF is always within reach. A contract test checks that every route, body and error code the client uses is in the SYNWAVE-CORE contract and in the TypeScript client of SYNWAVE-SDK. The other areas of the menu are still empty. No action leads to transmission. Running it is described in docs/USAGE.md.
 
+## 📸 Screenshots
+
+Taken from the running Studio against SYNWAVE-SERVER with its simulated subsystem: every value shown is simulated, not a measurement of hardware. `tools/screenshots.mjs` (workflow `Screenshots`) takes them again.
+
+<p align="center">
+  <img src="docs/screenshots/sign-in.png" alt="Sign-in with a token" width="80%">
+  <br>
+  <sub>Sign-in with a token</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/dashboard.png" alt="Dashboard: transmitter status and telemetry (simulated)" width="90%">
+  <br>
+  <sub>Dashboard: transmitter status and telemetry (simulated)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/dashboard-alarms.png" alt="Dashboard with simulated faults: alarms and RF muted by a fault" width="90%">
+  <br>
+  <sub>Dashboard with simulated faults: alarms and RF muted by a fault</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/alarms.png" alt="Alarms and events (simulated)" width="90%">
+  <br>
+  <sub>Alarms and events (simulated)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/mute-request.png" alt="Request to mute RF, asked for confirmation" width="90%">
+  <br>
+  <sub>Request to mute RF, asked for confirmation</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/configuration-transaction.png" alt="Configuration transaction, before the commit" width="90%">
+  <br>
+  <sub>Configuration transaction, before the commit</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/configuration-complete.png" alt="Configuration transaction completed" width="90%">
+  <br>
+  <sub>Configuration transaction completed</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/area-pending.png" alt="One of the areas that are still empty" width="90%">
+  <br>
+  <sub>One of the areas that are still empty</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/dashboard-narrow.png" alt="Dashboard on a narrow screen (simulated)" width="40%">
+  <br>
+  <sub>Dashboard on a narrow screen (simulated)</sub>
+</p>
+
 ## 📊 Project status
 
 | Item | State |

@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- Screenshots of the running Studio against the simulated server in the README files (`docs/screenshots`), with the script `tools/screenshots.mjs` and the `Screenshots` workflow that take them again.
+
 ## [0.0.2] - First release
 
 ### Added
