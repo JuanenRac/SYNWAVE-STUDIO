@@ -64,6 +64,64 @@ Parla solo con SYNWAVE-SERVER. Non può abilitare la RF da sola: il permesso è 
 
 Un primo Studio sull'API in bozza di SYNWAVE-SERVER, provato contro il suo sottosistema simulato: accesso con token, è offerto solo ciò che il ruolo dell'utente può fare, pannello con qualità e attualità della telemetria, allarmi con riconoscimento e cancellazione dei guasti memorizzati, richiesta di silenziamento RF, eventi e transazione di configurazione con le sue protezioni, in otto lingue. Un'intestazione permanente resta in vista con un pannello di stato del trasmettitore (stato, condizione RF, riepilogo della telemetria che avvisa quando le letture sono vecchie, e allarmi attivi), e la richiesta di silenziamento RF è sempre a portata di mano. Un test di contratto verifica che ogni percorso, corpo e codice di errore usato dal client sia nel contratto di SYNWAVE-CORE e nel client TypeScript di SYNWAVE-SDK. Le altre aree del menu sono ancora vuote. Nessuna azione porta a trasmettere. Come avviarlo è descritto in docs/USAGE.md.
 
+## 📸 Schermate
+
+Prese dallo Studio in esecuzione contro SYNWAVE-SERVER con il suo sottosistema simulato: tutti i valori sono simulati, non misure su hardware. `tools/screenshots.mjs` (workflow `Screenshots`) le riprende.
+
+<p align="center">
+  <img src="docs/screenshots/sign-in.png" alt="Accesso con un token" width="80%">
+  <br>
+  <sub>Accesso con un token</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/dashboard.png" alt="Cruscotto: stato del trasmettitore e telemetria (simulati)" width="90%">
+  <br>
+  <sub>Cruscotto: stato del trasmettitore e telemetria (simulati)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/dashboard-alarms.png" alt="Cruscotto con guasti simulati: allarmi e RF silenziata da un guasto" width="90%">
+  <br>
+  <sub>Cruscotto con guasti simulati: allarmi e RF silenziata da un guasto</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/alarms.png" alt="Allarmi ed eventi (simulati)" width="90%">
+  <br>
+  <sub>Allarmi ed eventi (simulati)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/mute-request.png" alt="Richiesta di silenziare la RF con conferma" width="90%">
+  <br>
+  <sub>Richiesta di silenziare la RF con conferma</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/configuration-transaction.png" alt="Transazione di configurazione, prima del commit" width="90%">
+  <br>
+  <sub>Transazione di configurazione, prima del commit</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/configuration-complete.png" alt="Transazione di configurazione completata" width="90%">
+  <br>
+  <sub>Transazione di configurazione completata</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/area-pending.png" alt="Una delle aree ancora vuote" width="90%">
+  <br>
+  <sub>Una delle aree ancora vuote</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/dashboard-narrow.png" alt="Cruscotto su uno schermo stretto (simulato)" width="40%">
+  <br>
+  <sub>Cruscotto su uno schermo stretto (simulato)</sub>
+</p>
+
 ## 📊 Stato del progetto
 
 | Voce | Stato |

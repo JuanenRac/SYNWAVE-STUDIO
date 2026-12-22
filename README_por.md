@@ -64,6 +64,64 @@ Só fala com o SYNWAVE-SERVER. Não consegue ativar RF sozinha: a permissão é 
 
 Um primeiro Studio sobre a API em rascunho do SYNWAVE-SERVER, experimentado contra o seu subsistema simulado: acesso com token, apresentando só o que a função do utilizador pode fazer, painel com qualidade e frescura da telemetria, alarmes com reconhecimento e limpeza de avarias retidas, pedido de silêncio de RF, eventos e a transação de configuração com as suas guardas, em oito idiomas. Um cabeçalho permanente fica sempre à vista, com um painel de estado do emissor (estado, condição de RF, resumo da telemetria que avisa quando as leituras são antigas, e alarmes ativos), e o pedido de silêncio de RF está sempre à mão. Um teste de contrato verifica que cada rota, corpo e código de erro usado pelo cliente consta do contrato do SYNWAVE-CORE e do cliente TypeScript do SYNWAVE-SDK. As restantes áreas do menu continuam vazias. Nenhuma ação leva a emitir. Como o pôr a funcionar está em docs/USAGE.md.
 
+## 📸 Capturas de ecrã
+
+Obtidas do Studio em execução contra o SYNWAVE-SERVER com o seu subsistema simulado: todos os valores são simulados, não são medições de hardware. `tools/screenshots.mjs` (workflow `Screenshots`) volta a obtê-las.
+
+<p align="center">
+  <img src="docs/screenshots/sign-in.png" alt="Início de sessão com um token" width="80%">
+  <br>
+  <sub>Início de sessão com um token</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/dashboard.png" alt="Painel: estado do emissor e telemetria (simulados)" width="90%">
+  <br>
+  <sub>Painel: estado do emissor e telemetria (simulados)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/dashboard-alarms.png" alt="Painel com falhas simuladas: alarmes e RF silenciada por uma falha" width="90%">
+  <br>
+  <sub>Painel com falhas simuladas: alarmes e RF silenciada por uma falha</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/alarms.png" alt="Alarmes e eventos (simulados)" width="90%">
+  <br>
+  <sub>Alarmes e eventos (simulados)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/mute-request.png" alt="Pedido para silenciar a RF, com confirmação" width="90%">
+  <br>
+  <sub>Pedido para silenciar a RF, com confirmação</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/configuration-transaction.png" alt="Transação de configuração, antes de confirmar" width="90%">
+  <br>
+  <sub>Transação de configuração, antes de confirmar</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/configuration-complete.png" alt="Transação de configuração concluída" width="90%">
+  <br>
+  <sub>Transação de configuração concluída</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/area-pending.png" alt="Uma das áreas ainda vazias" width="90%">
+  <br>
+  <sub>Uma das áreas ainda vazias</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/dashboard-narrow.png" alt="Painel num ecrã estreito (simulado)" width="40%">
+  <br>
+  <sub>Painel num ecrã estreito (simulado)</sub>
+</p>
+
 ## 📊 Estado do projeto
 
 | Item | Estado |

@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- Screenshots of the running Studio against the simulated server in the README files (`docs/screenshots`), with the script `tools/screenshots.mjs` and the `Screenshots` workflow that take them again.
+
 ### Fixed
 
 - On a narrow screen (390 px) the telemetry table no longer runs past the page and cuts the Age column: metric names break and the spacing is smaller (`src/narrow.test.ts`).
