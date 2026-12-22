@@ -8,6 +8,7 @@
 import {
   API_CODES, type Alarm, type Answer, type ApiCode, type Identity, type Reading, type ServerEvent, type Settings, type SystemView,
   type Transaction, type Transmitter,
+  type UpdateComponent, type UpdateView,
 } from "./types";
 
 export type FailureCode = ApiCode | "NETWORK";
@@ -58,16 +59,18 @@ export class Client {
     this.transport = transport;
   }
 
-  private async request<T>(method: "GET" | "POST", path: string, body?: unknown): Promise<Answer<T>> {
+  private async request<T>(method: "GET" | "POST", path: string, body?: unknown, file?: { data: Blob; headers: Record<string, string> }): Promise<Answer<T>> {
     let envelope: Envelope;
     let ok: boolean;
     try {
       const response = await this.transport(this.base + path, {
         method,
-        headers: { Authorization: `Bearer ${this.session.token}`, ...(body === undefined ? {} : { "Content-Type": "application/json" }) },
+        headers: { Authorization: `Bearer ${this.session.token}`, ...(body === undefined ? {} : { "Content-Type": "application/json" }), ...file?.headers },
         ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+        ...(file === undefined ? {} : { body: file.data }),
         cache: "no-store",
-        signal: AbortSignal.timeout(10_000),
+        // A package takes longer to travel or to be fetched than a reading.
+        signal: AbortSignal.timeout(path.startsWith("/api/admin/") && method === "POST" ? 300_000 : 10_000),
       });
       ok = response.ok;
       envelope = (await response.json()) as Envelope;
@@ -131,6 +134,29 @@ export class Client {
 
   acknowledge(alarmId: string) {
     return this.order<Alarm>(`/api/v1/alarms/${encodeURIComponent(alarmId)}/acknowledge`, "alarm.acknowledge", alarmId);
+  }
+
+  updates() {
+    return this.request<UpdateView>("GET", "/api/admin/update");
+  }
+
+  updateFromGitHub(component: UpdateComponent) {
+    return this.request<UpdateView>("POST", "/api/admin/update/github", { component });
+  }
+
+  updateUpload(archive: File, signature: string) {
+    return this.request<UpdateView>("POST", "/api/admin/update/upload", undefined, {
+      data: archive,
+      headers: { "Content-Type": "application/octet-stream", "X-Synwave-File": archive.name, "X-Synwave-Signature": signature },
+    });
+  }
+
+  updateInstall(planId: string, downgrade: boolean) {
+    return this.request<UpdateView>("POST", "/api/admin/update/install", { plan_id: planId, confirm: true, downgrade });
+  }
+
+  updateRollback(component: UpdateComponent) {
+    return this.request<UpdateView>("POST", "/api/admin/update/rollback", { component, confirm: true });
   }
 
   /** Asks to mute. It can only ever take RF away. */

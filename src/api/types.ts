@@ -137,6 +137,37 @@ export interface Snapshot {
   telemetry: Reading[];
 }
 
+/** Why the server or its update agent refused an update (docs/API.md of the server). */
+export const UPDATE_REASONS = [
+  "disabled", "unavailable", "no_key", "busy", "bad_name", "bad_signature", "bad_hash", "bad_archive", "unsafe_path", "wrong_content",
+  "too_large", "no_release", "incomplete_release", "github_unreachable", "plan_changed", "already_installed", "downgrade_unconfirmed",
+  "nothing_to_restore", "confirmation_missing", "bad_request", "agent_disabled", "no_package", "downgrade_refused", "install_failed",
+  "not_healthy", "interrupted",
+] as const;
+
+export type UpdateComponent = "server" | "studio";
+
+/** GET /api/admin/update, for an administrator. */
+export interface UpdateView {
+  upload: boolean;
+  github: boolean;
+  simulated: boolean;
+  key_configured: boolean;
+  max_bytes: number;
+  busy: boolean;
+  components: { id: UpdateComponent; installed: string | null; can_restore: boolean }[];
+  plan: {
+    plan_id: string;
+    component: UpdateComponent;
+    version: string;
+    installed: string | null;
+    change: "install" | "upgrade" | "downgrade" | "same";
+    sha256: string;
+    source: "upload" | "github";
+  } | null;
+  report: { state: "done" | "failed" | "rolled_back"; component: UpdateComponent | null; version: string | null; error?: string } | null;
+}
+
 /** What every answer of /api/v1 carries around its data. */
 export interface Answer<T> {
   data: T;
