@@ -64,6 +64,64 @@ SYNWAVE 是一个数字 FM（87-108 MHz）与 DAB（174-230 MHz）发射机/激�
 
 基于 SYNWAVE-SERVER 草案 API 的首个 Studio，已在其模拟子系统上试用：令牌登录（只提供用户角色可以执行的操作）、带遥测质量与时效的仪表板、确认告警与清除锁存故障、请求射频静音、事件，以及带防护条件的配置事务，支持八种语言。页眉始终可见，其中有发射机状态面板（状态、射频条件、在读数过旧时发出警告的遥测摘要以及活动告警），请求射频静音的操作始终触手可及。契约测试会检查客户端用到的每条路由、请求体和错误码是否都在 SYNWAVE-CORE 的契约和 SYNWAVE-SDK 的 TypeScript 客户端中。菜单中的其他功能区仍为空白。任何操作都不会导致发射。运行方法见 docs/USAGE.md。
 
+## 📸 屏幕截图
+
+截取自连接到带模拟子系统的 SYNWAVE-SERVER 的运行中 Studio：所示数值均为模拟值，并非硬件测量结果。可用 `tools/screenshots.mjs`（工作流 `Screenshots`）重新截取。
+
+<p align="center">
+  <img src="docs/screenshots/sign-in.png" alt="使用令牌登录" width="80%">
+  <br>
+  <sub>使用令牌登录</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/dashboard.png" alt="仪表板：发射机状态与遥测（模拟）" width="90%">
+  <br>
+  <sub>仪表板：发射机状态与遥测（模拟）</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/dashboard-alarms.png" alt="带模拟故障的仪表板：报警与因故障静音的射频" width="90%">
+  <br>
+  <sub>带模拟故障的仪表板：报警与因故障静音的射频</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/alarms.png" alt="报警与事件（模拟）" width="90%">
+  <br>
+  <sub>报警与事件（模拟）</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/mute-request.png" alt="射频静音请求及确认" width="90%">
+  <br>
+  <sub>射频静音请求及确认</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/configuration-transaction.png" alt="提交前的配置事务" width="90%">
+  <br>
+  <sub>提交前的配置事务</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/configuration-complete.png" alt="已完成的配置事务" width="90%">
+  <br>
+  <sub>已完成的配置事务</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/area-pending.png" alt="尚为空白的区域之一" width="90%">
+  <br>
+  <sub>尚为空白的区域之一</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/dashboard-narrow.png" alt="窄屏仪表板（模拟）" width="40%">
+  <br>
+  <sub>窄屏仪表板（模拟）</sub>
+</p>
+
 ## 📊 项目状态
 
 | 项目 | 状态 |
