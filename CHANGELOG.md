@@ -22,6 +22,7 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- The project manifest now declares `evidence: simulator`: the end-to-end tests run against a real SYNWAVE-SERVER with its simulated subsystem (muting, clearing a fault, acknowledging an alarm, a transaction with blocked guards, a live channel with lost events). Nothing has run on SYNWAVE hardware; maturity stays scaffolding.
 - The name and e-mail of the author are now in the file headers and in an author section of the README in the eight languages.
 - README (eight languages): SYNWAVE-UPDATER added to the related repositories.
 - The workflows use the newer pinned versions of the actions they call.
