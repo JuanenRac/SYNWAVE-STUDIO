@@ -59,6 +59,43 @@ describe("the security area", () => {
     expect(host.querySelector('[data-testid="two-factor"]')).not.toBeNull();
   });
 
+  it("says how many recovery codes are left and offers new ones", async () => {
+    answers["/api/auth/account"] = { actor: "ana", role: "viewer", kind: "user", two_factor: true, recovery_codes_left: 3 };
+    await start({ actor: "ana", role: "viewer", permissions: ["read"] });
+    expect(host.querySelector('[data-testid="recovery-left"]')?.textContent).toContain("3");
+    expect(host.querySelector('[data-testid="recovery-renew"]')).not.toBeNull();
+    expect(host.querySelector('[data-testid="recovery-codes"]')).toBeNull();
+    answers["/api/auth/account"] = { actor: "ana", role: "administrator", kind: "user", two_factor: false };
+  });
+
+  it("shows the QR code of a new secret and then the recovery codes once", async () => {
+    answers["/api/auth/account"] = { actor: "ana", role: "viewer", kind: "user", two_factor: false };
+    answers["/api/auth/two-factor/start"] = { secret: "JBSWY3DP", uri: "otpauth://totp/SYNWAVE:ana?secret=JBSWY3DP&issuer=SYNWAVE" };
+    answers["/api/auth/two-factor/confirm"] = { recovery_codes: ["AAAA-BBBB-CCCC-DDDD"] };
+    await start({ actor: "ana", role: "viewer", permissions: ["read"] });
+    const send = async (input: string, value: string) => {
+      const field = host.querySelector<HTMLInputElement>(`input[name="${input}"]`)!;
+      field.value = value;
+      await act(async () => {
+        field.form!.requestSubmit();
+        await new Promise((done) => setTimeout(done, 20));
+      });
+    };
+    // The first form is the change of password; the second starts the two steps.
+    const starting = host.querySelectorAll<HTMLInputElement>('input[name="current"]')[1]!;
+    starting.value = "a password of the test";
+    await act(async () => {
+      starting.form!.requestSubmit();
+      await new Promise((done) => setTimeout(done, 20));
+    });
+    expect(host.querySelector('[data-testid="qr"] path')?.getAttribute("d")).toMatch(/^M4 4h1v1h-1z/);
+    await send("code", "123456");
+    expect(host.querySelector('[data-testid="recovery-codes"]')?.textContent).toContain("AAAA-BBBB-CCCC-DDDD");
+    await act(async () => host.querySelector<HTMLButtonElement>('[data-testid="recovery-codes"] button')!.click());
+    expect(host.querySelector('[data-testid="recovery-codes"]')).toBeNull();
+    answers["/api/auth/account"] = { actor: "ana", role: "administrator", kind: "user", two_factor: false };
+  });
+
   it("gives the reason of a refused sign in", async () => {
     const refusing = (async () => new Response(JSON.stringify({ status: "error", error: { code: "UNAUTHENTICATED", details: { reason: "code_required" } } }), { status: 401 })) as typeof fetch;
     await expect(passwordToken("ana", "x", "", "", refusing)).rejects.toMatchObject({ details: { reason: "code_required" } });

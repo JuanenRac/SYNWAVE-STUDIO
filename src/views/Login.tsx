@@ -54,8 +54,8 @@ export function Login({ text, busy, error, reason, onSignIn, onPassword }: {
           </label>
           {askCode && (
             <label>
-              {text.oneTimeCode}
-              <input name="code" value={code} inputMode="numeric" autoComplete="one-time-code" required onChange={(event) => setCode(event.target.value)} />
+              {text.codeOrRecovery}
+              <input name="code" value={code} autoComplete="one-time-code" required onChange={(event) => setCode(event.target.value)} />
             </label>
           )}
         </>

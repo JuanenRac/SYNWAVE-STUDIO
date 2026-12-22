@@ -177,7 +177,11 @@ export class Client {
   }
 
   confirmTwoFactor(code: string) {
-    return this.request<object>("POST", "/api/auth/two-factor/confirm", { code });
+    return this.request<{ recovery_codes?: string[] }>("POST", "/api/auth/two-factor/confirm", { code });
+  }
+
+  renewRecoveryCodes(password: string) {
+    return this.request<{ recovery_codes: string[] }>("POST", "/api/auth/two-factor/recovery", { password });
   }
 
   stopTwoFactor(password: string) {
