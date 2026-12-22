@@ -62,7 +62,7 @@ Elle ne dialogue qu'avec SYNWAVE-SERVER. Elle ne peut pas activer la RF seule : 
 
 ## 🔧 Ce qui existe aujourd'hui
 
-Un premier Studio sur l'API à l'état de brouillon de SYNWAVE-SERVER, essayé contre son sous-système simulé : connexion par jeton, seul ce que le rôle de l'utilisateur permet est proposé, tableau de bord avec qualité et fraîcheur de la télémétrie, alarmes avec acquittement et effacement des défauts verrouillés, demande de coupure RF, événements et transaction de configuration avec ses gardes, en huit langues. Les autres domaines du menu sont encore vides. Aucune action ne mène à l'émission. Le lancement est décrit dans docs/USAGE.md.
+Un premier Studio sur l'API à l'état de brouillon de SYNWAVE-SERVER, essayé contre son sous-système simulé : connexion par jeton, seul ce que le rôle de l'utilisateur permet est proposé, tableau de bord avec qualité et fraîcheur de la télémétrie, alarmes avec acquittement et effacement des défauts verrouillés, demande de coupure RF, événements et transaction de configuration avec ses gardes, en huit langues. Un en-tête permanent reste visible avec un panneau d'état de l'émetteur (état, condition RF, résumé de la télémétrie qui avertit quand les mesures sont anciennes, et alarmes actives), et la demande de coupure RF est toujours à portée. Un test de contrat vérifie que chaque route, corps et code d'erreur utilisé par le client figure dans le contrat de SYNWAVE-CORE et dans le client TypeScript de SYNWAVE-SDK. Les autres domaines du menu sont encore vides. Aucune action ne mène à l'émission. Le lancement est décrit dans docs/USAGE.md.
 
 ## 📊 État du projet
 
