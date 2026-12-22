@@ -17,6 +17,7 @@ import { Dashboard } from "./views/Dashboard";
 import { Login } from "./views/Login";
 import { Mark, MuteMark, RfMark, SeverityMark } from "./views/Marks";
 import { RfMute } from "./views/RfMute";
+import { Updates } from "./views/Updates";
 import { ThemePicker } from "./views/ThemePicker";
 
 interface Connections {
@@ -94,7 +95,13 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected }: 
         {area === "alarms" && <Alarms {...views} />}
         {/* Stays mounted, so that leaving the area does not lose an open transaction. */}
         <div hidden={area !== "profiles"}><Configuration {...views} /></div>
-        {area !== "dashboard" && area !== "alarms" && area !== "profiles" && (
+        {area === "maintenance" && (
+          <>
+            <h1>{text.maintenance}</h1>
+            {state.me?.role === "administrator" ? <Updates text={text} client={client} /> : <p>{text.updAdminOnly}</p>}
+          </>
+        )}
+        {area !== "dashboard" && area !== "alarms" && area !== "profiles" && area !== "maintenance" && (
           <>
             <h1>{text[area]}</h1>
             <p>{text.pending}</p>
