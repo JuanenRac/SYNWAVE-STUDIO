@@ -9,6 +9,7 @@ import { describe, expect, it } from "vitest";
 import { API_CODES, CONFIG_STATES, COMMIT_GUARDS, HEALTHS, MUTE_STATUSES, QUALITIES, RF_CONDITIONS, RULE_RESULTS, SEVERITIES, TRANSMITTER_STATES } from "./api/types";
 import { TRANSACTION_STEPS } from "./api/client";
 import { AREAS, LANGUAGE_NAMES, TEXT, label, type Language } from "./i18n";
+import { THEMES } from "./theme";
 
 const LANGUAGES = Object.keys(LANGUAGE_NAMES) as Language[];
 const FOREIGN = LANGUAGES.filter((language) => language !== "en");
@@ -38,6 +39,7 @@ describe("the eight languages", () => {
       ["result", RULE_RESULTS], ["guard", COMMIT_GUARDS], ["err", [...API_CODES, "NETWORK"]], ["step", TRANSACTION_STEPS],
       ["rf", RF_CONDITIONS],
       ["mute", [...MUTE_STATUSES, "NO_REPORT", "UNKNOWN"]],
+      ["theme", THEMES.map((theme) => theme.id)],
     ];
     for (const language of LANGUAGES) {
       for (const [prefix, codes] of families) {
@@ -57,8 +59,9 @@ describe("the eight languages", () => {
       ...COMMIT_GUARDS.map((c) => `guard_${c}`), ...[...API_CODES, "NETWORK"].map((c) => `err_${c}`),
       ...TRANSACTION_STEPS.map((c) => `step_${c}`), ...RF_CONDITIONS.map((c) => `rf_${c}`),
       ...[...MUTE_STATUSES, "NO_REPORT", "UNKNOWN"].map((c) => `mute_${c}`),
+      ...THEMES.map((theme) => `theme_${theme.id}`),
     ]);
-    const prefixed = /^(q|health|sev|tx|cfg|result|guard|err|step|rf|mute)_/;
+    const prefixed = /^(q|health|sev|tx|cfg|result|guard|err|step|rf|mute|theme)_/;
     for (const key of Object.keys(TEXT.en).filter((name) => prefixed.test(name))) expect(known.has(key), key).toBe(true);
   });
 

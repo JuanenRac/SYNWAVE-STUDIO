@@ -9,6 +9,7 @@ import type { SocketFactory } from "./api/live";
 import { AREAS, label, LANGUAGE_NAMES, savedLanguage, saveLanguage, TEXT, type Area, type Language, type Texts } from "./i18n";
 import { isFresh, may, muteState } from "./model";
 import { forget, keep, remembered } from "./session";
+import { useTheme } from "./theme";
 import { useStudio } from "./useStudio";
 import { Alarms } from "./views/Alarms";
 import { Configuration } from "./views/Configuration";
@@ -17,6 +18,7 @@ import { Login } from "./views/Login";
 import { Mark, MuteMark, RfMark, SeverityMark } from "./views/Marks";
 import { RfMute } from "./views/RfMute";
 import { Updates } from "./views/Updates";
+import { ThemePicker } from "./views/ThemePicker";
 
 interface Connections {
   base?: string;
@@ -116,6 +118,7 @@ export function App({ initial, connections = {} }: { initial?: Language; connect
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<FailureCode | null>(null);
   const text = TEXT[language];
+  const [theme, chooseTheme] = useTheme();
   const started = useRef(false);
 
   useEffect(() => {
@@ -158,7 +161,12 @@ export function App({ initial, connections = {} }: { initial?: Language; connect
     setError(reason);
   };
 
-  const picker = <LanguagePicker text={text} language={language} onChange={chooseLanguage} />;
+  const picker = (
+    <>
+      <ThemePicker text={text} theme={theme} onChange={chooseTheme} />
+      <LanguagePicker text={text} language={language} onChange={chooseLanguage} />
+    </>
+  );
 
   if (client !== null) {
     return (
