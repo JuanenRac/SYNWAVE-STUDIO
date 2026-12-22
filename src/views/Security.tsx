@@ -1,0 +1,247 @@
+// =============================================================================
+// SYNWAVE - src/views/Security.tsx
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
+// =============================================================================
+// The own account, the users (administrator) and the audit. The server checks
+// every order; nothing typed here is kept after it is sent.
+import { useCallback, useEffect, useState, type FormEvent } from "react";
+import type { Client } from "../api/client";
+import { ROLES, type Account, type AuditEntry, type Identity, type UserList } from "../api/types";
+import { label, type Texts } from "../i18n";
+import { refusal } from "./refusal";
+
+type Run = (order: () => Promise<unknown>) => Promise<boolean>;
+
+/** The fields of a form by name; the form is emptied so that no password stays on screen. */
+function taken(event: FormEvent<HTMLFormElement>): Record<string, string> {
+  event.preventDefault();
+  const fields = Object.fromEntries(new FormData(event.currentTarget)) as Record<string, string>;
+  event.currentTarget.reset();
+  return fields;
+}
+
+function Password({ name, title }: { name: string; title: string }) {
+  return (
+    <label>
+      {title}
+      <input name={name} type="password" autoComplete={name === "current" ? "current-password" : "new-password"} required />
+    </label>
+  );
+}
+
+function OwnAccount({ text, client, account, run, reload }: { text: Texts; client: Client; account: Account; run: Run; reload: () => Promise<void> }) {
+  const [secret, setSecret] = useState<{ secret: string; uri: string } | null>(null);
+  if (account.kind === "token") return <p data-testid="account-token">{text.accTokenOnly}</p>;
+  return (
+    <>
+      <form onSubmit={(event) => {
+        const fields = taken(event);
+        void run(() => client.changePassword(fields.current ?? "", fields.password ?? ""));
+      }}>
+        <Password name="current" title={text.currentPassword} />
+        <Password name="password" title={text.newPassword} />
+        <p className="hint">{text.passwordRule}</p>
+        <button type="submit">{text.changePassword}</button>
+      </form>
+      <p data-testid="two-factor">{text.twoFactor}: {account.two_factor ? text.switchedOn : text.switchedOff}</p>
+      {account.two_factor ? (
+        <form onSubmit={(event) => {
+          const fields = taken(event);
+          void run(() => client.stopTwoFactor(fields.current ?? "")).then(reload);
+        }}>
+          <Password name="current" title={text.currentPassword} />
+          <button type="submit">{text.switchOff}</button>
+        </form>
+      ) : secret === null ? (
+        <form onSubmit={(event) => {
+          const fields = taken(event);
+          void run(async () => setSecret((await client.startTwoFactor(fields.current ?? "")).data));
+        }}>
+          <Password name="current" title={text.currentPassword} />
+          <button type="submit">{text.switchOn}</button>
+        </form>
+      ) : (
+        <form onSubmit={(event) => {
+          const fields = taken(event);
+          void run(() => client.confirmTwoFactor((fields.code ?? "").trim())).then((done) => {
+            if (done) setSecret(null);
+            return reload();
+          });
+        }}>
+          <p>{text.secretIntro}</p>
+          <p><code data-testid="secret">{secret.secret}</code></p>
+          <p className="hint"><a href={secret.uri}>{secret.uri}</a></p>
+          <label>{text.oneTimeCode}<input name="code" inputMode="numeric" autoComplete="one-time-code" required /></label>
+          <button type="submit">{text.confirm}</button>
+          <button type="button" onClick={() => setSecret(null)}>{text.cancel}</button>
+        </form>
+      )}
+    </>
+  );
+}
+
+function Users({ text, client, me, run }: { text: Texts; client: Client; me: string; run: Run }) {
+  const [list, setList] = useState<UserList | null>(null);
+  const [asked, setAsked] = useState<string | null>(null);
+  const order = (call: () => Promise<{ data: UserList }>) => run(async () => setList((await call()).data));
+
+  useEffect(() => {
+    void run(async () => setList((await client.users()).data));
+  }, [client, run]);
+
+  if (list === null) return null;
+  if (!list.available) return <p data-testid="no-users">{text.acc_no_data_folder}</p>;
+  const roles = ROLES.map((role) => <option key={role} value={role}>{label(text, "role", role)}</option>);
+  return (
+    <>
+      <ul>
+        {list.users.map((user) => (
+          <li key={user.name} data-user={user.name}>
+            <strong>{user.name}</strong>
+            <select aria-label={`${text.role}: ${user.name}`} value={user.role} disabled={user.name === me}
+              onChange={(event) => void order(() => client.changeUser(user.name, { role: event.target.value }))}>
+              {roles}
+            </select>
+            <span>{text.twoFactor}: {user.two_factor ? text.switchedOn : text.switchedOff}</span>
+            {user.name !== me && (
+              <>
+                <button type="button" data-action="user-toggle" onClick={() => void order(() => client.changeUser(user.name, { disabled: !user.disabled }))}>
+                  {user.disabled ? text.enableUser : text.disableUser}
+                </button>
+                {user.two_factor && (
+                  <button type="button" data-action="user-reset" onClick={() => void order(() => client.changeUser(user.name, { reset_two_factor: true }))}>
+                    {text.resetTwoFactor}
+                  </button>
+                )}
+                <form onSubmit={(event) => {
+                  const fields = taken(event);
+                  void order(() => client.changeUser(user.name, { password: fields.password ?? "" }));
+                }}>
+                  <Password name="password" title={text.newPassword} />
+                  <button type="submit">{text.changePassword}</button>
+                </form>
+                {asked === user.name ? (
+                  <span className="confirm" role="alertdialog" aria-label={text.deleteConfirm}>
+                    <span>{text.deleteConfirm}</span>
+                    <button type="button" data-action="user-delete-confirm" onClick={() => {
+                      setAsked(null);
+                      void order(() => client.deleteUser(user.name));
+                    }}>{text.confirm}</button>
+                    <button type="button" onClick={() => setAsked(null)}>{text.cancel}</button>
+                  </span>
+                ) : (
+                  <button type="button" data-action="user-delete" onClick={() => setAsked(user.name)}>{text.deleteUser}</button>
+                )}
+              </>
+            )}
+          </li>
+        ))}
+      </ul>
+      <form data-testid="new-user" onSubmit={(event) => {
+        const fields = taken(event);
+        void order(() => client.createUser((fields.name ?? "").trim(), fields.role ?? "viewer", fields.password ?? ""));
+      }}>
+        <h3>{text.newUser}</h3>
+        <label>{text.userName}<input name="name" autoComplete="off" required pattern="[a-z0-9][a-z0-9._\-]{0,31}" /></label>
+        <label>{text.role}<select name="role">{roles}</select></label>
+        <Password name="password" title={text.newPassword} />
+        <p className="hint">{text.passwordRule}</p>
+        <button type="submit">{text.create}</button>
+      </form>
+    </>
+  );
+}
+
+function Audit({ text, client, run }: { text: Texts; client: Client; run: Run }) {
+  const [entries, setEntries] = useState<AuditEntry[] | null>(null);
+  const read = useCallback(() => run(async () => setEntries((await client.audit()).data.entries)), [client, run]);
+  useEffect(() => {
+    void read();
+  }, [read]);
+  return (
+    <>
+      <button type="button" data-action="audit-refresh" onClick={() => void read()}>{text.refresh}</button>
+      {entries !== null && entries.length === 0 && <p>{text.noAudit}</p>}
+      {entries !== null && entries.length > 0 && (
+        <div style={{ overflowX: "auto" }}>
+          <table data-testid="audit">
+            <thead>
+              <tr><th>{text.auditWhen}</th><th>{text.user}</th><th>{text.auditAction}</th><th>{text.auditTarget}</th><th>{text.auditOutcome}</th></tr>
+            </thead>
+            <tbody>
+              {/* The newest first; the last 200 are enough on a screen. */}
+              {entries.slice(-200).reverse().map((entry, index) => (
+                <tr key={`${entry.timestamp_utc}-${index}`}>
+                  <td>{entry.timestamp_utc}</td><td>{entry.actor}</td><td><code>{entry.action}</code></td><td>{entry.target}</td><td><code>{entry.outcome}</code></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </>
+  );
+}
+
+export function Security({ text, client, me }: { text: Texts; client: Client; me: Identity | null }) {
+  const [account, setAccount] = useState<Account | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [done, setDone] = useState(false);
+
+  const run = useCallback<Run>(async (order) => {
+    setError(null);
+    try {
+      await order();
+      return true;
+    } catch (failure) {
+      setDone(false);
+      setError(refusal(text, failure));
+      return false;
+    }
+  }, [text]);
+  /** An order of the own account says that it was done: there is nothing else to see. */
+  const own = useCallback<Run>(async (order) => {
+    setDone(false);
+    const good = await run(order);
+    setDone(good);
+    return good;
+  }, [run]);
+
+  const reload = useCallback(async () => {
+    try {
+      setAccount((await client.account()).data);
+    } catch (failure) {
+      setError(refusal(text, failure));
+    }
+  }, [client, text]);
+  useEffect(() => {
+    void reload();
+  }, [reload]);
+
+  return (
+    <section data-testid="security">
+      <h1>{text.security}</h1>
+      {error && <p role="alert" className="problem">{error}</p>}
+      {done && <p role="status">{text.doneNote}</p>}
+      {account && (
+        <>
+          <h2>{text.myAccount}</h2>
+          <OwnAccount text={text} client={client} account={account} run={own} reload={reload} />
+        </>
+      )}
+      {me?.role === "administrator" && (
+        <>
+          <h2>{text.usersTitle}</h2>
+          <Users text={text} client={client} me={me.actor} run={run} />
+        </>
+      )}
+      {me?.permissions.includes("audit") && (
+        <>
+          <h2>{text.auditTitle}</h2>
+          <Audit text={text} client={client} run={run} />
+        </>
+      )}
+    </section>
+  );
+}

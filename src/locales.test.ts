@@ -6,7 +6,7 @@
 // The eight languages say the same things: every code the server can send has a text in each of them,
 // no text is empty or left in English, and the Portuguese is the one of Portugal.
 import { describe, expect, it } from "vitest";
-import { API_CODES, CONFIG_STATES, COMMIT_GUARDS, HEALTHS, MUTE_STATUSES, QUALITIES, RF_CONDITIONS, RULE_RESULTS, SEVERITIES, TRANSMITTER_STATES } from "./api/types";
+import { ACCOUNT_REASONS, API_CODES, CONFIG_STATES, COMMIT_GUARDS, HEALTHS, MUTE_STATUSES, QUALITIES, RF_CONDITIONS, RULE_RESULTS, SEVERITIES, TRANSMITTER_STATES } from "./api/types";
 import { TRANSACTION_STEPS } from "./api/client";
 import { AREAS, LANGUAGE_NAMES, TEXT, label, type Language } from "./i18n";
 import { THEMES } from "./theme";
@@ -40,6 +40,7 @@ describe("the eight languages", () => {
       ["rf", RF_CONDITIONS],
       ["mute", [...MUTE_STATUSES, "NO_REPORT", "UNKNOWN"]],
       ["theme", THEMES.map((theme) => theme.id)],
+      ["acc", ACCOUNT_REASONS],
     ];
     for (const language of LANGUAGES) {
       for (const [prefix, codes] of families) {
@@ -59,9 +60,9 @@ describe("the eight languages", () => {
       ...COMMIT_GUARDS.map((c) => `guard_${c}`), ...[...API_CODES, "NETWORK"].map((c) => `err_${c}`),
       ...TRANSACTION_STEPS.map((c) => `step_${c}`), ...RF_CONDITIONS.map((c) => `rf_${c}`),
       ...[...MUTE_STATUSES, "NO_REPORT", "UNKNOWN"].map((c) => `mute_${c}`),
-      ...THEMES.map((theme) => `theme_${theme.id}`),
+      ...THEMES.map((theme) => `theme_${theme.id}`), ...ACCOUNT_REASONS.map((c) => `acc_${c}`),
     ]);
-    const prefixed = /^(q|health|sev|tx|cfg|result|guard|err|step|rf|mute|theme)_/;
+    const prefixed = /^(q|health|sev|tx|cfg|result|guard|err|step|rf|mute|theme|acc)_/;
     for (const key of Object.keys(TEXT.en).filter((name) => prefixed.test(name))) expect(known.has(key), key).toBe(true);
   });
 

@@ -28,6 +28,8 @@ Without `SYNWAVE_ALLOWED_ORIGINS` Studio still works by asking every 2 s, but it
 Sign in with a token of the security file. Studio asks the server who it is (`GET /api/v1/me`), so no user name is typed, and offers only what the role may
 do; the server still checks every order. A SYNWAVE-SERVER without that route is too old for this Studio.
 
+A user created by an administrator (Security area; the server needs `SYNWAVE_DATA_DIR`) signs in with name and password, and with a one-time code if they switched two-step verification on. The Security area holds the own password, two-step verification, the users and the audit; the server backup is in Maintenance.
+
 The token stays in memory only. With "remember me" it is written to the storage of the browser until sign out; do not use it on a shared computer.
 
 ## Themes
