@@ -295,6 +295,84 @@ describe("dashboard and live channel", () => {
   });
 });
 
+describe("transmitter status panel", () => {
+  const snapshot = (telemetry = [reading], alarms = [alarm]) => act(() => FakeSocket.last!.receive({
+    type: "snapshot", data: { boot_id: "boot-1", telemetry, alarms, ...system },
+  }));
+
+  it("shows the state, the RF condition, the telemetry and the active alarms", async () => {
+    await signIn();
+    snapshot();
+    await flush();
+    expect(find('[data-testid="panel-transmitter"]').textContent).toContain(TEXT.en.tx_STOPPED);
+    expect(find('[data-testid="panel-rf"]').textContent).toContain(TEXT.en.rf_MUTED);
+    expect(find('[data-testid="panel-telemetry"]').dataset.old).toBe("false");
+    expect(find('[data-testid="panel-telemetry"]').textContent).toContain(`${TEXT.en.q_VALID}: 1`);
+    expect(find(".panel-alarms li").textContent).toContain("SIM_SENSOR_FAULT");
+  });
+
+  it("acknowledges from the panel with the user as actor", async () => {
+    await signIn();
+    await click('[data-action="panel-acknowledge"]');
+    const sent = server.requests.find((request) => request.path.endsWith("/a1/acknowledge"))!;
+    expect(sent.body).toMatchObject({ actor: "maria", action: "alarm.acknowledge", target: "a1" });
+    expect(find(".panel-alarms li").textContent).toContain(`${TEXT.en.acknowledgedBy} maria`);
+  });
+
+  it("does not offer to acknowledge to a role that may not", async () => {
+    server.permissions = ["read"];
+    await signIn();
+    expect(host.querySelector('[data-action="panel-acknowledge"]')).toBeNull();
+    expect(find(".panel-alarms li")).toBeTruthy();
+  });
+
+  it("says that telemetry that stops arriving is old", async () => {
+    await signIn();
+    snapshot();
+    await flush();
+    expect(find('[data-testid="panel-telemetry"]').dataset.old).toBe("false");
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(5000);
+    });
+    expect(find('[data-testid="panel-telemetry"]').dataset.old).toBe("true");
+    expect(find('[data-testid="panel-telemetry"]').textContent).toContain(TEXT.en.telemetryOld);
+    expect(find('[data-testid="panel-telemetry"]').textContent).toContain(`${TEXT.en.q_STALE}: 1`);
+  });
+
+  it("shows unknown, not the last state, when the server stops answering", async () => {
+    await signIn();
+    server.refuse = { "/system": "BUSY" };
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(8000);
+    });
+    expect(find('[data-testid="panel-transmitter"]').textContent).not.toContain(TEXT.en.tx_STOPPED);
+    expect(find('[data-testid="panel-rf"]').textContent).toContain(TEXT.en.rf_UNKNOWN);
+  });
+
+  it("lists five active alarms and counts the rest", async () => {
+    server.alarms = Array.from({ length: 7 }, (_, index) => ({ ...alarm, alarm_id: `a${index}`, code: `SIM_${index}` }));
+    await signIn();
+    expect(host.querySelectorAll(".panel-alarms li")).toHaveLength(5);
+    expect(find('[data-testid="panel-more"]').textContent).toContain("2");
+  });
+
+  it("keeps the request to mute RF in the header in every area and when the server is silent", async () => {
+    await signIn();
+    for (const area of ["dashboard", "alarms", "profiles", "rf"]) {
+      await click(`[data-area="${area}"]`);
+      expect(find('header [data-action="mute"]')).toBeTruthy();
+    }
+    server.refuse = { "/system": "BUSY" };
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(8000);
+    });
+    expect(find('header [data-action="mute"]')).toBeTruthy();
+    await click('[data-action="mute"]');
+    await click('[data-action="mute-confirm"]');
+    expect(server.requests.some((request) => request.path.endsWith("/api/v1/rf/inhibit"))).toBe(true);
+  });
+});
+
 describe("alarms", () => {
   it("acknowledges with the user as actor", async () => {
     await signIn();

@@ -3,18 +3,27 @@
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // GPL-3.0-or-later - see LICENSE
 // =============================================================================
+import type { Client } from "../api/client";
 import { label, type Texts } from "../i18n";
+import { StatusPanel } from "./StatusPanel";
 import { isFresh, shownReading, shownValue } from "../model";
 import type { StudioState } from "../useStudio";
 import { QualityMark } from "./Marks";
 
-export function Dashboard({ text, state, now }: { text: Texts; state: StudioState; now: number }) {
+export function Dashboard({ text, client, state, now, onChanged }: {
+  text: Texts;
+  client: Client;
+  state: StudioState;
+  now: number;
+  onChanged: () => void;
+}) {
   const fresh = isFresh(state.systemAt, now) && !state.offline;
   const system = state.system;
   const since = state.readingsAt === null ? Number.POSITIVE_INFINITY : now - state.readingsAt;
   return (
     <>
       <h1>{text.dashboard}</h1>
+      <StatusPanel text={text} client={client} state={state} now={now} onChanged={onChanged} />
       {!fresh && <p role="alert" className="problem">{text.notFresh}</p>}
       <dl className="facts">
         <dt>{text.health}</dt>

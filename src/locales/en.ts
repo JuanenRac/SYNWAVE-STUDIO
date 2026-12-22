@@ -31,6 +31,8 @@ export const en = {
   generation: "Configuration generation", blockers: "Transmit conditions not met", noBlockers: "None reported",
   telemetry: "Telemetry", metric: "Metric", value: "Value", quality: "Quality", age: "Age",
   notFresh: "No recent news from the server: what is shown is old or unknown.",
+  statusPanel: "Transmitter status", moreAlarms: "More active alarms in the Alarms area", readingsBad: "Not usable", lastTelemetry: "Last telemetry",
+  noTelemetry: "No telemetry received", telemetryOld: "Telemetry is old: do not rely on these values.",
   q_VALID: "Valid", q_STALE: "Stale", q_INVALID: "Invalid", q_UNAVAILABLE: "Unavailable", q_SENSOR_FAULT: "Sensor fault",
   q_OUT_OF_RANGE: "Out of range", q_SATURATED: "Saturated",
 

@@ -35,6 +35,8 @@ export const ja: Texts = {
   generation: "設定の世代", blockers: "満たされていない送信条件", noBlockers: "報告なし",
   telemetry: "テレメトリ", metric: "測定項目", value: "値", quality: "品質", age: "経過時間",
   notFresh: "サーバーから最新の情報がありません。表示は古いか不明です。",
+  statusPanel: "送信機の状態", moreAlarms: "アラームの領域にさらに有効なアラームがあります", readingsBad: "使用不可", lastTelemetry: "最後のテレメトリ",
+  noTelemetry: "テレメトリを受信していません", telemetryOld: "テレメトリが古くなっています。これらの値を信用しないでください。",
   q_VALID: "有効", q_STALE: "期限切れ", q_INVALID: "無効", q_UNAVAILABLE: "利用不可", q_SENSOR_FAULT: "センサー故障",
   q_OUT_OF_RANGE: "範囲外", q_SATURATED: "飽和",
 

@@ -17,6 +17,9 @@
 body { margin: 0; background: var(--black); color: var(--silver-light); font-family: "Segoe UI", Roboto, Arial, sans-serif; }
 .shell { display: grid; grid-template-columns: 14rem 1fr; grid-template-rows: auto auto 1fr; min-height: 100vh; }
 header { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.6rem 1.5rem; align-items: center; padding: 0.6rem 1rem; border-bottom: 2px solid var(--red); background: var(--surface); }
+/* The header, with the request to mute RF, stays in view while the page scrolls. */
+header { position: sticky; top: 0; z-index: 10; }
+[data-testid="rf-mute"] button[data-action="mute"] { border: 2px solid var(--red-bright); font-weight: 700; color: var(--white); }
 header strong { color: var(--white); letter-spacing: 0.1em; }
 header strong span { color: var(--red-bright); }
 .spacer { margin-left: auto; }
@@ -49,9 +52,14 @@ td.old { color: var(--silver); font-style: italic; }
 .facts dt { color: var(--silver); }
 .facts dd { margin: 0; }
 .codes { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0.3rem 0.8rem; }
-.alarms, .events { list-style: none; padding: 0; }
-.alarms li, .events li { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; padding: 0.45rem 0; border-bottom: 1px solid var(--silver-dark); }
-.alarms button { margin: 0; }
+.status-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.8rem; margin-bottom: 0.8rem; }
+.card { display: flex; flex-direction: column; gap: 0.3rem; padding: 0.7rem 0.9rem; background: var(--surface); border: 1px solid var(--silver-dark); border-radius: 6px; }
+.card strong { color: var(--white); font-size: 1.2rem; }
+.card[data-old="true"] { border: 2px dashed var(--silver); }
+.card[data-condition="ACTIVE"], .card[data-condition="FAULT-MUTED"] { border: 2px solid var(--red-bright); }
+.alarms, .events, .panel-alarms { list-style: none; padding: 0; }
+.alarms li, .events li, .panel-alarms li { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; padding: 0.45rem 0; border-bottom: 1px solid var(--silver-dark); }
+.alarms button, .panel-alarms button { margin: 0; }
 .tag { border: 1px solid var(--white); border-radius: 4px; padding: 0 0.4rem; }
 .row { display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center; margin-bottom: 0.5rem; }
 .confirm { border: 3px double var(--white); border-radius: 6px; padding: 0.5rem 1rem; max-width: 30rem; }

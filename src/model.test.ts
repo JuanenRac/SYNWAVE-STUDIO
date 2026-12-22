@@ -7,7 +7,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { ApiFailure, Client } from "./api/client";
 import { connectLive, liveUrl } from "./api/live";
 import type { ServerEvent } from "./api/types";
-import { isFresh, mergeEvents, settingsFrom, shownReading, shownValue, sortAlarms, stepsFor } from "./model";
+import { isFresh, mergeEvents, settingsFrom, shownReading, shownValue, sortAlarms, stepsFor, summarizeReadings } from "./model";
 import { forget, keep, remembered, SESSION_KEY } from "./session";
 import { alarm, FakeSocket, reading } from "./testServer";
 
@@ -25,6 +25,20 @@ describe("readings", () => {
     expect(shownValue(shownReading({ ...reading, value: null }, 0))).toBeNull();
     expect(shownValue(shownReading(reading, 9000))).toBe("12");
     expect(isFresh(null, 0)).toBe(false);
+  });
+});
+
+describe("telemetry summary", () => {
+  const fault = { ...reading, metric_id: "sim.sensor", quality: "SENSOR_FAULT" as const };
+
+  it("counts what can be believed, what is old and what is unusable", () => {
+    expect(summarizeReadings([reading, fault], 500)).toEqual({ total: 2, valid: 1, stale: 0, unusable: 1, lastSeconds: 1 });
+    expect(summarizeReadings([reading, fault], 4000)).toMatchObject({ valid: 0, stale: 1, unusable: 1, lastSeconds: 4 });
+  });
+
+  it("says nothing was received when nothing has arrived", () => {
+    expect(summarizeReadings([], Number.POSITIVE_INFINITY)).toEqual({ total: 0, valid: 0, stale: 0, unusable: 0, lastSeconds: null });
+    expect(summarizeReadings([reading], Number.POSITIVE_INFINITY).stale).toBe(1);
   });
 });
 

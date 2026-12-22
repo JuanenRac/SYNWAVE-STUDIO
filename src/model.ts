@@ -39,6 +39,32 @@ export function isFresh(receivedAt: number | null, now: number): boolean {
   return receivedAt !== null && now - receivedAt <= STATE_STALE_MS;
 }
 
+export interface TelemetrySummary {
+  total: number;
+  valid: number;
+  /** Good values that stopped arriving (or that the server itself called stale). */
+  stale: number;
+  /** Any other quality: no value to rely on. */
+  unusable: number;
+  /** Seconds since the last telemetry arrived, or null when none has. */
+  lastSeconds: number | null;
+}
+
+/** What the panel says of the telemetry as a whole, judged with the same rule as each row. */
+export function summarizeReadings(readings: Reading[], sinceReceivedMs: number): TelemetrySummary {
+  const summary: TelemetrySummary = {
+    total: readings.length, valid: 0, stale: 0, unusable: 0,
+    lastSeconds: Number.isFinite(sinceReceivedMs) ? Math.max(0, Math.round(sinceReceivedMs / 1000)) : null,
+  };
+  for (const reading of readings) {
+    const { quality } = shownReading(reading, sinceReceivedMs);
+    if (quality === "VALID") summary.valid += 1;
+    else if (quality === "STALE") summary.stale += 1;
+    else summary.unusable += 1;
+  }
+  return summary;
+}
+
 /** Whether an action is offered: only when the server said the role may do it. The server still checks. */
 export function may(identity: Identity | null, action: Action): boolean {
   return identity?.permissions.includes(action) ?? false;

@@ -1,0 +1,94 @@
+// =============================================================================
+// SYNWAVE - src/views/StatusPanel.tsx
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
+// =============================================================================
+// The transmitter at a glance: its state, what RF does, what blocks it, the
+// active alarms (acknowledgeable) and whether the telemetry can still be
+// believed. It only reads and acknowledges; the request to mute RF lives in the
+// permanent header, so it is within reach from every area.
+import { useState } from "react";
+import { ApiFailure, type Client, type FailureCode } from "../api/client";
+import { label, type Texts } from "../i18n";
+import { isFresh, may, sortAlarms, summarizeReadings } from "../model";
+import type { StudioState } from "../useStudio";
+import { Mark, RfMark, SeverityMark } from "./Marks";
+
+/** Active alarms shown here; the rest are in the Alarms area. */
+export const PANEL_ALARMS = 5;
+
+export function StatusPanel({ text, client, state, now, onChanged }: {
+  text: Texts;
+  client: Client;
+  state: StudioState;
+  now: number;
+  onChanged: () => void;
+}) {
+  const [busy, setBusy] = useState<string | null>(null);
+  const [error, setError] = useState<FailureCode | null>(null);
+  const fresh = isFresh(state.systemAt, now) && !state.offline;
+  const transmitter = fresh ? state.system?.transmitter : undefined;
+  const condition = transmitter?.rf_condition ?? "UNKNOWN";
+  const since = state.readingsAt === null ? Number.POSITIVE_INFINITY : now - state.readingsAt;
+  const telemetry = summarizeReadings(state.readings, since);
+  const old = telemetry.stale > 0 || (telemetry.total > 0 && telemetry.valid === 0);
+  const active = sortAlarms(state.alarms).filter((alarm) => alarm.active);
+
+  const acknowledge = async (id: string) => {
+    setBusy(id);
+    setError(null);
+    try {
+      await client.acknowledge(id);
+    } catch (failure) {
+      setError(failure instanceof ApiFailure ? failure.code : "INTERNAL_FAULT");
+    }
+    setBusy(null);
+    onChanged();
+  };
+
+  return (
+    <section className="status-panel" aria-label={text.statusPanel} data-testid="status-panel">
+      <h2>{text.statusPanel}</h2>
+      <div className="status-cards">
+        <div className="card" data-testid="panel-transmitter">
+          <span className="hint">{text.transmitterState}</span>
+          <strong>{transmitter ? label(text, "tx", transmitter.state) : "—"}</strong>
+        </div>
+        <div className="card" data-testid="panel-rf" data-condition={condition}>
+          <span className="hint">{text.rfCondition}</span>
+          <RfMark condition={condition} text={label(text, "rf", condition)} />
+        </div>
+        <div className="card" data-testid="panel-telemetry" data-old={old || telemetry.total === 0 ? "true" : "false"}>
+          <span className="hint">{text.telemetry}</span>
+          {telemetry.total === 0 ? <Mark shape="dashed" sign="?" tone="attention" text={text.noTelemetry} /> : (
+            <>
+              <span>{text.q_VALID}: {telemetry.valid} · {text.q_STALE}: {telemetry.stale} · {text.readingsBad}: {telemetry.unusable}</span>
+              {telemetry.lastSeconds !== null && <span className="hint">{text.lastTelemetry}: {telemetry.lastSeconds} s</span>}
+            </>
+          )}
+          {old && <Mark shape="dashed" sign="…" tone="attention" text={text.telemetryOld} />}
+        </div>
+      </div>
+      {error && <p role="alert" className="problem">{label(text, "err", error)}</p>}
+      <h3>{text.activeAlarms}</h3>
+      {active.length === 0 ? <p data-testid="panel-no-alarms">{text.noAlarms}</p> : (
+        <ul className="panel-alarms">
+          {active.slice(0, PANEL_ALARMS).map((alarm) => (
+            <li key={alarm.alarm_id} data-severity={alarm.severity}>
+              <SeverityMark severity={alarm.severity} text={label(text, "sev", alarm.severity)} />
+              <code>{alarm.code}</code>
+              {alarm.latched && <span className="tag">{text.latched}</span>}
+              {alarm.acknowledged_by !== undefined
+                ? <span>{text.acknowledgedBy} {alarm.acknowledged_by}</span>
+                : may(state.me, "acknowledge") && (
+                  <button type="button" data-action="panel-acknowledge" disabled={busy !== null}
+                    onClick={() => void acknowledge(alarm.alarm_id)}>{text.acknowledge}</button>
+                )}
+            </li>
+          ))}
+        </ul>
+      )}
+      {active.length > PANEL_ALARMS && <p className="hint" data-testid="panel-more">{text.moreAlarms}: {active.length - PANEL_ALARMS}</p>}
+    </section>
+  );
+}

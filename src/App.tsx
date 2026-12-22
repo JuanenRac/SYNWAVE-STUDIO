@@ -84,7 +84,7 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected }: 
         ))}
       </nav>
       <main>
-        {area === "dashboard" && <Dashboard text={text} state={state} now={now} />}
+        {area === "dashboard" && <Dashboard text={text} client={client} state={state} now={now} onChanged={changed} />}
         {area === "alarms" && <Alarms {...views} />}
         {/* Stays mounted, so that leaving the area does not lose an open transaction. */}
         <div hidden={area !== "profiles"}><Configuration {...views} /></div>
