@@ -6,6 +6,7 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- CI tests Studio against the current `main` of SYNWAVE-SERVER instead of a fixed commit.
 - CI checks Studio against the SYNWAVE-SERVER commit with persistence and users.
 
 ### Added
