@@ -10,9 +10,9 @@
 import { useState } from "react";
 import { ApiFailure, type Client, type FailureCode } from "../api/client";
 import { label, type Texts } from "../i18n";
-import { isFresh, may, sortAlarms, summarizeReadings } from "../model";
+import { isFresh, may, muteState, sortAlarms, summarizeReadings } from "../model";
 import type { StudioState } from "../useStudio";
-import { Mark, RfMark, SeverityMark } from "./Marks";
+import { Mark, MuteMark, RfMark, SeverityMark } from "./Marks";
 
 /** Active alarms shown here; the rest are in the Alarms area. */
 export const PANEL_ALARMS = 5;
@@ -29,6 +29,7 @@ export function StatusPanel({ text, client, state, now, onChanged }: {
   const fresh = isFresh(state.systemAt, now) && !state.offline;
   const transmitter = fresh ? state.system?.transmitter : undefined;
   const condition = transmitter?.rf_condition ?? "UNKNOWN";
+  const mute = muteState(transmitter);
   const since = state.readingsAt === null ? Number.POSITIVE_INFINITY : now - state.readingsAt;
   const telemetry = summarizeReadings(state.readings, since);
   const old = telemetry.stale > 0 || (telemetry.total > 0 && telemetry.valid === 0);
@@ -57,6 +58,10 @@ export function StatusPanel({ text, client, state, now, onChanged }: {
         <div className="card" data-testid="panel-rf" data-condition={condition}>
           <span className="hint">{text.rfCondition}</span>
           <RfMark condition={condition} text={label(text, "rf", condition)} />
+        </div>
+        <div className="card" data-testid="panel-mute" data-mute={mute}>
+          <span className="hint">{text.muteState}</span>
+          <MuteMark state={mute} text={label(text, "mute", mute)} />
         </div>
         <div className="card" data-testid="panel-telemetry" data-old={old || telemetry.total === 0 ? "true" : "false"}>
           <span className="hint">{text.telemetry}</span>

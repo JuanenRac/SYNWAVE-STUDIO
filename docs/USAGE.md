@@ -42,7 +42,7 @@ The token stays in memory only. With "remember me" it is written to the storage 
 The other areas are empty.
 
 The request to mute RF and the clearing of a latched fault are sent only after a confirmation, and only offered to a role that may do them. Neither leads to
-transmission. The mute request stays offered when the server does not answer; the RF condition, not the request, says what the RF does. The server clears a
+transmission. The panel says whether the request was only made, was confirmed by a reading or was not confirmed, when the server reports it; without a report it says so. The mute request stays offered when the server does not answer; the RF condition, not the request, says what the RF does. The server clears a
 fault only when its cause is verified gone.
 
 Freshness is also judged in the browser: a reading that stops arriving is shown as stale after 3 s (or three sample periods), and state older than 6 s as

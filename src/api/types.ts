@@ -22,6 +22,16 @@ export type TransmitterState = (typeof TRANSMITTER_STATES)[number];
 export const RF_CONDITIONS = ["MUTED", "ACTIVE", "FAULT-MUTED", "UNKNOWN"] as const;
 export type RfCondition = (typeof RF_CONDITIONS)[number];
 
+export const MUTE_STATUSES = ["REQUESTED", "CONFIRMED", "UNCONFIRMED"] as const;
+export type MuteStatus = (typeof MUTE_STATUSES)[number];
+
+/** The last request to mute and what was read since. A server that does not track it never sends it. */
+export interface MuteRequest {
+  status: MuteStatus;
+  requested_at: string;
+  deadline: string;
+}
+
 export const CONFIG_STATES = [
   "CREATED", "STAGED", "VALIDATED", "PREPARED", "COMMITTED", "COMPLETE", "REJECTED", "ABORTED", "EXPIRED", "ROLLBACK_REQUIRED",
 ] as const;
@@ -69,6 +79,7 @@ export interface Transmitter {
   rf_condition: RfCondition;
   transmit: string;
   blockers: string[];
+  mute_request?: MuteRequest;
 }
 
 export interface SystemView {

@@ -22,6 +22,8 @@ export const fr: Texts = {
   criticalAlarms: "Alarmes critiques",
   role_viewer: "Observateur", role_operator: "Opérateur", role_engineer: "Ingénieur", role_service: "Maintenance technique",
   role_administrator: "Administrateur",
+  muteState: "Demande de coupure", mute_REQUESTED: "Demandée, non confirmée", mute_CONFIRMED: "Confirmée par une lecture", mute_UNCONFIRMED: "Non confirmée : la RF n’est peut-être pas coupée",
+  mute_NO_REPORT: "Aucune confirmation de coupure signalée", mute_UNKNOWN: "Inconnu",
   muteRequest: "Demander la coupure RF",
   muteConfirm: "Demander au serveur de couper la RF ? Cela ne fait que couper et ne lance jamais l'émission.",
   muteSent: "Coupure demandée. Vérifiez l'état RF.", clearFault: "Effacer le défaut",

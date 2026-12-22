@@ -18,6 +18,8 @@ export const zh: Texts = {
   simulated: "这是模拟子系统，并非真实硬件。", noTransmit: "发射已禁止。这里的任何操作都不会开始发射。",
   transmitterState: "发射机", rfCondition: "射频状态", user: "用户", roleNote: "只提供你的角色可以执行的操作；每条命令都由服务器检查。", criticalAlarms: "严重告警",
   role_viewer: "查看者", role_operator: "操作员", role_engineer: "工程师", role_service: "维修人员", role_administrator: "管理员",
+  muteState: "静音请求", mute_REQUESTED: "已请求，未确认", mute_CONFIRMED: "已由读数确认", mute_UNCONFIRMED: "未确认：射频可能未静音",
+  mute_NO_REPORT: "未报告静音确认", mute_UNKNOWN: "未知",
   muteRequest: "请求射频静音", muteConfirm: "要求服务器将射频静音吗？这只会静音，绝不会开始发射。",
   muteSent: "已请求静音。请检查射频状态。", clearFault: "清除故障",
   clearConfirm: "清除这个锁存故障吗？只有原因消失后服务器才会清除。",

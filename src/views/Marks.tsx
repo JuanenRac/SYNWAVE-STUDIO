@@ -6,6 +6,7 @@
 // Red is the brand colour, so no state is told by colour alone: every mark is
 // a shape of its own, a sign inside it and its words.
 import type { Quality, RfCondition, Severity } from "../api/types";
+import type { MuteState } from "../model";
 
 export type Shape = "circle" | "triangle" | "diamond" | "octagon" | "square" | "dashed";
 
@@ -60,4 +61,17 @@ const RF: Record<RfCondition, { shape: Shape; sign: string; tone: "plain" | "att
 
 export function RfMark({ condition, text }: { condition: RfCondition; text: string }) {
   return <Mark {...RF[condition]} text={text} />;
+}
+
+// Only a confirmation is a plain mark: without a report nothing is taken for good.
+const MUTE: Record<MuteState, { shape: Shape; sign: string; tone: "plain" | "attention" | "alarm" }> = {
+  REQUESTED: { shape: "triangle", sign: "…", tone: "attention" },
+  CONFIRMED: { shape: "square", sign: "✓", tone: "plain" },
+  UNCONFIRMED: { shape: "octagon", sign: "!", tone: "alarm" },
+  NO_REPORT: { shape: "dashed", sign: "–", tone: "attention" },
+  UNKNOWN: { shape: "dashed", sign: "?", tone: "attention" },
+};
+
+export function MuteMark({ state, text }: { state: MuteState; text: string }) {
+  return <Mark {...MUTE[state]} text={text} />;
 }
