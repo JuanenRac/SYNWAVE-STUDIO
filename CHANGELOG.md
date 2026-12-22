@@ -15,6 +15,7 @@ All notable changes to this project are documented here.
 
 ### Added
 
+- Pictures of the sign-in with a password, the users and audit, two-step verification (secrets covered), updates and backup, and three themes, against the simulated server; the earlier pictures are taken again.
 - Browser tests of Studio against SYNWAVE-SERVER with its simulated subsystem: first users, sign-in, roles, password, two-step verification, backup and restore, updates, themes, the eight languages and narrow and phone windows. They run in GitHub Actions (`e2e.yml`).
 - For an administrator, in the Maintenance area: information and health of the server, its log (to read and to download), a diagnostics document without secrets and a restart with a confirmation, offered only when the server has it switched on. A Help area with the help of each area and the versions of Studio and server. Eight languages and tests.
 

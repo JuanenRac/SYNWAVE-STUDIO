@@ -122,6 +122,54 @@ SYNWAVE-SERVER の草案 API を使う最初の Studio で、シミュレーシ�
   <sub>狭い画面のダッシュボード（シミュレーション）</sub>
 </p>
 
+<p align="center">
+  <img src="docs/screenshots/sign-in-password.png" alt="ユーザー名とパスワードによるサインイン" width="80%">
+  <br>
+  <sub>ユーザー名とパスワードによるサインイン</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/security-users.png" alt="セキュリティ：自分のアカウント、ロール付きのユーザー、監査記録（時刻は隠しています）" width="90%">
+  <br>
+  <sub>セキュリティ：自分のアカウント、ロール付きのユーザー、監査記録（時刻は隠しています）</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/two-factor-setup.png" alt="二段階認証の有効化（QR コードと秘密鍵は隠しています）" width="90%">
+  <br>
+  <sub>二段階認証の有効化（QR コードと秘密鍵は隠しています）</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/two-factor-recovery-codes.png" alt="一度だけ表示される復旧コード（ここでは隠しています）" width="90%">
+  <br>
+  <sub>一度だけ表示される復旧コード（ここでは隠しています）</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/maintenance.png" alt="メンテナンス：検証済みで待機中の署名付きパッケージ（撮影用に作成、更新はシミュレーション）とバックアップ" width="90%">
+  <br>
+  <sub>メンテナンス：検証済みで待機中の署名付きパッケージ（撮影用に作成、更新はシミュレーション）とバックアップ</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/theme-synwave-light.png" alt="ブランドのライトテーマのダッシュボード（シミュレーション）" width="90%">
+  <br>
+  <sub>ブランドのライトテーマのダッシュボード（シミュレーション）</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/theme-midnight.png" alt="Midnight テーマのダッシュボード（シミュレーション）" width="90%">
+  <br>
+  <sub>Midnight テーマのダッシュボード（シミュレーション）</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/theme-contrast-dark.png" alt="ダークのハイコントラストテーマのダッシュボード（シミュレーション）" width="90%">
+  <br>
+  <sub>ダークのハイコントラストテーマのダッシュボード（シミュレーション）</sub>
+</p>
+
 ## 📊 プロジェクトの状況
 
 | 項目 | 状態 |

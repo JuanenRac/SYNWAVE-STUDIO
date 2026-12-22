@@ -122,6 +122,54 @@ Prese dallo Studio in esecuzione contro SYNWAVE-SERVER con il suo sottosistema s
   <sub>Cruscotto su uno schermo stretto (simulato)</sub>
 </p>
 
+<p align="center">
+  <img src="docs/screenshots/sign-in-password.png" alt="Accesso con nome utente e password" width="80%">
+  <br>
+  <sub>Accesso con nome utente e password</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/security-users.png" alt="Sicurezza: il proprio account, gli utenti con i loro ruoli e il registro (orari coperti)" width="90%">
+  <br>
+  <sub>Sicurezza: il proprio account, gli utenti con i loro ruoli e il registro (orari coperti)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/two-factor-setup.png" alt="Attivazione della verifica in due passaggi (codice QR e segreto coperti)" width="90%">
+  <br>
+  <sub>Attivazione della verifica in due passaggi (codice QR e segreto coperti)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/two-factor-recovery-codes.png" alt="Codici di recupero, mostrati una sola volta (qui coperti)" width="90%">
+  <br>
+  <sub>Codici di recupero, mostrati una sola volta (qui coperti)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/maintenance.png" alt="Manutenzione: un pacchetto firmato, verificato e in attesa (aggiornamento simulato, pacchetto creato per la cattura) e il backup" width="90%">
+  <br>
+  <sub>Manutenzione: un pacchetto firmato, verificato e in attesa (aggiornamento simulato, pacchetto creato per la cattura) e il backup</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/theme-synwave-light.png" alt="Cruscotto nel tema chiaro del marchio (simulato)" width="90%">
+  <br>
+  <sub>Cruscotto nel tema chiaro del marchio (simulato)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/theme-midnight.png" alt="Cruscotto nel tema Midnight (simulato)" width="90%">
+  <br>
+  <sub>Cruscotto nel tema Midnight (simulato)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/theme-contrast-dark.png" alt="Cruscotto nel tema scuro ad alto contrasto (simulato)" width="90%">
+  <br>
+  <sub>Cruscotto nel tema scuro ad alto contrasto (simulato)</sub>
+</p>
+
 ## 📊 Stato del progetto
 
 | Voce | Stato |
