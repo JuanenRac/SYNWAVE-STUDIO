@@ -10,6 +10,7 @@ import {
   type Transaction, type Transmitter,
   type UpdateComponent, type UpdateView,
   type Account, type AuditEntry, type BackupDocument, type UserList,
+  type LogLine, type ServerInfo, type SystemInfo,
 } from "./types";
 
 export type FailureCode = ApiCode | "NETWORK";
@@ -135,6 +136,29 @@ export class Client {
 
   acknowledge(alarmId: string) {
     return this.order<Alarm>(`/api/v1/alarms/${encodeURIComponent(alarmId)}/acknowledge`, "alarm.acknowledge", alarmId);
+  }
+
+  /** What the server says about itself to anybody. */
+  async serverInfo(): Promise<ServerInfo> {
+    // This one route answers without the envelope of the API.
+    const response = await this.transport(`${this.base}/api/info`, { cache: "no-store", signal: AbortSignal.timeout(10_000) });
+    return (await response.json()) as ServerInfo;
+  }
+
+  systemInfo() {
+    return this.request<SystemInfo>("GET", "/api/admin/system");
+  }
+
+  systemLog() {
+    return this.request<{ entries: LogLine[] }>("GET", "/api/admin/system/logs");
+  }
+
+  diagnostics() {
+    return this.request<Record<string, unknown>>("GET", "/api/admin/system/diagnostics");
+  }
+
+  restartServer() {
+    return this.request<{ restarting: boolean }>("POST", "/api/admin/system/restart", { confirm: true });
   }
 
   updates() {

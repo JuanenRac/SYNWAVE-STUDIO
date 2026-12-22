@@ -4,7 +4,7 @@
 // SYNWAVE - Studio texts, English (the reference for the keys). GPL-3.0-or-later.
 export const en = {
   dashboard: "Dashboard", broadcast: "Broadcast", profiles: "Profiles", validation: "Validation", rf: "RF", analyzer: "Analyzer",
-  pa: "Power amplifier", sync: "Synchronisation", power: "Power supply", network: "Network", alarms: "Alarms", maintenance: "Maintenance",
+  pa: "Power amplifier", sync: "Synchronisation", power: "Power supply", network: "Network", alarms: "Alarms", maintenance: "Maintenance", help: "Help",
   security: "Security", pending: "Not implemented yet", language: "Language",
 
   loginTitle: "Sign in", loginIntro: "Use a token from the security file of the server.", token: "Token",
