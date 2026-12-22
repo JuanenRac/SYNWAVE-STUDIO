@@ -9,6 +9,7 @@ import { useCallback, useEffect, useState, type FormEvent } from "react";
 import type { Client } from "../api/client";
 import { ROLES, type Account, type AuditEntry, type Identity, type UserList } from "../api/types";
 import { label, type Texts } from "../i18n";
+import { QrCode } from "./QrCode";
 import { refusal } from "./refusal";
 
 type Run = (order: () => Promise<unknown>) => Promise<boolean>;
@@ -32,6 +33,8 @@ function Password({ name, title }: { name: string; title: string }) {
 
 function OwnAccount({ text, client, account, run, reload }: { text: Texts; client: Client; account: Account; run: Run; reload: () => Promise<void> }) {
   const [secret, setSecret] = useState<{ secret: string; uri: string } | null>(null);
+  // Shown once: they are only in the memory of the page until the person says they are saved.
+  const [codes, setCodes] = useState<string[] | null>(null);
   if (account.kind === "token") return <p data-testid="account-token">{text.accTokenOnly}</p>;
   return (
     <>
@@ -45,14 +48,40 @@ function OwnAccount({ text, client, account, run, reload }: { text: Texts; clien
         <button type="submit">{text.changePassword}</button>
       </form>
       <p data-testid="two-factor">{text.twoFactor}: {account.two_factor ? text.switchedOn : text.switchedOff}</p>
+      {codes !== null && (
+        <div data-testid="recovery-codes">
+          <h3>{text.recoveryTitle}</h3>
+          <p>{text.recoveryIntro}</p>
+          <ul>{codes.map((code) => <li key={code}><code>{code}</code></li>)}</ul>
+          <button type="button" onClick={() => setCodes(null)}>{text.recoverySaved}</button>
+        </div>
+      )}
       {account.two_factor ? (
-        <form onSubmit={(event) => {
-          const fields = taken(event);
-          void run(() => client.stopTwoFactor(fields.current ?? "")).then(reload);
-        }}>
-          <Password name="current" title={text.currentPassword} />
-          <button type="submit">{text.switchOff}</button>
-        </form>
+        <>
+          {account.recovery_codes_left !== undefined && (
+            <>
+              <p data-testid="recovery-left">{text.recoveryLeft}: {account.recovery_codes_left}</p>
+              <form data-testid="recovery-renew" onSubmit={(event) => {
+                const fields = taken(event);
+                void run(async () => setCodes((await client.renewRecoveryCodes(fields.current ?? "")).data.recovery_codes)).then(reload);
+              }}>
+                <Password name="current" title={text.currentPassword} />
+                <p className="hint">{text.recoveryNewHint}</p>
+                <button type="submit">{text.recoveryNew}</button>
+              </form>
+            </>
+          )}
+          <form onSubmit={(event) => {
+            const fields = taken(event);
+            void run(() => client.stopTwoFactor(fields.current ?? "")).then((done) => {
+              if (done) setCodes(null);
+              return reload();
+            });
+          }}>
+            <Password name="current" title={text.currentPassword} />
+            <button type="submit">{text.switchOff}</button>
+          </form>
+        </>
       ) : secret === null ? (
         <form onSubmit={(event) => {
           const fields = taken(event);
@@ -64,12 +93,13 @@ function OwnAccount({ text, client, account, run, reload }: { text: Texts; clien
       ) : (
         <form onSubmit={(event) => {
           const fields = taken(event);
-          void run(() => client.confirmTwoFactor((fields.code ?? "").trim())).then((done) => {
+          void run(async () => setCodes((await client.confirmTwoFactor((fields.code ?? "").trim())).data.recovery_codes ?? null)).then((done) => {
             if (done) setSecret(null);
             return reload();
           });
         }}>
           <p>{text.secretIntro}</p>
+          <QrCode value={secret.uri} title={text.qrTitle} />
           <p><code data-testid="secret">{secret.secret}</code></p>
           <p className="hint"><a href={secret.uri}>{secret.uri}</a></p>
           <label>{text.oneTimeCode}<input name="code" inputMode="numeric" autoComplete="one-time-code" required /></label>

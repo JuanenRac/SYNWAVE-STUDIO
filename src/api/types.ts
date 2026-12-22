@@ -173,7 +173,7 @@ export const ROLES = ["viewer", "operator", "engineer", "service", "administrato
 /** Why signing in, a user or a backup was refused (docs/API.md of the server). */
 export const ACCOUNT_REASONS = [
   "bad_credentials", "code_required", "bad_code", "too_many_attempts", "busy", "weak_password", "wrong_password", "bad_role", "bad_name",
-  "name_taken", "too_many_users", "own_account", "no_such_user", "no_data_folder", "not_a_user", "two_factor_on", "not_started",
+  "name_taken", "too_many_users", "own_account", "no_such_user", "no_data_folder", "not_a_user", "two_factor_on", "two_factor_off", "not_started",
   "bad_request", "confirmation_missing", "weak_passphrase", "bad_backup", "wrong_passphrase",
 ] as const;
 
@@ -183,6 +183,8 @@ export interface Account {
   /** "token": a token of the security file, which has no password here. */
   kind: "user" | "token";
   two_factor: boolean;
+  /** Missing from a server that has no recovery codes. */
+  recovery_codes_left?: number;
 }
 
 export interface UserList {
