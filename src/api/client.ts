@@ -13,6 +13,7 @@ import {
   type LogLine, type ServerInfo, type SystemInfo,
   type ProgrammeFields, type ProgrammePreview, type ProgrammeView, type StoredTimetable, type Timetable,
   type RdsSettings, type RdsView,
+  type NodeList,
 } from "./types";
 
 export type FailureCode = ApiCode | "NETWORK";
@@ -161,6 +162,19 @@ export class Client {
 
   restartServer() {
     return this.request<{ restarting: boolean }>("POST", "/api/admin/system/restart", { confirm: true });
+  }
+
+  nodes() {
+    return this.request<NodeList>("GET", "/api/nodes");
+  }
+
+  /** The fingerprint is the one the person saw, so that another unit at that place is not enrolled. */
+  enrolNode(id: string, fingerprint: string) {
+    return this.request<NodeList>("POST", `/api/nodes/${encodeURIComponent(id)}/enrol`, { fingerprint, confirm: true });
+  }
+
+  removeNode(id: string) {
+    return this.request<NodeList>("POST", `/api/nodes/${encodeURIComponent(id)}/delete`, { confirm: true });
   }
 
   updates() {

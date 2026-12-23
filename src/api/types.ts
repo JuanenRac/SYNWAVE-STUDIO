@@ -354,3 +354,23 @@ export interface LogLine {
   level: "info" | "warning" | "error";
   message: string;
 }
+
+export type NodeStatus = "discovered" | "online" | "silent" | "fault" | "replaced" | "conflict";
+
+export interface NodeView {
+  node_id: string;
+  kind: string;
+  fingerprint: string;
+  status: NodeStatus;
+  enrolled: boolean;
+  firmware: string | null;
+  last_seen_age_ms: number | null;
+  /** The fingerprints answering now, when they are not just the enrolled one. */
+  answering?: string[];
+}
+
+/** GET /api/nodes. */
+export interface NodeList {
+  simulated: boolean;
+  nodes: NodeView[];
+}
