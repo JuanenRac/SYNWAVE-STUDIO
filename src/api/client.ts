@@ -13,7 +13,7 @@ import {
   type LogLine, type ServerInfo, type SystemInfo,
   type ProgrammeFields, type ProgrammePreview, type ProgrammeView, type StoredTimetable, type Timetable,
   type RdsSettings, type RdsView,
-  type NodeList,
+  type NodeList, type InputModuleList,
 } from "./types";
 
 export type FailureCode = ApiCode | "NETWORK";
@@ -175,6 +175,19 @@ export class Client {
 
   removeNode(id: string) {
     return this.request<NodeList>("POST", `/api/nodes/${encodeURIComponent(id)}/delete`, { confirm: true });
+  }
+
+  inputModules() {
+    return this.request<InputModuleList>("GET", "/api/v1/input-modules");
+  }
+
+  /** The fingerprint is the one the person saw: the server refuses another one. */
+  authorizeInputModule(id: string, fingerprint: string) {
+    return this.order<InputModuleList>(`/api/v1/input-modules/${encodeURIComponent(id)}/authorize`, "modules.authorize", id, { fingerprint });
+  }
+
+  revokeInputModule(id: string) {
+    return this.order<InputModuleList>(`/api/v1/input-modules/${encodeURIComponent(id)}/revoke`, "modules.revoke", id);
   }
 
   updates() {
