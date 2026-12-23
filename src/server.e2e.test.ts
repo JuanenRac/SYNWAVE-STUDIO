@@ -12,7 +12,7 @@ import type { Snapshot } from "./api/types";
 
 const env = (globalThis as unknown as { process: { env: Record<string, string | undefined> } }).process.env;
 const base = env.SYNWAVE_E2E_URL ?? "";
-const client = (role: "engineer" | "operator" | "service" | "viewer") => new Client({ token: env[`SYNWAVE_E2E_${role.toUpperCase()}`] ?? "" }, base);
+const client = (role: "auditor" | "engineer" | "operator" | "service" | "viewer") => new Client({ token: env[`SYNWAVE_E2E_${role.toUpperCase()}`] ?? "" }, base);
 
 /** An order only the simulator knows; Studio itself has no way to send it. */
 async function fault(name: string, active: boolean) {
@@ -116,6 +116,14 @@ describe.skipIf(base === "")("against SYNWAVE-SERVER", () => {
     await fault("armed", false);
     expect((await engineer.step("e2e-2", "abort")).state).toBe("ABORTED");
     expect((await engineer.transaction("e2e-2")).data.state).toBe("ABORTED");
+  });
+
+  it("lets the auditor check the audit chain and nothing else", async () => {
+    const auditor = client("auditor");
+    expect((await auditor.identify()).data).toMatchObject({ role: "auditor", permissions: ["audit"] });
+    expect((await auditor.auditVerify()).data).toMatchObject({ intact: true, broken_at: null });
+    await expect(auditor.system()).rejects.toMatchObject({ code: "PERMISSION_DENIED" });
+    await expect(client("engineer").audit()).rejects.toMatchObject({ code: "PERMISSION_DENIED" });
   });
 
   it("gets a snapshot, events and telemetry on the live channel, and the events it missed", async () => {

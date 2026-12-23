@@ -7,7 +7,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import { ApiFailure, Client, passwordToken, type FailureCode, type Session } from "./api/client";
 import type { SocketFactory } from "./api/live";
 import { AREAS, label, LANGUAGE_NAMES, savedLanguage, saveLanguage, TEXT, type Area, type Language, type Texts } from "./i18n";
-import { isFresh, may, muteState } from "./model";
+import { auditOnly, isFresh, may, muteState } from "./model";
 import { useNotices } from "./notices";
 import { forget, keep, remembered } from "./session";
 import { useTheme } from "./theme";
@@ -56,7 +56,9 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected }: 
   onRejected: () => void;
 }) {
   const text = TEXT[language];
-  const [area, setArea] = useState<Area>("dashboard");
+  const closed = auditOnly(client.identity);
+  const areas: readonly Area[] = closed ? ["security", "help"] : AREAS;
+  const [area, setArea] = useState<Area>(closed ? "security" : "dashboard");
   // Once opened, the programme stays mounted, so that leaving the area does not lose a timetable being edited.
   const [programmeOpened, setProgrammeOpened] = useState(false);
   const [rdsOpened, setRdsOpened] = useState(false);
@@ -74,13 +76,17 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected }: 
     <div className="shell">
       <header>
         <Brand />
-        <span role="status" data-testid="connection">
-          {state.offline ? <Mark shape="octagon" sign="×" tone="alarm" text={text.offline} />
-            : state.live ? <Mark shape="circle" sign="✓" text={text.connected} />
-              : <Mark shape="dashed" sign="…" tone="attention" text={text.reconnecting} />}
-        </span>
-        <span data-testid="transmitter">{text.transmitterState}: {transmitter ? label(text, "tx", transmitter.state) : "—"}</span>
-        <span data-testid="rf">{text.rfCondition}: <RfMark condition={condition} text={label(text, "rf", condition)} /></span>
+        {!closed && (
+          <>
+            <span role="status" data-testid="connection">
+              {state.offline ? <Mark shape="octagon" sign="×" tone="alarm" text={text.offline} />
+                : state.live ? <Mark shape="circle" sign="✓" text={text.connected} />
+                  : <Mark shape="dashed" sign="…" tone="attention" text={text.reconnecting} />}
+            </span>
+            <span data-testid="transmitter">{text.transmitterState}: {transmitter ? label(text, "tx", transmitter.state) : "—"}</span>
+            <span data-testid="rf">{text.rfCondition}: <RfMark condition={condition} text={label(text, "rf", condition)} /></span>
+          </>
+        )}
         {mute !== "NO_REPORT" && mute !== "UNKNOWN" && (
           <span data-testid="mute-state" data-mute={mute}>{text.muteState}: <MuteMark state={mute} text={label(text, "mute", mute)} /></span>
         )}
@@ -95,7 +101,7 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected }: 
         <span>{text.noTransmit}</span>
       </p>
       <nav>
-        {AREAS.map((id) => (
+        {areas.map((id) => (
           <button key={id} type="button" data-area={id} aria-current={id === area ? "page" : undefined} onClick={() => { setArea(id); if (id === "programme") setProgrammeOpened(true); if (id === "rds") setRdsOpened(true); }}>
             {text[id]}
           </button>
@@ -107,7 +113,7 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected }: 
         {programmeOpened && <div hidden={area !== "programme"}><Programme text={text} language={language} client={client} me={state.me} /></div>}
         {rdsOpened && <div hidden={area !== "rds"}><Rds text={text} language={language} client={client} me={state.me} /></div>}
         {/* Stays mounted, so that leaving the area does not lose an open transaction. */}
-        <div hidden={area !== "profiles"}><Configuration {...views} /></div>
+        {!closed && <div hidden={area !== "profiles"}><Configuration {...views} /></div>}
         {area === "maintenance" && (
           <>
             <h1>{text.maintenance}</h1>

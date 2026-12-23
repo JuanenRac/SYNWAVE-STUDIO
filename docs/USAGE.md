@@ -33,6 +33,10 @@ do; the server still checks every order. A SYNWAVE-SERVER without that route is 
 
 A user created by an administrator (Security area; the server needs `SYNWAVE_DATA_DIR`) signs in with name and password, and with a one-time code if they switched two-step verification on. The Security area holds the own password, two-step verification, the users and the audit; the server backup is in Maintenance.
 
+The audit is offered to who the server allows: by default an administrator and the role `auditor`, not an engineer. "Check the chain" asks the server
+(`GET /api/v1/audit/verify`) whether the hash chain of the audit is intact and, if not, at which line it breaks; it detects, it stops nothing. An
+`auditor` sees only Security and Help: the status, the live channel and the other areas are closed to that role.
+
 The token stays in memory only. With "remember me" it is written to the storage of the browser until sign out, encrypted with a key the browser keeps and never hands out (this needs HTTPS or `localhost`; elsewhere nothing is remembered). Anyone who can use that browser is still signed in, so do not use it on a shared computer.
 
 ## Themes

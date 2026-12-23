@@ -9,7 +9,7 @@ import {
   API_CODES, type Alarm, type Answer, type ApiCode, type Identity, type Reading, type ServerEvent, type Settings, type SystemView,
   type Transaction, type Transmitter,
   type UpdateComponent, type UpdateView,
-  type Account, type AuditEntry, type BackupDocument, type UserList,
+  type Account, type AuditCheck, type AuditEntry, type BackupDocument, type UserList,
   type LogLine, type ServerInfo, type SystemInfo,
   type ProgrammeFields, type ProgrammePreview, type ProgrammeView, type StoredTimetable, type Timetable,
   type RdsSettings, type RdsView,
@@ -233,6 +233,10 @@ export class Client {
 
   deleteUser(name: string) {
     return this.request<UserList>("POST", `/api/admin/users/${encodeURIComponent(name)}/delete`, { confirm: true });
+  }
+
+  auditVerify() {
+    return this.request<AuditCheck>("GET", "/api/v1/audit/verify");
   }
 
   audit() {

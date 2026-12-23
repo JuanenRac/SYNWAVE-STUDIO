@@ -33,7 +33,7 @@ export function Dashboard({ text, client, state, now, onChanged }: {
         <dt>{text.blockers}</dt>
         <dd>
           {!fresh || !system ? "—" : system.transmitter.blockers.length === 0 ? text.noBlockers : (
-            <ul className="codes">{system.transmitter.blockers.map((blocker) => <li key={blocker}><code>{blocker}</code></li>)}</ul>
+            <ul className="codes">{system.transmitter.blockers.map((blocker) => <li key={blocker}>{label(text, "cond", blocker) !== blocker && `${label(text, "cond", blocker)} `}<code>{blocker}</code></li>)}</ul>
           )}
         </dd>
       </dl>
