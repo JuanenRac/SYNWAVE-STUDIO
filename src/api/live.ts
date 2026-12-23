@@ -25,6 +25,9 @@ export interface Socket {
 
 export type SocketFactory = (url: string) => Socket;
 
+/** A JSON object: not null, a number, a text or a list. */
+const isRecord = (value: unknown): boolean => typeof value === "object" && value !== null && !Array.isArray(value);
+
 export const RETRY_MS = [1000, 2000, 4000, 8000, 10_000] as const;
 
 export function liveUrl(location: { protocol: string; host: string }): string {
@@ -51,17 +54,18 @@ export function connectLive(
       try {
         const parsed: unknown = JSON.parse(String(data));
         // JSON also reads as null, a number, a text or a list: none of those is a message.
-        if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) return;
+        if (!isRecord(parsed)) return;
         message = parsed as typeof message;
       } catch {
         return;
       }
-      if (message.type === "snapshot" && message.data) {
+      // What a message carries is looked at too: a part of another shape is dropped, not shown.
+      if (message.type === "snapshot" && isRecord(message.data) && Array.isArray(message.data?.telemetry)) {
         attempts = 0;
         handlers.connected(true);
         handlers.snapshot(message.data);
-      } else if (message.type === "event" && message.event) handlers.event(message.event);
-      else if (message.type === "telemetry" && message.readings) handlers.telemetry(message.readings);
+      } else if (message.type === "event" && message.event && isRecord(message.event)) handlers.event(message.event);
+      else if (message.type === "telemetry" && Array.isArray(message.readings)) handlers.telemetry(message.readings.filter(isRecord));
       // Anything else (the public status sent on connection) is of no use here.
     };
     socket.onclose = () => {

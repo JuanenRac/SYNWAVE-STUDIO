@@ -21,6 +21,9 @@ No action in Studio leads to transmission.
 `SYNWAVE_SERVER_URL` changes the server that the development proxy reaches (default `http://127.0.0.1:8470`). The server sends no CORS headers, so a built
 Studio (`npm run build`, folder `dist/`) has to be served from the same origin as `/api` and `/ws`, behind a TLS proxy.
 
+`vite preview` sends the built Studio with the headers of the HTTPS proxy of SYNWAVE-OS (content policy, no framing, no sniffing, no referrer); the development
+server sends them without the content policy. `SYNWAVE_SECURITY_HEADERS=0` switches them off. Another proxy has to set its own.
+
 Without `SYNWAVE_ALLOWED_ORIGINS` Studio still works by asking every 2 s, but it receives no events.
 
 ## Sign in
