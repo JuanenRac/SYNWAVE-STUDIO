@@ -123,6 +123,8 @@ try {
   browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, colorScheme: "dark", locale: "en-GB", reducedMotion: "reduce" });
   const shot = async (name) => {
+    // The header stays at the top of the window: scroll back up or a full-page picture draws it across the middle of the page.
+    await page.evaluate(() => window.scrollTo(0, 0));
     await page.waitForTimeout(400);
     await page.screenshot({ path: join(output, `${name}.png`), fullPage: true });
   };
