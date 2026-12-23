@@ -4,6 +4,14 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- Browser tests of the status, a configuration transaction (with a blocked commit), a silence request, alarm acknowledgement, events and the clearing of a fault (`tools/e2e/tests/operations.e2e.ts`), on the simulated subsystem of the server.
+
+### Changed
+
+- The browser tests use the SYNWAVE-SERVER 0.0.3 commit of its `main` branch; the earlier fixed commit was not part of it.
+
 ## [0.0.3] - Security area, updates, themes and server panel
 
 ### Added
