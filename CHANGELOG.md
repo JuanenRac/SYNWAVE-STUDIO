@@ -4,6 +4,11 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Security
+
+- The token of "remember me" is no longer written to the browser as it is: it is encrypted (AES-GCM) with a non-extractable key kept in IndexedDB, and one stored by an earlier Studio is encrypted on the next visit. A browser without that key (for example over plain HTTP from another computer) remembers nothing. It does not protect against a script running in the page or against someone using the same browser.
+- The browser tests make their throwaway passwords with a cryptographic random generator (code scanning alerts).
+
 ### Changed
 
 - Installing an update or going back to the previous version is confirmed twice and sends both steps the server asks for; a service user may do it too.
@@ -30,6 +35,7 @@ All notable changes to this project are documented here.
 
 ### Fixed
 
+- Security: the fields and buttons of the forms and of each user row are no longer stuck together.
 - On a first visit Studio shows the language of the browser when it has it (it was always English).
 - On a phone the header no longer stays over half of the screen: it scrolls away and only the request to mute RF stays, at the bottom.
 - On a narrow screen (390 px) the telemetry table no longer runs past the page and cuts the Age column: metric names break and the spacing is smaller (`src/narrow.test.ts`).

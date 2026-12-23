@@ -250,7 +250,7 @@ export function Security({ text, client, me }: { text: Texts; client: Client; me
   }, [reload]);
 
   return (
-    <section data-testid="security">
+    <section className="security" data-testid="security">
       <h1>{text.security}</h1>
       {error && <p role="alert" className="problem">{error}</p>}
       {done && <p role="status">{text.doneNote}</p>}

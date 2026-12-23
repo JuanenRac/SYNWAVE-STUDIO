@@ -76,6 +76,15 @@ td.old { color: var(--muted); font-style: italic; }
 .confirm { border: 3px double var(--strong); border-radius: 6px; padding: 0.5rem 1rem; max-width: 30rem; }
 span.confirm { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
 span.confirm button { margin: 0; }
+/* Security: the fields and the button of each form one under another with room between them; each user a row that wraps. */
+.security form { display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; max-width: 24rem; margin: 0 0 1.75rem; }
+.security form > * { margin-top: 0; margin-bottom: 0; }
+.security label { display: flex; flex-direction: column; align-items: flex-start; gap: 0.3rem; }
+.security input, .security select, .security button { margin: 0; }
+.security .hint { overflow-wrap: anywhere; }
+.security > button, .security [data-testid="recovery-codes"] { margin-bottom: 1rem; }
+.security li[data-user] { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; padding: 0.9rem 0; border-bottom: 1px solid var(--line); }
+.security li[data-user] form { flex-direction: row; flex-wrap: wrap; align-items: flex-end; max-width: none; margin: 0; }
 @media (max-width: 40rem) { .shell { grid-template-columns: minmax(0, 1fr); } nav { flex-direction: row; flex-wrap: wrap; border-right: 0; } .spacer { margin-left: 0; } }
 /* A narrow screen: the telemetry table fits, its long metric names break instead of pushing the last column out. */
 @media (max-width: 40rem) { main { padding: 0.75rem; } table { width: 100%; } th, td { padding-right: 0.5rem; } td code { overflow-wrap: anywhere; } td:last-child { white-space: nowrap; } }
