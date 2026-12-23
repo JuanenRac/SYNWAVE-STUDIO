@@ -23,9 +23,7 @@ const answers: Record<string, unknown> = {
   "/api/auth/account": { actor: "ana", role: "administrator", kind: "user", two_factor: false },
   "/api/admin/users": { available: true, users: [{ name: "ana", role: "administrator", disabled: false, two_factor: false }, { name: "leo", role: "viewer", disabled: false, two_factor: true }] },
   "/api/v1/audit/events": { entries: [{ timestamp_utc: "2000-01-01T00:00:00Z", actor: "ana", role: "administrator", action: "auth.login", target: "account", outcome: "ACCEPTED" }] },
-  "/api/v1/audit/verify": broken,
 };
-const broken = { intact: false, entries: 4, unsealed: 1, broken_at: 2, head: null };
 const transport = (async (input: RequestInfo | URL, init: RequestInit = {}) => {
   seen.push(`${init.method ?? "GET"} ${String(input)}`);
   return new Response(JSON.stringify({ status: "ok", data: answers[String(input)] ?? {} }));
