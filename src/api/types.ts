@@ -62,7 +62,7 @@ export const API_CODES = [
 ] as const;
 export type ApiCode = (typeof API_CODES)[number];
 
-export const ACTIONS = ["read", "acknowledge", "configure", "inhibit", "clear_fault", "audit", "simulate", "programme"] as const;
+export const ACTIONS = ["read", "acknowledge", "configure", "inhibit", "clear_fault", "audit", "simulate", "programme", "administer"] as const;
 export type Action = (typeof ACTIONS)[number];
 
 export const ANNOUNCEMENTS = [
@@ -386,6 +386,21 @@ export interface NodeView {
   last_seen_age_ms: number | null;
   /** The fingerprints answering now, when they are not just the enrolled one. */
   answering?: string[];
+}
+
+export type InputModuleStatus = "authorized" | "new" | "missing";
+
+export interface InputModuleView {
+  id: string;
+  type: string;
+  serial: string;
+  fingerprint: string;
+  status: InputModuleStatus;
+}
+
+/** GET /api/v1/input-modules. */
+export interface InputModuleList {
+  modules: InputModuleView[];
 }
 
 /** GET /api/nodes. */

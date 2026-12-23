@@ -11,6 +11,7 @@ All notable changes to this project are documented here.
 
 ### Added
 
+- The network input modules in the Nodes area, in the eight languages: which are authorized, new or no longer seen, and authorizing or revoking one with a confirmation for a role that may administer. It needs a server with the input module routes; an older one is told as such.
 - The public key that verifies the signed release packages (`docs/synwave-update-key.pem`) and how to check a download (`docs/VERIFYING_DOWNLOADS.md`).
 - The role `auditor`, in the eight languages: it can be given to a user, and signing in with it shows only Security and Help, without asking for any status. It needs a server with that role.
 - A check of the hash chain of the audit (`GET /api/v1/audit/verify`): intact or the line where it breaks, and the lines older than the chain. An older server is told as such.
