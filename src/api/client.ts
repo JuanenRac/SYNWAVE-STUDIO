@@ -12,6 +12,7 @@ import {
   type Account, type AuditEntry, type BackupDocument, type UserList,
   type LogLine, type ServerInfo, type SystemInfo,
   type ProgrammeFields, type ProgrammePreview, type ProgrammeView, type StoredTimetable, type Timetable,
+  type RdsSettings, type RdsView,
 } from "./types";
 
 export type FailureCode = ApiCode | "NETWORK";
@@ -278,6 +279,21 @@ export class Client {
 
   releaseProgramme() {
     return this.order<ProgrammeView>("/api/v1/programme/release", "programme.release", "programme");
+  }
+
+  rds() {
+    return this.request<RdsView>("GET", "/api/v1/rds");
+  }
+
+  setRds(baseRevision: number, settings: RdsSettings) {
+    return this.order<RdsView>("/api/v1/rds/settings", "rds.settings", "rds", { base_revision: baseRevision, settings });
+  }
+
+  /** `station` is the PI of another station; null for the own one. */
+  announceTraffic(on: boolean, minutes: number | undefined, station: string | null) {
+    return this.order<RdsView>("/api/v1/rds/traffic", "rds.traffic", "rds", {
+      on, ...(minutes === undefined ? {} : { minutes }), ...(station === null ? {} : { station }),
+    });
   }
 
   createTransaction(txnId: string, baseGeneration: number, settings: Settings) {

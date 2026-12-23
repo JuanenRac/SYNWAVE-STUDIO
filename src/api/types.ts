@@ -129,6 +129,29 @@ export interface ProgrammeProblem {
 }
 
 /** Who the token belongs to and what that role may do (GET /api/v1/me). */
+export interface RdsSettings {
+  enabled: boolean;
+  pi: string;
+  ps: string;
+  radiotext: string;
+  pty: number;
+  tp: boolean;
+  music: boolean;
+  clock_time: boolean;
+  af: number[];
+  follow_programme: boolean;
+  other_stations: { pi: string; ps: string; pty: number; tp: boolean; af: number[] }[];
+}
+
+export interface RdsView {
+  revision: number;
+  settings: RdsSettings;
+  effective: { ps: string; radiotext: string; ta: boolean; ta_source: "manual" | "programme" | "none"; altered: string[] };
+  announcements: { station: string | null; actor: string; until: string }[];
+  encoder_settings: string;
+  encoder_connected: boolean;
+}
+
 export interface Identity {
   actor: string;
   role: string;

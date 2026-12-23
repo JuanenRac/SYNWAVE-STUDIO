@@ -74,6 +74,23 @@ describe.skipIf(base === "")("against SYNWAVE-SERVER", () => {
     expect((await engineer.system()).data.transmitter).toMatchObject({ state: before.state, transmit: "inhibited" });
   });
 
+  it("saves the RDS settings and runs a traffic announcement on a server that has them", async () => {
+    const engineer = client("engineer");
+    const first = await engineer.rds().catch((failure: unknown) => failure as { code: string });
+    if ("code" in first) return expect(first.code).toBe("NOT_FOUND");
+    const saved = await engineer.setRds(first.data.revision, {
+      ...first.data.settings, enabled: true, pi: "2C01", ps: "TEST", tp: true, af: [98.1],
+      other_stations: [{ pi: "2C02", ps: "OTHER", pty: 1, tp: true, af: [] }],
+    });
+    expect(saved.encoder_settings).toContain("rds_pi = 2C01");
+    await expect(client("viewer").announceTraffic(true, 5, null)).rejects.toMatchObject({ code: "PERMISSION_DENIED" });
+    expect((await client("operator").announceTraffic(true, 5, null)).effective.ta).toBe(true);
+    expect((await client("operator").announceTraffic(true, 5, "2C02")).announcements).toHaveLength(2);
+    await client("operator").announceTraffic(false, undefined, null);
+    expect((await client("operator").announceTraffic(false, undefined, "2C02")).announcements).toEqual([]);
+    expect((await engineer.system()).data.transmitter).toMatchObject({ transmit: "inhibited" });
+  });
+
   it("acknowledges an alarm according to the role", async () => {
     await fault("sensor_fault", true);
     const alarm = (await client("viewer").alarms()).data.alarms.find((item) => item.active && item.code === "SIM_SENSOR_FAULT")!;

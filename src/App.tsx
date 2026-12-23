@@ -18,6 +18,7 @@ import { Help } from "./views/Help";
 import { SystemPanel } from "./views/SystemPanel";
 import { Login, type Credentials } from "./views/Login";
 import { Programme } from "./views/Programme";
+import { Rds } from "./views/Rds";
 import { Backup } from "./views/Backup";
 import { Security } from "./views/Security";
 import { Mark, MuteMark, RfMark, SeverityMark } from "./views/Marks";
@@ -57,6 +58,7 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected }: 
   const [area, setArea] = useState<Area>("dashboard");
   // Once opened, the programme stays mounted, so that leaving the area does not lose a timetable being edited.
   const [programmeOpened, setProgrammeOpened] = useState(false);
+  const [rdsOpened, setRdsOpened] = useState(false);
   const { state, now, refresh } = useStudio(client, onRejected, socket);
   const fresh = isFresh(state.systemAt, now) && !state.offline;
   const transmitter = fresh ? state.system?.transmitter : undefined;
@@ -92,7 +94,7 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected }: 
       </p>
       <nav>
         {AREAS.map((id) => (
-          <button key={id} type="button" data-area={id} aria-current={id === area ? "page" : undefined} onClick={() => { setArea(id); if (id === "programme") setProgrammeOpened(true); }}>
+          <button key={id} type="button" data-area={id} aria-current={id === area ? "page" : undefined} onClick={() => { setArea(id); if (id === "programme") setProgrammeOpened(true); if (id === "rds") setRdsOpened(true); }}>
             {text[id]}
           </button>
         ))}
@@ -101,6 +103,7 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected }: 
         {area === "dashboard" && <Dashboard text={text} client={client} state={state} now={now} onChanged={changed} />}
         {area === "alarms" && <Alarms {...views} />}
         {programmeOpened && <div hidden={area !== "programme"}><Programme text={text} language={language} client={client} me={state.me} /></div>}
+        {rdsOpened && <div hidden={area !== "rds"}><Rds text={text} language={language} client={client} me={state.me} /></div>}
         {/* Stays mounted, so that leaving the area does not lose an open transaction. */}
         <div hidden={area !== "profiles"}><Configuration {...views} /></div>
         {area === "maintenance" && (
@@ -117,7 +120,7 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected }: 
         )}
         {area === "security" && <Security text={text} client={client} me={state.me} />}
         {area === "help" && <Help language={language} text={text} client={client} />}
-        {area !== "dashboard" && area !== "programme" && area !== "alarms" && area !== "profiles" && area !== "maintenance" && area !== "security" && area !== "help" && (
+        {area !== "dashboard" && area !== "programme" && area !== "rds" && area !== "alarms" && area !== "profiles" && area !== "maintenance" && area !== "security" && area !== "help" && (
           <>
             <h1>{text[area]}</h1>
             <p>{text.pending}</p>

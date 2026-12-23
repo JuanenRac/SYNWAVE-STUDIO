@@ -3,7 +3,7 @@
 // GPL-3.0-or-later - see LICENSE
 // SYNWAVE - Studio texts, English (the reference for the keys). GPL-3.0-or-later.
 export const en = {
-  dashboard: "Dashboard", broadcast: "Broadcast", programme: "Programme", profiles: "Profiles", validation: "Validation", rf: "RF", analyzer: "Analyzer",
+  dashboard: "Dashboard", broadcast: "Broadcast", programme: "Programme", rds: "RDS", profiles: "Profiles", validation: "Validation", rf: "RF", analyzer: "Analyzer",
   pa: "Power amplifier", sync: "Synchronisation", power: "Power supply", network: "Network", alarms: "Alarms", maintenance: "Maintenance", help: "Help",
   security: "Security", pending: "Not implemented yet", language: "Language",
 
