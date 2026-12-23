@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.0.4] - Inputs, contents and node pages
+
 ### Security
 
 - `vite preview` serves the built Studio with a content policy and with headers against framing, sniffing and referrers, and the development server with the latter (`SYNWAVE_SECURITY_HEADERS=0` switches them off).
