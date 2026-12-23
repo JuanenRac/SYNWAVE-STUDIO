@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Changed
+
+- README screenshots taken again from the running Studio with the current areas and dashboard. The screenshot script scrolls to the top before a full-page picture.
+
 ## [0.0.4] - Inputs, contents and node pages
 
 ### Security
