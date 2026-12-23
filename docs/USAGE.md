@@ -30,7 +30,7 @@ do; the server still checks every order. A SYNWAVE-SERVER without that route is 
 
 A user created by an administrator (Security area; the server needs `SYNWAVE_DATA_DIR`) signs in with name and password, and with a one-time code if they switched two-step verification on. The Security area holds the own password, two-step verification, the users and the audit; the server backup is in Maintenance.
 
-The token stays in memory only. With "remember me" it is written to the storage of the browser until sign out; do not use it on a shared computer.
+The token stays in memory only. With "remember me" it is written to the storage of the browser until sign out, encrypted with a key the browser keeps and never hands out (this needs HTTPS or `localhost`; elsewhere nothing is remembered). Anyone who can use that browser is still signed in, so do not use it on a shared computer.
 
 ## Themes
 

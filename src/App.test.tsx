@@ -4,6 +4,7 @@
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // GPL-3.0-or-later - see LICENSE
 // =============================================================================
+import "fake-indexeddb/auto";
 import { act, type ReactNode } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -23,6 +24,23 @@ let server: FakeServer;
 const flush = () => act(async () => {
   await vi.advanceTimersByTimeAsync(0);
 });
+/** Encrypting and reading the key back take real turns of the event loop. */
+const pause = globalThis.setTimeout;
+const until = async (check: () => void) => {
+  for (let turn = 0; turn < 200; turn += 1) {
+    try {
+      check();
+      return;
+    } catch {
+      // Each act lets React draw what arrived meanwhile.
+      await act(async () => {
+        await new Promise((done) => pause(done, 10));
+        await vi.advanceTimersByTimeAsync(0);
+      });
+    }
+  }
+  check();
+};
 const find = <T extends Element = HTMLElement>(selector: string) => {
   const found = host.querySelector<T>(selector);
   if (!found) throw new Error(`nothing matches ${selector}`);
@@ -53,7 +71,7 @@ async function signIn(remember = false, token = "good-token") {
 }
 
 beforeEach(() => {
-  vi.useFakeTimers();
+  vi.useFakeTimers({ toNotFake: ["setImmediate"] }); // IndexedDB works on it.
   localStorage.clear();
   FakeSocket.last = null;
   server = new FakeServer();
@@ -116,10 +134,12 @@ describe("access", () => {
 
   it("remembers when asked, signs in again by itself and forgets on sign out", async () => {
     await signIn(true);
-    expect(localStorage.getItem(SESSION_KEY)).toContain("good-token");
+    await until(() => expect(localStorage.getItem(SESSION_KEY)).not.toBeNull());
+    expect(JSON.stringify(localStorage)).not.toContain("good-token");
     act(() => root.unmount());
     root = createRoot(host);
     await start();
+    await until(() => find('[data-testid="sign-out"]'));
     await click('[data-testid="sign-out"]');
     expect(localStorage.getItem(SESSION_KEY)).toBeNull();
     expect(host.textContent).toContain(TEXT.en.loginTitle);

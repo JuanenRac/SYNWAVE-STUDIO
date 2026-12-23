@@ -150,7 +150,7 @@ export function App({ initial, connections = {} }: { initial?: Language; connect
     const candidate = new Client(session, connections.base, connections.transport);
     try {
       await candidate.identify();
-      keep(session, remember);
+      await keep(session, remember);
       setClient(candidate);
     } catch (failure) {
       const code = failure instanceof ApiFailure ? failure.code : "INTERNAL_FAULT";
@@ -179,8 +179,9 @@ export function App({ initial, connections = {} }: { initial?: Language; connect
   useEffect(() => {
     if (started.current) return;
     started.current = true;
-    const session = remembered();
-    if (session !== null) void signIn(session, true);
+    void remembered().then((session) => {
+      if (session !== null) void signIn(session, true);
+    });
   });
 
   const leave = (reason: FailureCode | null) => {
