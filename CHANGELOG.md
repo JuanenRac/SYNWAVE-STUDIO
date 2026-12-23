@@ -4,9 +4,15 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Security
+
+- `vite preview` serves the built Studio with a content policy and with headers against framing, sniffing and referrers, and the development server with the latter (`SYNWAVE_SECURITY_HEADERS=0` switches them off).
+- A part of a live message that has another shape than expected (a snapshot without its readings, readings that are not a list) is dropped instead of being handed to the page.
+
 ### Added
 
 - An RDS area in the eight languages: the values that would be on air, traffic announcements, the settings (with other stations) and the text for the encoder. It needs a server with the RDS routes; an older one is told as such.
+- Tests with random input and a fixed seed for the live channel and the remembered session.
 - Browser tests of the status, a configuration transaction (with a blocked commit), a silence request, alarm acknowledgement, events and the clearing of a fault (`tools/e2e/tests/operations.e2e.ts`), on the simulated subsystem of the server.
 
 ### Changed
