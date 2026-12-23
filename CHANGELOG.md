@@ -24,6 +24,7 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- README (eight languages) and architecture page: how to check a download.
 - README (eight languages) brought up to date from the shared sources: what is here today and the features row of the status table now say what is in the repository.
 - The browser tests use the SYNWAVE-SERVER 0.0.3 commit of its `main` branch; the earlier fixed commit was not part of it.
 
