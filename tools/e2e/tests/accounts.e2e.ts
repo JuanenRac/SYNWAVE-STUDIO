@@ -104,7 +104,7 @@ test("each role is offered only what it may do", async () => {
   await expect(security().getByRole("heading", { name: "Users" })).toHaveCount(0);
   await expect(page.getByTestId("audit")).toHaveCount(0);
   await area("maintenance");
-  await expect(page.getByText("Only an administrator can update the programs.")).toBeVisible();
+  await expect(page.getByText(/Only .*administrator.* can update the programs/)).toBeVisible();
   await signOut();
 
   await signIn("oper", PASSWORD);

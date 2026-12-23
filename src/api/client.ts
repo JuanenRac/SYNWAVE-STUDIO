@@ -176,12 +176,17 @@ export class Client {
     });
   }
 
-  updateInstall(planId: string, downgrade: boolean) {
-    return this.request<UpdateView>("POST", "/api/admin/update/install", { plan_id: planId, confirm: true, downgrade });
+  /** Without `confirmation` this is the first step: the server answers one and changes nothing. */
+  updateInstall(planId: string, downgrade: boolean, confirmation?: string, at?: string) {
+    return this.request<UpdateView>("POST", "/api/admin/update/install", { plan_id: planId, confirm: true, downgrade, confirmation, at });
   }
 
-  updateRollback(component: UpdateComponent) {
-    return this.request<UpdateView>("POST", "/api/admin/update/rollback", { component, confirm: true });
+  updateRollback(component: UpdateComponent, confirmation?: string) {
+    return this.request<UpdateView>("POST", "/api/admin/update/rollback", { component, confirm: true, confirmation });
+  }
+
+  updateCancel() {
+    return this.request<UpdateView>("POST", "/api/admin/update/cancel", {});
   }
 
   account() {

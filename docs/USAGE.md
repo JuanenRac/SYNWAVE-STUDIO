@@ -48,7 +48,7 @@ keep their shapes, signs, words and patterns in all of them.
 | Profiles | Configuration transaction. Profiles themselves are not implemented |
 | Alarms | Active and closed alarms, acknowledgement, clearing of latched faults, events since the session started |
 | Help | What each area does, safety notes, and the versions of Studio and server |
-| Maintenance | For an administrator: server information, health, log and diagnostics to download, restart when switched on; program updates from GitHub or from a package with its signature, and the return to the previous version |
+| Maintenance | For an administrator: server information, health, log and diagnostics to download, restart when switched on; program updates from GitHub or from a package with its signature, at once or at a set time, and the return to the previous version, each confirmed twice. A service user sees the updates only |
 
 The other areas are empty.
 

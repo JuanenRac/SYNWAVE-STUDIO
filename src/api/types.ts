@@ -142,12 +142,12 @@ export const UPDATE_REASONS = [
   "disabled", "unavailable", "no_key", "busy", "bad_name", "bad_signature", "bad_hash", "bad_archive", "unsafe_path", "wrong_content",
   "too_large", "no_release", "incomplete_release", "github_unreachable", "plan_changed", "already_installed", "downgrade_unconfirmed",
   "nothing_to_restore", "confirmation_missing", "bad_request", "agent_disabled", "no_package", "downgrade_refused", "install_failed",
-  "not_healthy", "interrupted",
+  "not_healthy", "interrupted", "confirmation_expired", "not_quiet", "scheduled", "nothing_scheduled",
 ] as const;
 
 export type UpdateComponent = "server" | "studio";
 
-/** GET /api/admin/update, for an administrator. */
+/** GET /api/admin/update, for the roles service and administrator. */
 export interface UpdateView {
   upload: boolean;
   github: boolean;
@@ -155,6 +155,11 @@ export interface UpdateView {
   key_configured: boolean;
   max_bytes: number;
   busy: boolean;
+  /** Missing on an older server. False while the transmitter is not known to be muted and disarmed. */
+  quiet?: boolean;
+  scheduled?: { component: UpdateComponent; version: string; at: string; by: string } | null;
+  /** Answered to the first step of an order: the second step sends its identifier back. */
+  confirmation?: { id: string; expires_at: string };
   components: { id: UpdateComponent; installed: string | null; can_restore: boolean }[];
   plan: {
     plan_id: string;

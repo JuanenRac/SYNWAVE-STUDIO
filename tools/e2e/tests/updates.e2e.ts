@@ -19,6 +19,13 @@ test("a signed package is checked, installed only after confirming, and can be u
   const updates = page.getByTestId("updates");
   await expect(updates.getByText("Simulated update: nothing on the disk changes.")).toBeVisible();
 
+  // A server that asks twice answers with a second question; an older one does it at once.
+  const confirmAgain = async (done: import("@playwright/test").Locator) => {
+    const again = updates.locator('[data-action="update-again"]');
+    await expect(again.or(done).first()).toBeVisible();
+    if (await again.isVisible()) await again.click();
+  };
+
   const choose = async (version: string, signature?: string) => {
     const made = stack.signedPackage(version);
     await updates.locator('input[name="package"]').setInputFiles({ name: made.name, mimeType: "application/gzip", buffer: made.archive });
@@ -33,11 +40,13 @@ test("a signed package is checked, installed only after confirming, and can be u
     await expect(updates.getByTestId("update-plan")).toContainText(version);
     await updates.locator('[data-action="update-install"]').click();
     await updates.locator('[data-action="update-install-confirm"]').click();
+    await confirmAgain(updates.getByTestId("update-report").filter({ hasText: version }));
     await expect(updates.getByTestId("update-report")).toContainText(version);
   }
   const studio = updates.locator('li[data-component="studio"]');
   await expect(studio).toContainText("9.0.1");
   await studio.locator('[data-action="update-restore"]').click();
   await studio.locator('[data-action="update-restore-confirm"]').click();
+  await confirmAgain(studio.filter({ hasText: "9.0.0" }));
   await expect(studio).toContainText("9.0.0");
 });
