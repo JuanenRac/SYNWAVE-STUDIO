@@ -108,7 +108,7 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected }: 
                 <Updates text={text} client={client} />
                 <Backup text={text} client={client} />
               </>
-            ) : <p>{text.updAdminOnly}</p>}
+            ) : state.me?.role === "service" ? <Updates text={text} client={client} /> : <p>{text.updAdminOnly}</p>}
           </>
         )}
         {area === "security" && <Security text={text} client={client} me={state.me} />}

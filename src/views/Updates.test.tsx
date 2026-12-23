@@ -81,10 +81,24 @@ describe("the updates panel", () => {
     await click('input[name="older"]');
     await click('[data-action="update-install"]');
     expect(seen.some((request) => request.method === "POST")).toBe(false);
+    view = { ...view, confirmation: { id: "c1", expires_at: "2000-01-01T00:02:00Z" } };
     await click('[data-action="update-install-confirm"]');
     expect(seen.find((request) => request.method === "POST")).toEqual({
       path: "/api/admin/update/install", method: "POST", body: { plan_id: "p1", confirm: true, downgrade: true },
     });
+    view = { ...view, confirmation: undefined };
+    expect(host.querySelector('[data-testid="update-again"]')!.textContent).toContain(TEXT.en.updStaysMuted);
+    await click('[data-action="update-again"]');
+    expect(seen.filter((request) => request.method === "POST").at(-1)!.body).toEqual({ plan_id: "p1", confirm: true, downgrade: true, confirmation: "c1" });
+    expect(host.querySelector('[data-testid="update-again"]')).toBeNull();
+  });
+
+  it("says when the transmitter is not quiet and cancels a scheduled installation", async () => {
+    view = { ...off, github: true, quiet: false, scheduled: { component: "server", version: "9.0.0", at: "2000-01-01T00:00:00Z", by: "a" } };
+    await start();
+    expect(host.querySelector('[data-testid="update-not-quiet"]')!.textContent).toBe(TEXT.en.upd_not_quiet);
+    await click('[data-action="update-cancel"]');
+    expect(seen.find((request) => request.method === "POST")!.path).toBe("/api/admin/update/cancel");
   });
 
   it("says in words why the server refused", async () => {

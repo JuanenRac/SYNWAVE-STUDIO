@@ -6,6 +6,9 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- Installing an update or going back to the previous version is confirmed twice and sends both steps the server asks for; a service user may do it too.
+- The updates panel says when the transmitter is not confirmed muted and disarmed and that it stays muted afterwards.
+- An installation can be set for a later time and cancelled.
 - CI tests Studio against the current `main` of SYNWAVE-SERVER instead of a fixed commit.
 - CI checks Studio against the SYNWAVE-SERVER commit with persistence and users.
 

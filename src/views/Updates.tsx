@@ -3,10 +3,10 @@
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // GPL-3.0-or-later - see LICENSE
 // =============================================================================
-// The programs of the machine, for an administrator: from GitHub or from a
-// package uploaded here. Looking at a package installs nothing; installing is
-// a second step with its own confirmation. The server and its update agent do
-// every check.
+// The programs of the machine, for the roles service and administrator: from GitHub or from a
+// package uploaded here. Looking at a package installs nothing; installing or
+// going back asks twice, and the server itself demands the second answer. The
+// server and its update agent do every check.
 import { useCallback, useEffect, useState } from "react";
 import { ApiFailure, type Client } from "../api/client";
 import type { UpdateComponent, UpdateView } from "../api/types";
@@ -28,6 +28,8 @@ export function Updates({ text, client }: { text: Texts; client: Client }) {
   const [older, setOlder] = useState(false);
   const [archive, setArchive] = useState<File | null>(null);
   const [signature, setSignature] = useState<File | null>(null);
+  const [at, setAt] = useState("");
+  const [second, setSecond] = useState<{ id: string; run: (confirmation?: string) => Promise<{ data: UpdateView }> } | null>(null);
 
   const read = useCallback(async () => {
     try {
@@ -44,12 +46,16 @@ export function Updates({ text, client }: { text: Texts; client: Client }) {
     return () => clearInterval(poll);
   }, [read]);
 
-  const order = async (run: () => Promise<{ data: UpdateView }>) => {
+  const order = async (run: (confirmation?: string) => Promise<{ data: UpdateView }>, confirmation?: string) => {
     setBusy(true);
     setError(null);
     setAsked(null);
+    setSecond(null);
     try {
-      setView((await run()).data);
+      const data = (await run(confirmation)).data;
+      setView(data);
+      // The server wants the same order once more before it does anything.
+      if (data.confirmation) setSecond({ id: data.confirmation.id, run });
     } catch (failure) {
       setError(problem(text, failure));
     }
@@ -83,7 +89,7 @@ export function Updates({ text, client }: { text: Texts; client: Client }) {
                 {component.can_restore && (view.upload || view.github) && (asked === component.id ? (
                   <span className="confirm" role="alertdialog" aria-label={text.updRestoreConfirm}>
                     <span>{text.updRestoreConfirm}</span>
-                    <button type="button" data-action="update-restore-confirm" disabled={off} onClick={() => void order(() => client.updateRollback(component.id))}>{text.confirm}</button>
+                    <button type="button" data-action="update-restore-confirm" disabled={off} onClick={() => void order((id) => client.updateRollback(component.id, id))}>{text.confirm}</button>
                     <button type="button" onClick={() => setAsked(null)}>{text.cancel}</button>
                   </span>
                 ) : (
@@ -111,10 +117,14 @@ export function Updates({ text, client }: { text: Texts; client: Client }) {
               {plan.change === "downgrade" && (
                 <label><input type="checkbox" name="older" checked={older} onChange={(event) => setOlder(event.target.checked)} />{text.updOlderConfirm}</label>
               )}
+              <label>{text.updAt}<input type="datetime-local" name="at" value={at} onChange={(event) => setAt(event.target.value)} /></label>
               {asked === "install" ? (
                 <span className="confirm" role="alertdialog" aria-label={text.updInstallConfirm}>
                   <span>{text.updInstallConfirm}</span>
-                  <button type="button" data-action="update-install-confirm" disabled={off} onClick={() => void order(() => client.updateInstall(plan.plan_id, older))}>{text.confirm}</button>
+                  <button type="button" data-action="update-install-confirm" disabled={off} onClick={() => {
+                    const when = at === "" ? undefined : new Date(at).toISOString();
+                    void order((id) => client.updateInstall(plan.plan_id, older, id, when));
+                  }}>{text.confirm}</button>
                   <button type="button" onClick={() => setAsked(null)}>{text.cancel}</button>
                 </span>
               ) : (
@@ -122,6 +132,21 @@ export function Updates({ text, client }: { text: Texts; client: Client }) {
                   onClick={() => setAsked("install")}>{text.updInstall}</button>
               )}
             </div>
+          )}
+          {second && (
+            <div className="card" role="alertdialog" aria-label={text.updConfirmAgain} data-testid="update-again">
+              <p>{text.updConfirmAgain}</p>
+              <p className="hint">{text.updStaysMuted}</p>
+              <button type="button" data-action="update-again" disabled={off} onClick={() => void order(second.run, second.id)}>{text.confirm}</button>
+              <button type="button" onClick={() => setSecond(null)}>{text.cancel}</button>
+            </div>
+          )}
+          {view.quiet === false && <p className="problem" data-testid="update-not-quiet">{text.upd_not_quiet}</p>}
+          {view.scheduled && (
+            <p role="status" data-testid="update-scheduled">
+              {text.updScheduled}: {label(text, "updPart", view.scheduled.component)} <code>{view.scheduled.version}</code> — {new Date(view.scheduled.at).toLocaleString()}
+              <button type="button" data-action="update-cancel" disabled={off} onClick={() => void order(() => client.updateCancel())}>{text.cancel}</button>
+            </p>
           )}
           {view.busy && <p role="status">{text.updWorking}</p>}
           {report && (
