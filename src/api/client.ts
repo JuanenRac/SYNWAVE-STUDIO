@@ -11,6 +11,7 @@ import {
   type UpdateComponent, type UpdateView,
   type Account, type AuditEntry, type BackupDocument, type UserList,
   type LogLine, type ServerInfo, type SystemInfo,
+  type ProgrammeFields, type ProgrammePreview, type ProgrammeView, type StoredTimetable, type Timetable,
 } from "./types";
 
 export type FailureCode = ApiCode | "NETWORK";
@@ -253,6 +254,30 @@ export class Client {
   /** Closes a latched alarm; the server does it only when the cause is verified gone. */
   clearFault(alarmId: string) {
     return this.order<Alarm>("/api/v1/maintenance/clear-fault", "fault.clear", alarmId, { alarm_id: alarmId });
+  }
+
+  programme() {
+    return this.request<ProgrammeView>("GET", "/api/v1/programme");
+  }
+
+  timetable() {
+    return this.request<StoredTimetable>("GET", "/api/v1/programme/timetable");
+  }
+
+  programmePreview(days: number) {
+    return this.request<ProgrammePreview>("GET", `/api/v1/programme/preview?days=${days}`);
+  }
+
+  setTimetable(baseRevision: number, timetable: Timetable) {
+    return this.order<ProgrammeView>("/api/v1/programme/timetable", "programme.timetable", "programme", { base_revision: baseRevision, timetable });
+  }
+
+  overrideProgramme(changes: ProgrammeFields, minutes?: number) {
+    return this.order<ProgrammeView>("/api/v1/programme/override", "programme.override", "programme", { changes, ...(minutes === undefined ? {} : { minutes }) });
+  }
+
+  releaseProgramme() {
+    return this.order<ProgrammeView>("/api/v1/programme/release", "programme.release", "programme");
   }
 
   createTransaction(txnId: string, baseGeneration: number, settings: Settings) {

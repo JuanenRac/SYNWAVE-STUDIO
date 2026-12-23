@@ -28,7 +28,7 @@ export function Help({ language, text, client }: { language: Language; text: Tex
       <p>{own.helpSafety}</p>
       <p className="hint">{own.helpIntro}</p>
       <ul>
-        {[own.helpDashboard, own.helpProfiles, own.helpAlarms, own.helpMaintenance, own.helpSecurity, own.helpMute].map((entry) => <li key={entry}>{entry}</li>)}
+        {[own.helpDashboard, own.helpProgramme, own.helpProfiles, own.helpAlarms, own.helpMaintenance, own.helpSecurity, own.helpMute].map((entry) => <li key={entry}>{entry}</li>)}
       </ul>
       <h2>{own.about}</h2>
       <dl>

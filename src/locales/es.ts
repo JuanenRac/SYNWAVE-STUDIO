@@ -5,7 +5,7 @@
 import type { Texts } from "./en";
 
 export const es: Texts = {
-  dashboard: "Panel", broadcast: "Emisión", profiles: "Perfiles", validation: "Validación", rf: "RF", analyzer: "Analizador",
+  dashboard: "Panel", broadcast: "Emisión", programme: "Programación", profiles: "Perfiles", validation: "Validación", rf: "RF", analyzer: "Analizador",
   pa: "Amplificador", sync: "Sincronización", power: "Alimentación", network: "Red", alarms: "Alarmas", maintenance: "Mantenimiento", help: "Ayuda",
   security: "Seguridad", pending: "Todavía sin implementar", language: "Idioma",
 

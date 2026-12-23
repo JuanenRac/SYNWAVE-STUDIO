@@ -62,8 +62,71 @@ export const API_CODES = [
 ] as const;
 export type ApiCode = (typeof API_CODES)[number];
 
-export const ACTIONS = ["read", "acknowledge", "configure", "inhibit", "clear_fault", "audit", "simulate"] as const;
+export const ACTIONS = ["read", "acknowledge", "configure", "inhibit", "clear_fault", "audit", "simulate", "programme"] as const;
 export type Action = (typeof ACTIONS)[number];
+
+export const ANNOUNCEMENTS = [
+  "road_traffic", "transport", "warning", "news", "weather", "event", "special_event", "programme_information", "sport", "financial",
+] as const;
+export const PROGRAMME_FIELDS = ["service_label", "short_label", "radiotext", "dls", "audio_source", "announcements"] as const;
+export type ProgrammeField = (typeof PROGRAMME_FIELDS)[number];
+
+export interface ProgrammeFields {
+  service_label?: string;
+  short_label?: string;
+  radiotext?: string;
+  dls?: string;
+  audio_source?: string;
+  announcements?: string[];
+}
+
+export interface Timetable {
+  time_zone: string;
+  defaults: ProgrammeFields;
+  weekly: { id: string; name: string; days: number[]; start: string; end: string; changes: ProgrammeFields }[];
+  events: { id: string; name: string; start: string; end: string; changes: ProgrammeFields }[];
+}
+
+export interface StoredTimetable {
+  revision: number;
+  timetable: Timetable;
+}
+
+export interface ProgrammeChange {
+  at_utc: string;
+  local: string;
+  programme: ProgrammeFields;
+  sources: Partial<Record<ProgrammeField, string>>;
+}
+
+export interface ProgrammeView {
+  time_zone: string;
+  revision: number;
+  now_utc: string;
+  now_local: string;
+  programme: ProgrammeFields;
+  sources: Partial<Record<ProgrammeField, string>>;
+  entries: { id: string; name: string }[];
+  override: { changes: ProgrammeFields; actor: string; since: string; until: string | null } | null;
+  next: ProgrammeChange | null;
+}
+
+export interface ProgrammePreview {
+  time_zone: string;
+  from_utc: string;
+  days: number;
+  changes: ProgrammeChange[];
+  skipped: { entry: string; name: string; at_utc: string; reason: string }[];
+  truncated: boolean;
+}
+
+export interface ProgrammeProblem {
+  entry?: string;
+  other?: string;
+  field: string;
+  fields?: string[];
+  problem: string;
+}
 
 /** Who the token belongs to and what that role may do (GET /api/v1/me). */
 export interface Identity {
