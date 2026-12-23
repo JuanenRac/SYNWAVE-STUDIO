@@ -12,6 +12,7 @@ All notable changes to this project are documented here.
 ### Added
 
 - The network input modules in the Nodes area, in the eight languages: which are authorized, new or no longer seen, and authorizing or revoking one with a confirmation for a role that may administer. It needs a server with the input module routes; an older one is told as such.
+- The public key that verifies the signed release packages (`docs/synwave-update-key.pem`) and how to check a download (`docs/VERIFYING_DOWNLOADS.md`).
 - The role `auditor`, in the eight languages: it can be given to a user, and signing in with it shows only Security and Help, without asking for any status. It needs a server with that role.
 - A check of the hash chain of the audit (`GET /api/v1/audit/verify`): intact or the line where it breaks, and the lines older than the chain. An older server is told as such.
 - The transmit conditions not met, `SIGNAL_READY` among them, are named in the eight languages next to their code.
@@ -24,6 +25,7 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- README (eight languages) and architecture page: how to check a download.
 - README (eight languages) brought up to date from the shared sources: what is here today and the features row of the status table now say what is in the repository.
 - The browser tests use the SYNWAVE-SERVER 0.0.3 commit of its `main` branch; the earlier fixed commit was not part of it.
 
