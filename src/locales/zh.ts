@@ -5,7 +5,7 @@
 import type { Texts } from "./en";
 
 export const zh: Texts = {
-  dashboard: "仪表板", broadcast: "播出", programme: "节目单", rds: "RDS", profiles: "配置档", validation: "验证", rf: "射频", analyzer: "分析仪",
+  dashboard: "仪表板", broadcast: "播出", programme: "节目单", rds: "RDS", nodes: "节点", profiles: "配置档", validation: "验证", rf: "射频", analyzer: "分析仪",
   pa: "功率放大器", sync: "同步", power: "电源", network: "网络", alarms: "告警", maintenance: "维护", help: "帮助",
   security: "安全", pending: "尚未实现", language: "语言",
 

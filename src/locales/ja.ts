@@ -5,7 +5,7 @@
 import type { Texts } from "./en";
 
 export const ja: Texts = {
-  dashboard: "ダッシュボード", broadcast: "放送", programme: "番組表", rds: "RDS", profiles: "プロファイル", validation: "検証", rf: "RF", analyzer: "アナライザー",
+  dashboard: "ダッシュボード", broadcast: "放送", programme: "番組表", rds: "RDS", nodes: "ノード", profiles: "プロファイル", validation: "検証", rf: "RF", analyzer: "アナライザー",
   pa: "電力増幅器", sync: "同期", power: "電源", network: "ネットワーク", alarms: "アラーム", maintenance: "保守", help: "ヘルプ",
   security: "セキュリティ", pending: "まだ実装されていません", language: "言語",
 

@@ -18,6 +18,7 @@ import { Dashboard } from "./views/Dashboard";
 import { Help } from "./views/Help";
 import { SystemPanel } from "./views/SystemPanel";
 import { Login, type Credentials } from "./views/Login";
+import { Nodes } from "./views/Nodes";
 import { Programme } from "./views/Programme";
 import { Rds } from "./views/Rds";
 import { Backup } from "./views/Backup";
@@ -110,6 +111,7 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected }: 
       <main>
         {area === "dashboard" && <Dashboard text={text} client={client} state={state} now={now} onChanged={changed} />}
         {area === "alarms" && <Alarms {...views} notices={notices} />}
+        {area === "nodes" && <Nodes text={text} language={language} client={client} me={state.me} />}
         {programmeOpened && <div hidden={area !== "programme"}><Programme text={text} language={language} client={client} me={state.me} /></div>}
         {rdsOpened && <div hidden={area !== "rds"}><Rds text={text} language={language} client={client} me={state.me} /></div>}
         {/* Stays mounted, so that leaving the area does not lose an open transaction. */}
@@ -128,7 +130,7 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected }: 
         )}
         {area === "security" && <Security text={text} client={client} me={state.me} />}
         {area === "help" && <Help language={language} text={text} client={client} />}
-        {area !== "dashboard" && area !== "programme" && area !== "rds" && area !== "alarms" && area !== "profiles" && area !== "maintenance" && area !== "security" && area !== "help" && (
+        {area !== "dashboard" && area !== "programme" && area !== "rds" && area !== "alarms" && area !== "nodes" && area !== "profiles" && area !== "maintenance" && area !== "security" && area !== "help" && (
           <>
             <h1>{text[area]}</h1>
             <p>{text.pending}</p>
