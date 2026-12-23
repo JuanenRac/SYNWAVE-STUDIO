@@ -5,7 +5,7 @@
 import type { Texts } from "./en";
 
 export const fr: Texts = {
-  dashboard: "Tableau de bord", broadcast: "Diffusion", profiles: "Profils", validation: "Validation", rf: "RF", analyzer: "Analyseur",
+  dashboard: "Tableau de bord", broadcast: "Diffusion", programme: "Programmation", profiles: "Profils", validation: "Validation", rf: "RF", analyzer: "Analyseur",
   pa: "Amplificateur", sync: "Synchronisation", power: "Alimentation", network: "Réseau", alarms: "Alarmes", maintenance: "Maintenance", help: "Aide",
   security: "Sécurité", pending: "Pas encore implémenté", language: "Langue",
 

@@ -6,6 +6,10 @@ All notable changes to this project are documented here.
 
 ### Added
 
+- A Programme area in the eight languages: what is in force and where each field comes from, the next changes (with the runs a change of hour skips), the weekly grid and one-off events, a manual override for operators and engineers and an editor of the timetable with the conflicts the server finds. It never starts transmission; an older server is told as such.
+
+### Added
+
 - The transmitter status panel shows the time reference in use, the time left without it for FM and DAB, and the "local only" lock (a lock that cannot be read is shown as taken for set). A server that does not send them shows neither.
 
 ### Security

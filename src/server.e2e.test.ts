@@ -38,7 +38,8 @@ describe.skipIf(base === "")("against SYNWAVE-SERVER", () => {
 
   it("learns the user, role and permissions of each token", async () => {
     expect((await client("viewer").identify()).data).toEqual({ actor: "viewer", role: "viewer", permissions: ["read"] });
-    expect((await client("operator").identify()).data.permissions).toEqual(["read", "acknowledge", "inhibit"]);
+    // A newer server also gives the operator the override of the programme.
+    expect((await client("operator").identify()).data.permissions.filter((item) => item !== "programme")).toEqual(["read", "acknowledge", "inhibit"]);
     expect((await client("service").identify()).data.permissions).toContain("clear_fault");
   });
 
@@ -52,6 +53,25 @@ describe.skipIf(base === "")("against SYNWAVE-SERVER", () => {
     await fault("critical_fault", false);
     expect((await client("service").clearFault(alarm.alarm_id)).active).toBe(false);
     expect((await client("viewer").system()).data.transmitter).toMatchObject({ state: "STOPPED", transmit: "inhibited" });
+  });
+
+  it("reads, overrides and saves the programme on a server that has it, without touching the transmitter", async () => {
+    const engineer = client("engineer");
+    const first = await engineer.programme().catch((failure: unknown) => failure as { code: string });
+    // A server from before the timetable answers that it does not have it.
+    if ("code" in first) return expect(first.code).toBe("NOT_FOUND");
+    const before = (await engineer.system()).data.transmitter;
+    const { revision } = (await engineer.timetable()).data;
+    await engineer.setTimetable(revision, {
+      time_zone: "Europe/Madrid", defaults: { service_label: "Test" },
+      weekly: [{ id: "all", name: "All day", days: [1, 2, 3, 4, 5, 6, 7], start: "00:00", end: "24:00", changes: { dls: "All day" } }], events: [],
+    });
+    expect((await client("viewer").programme()).data.programme).toEqual({ service_label: "Test", dls: "All day" });
+    expect((await client("viewer").programmePreview(7)).data.changes).toEqual([]);
+    await expect(client("viewer").overrideProgramme({ dls: "x" })).rejects.toMatchObject({ code: "PERMISSION_DENIED" });
+    expect((await client("operator").overrideProgramme({ dls: "Now" }, 5)).programme.dls).toBe("Now");
+    expect((await client("operator").releaseProgramme()).override).toBeNull();
+    expect((await engineer.system()).data.transmitter).toMatchObject({ state: before.state, transmit: "inhibited" });
   });
 
   it("acknowledges an alarm according to the role", async () => {

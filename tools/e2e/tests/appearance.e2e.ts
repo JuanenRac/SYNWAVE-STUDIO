@@ -7,7 +7,7 @@ import { startStack, type Stack } from "../stack";
 
 const themes = (JSON.parse(readFileSync(new URL("../../../src/themes.json", import.meta.url), "utf8")) as { themes: { id: string; tokens: { bg: string } }[] }).themes;
 const LANGUAGES = ["en", "es", "de", "fr", "it", "ja", "zh", "pt"];
-const AREAS = ["dashboard", "broadcast", "profiles", "validation", "rf", "analyzer", "pa", "sync", "power", "network", "alarms", "maintenance", "security"];
+const AREAS = ["dashboard", "broadcast", "programme", "profiles", "validation", "rf", "analyzer", "pa", "sync", "power", "network", "alarms", "maintenance", "security"];
 const PASSWORD = `Run-${randomUUID()}-phrase`;
 const rgb = (hex: string) => `rgb(${[1, 3, 5].map((at) => Number.parseInt(hex.slice(at, at + 2), 16)).join(", ")})`;
 

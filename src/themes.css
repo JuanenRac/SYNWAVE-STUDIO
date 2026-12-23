@@ -93,3 +93,13 @@ span.confirm button { margin: 0; }
 @media (max-width: 40rem) { header { position: static; } .shell [data-testid="rf-mute"] { position: fixed; right: 0.5rem; bottom: 0.5rem; max-width: calc(100vw - 1rem); z-index: 10; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.4rem; } [data-testid="rf-mute"] > * { background: var(--surface); } [data-testid="rf-mute"] > button { margin: 0; } .shell:has([data-testid="rf-mute"]) { padding-bottom: 4rem; } }
 /* Colours forced by the system (Windows contrast themes): the drawings of the marks follow them too. */
 @media (forced-colors: active) { .mark svg path, .mark-alarm svg path { fill: none; stroke: CanvasText; } .mark svg text, .mark-alarm svg text { fill: CanvasText; } }
+/* The programme: its forms stack, and the week is seven columns that wrap on a narrow screen. */
+.programme label { display: flex; flex-direction: column; align-items: flex-start; gap: 0.25rem; margin-bottom: 0.6rem; }
+.programme label.check { flex-direction: row; align-items: center; gap: 0.4rem; margin: 0 0.8rem 0.3rem 0; }
+.programme input, .programme select { margin: 0; max-width: 100%; }
+.programme fieldset { border: 1px solid var(--line); border-radius: 4px; margin: 0 0 0.8rem; min-width: 0; }
+.programme .fields fieldset { display: flex; flex-wrap: wrap; }
+.programme .week { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.5rem; }
+.programme .week > div { border: 1px solid var(--line); border-radius: 4px; padding: 0 0.5rem; }
+.programme .week ul { list-style: none; padding: 0; }
+.programme td { overflow-wrap: anywhere; white-space: normal; }
