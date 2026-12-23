@@ -96,6 +96,13 @@ export function sortAlarms(alarms: Alarm[]): Alarm[] {
     Number(b.active) - Number(a.active) || RANK[b.severity] - RANK[a.severity] || b.started_at.localeCompare(a.started_at));
 }
 
+/** How long a closed alarm was open, as hours:minutes:seconds. */
+export function openFor(alarm: Alarm): string {
+  const seconds = Math.max(0, Math.round((Date.parse(alarm.updated_at) - Date.parse(alarm.started_at)) / 1000)) || 0;
+  const two = (value: number) => String(value).padStart(2, "0");
+  return `${Math.floor(seconds / 3600)}:${two(Math.floor(seconds / 60) % 60)}:${two(seconds % 60)}`;
+}
+
 /** Newest first, without repeats, bounded. Events of another boot are dropped. */
 export function mergeEvents(known: ServerEvent[], incoming: ServerEvent[], bootId: string): ServerEvent[] {
   const bySequence = new Map<number, ServerEvent>();

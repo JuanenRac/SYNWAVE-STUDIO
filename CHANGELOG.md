@@ -11,6 +11,8 @@ All notable changes to this project are documented here.
 
 ### Added
 
+- Optional browser notices of new error and critical alarms in the eight languages, off by default and only while the page is open.
+- Closed alarms show when they closed and how long they were open, and can be acknowledged after closing.
 - An RDS area in the eight languages: the values that would be on air, traffic announcements, the settings (with other stations) and the text for the encoder. It needs a server with the RDS routes; an older one is told as such.
 - Tests with random input and a fixed seed for the live channel and the remembered session.
 - Browser tests of the status, a configuration transaction (with a blocked commit), a silence request, alarm acknowledgement, events and the clearing of a fault (`tools/e2e/tests/operations.e2e.ts`), on the simulated subsystem of the server.

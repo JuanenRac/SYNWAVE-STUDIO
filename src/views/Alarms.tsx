@@ -4,10 +4,12 @@
 // GPL-3.0-or-later - see LICENSE
 // =============================================================================
 import { useState } from "react";
+import { ALARM_TEXT } from "../alarmText";
 import { ApiFailure, type Client, type FailureCode } from "../api/client";
 import type { Alarm } from "../api/types";
-import { label, type Texts } from "../i18n";
-import { isFresh, may, sortAlarms } from "../model";
+import { label, type Language, type Texts } from "../i18n";
+import { isFresh, may, openFor, sortAlarms } from "../model";
+import type { Notices } from "../notices";
 import type { StudioState } from "../useStudio";
 import { SeverityMark } from "./Marks";
 
@@ -15,9 +17,15 @@ function time(value: string, language: string): string {
   return new Date(value).toLocaleTimeString(language);
 }
 
-export function Alarms({ text, language, client, state, now, onChanged }: {
+/** An alarm may be days old: it is shown with its date. */
+function moment(value: string, language: string): string {
+  return new Date(value).toLocaleString(language);
+}
+
+export function Alarms({ text, language, client, state, now, onChanged, notices }: {
   text: Texts;
-  language: string;
+  language: Language;
+  notices: Notices;
   client: Client;
   state: StudioState;
   now: number;
@@ -27,6 +35,7 @@ export function Alarms({ text, language, client, state, now, onChanged }: {
   const [error, setError] = useState<FailureCode | null>(null);
   const [clearing, setClearing] = useState<string | null>(null);
   const alarms = sortAlarms(state.alarms);
+  const extra = ALARM_TEXT[language];
   const fresh = isFresh(state.systemAt, now) && !state.offline;
 
   const order = async (id: string, send: () => Promise<unknown>) => {
@@ -51,11 +60,12 @@ export function Alarms({ text, language, client, state, now, onChanged }: {
             <li key={alarm.alarm_id} data-severity={alarm.severity}>
               <SeverityMark severity={alarm.severity} text={label(text, "sev", alarm.severity)} />
               <code>{alarm.code}</code>
-              <span>{text.since} {time(alarm.started_at, language)}</span>
+              <span>{text.since} {moment(alarm.started_at, language)}</span>
+              {!alarm.active && <span data-testid="ended">{extra.closedAt} {moment(alarm.updated_at, language)} ({extra.lasted} {openFor(alarm)})</span>}
               {alarm.latched && <span className="tag">{text.latched}</span>}
               {alarm.acknowledged_by !== undefined
                 ? <span>{text.acknowledgedBy} {alarm.acknowledged_by}</span>
-                : alarm.active && may(state.me, "acknowledge") && (
+                : may(state.me, "acknowledge") && (
                   <button type="button" data-action="acknowledge" disabled={busy !== null}
                     onClick={() => void order(alarm.alarm_id, () => client.acknowledge(alarm.alarm_id))}>{text.acknowledge}</button>
                 )}
@@ -83,6 +93,13 @@ export function Alarms({ text, language, client, state, now, onChanged }: {
       {!fresh && <p role="alert" className="problem">{text.notFresh}</p>}
       <p className="hint">{text.roleNote}</p>
       {error && <p role="alert" className="problem">{label(text, "err", error)}</p>}
+      <p>
+        <label>
+          <input type="checkbox" name="notices" checked={notices.enabled} disabled={!notices.supported} onChange={(event) => void notices.enable(event.target.checked)} />
+          {extra.notify}
+        </label>
+        <span className="hint">{!notices.supported ? extra.unsupported : notices.refused ? extra.refused : extra.notifyHint}</span>
+      </p>
       {list(text.activeAlarms, alarms.filter((alarm) => alarm.active))}
       {list(text.closedAlarms, alarms.filter((alarm) => !alarm.active))}
       <h2>{text.events}</h2>

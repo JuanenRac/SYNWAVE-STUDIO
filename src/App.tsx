@@ -8,6 +8,7 @@ import { ApiFailure, Client, passwordToken, type FailureCode, type Session } fro
 import type { SocketFactory } from "./api/live";
 import { AREAS, label, LANGUAGE_NAMES, savedLanguage, saveLanguage, TEXT, type Area, type Language, type Texts } from "./i18n";
 import { isFresh, may, muteState } from "./model";
+import { useNotices } from "./notices";
 import { forget, keep, remembered } from "./session";
 import { useTheme } from "./theme";
 import { useStudio } from "./useStudio";
@@ -66,6 +67,7 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected }: 
   const mute = muteState(transmitter);
   const critical = state.alarms.filter((alarm) => alarm.active && alarm.severity === "CRITICAL").length;
   const changed = useCallback(() => void refresh(), [refresh]);
+  const notices = useNotices(state.alarms, state.systemAt !== null, language);
   const views = { text, language, client, state, now, onChanged: changed };
 
   return (
@@ -101,7 +103,7 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected }: 
       </nav>
       <main>
         {area === "dashboard" && <Dashboard text={text} client={client} state={state} now={now} onChanged={changed} />}
-        {area === "alarms" && <Alarms {...views} />}
+        {area === "alarms" && <Alarms {...views} notices={notices} />}
         {programmeOpened && <div hidden={area !== "programme"}><Programme text={text} language={language} client={client} me={state.me} /></div>}
         {rdsOpened && <div hidden={area !== "rds"}><Rds text={text} language={language} client={client} me={state.me} /></div>}
         {/* Stays mounted, so that leaving the area does not lose an open transaction. */}

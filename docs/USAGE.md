@@ -51,7 +51,7 @@ keep their shapes, signs, words and patterns in all of them.
 | Profiles | Configuration transaction. Profiles themselves are not implemented |
 | Programme | Labels, texts, audio source and announcements in force, the next changes, the weekly grid and events; manual override (operator, engineer) and editing of the timetable (engineer). It never starts transmission |
 | RDS | What the encoder would take (PI, PS, radio text, traffic announcement), traffic announcements with a time limit (operator, engineer), settings with alternative frequencies, clock-time and other stations (engineer) and the settings text for the encoder. Nothing is sent to an encoder and nothing has been checked on a receiver |
-| Alarms | Active and closed alarms, acknowledgement, clearing of latched faults, events since the session started |
+| Alarms | Active alarms and the closed ones with when they closed and how long they were open, acknowledgement (also after closing), clearing of latched faults, optional browser notices, events since the session started |
 | Help | What each area does, safety notes, and the versions of Studio and server |
 | Maintenance | For an administrator: server information, health, log and diagnostics to download, restart when switched on; program updates from GitHub or from a package with its signature, at once or at a set time, and the return to the previous version, each confirmed twice. A service user sees the updates only |
 
@@ -77,3 +77,7 @@ It starts the server on port 8479 with users and tokens made for that run only.
 ## Two-step verification and recovery codes
 
 In the Security area, "Switch on" asks for your password and shows a QR code and the secret. Scan the code with an authenticator application (or type the secret) and enter the code it gives. The QR code is made in the browser; nothing is sent to other services. Ten recovery codes are then shown once: keep them away from the device with the authenticator. At sign-in, a recovery code goes in the same field as the one-time code and works once. The area says how many are left and makes new ones with your password, which cancels the old ones. Without codes or application, an administrator can reset the two-step verification of a user.
+
+## Alarm notices
+
+In the Alarms area, "Notify me in this browser" shows a notice for each new active error or critical alarm that nobody has acknowledged. It is off until asked for, the choice is kept in this browser, and the alarms already there when the page loads are not announced. It works only while the page is open and needs HTTPS or localhost. For a notice with no page open, use the signed webhook of SYNWAVE-SERVER.
