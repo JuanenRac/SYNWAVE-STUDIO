@@ -88,7 +88,7 @@ afterEach(() => {
 
 describe("texts", () => {
   it("has the fourteen areas and every key in the eight languages", () => {
-    expect(AREAS).toHaveLength(16);
+    expect(AREAS).toHaveLength(17);
     expect(Object.keys(LANGUAGE_NAMES)).toHaveLength(8);
     for (const language of Object.keys(LANGUAGE_NAMES) as Language[]) {
       expect(Object.keys(TEXT[language]).sort()).toEqual(Object.keys(TEXT.en).sort());
