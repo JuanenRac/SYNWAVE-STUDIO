@@ -46,6 +46,7 @@ keep their shapes, signs, words and patterns in all of them.
 | Header | Connection, transmitter state, RF condition, user and role, critical alarms, request to mute RF |
 | Dashboard | Transmitter status panel (state, RF condition, telemetry summary, time reference and time left without it, "local only" lock, active alarms with acknowledgement), subsystem health, configuration generation, transmit conditions not met, telemetry |
 | Profiles | Configuration transaction. Profiles themselves are not implemented |
+| Programme | Labels, texts, audio source and announcements in force, the next changes, the weekly grid and events; manual override (operator, engineer) and editing of the timetable (engineer). It never starts transmission |
 | Alarms | Active and closed alarms, acknowledgement, clearing of latched faults, events since the session started |
 | Help | What each area does, safety notes, and the versions of Studio and server |
 | Maintenance | For an administrator: server information, health, log and diagnostics to download, restart when switched on; program updates from GitHub or from a package with its signature, at once or at a set time, and the return to the previous version, each confirmed twice. A service user sees the updates only |
