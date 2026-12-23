@@ -103,3 +103,4 @@ span.confirm button { margin: 0; }
 .programme .week > div { border: 1px solid var(--line); border-radius: 4px; padding: 0 0.5rem; }
 .programme .week ul { list-style: none; padding: 0; }
 .programme td { overflow-wrap: anywhere; white-space: normal; }
+.programme pre { overflow-x: auto; max-width: 100%; border: 1px solid var(--line); border-radius: 4px; padding: 0.5rem; }
