@@ -19,7 +19,7 @@ const base = `http://127.0.0.1:${port}`;
 
 const folder = mkdtempSync(join(tmpdir(), "synwave-studio-"));
 const env = {};
-const tokens = ["viewer", "operator", "engineer", "service"].map((role) => {
+const tokens = ["viewer", "operator", "engineer", "service", "auditor"].map((role) => {
   const token = randomBytes(32).toString("base64url");
   env[`SYNWAVE_E2E_${role.toUpperCase()}`] = token;
   return { actor: role, role, token_sha256: createHash("sha256").update(token).digest("hex") };

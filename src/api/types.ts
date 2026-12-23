@@ -272,7 +272,13 @@ export interface UpdateView {
   report: { state: "done" | "failed" | "rolled_back"; component: UpdateComponent | null; version: string | null; error?: string } | null;
 }
 
-export const ROLES = ["viewer", "operator", "engineer", "service", "administrator"] as const;
+export const ROLES = ["viewer", "operator", "engineer", "service", "administrator", "auditor"] as const;
+
+/** The conditions to transmit, in the order of the contract of SYNWAVE-CORE; the server sends those not met. */
+export const TX_CONDITIONS = [
+  "TX_REQUEST", "SYSTEM_READY", "CONFIG_VALID", "SIGNAL_READY", "FPGA_READY", "DAC_READY", "CLOCKS_VALID", "REFERENCE_OK", "PA_READY", "COOLING_OK",
+  "RF_PATH_VALID", "WATCHDOG_OK", "INTERLOCK_OK", "NO_LATCHED_FAULT",
+] as const;
 
 /** Why signing in, a user or a backup was refused (docs/API.md of the server). */
 export const ACCOUNT_REASONS = [
@@ -305,6 +311,19 @@ export interface AuditEntry {
   target: string;
   outcome: string;
   reason?: string;
+  /** The hash chain; absent in an entry written before it existed and from an older server. */
+  prev_hash?: string;
+  hash?: string;
+}
+
+/** GET /api/v1/audit/verify: where the hash chain of the audit breaks. */
+export interface AuditCheck {
+  intact: boolean;
+  entries: number;
+  unsealed: number;
+  /** Position in the list, from 0, of the first entry that does not fit. */
+  broken_at: number | null;
+  head: string | null;
 }
 
 /** An encrypted backup; the Studio only stores it and sends it back. */

@@ -90,6 +90,11 @@ export function may(identity: Identity | null, action: Action): boolean {
 
 const RANK ={ CRITICAL: 3, ERROR: 2, WARNING: 1, INFO: 0 } as const;
 
+/** A role that reads the audit and nothing else: the status routes and the live channel are closed to it. */
+export function auditOnly(identity: Identity | null): boolean {
+  return may(identity, "audit") && !may(identity, "read");
+}
+
 /** Active alarms first, the most severe and newest at the top; then the closed ones. */
 export function sortAlarms(alarms: Alarm[]): Alarm[] {
   return [...alarms].sort((a, b) =>

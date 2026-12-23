@@ -11,6 +11,9 @@ All notable changes to this project are documented here.
 
 ### Added
 
+- The role `auditor`, in the eight languages: it can be given to a user, and signing in with it shows only Security and Help, without asking for any status. It needs a server with that role.
+- A check of the hash chain of the audit (`GET /api/v1/audit/verify`): intact or the line where it breaks, and the lines older than the chain. An older server is told as such.
+- The transmit conditions not met, `SIGNAL_READY` among them, are named in the eight languages next to their code.
 - Optional browser notices of new error and critical alarms in the eight languages, off by default and only while the page is open.
 - Closed alarms show when they closed and how long they were open, and can be acknowledged after closing.
 - A Nodes area in the eight languages: discovery, enrolment with a confirmation for an administrator, health and removal of the modules of the unit. It needs a server with the node routes; an older one is told as such.

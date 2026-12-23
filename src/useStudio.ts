@@ -10,7 +10,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ApiFailure, type Client } from "./api/client";
 import { connectLive, liveUrl, type SocketFactory } from "./api/live";
 import type { Alarm, Identity, Reading, ServerEvent, SystemView } from "./api/types";
-import { mergeEvents } from "./model";
+import { auditOnly, mergeEvents } from "./model";
 
 export const POLL_MS = 2000;
 
@@ -39,6 +39,8 @@ export function useStudio(client: Client, onRejected: () => void, socket?: Socke
   const live = useRef(false);
   const busy = useRef(false);
   const again = useRef(false);
+  // Nothing of the status is asked for a role that may not read it.
+  const closed = auditOnly(client.identity);
   const rejected = useRef(onRejected);
   rejected.current = onRejected;
 
@@ -99,6 +101,7 @@ export function useStudio(client: Client, onRejected: () => void, socket?: Socke
   }, [client, boot, catchUp]);
 
   useEffect(() => {
+    if (closed) return;
     void refresh();
     const poll = setInterval(() => void refresh(), POLL_MS);
     const clock = setInterval(() => setNow(Date.now()), 1000);
@@ -106,9 +109,9 @@ export function useStudio(client: Client, onRejected: () => void, socket?: Socke
       clearInterval(poll);
       clearInterval(clock);
     };
-  }, [refresh]);
+  }, [refresh, closed]);
 
-  useEffect(() => connectLive(liveUrl(window.location), client.session.token, {
+  useEffect(() => closed ? undefined : connectLive(liveUrl(window.location), client.session.token, {
     connected: (connected) => {
       live.current = connected;
       setState((old) => ({ ...old, live: connected }));
@@ -128,7 +131,7 @@ export function useStudio(client: Client, onRejected: () => void, socket?: Socke
       } else addEvents([event], event.boot_id);
       void refresh();
     },
-  }, socket), [client, boot, catchUp, addEvents, refresh, socket]);
+  }, socket), [client, boot, catchUp, addEvents, refresh, socket, closed]);
 
   return { state, now, refresh };
 }

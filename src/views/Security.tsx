@@ -6,8 +6,8 @@
 // The own account, the users (administrator) and the audit. The server checks
 // every order; nothing typed here is kept after it is sent.
 import { useCallback, useEffect, useState, type FormEvent } from "react";
-import type { Client } from "../api/client";
-import { ROLES, type Account, type AuditEntry, type Identity, type UserList } from "../api/types";
+import { ApiFailure, type Client } from "../api/client";
+import { ROLES, type Account, type AuditCheck, type AuditEntry, type Identity, type UserList } from "../api/types";
 import { label, type Texts } from "../i18n";
 import { QrCode } from "./QrCode";
 import { refusal } from "./refusal";
@@ -189,9 +189,31 @@ function Audit({ text, client, run }: { text: Texts; client: Client; run: Run })
   useEffect(() => {
     void read();
   }, [read]);
+  // null: not asked yet; "none": the server has no such check.
+  const [check, setCheck] = useState<AuditCheck | "none" | null>(null);
+  const verify = () => void run(async () => {
+    setCheck(null);
+    try {
+      setCheck((await client.auditVerify()).data);
+    } catch (failure) {
+      if (!(failure instanceof ApiFailure) || failure.code !== "NOT_FOUND") throw failure;
+      setCheck("none");
+    }
+  });
   return (
     <>
       <button type="button" data-action="audit-refresh" onClick={() => void read()}>{text.refresh}</button>
+      <button type="button" data-action="audit-verify" onClick={verify}>{text.auditCheck}</button>
+      {check === "none" && <p data-testid="audit-check">{text.auditNoCheck}</p>}
+      {check !== null && check !== "none" && (
+        <div data-testid="audit-check">
+          {check.intact
+            ? <p role="status">{text.auditIntact}</p>
+            : <p role="alert" className="problem">{text.auditBroken}: {check.broken_at === null ? "—" : check.broken_at + 1}</p>}
+          <p>{text.auditEntries}: {check.entries} · {text.auditUnsealed}: {check.unsealed}</p>
+          <p className="hint">{text.auditLimit}</p>
+        </div>
+      )}
       {entries !== null && entries.length === 0 && <p>{text.noAudit}</p>}
       {entries !== null && entries.length > 0 && (
         <div style={{ overflowX: "auto" }}>
@@ -269,6 +291,7 @@ export function Security({ text, client, me }: { text: Texts; client: Client; me
       {me?.permissions.includes("audit") && (
         <>
           <h2>{text.auditTitle}</h2>
+          {!me.permissions.includes("read") && <p className="hint">{text.auditorNote}</p>}
           <Audit text={text} client={client} run={run} />
         </>
       )}
