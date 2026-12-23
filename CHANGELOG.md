@@ -27,6 +27,7 @@ All notable changes to this project are documented here.
 
 ### Fixed
 
+- Security: the fields and buttons of the forms and of each user row are no longer stuck together.
 - On a first visit Studio shows the language of the browser when it has it (it was always English).
 - On a phone the header no longer stays over half of the screen: it scrolls away and only the request to mute RF stays, at the bottom.
 - On a narrow screen (390 px) the telemetry table no longer runs past the page and cuts the Age column: metric names break and the spacing is smaller (`src/narrow.test.ts`).
