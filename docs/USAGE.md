@@ -44,7 +44,7 @@ keep their shapes, signs, words and patterns in all of them.
 | Area | Content |
 |---|---|
 | Header | Connection, transmitter state, RF condition, user and role, critical alarms, request to mute RF |
-| Dashboard | Transmitter status panel (state, RF condition, telemetry summary, active alarms with acknowledgement), subsystem health, configuration generation, transmit conditions not met, telemetry |
+| Dashboard | Transmitter status panel (state, RF condition, telemetry summary, time reference and time left without it, "local only" lock, active alarms with acknowledgement), subsystem health, configuration generation, transmit conditions not met, telemetry |
 | Profiles | Configuration transaction. Profiles themselves are not implemented |
 | Alarms | Active and closed alarms, acknowledgement, clearing of latched faults, events since the session started |
 | Help | What each area does, safety notes, and the versions of Studio and server |

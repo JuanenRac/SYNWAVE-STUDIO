@@ -32,6 +32,16 @@ export interface MuteRequest {
   deadline: string;
 }
 
+export const REFERENCE_SOURCES = ["GNSS", "EXTERNAL_10MHZ", "EXTERNAL_1PPS", "NONE"] as const;
+export type ReferenceSource = (typeof REFERENCE_SOURCES)[number];
+
+/** The time reference; `lost_at` and the seconds left are null while there is one. */
+export interface ReferenceView {
+  source: ReferenceSource | null;
+  lost_at: string | null;
+  remaining_s: { fm: number | null; dab: number | null };
+}
+
 export const CONFIG_STATES = [
   "CREATED", "STAGED", "VALIDATED", "PREPARED", "COMMITTED", "COMPLETE", "REJECTED", "ABORTED", "EXPIRED", "ROLLBACK_REQUIRED",
 ] as const;
@@ -80,6 +90,9 @@ export interface Transmitter {
   transmit: string;
   blockers: string[];
   mute_request?: MuteRequest;
+  /** A server that does not keep them sends neither. */
+  reference?: ReferenceView;
+  local_only?: { locked: boolean; readable: boolean };
 }
 
 export interface SystemView {

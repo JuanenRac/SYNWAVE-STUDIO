@@ -17,6 +17,13 @@ import { Mark, MuteMark, RfMark, SeverityMark } from "./Marks";
 /** Active alarms shown here; the rest are in the Alarms area. */
 export const PANEL_ALARMS = 5;
 
+/** Seconds as h:mm:ss. */
+export function clockText(seconds: number): string {
+  const whole = Math.floor(seconds);
+  const two = (value: number) => String(value).padStart(2, "0");
+  return `${Math.floor(whole / 3600)}:${two(Math.floor(whole / 60) % 60)}:${two(whole % 60)}`;
+}
+
 export function StatusPanel({ text, client, state, now, onChanged }: {
   text: Texts;
   client: Client;
@@ -30,6 +37,9 @@ export function StatusPanel({ text, client, state, now, onChanged }: {
   const transmitter = fresh ? state.system?.transmitter : undefined;
   const condition = transmitter?.rf_condition ?? "UNKNOWN";
   const mute = muteState(transmitter);
+  const reference = transmitter?.reference;
+  const lock = transmitter?.local_only;
+  const lockState = lock === undefined ? null : !lock.readable ? "UNREADABLE" : lock.locked ? "SET" : "OFF";
   const since = state.readingsAt === null ? Number.POSITIVE_INFINITY : now - state.readingsAt;
   const telemetry = summarizeReadings(state.readings, since);
   const old = telemetry.stale > 0 || (telemetry.total > 0 && telemetry.valid === 0);
@@ -63,6 +73,25 @@ export function StatusPanel({ text, client, state, now, onChanged }: {
           <span className="hint">{text.muteState}</span>
           <MuteMark state={mute} text={label(text, "mute", mute)} />
         </div>
+        {reference && (
+          <div className="card" data-testid="panel-reference" data-source={reference.source ?? "UNKNOWN"}>
+            <span className="hint">{text.referenceTitle}</span>
+            {reference.source === null || reference.source === "NONE"
+              ? <Mark shape="dashed" sign="!" tone="attention" text={label(text, "ref", reference.source ?? "UNKNOWN")} />
+              : <span>{label(text, "ref", reference.source)}</span>}
+            {reference.lost_at !== null && reference.remaining_s.fm !== null && reference.remaining_s.dab !== null && (
+              <span>{text.holdoverLeft}: {text.holdoverFm} {clockText(reference.remaining_s.fm)} · {text.holdoverDab} {clockText(reference.remaining_s.dab)}</span>
+            )}
+          </div>
+        )}
+        {lockState && (
+          <div className="card" data-testid="panel-local-only" data-lock={lockState}>
+            <span className="hint">{text.localOnlyTitle}</span>
+            {lockState === "OFF"
+              ? <span>{text.lock_OFF}</span>
+              : <Mark shape="dashed" sign="!" tone="attention" text={label(text, "lock", lockState)} />}
+          </div>
+        )}
         <div className="card" data-testid="panel-telemetry" data-old={old || telemetry.total === 0 ? "true" : "false"}>
           <span className="hint">{text.telemetry}</span>
           {telemetry.total === 0 ? <Mark shape="dashed" sign="?" tone="attention" text={text.noTelemetry} /> : (
