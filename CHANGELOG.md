@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.0.3] - Security area, updates, themes and server panel
+
 ### Added
 
 - The transmitter status panel shows the time reference in use, the time left without it for FM and DAB, and the "local only" lock (a lock that cannot be read is shown as taken for set). A server that does not send them shows neither.
