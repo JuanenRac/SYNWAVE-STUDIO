@@ -12,7 +12,7 @@ import type { QuantityCatalog, QuantitySpec, Reading } from "../api/types";
 import { label, type Language, type Texts } from "../i18n";
 import { shownReading, shownValue } from "../model";
 import { PANEL_TEXT, type PanelTexts } from "../panelText";
-import { inGroups, isReal, levelOf, readingKey, scaleOf, type Trend } from "../quantities";
+import { inGroups, isReal, levelOf, readingKey, scaleOf, unitText, type Trend } from "../quantities";
 import type { StudioState } from "../useStudio";
 import { History } from "./History";
 import { Mark, QualityMark } from "./Marks";
@@ -49,7 +49,8 @@ function instanceName(own: PanelTexts, spec: QuantitySpec, reading: Reading, lan
   const name = spec.names[language] ?? spec.names.en ?? spec.id;
   const dimension = spec.instance?.dimension;
   if (reading.instance === undefined || dimension === undefined) return name;
-  return `${name} · ${fill((own as Record<string, string>)[dimension] ?? "{0}", reading.instance)}`;
+  const words = own as Record<string, string>;
+  return `${name} · ${fill(words[dimension] ?? "{0}", words[`${dimension}_${reading.instance}`] ?? reading.instance)}`;
 }
 
 function Card({ own, text, language, spec, reading, since, points }: {
@@ -72,7 +73,7 @@ function Card({ own, text, language, spec, reading, since, points }: {
   const value = written === null ? "—"
     : spec.type === "flag" ? (number === 1 ? own.yes : number === 0 ? own.no : written)
       : spec.type === "enum" ? (spec.values?.[written] ?? written)
-        : `${written} ${reading.unit}`;
+        : `${written} ${unitText(reading.unit)}`;
   return (
     <div className="card" data-key={readingKey(reading)} data-quality={shown.quality} data-level={level ?? undefined}
       data-old={shown.quality === "STALE" || undefined}>
@@ -88,7 +89,7 @@ function Card({ own, text, language, spec, reading, since, points }: {
       {scale !== null && (
         <>
           <meter min={scale.min} max={scale.max} value={number!} aria-label={name} />
-          <span className="scale"><span>{scale.min}</span><span>{scale.max} {reading.unit}</span></span>
+          <span className="scale"><span>{scale.min}</span><span>{scale.max} {unitText(reading.unit)}</span></span>
         </>
       )}
       {spec.type === "number" && (known.length > 1 ? (

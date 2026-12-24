@@ -8,6 +8,9 @@
 // history of this session. A reading without a value is a gap, never a zero.
 import type { QuantityCatalog, QuantitySpec, Reading } from "./api/types";
 
+/** The unit as it is written for a person. */
+export const unitText = (unit: string) => (unit === "degC" ? "°C" : unit);
+
 /** Points kept of each quantity since the page was opened. */
 export const HISTORY_POINTS = 300;
 

@@ -10,6 +10,7 @@ import { ApiFailure, type Client } from "../api/client";
 import type { HistorySeries } from "../api/types";
 import { label, type Language, type Texts } from "../i18n";
 import { PANEL_TEXT } from "../panelText";
+import { unitText } from "../quantities";
 import { Mark } from "./Marks";
 
 export interface HistoryChoice {
@@ -39,7 +40,7 @@ function Graph({ series, name }: { series: HistorySeries; name: string }) {
     else runs.at(-1)!.push(`${x(point.t)},${y(point.value)}`);
   }
   return (
-    <svg data-testid="history-graph" viewBox="0 0 100 50" preserveAspectRatio="none" role="img" aria-label={name}>
+    <svg className="graph" data-testid="history-graph" viewBox="0 0 100 50" preserveAspectRatio="none" role="img" aria-label={name}>
       <title>{name}</title>
       {series.thinned && known.map((point) => (
         point.min === null || point.max === null || point.min === point.max ? null
@@ -118,7 +119,7 @@ export function History({ language, text, client, choices }: { language: Languag
       {truncated && <p role="status">{own.truncated}</p>}
       {result !== null && (figures.length === 0 ? <p data-testid="history-empty">{own.noHistory}</p> : (
         <>
-          <p>{result.name} ({result.series.unit})</p>
+          <p>{result.name} ({unitText(result.series.unit)})</p>
           {result.series.origin !== "HARDWARE" && <p><Mark shape="triangle" sign="!" tone="attention" text={text.simulatedReading} /></p>}
           <Graph series={result.series} name={result.name} />
           <p data-testid="history-range">{fill(own.range, Math.min(...figures), Math.max(...figures), when(result.series.from), when(result.series.to))}</p>
