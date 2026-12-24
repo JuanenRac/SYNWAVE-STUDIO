@@ -517,7 +517,10 @@ export function Stations({ language, text, client, me, onAvailable }: {
           {allowed && panel === "ensemble" && (
             <EnsembleForm more={more} text={text} busy={busy} output={output}
               start={{ label: report.ensemble.label, short_label: report.ensemble.short_label ?? "", id: report.ensemble.id, ecc: report.ensemble.ecc ?? "" }}
-              onCancel={() => setPanel(null)} onSave={(ensemble) => void send(() => client.setEnsemble(ensemble)).then((done) => { if (done) setPanel(null); })} />
+              onCancel={() => setPanel(null)} onSave={(ensemble) => void send(() => client.setEnsemble(ensemble)).then((done) => {
+                // Only its own panel: another one may have been opened while this was being saved.
+                if (done) setPanel((shown) => (shown === "ensemble" ? null : shown));
+              })} />
           )}
           {allowed && panel === "saved" && <SavedPanel more={more} text={text} client={client} report={report} busy={busy} send={send} />}
           {allowed && panel === "test" && <TestPanel own={own} more={more} client={client} preview={preview} busy={busy} send={send} listening={listening === 0} listen={() => listen(0)} />}
