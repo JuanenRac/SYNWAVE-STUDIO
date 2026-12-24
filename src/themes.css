@@ -170,7 +170,7 @@ span.confirm button { margin: 0; }
 .channels-table button { margin: 0; }
 .screen-help article, [data-testid="help"] article { max-width: 70ch; }
 /* The streaming stations: the fields of their form flow in columns. */
-.stations fieldset { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: 0.6rem 1rem; min-width: 0; }
+.stations fieldset { min-width: 0; }
 .stations fieldset label { display: flex; flex-direction: column; align-items: flex-start; gap: 0.25rem; }
 .stations fieldset input, .stations fieldset select { max-width: 100%; }
 .stations .card { min-width: 0; overflow-wrap: anywhere; }

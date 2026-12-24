@@ -10,6 +10,7 @@
 import type { Language } from "./i18n";
 
 const en = {
+  tabLive: "Live stations", tabFile: "Multiplex file (advanced)", tabs: "Parts of the broadcast page", cs_none: "not running", cs_running: "running", cs_starting: "starting", cs_degraded: "with alarms",
   clip: "CLIP", noData: "No data", silence: "Silence", measured: "Measured audio",
   ensembleEdit: "Edit multiplex name", ensembleLabel: "Multiplex name (16, no accents)", ensembleShort: "Short name (8)", eid: "Multiplex identifier EId (4 hexadecimal digits)",
   ecc: "Country code ECC (2 hexadecimal digits)", mode: "Mode I", outputOn: "Output running", outputOff: "Output stopped", startOutput: "Start output", stopOutput: "Stop output",
@@ -42,6 +43,7 @@ const en = {
 export type EditorTexts = typeof en;
 
 const es: EditorTexts = {
+  tabLive: "Emisoras en directo", tabFile: "Fichero de múltiplex (avanzado)", tabs: "Partes de la página de emisión", cs_none: "parado", cs_running: "en marcha", cs_starting: "arrancando", cs_degraded: "con alarmas",
   clip: "SATURA", noData: "Sin datos", silence: "Silencio", measured: "Audio medido",
   ensembleEdit: "Editar el nombre del múltiplex", ensembleLabel: "Nombre del múltiplex (16, sin acentos)", ensembleShort: "Nombre corto (8)", eid: "Identificador del múltiplex EId (4 cifras hexadecimales)",
   ecc: "Código de país ECC (2 cifras hexadecimales)", mode: "Modo I", outputOn: "Salida en marcha", outputOff: "Salida parada", startOutput: "Arrancar la salida", stopOutput: "Parar la salida",
@@ -73,6 +75,7 @@ const es: EditorTexts = {
 };
 
 const de: EditorTexts = {
+  tabLive: "Sender live", tabFile: "Multiplex-Datei (erweitert)", tabs: "Teile der Sendeseite", cs_none: "läuft nicht", cs_running: "läuft", cs_starting: "startet", cs_degraded: "mit Alarmen",
   clip: "CLIP", noData: "Keine Daten", silence: "Stille", measured: "Gemessener Ton",
   ensembleEdit: "Multiplexnamen ändern", ensembleLabel: "Name des Multiplex (16, ohne Akzente)", ensembleShort: "Kurzname (8)", eid: "Multiplexkennung EId (4 Hexadezimalziffern)",
   ecc: "Ländercode ECC (2 Hexadezimalziffern)", mode: "Modus I", outputOn: "Ausgang läuft", outputOff: "Ausgang angehalten", startOutput: "Ausgang starten", stopOutput: "Ausgang anhalten",
@@ -104,6 +107,7 @@ const de: EditorTexts = {
 };
 
 const fr: EditorTexts = {
+  tabLive: "Stations en direct", tabFile: "Fichier de multiplex (avancé)", tabs: "Parties de la page de diffusion", cs_none: "arrêté", cs_running: "en marche", cs_starting: "démarrage", cs_degraded: "avec alarmes",
   clip: "SATURE", noData: "Pas de données", silence: "Silence", measured: "Audio mesuré",
   ensembleEdit: "Modifier le nom du multiplex", ensembleLabel: "Nom du multiplex (16, sans accents)", ensembleShort: "Nom court (8)", eid: "Identifiant du multiplex EId (4 chiffres hexadécimaux)",
   ecc: "Code pays ECC (2 chiffres hexadécimaux)", mode: "Mode I", outputOn: "Sortie en marche", outputOff: "Sortie arrêtée", startOutput: "Démarrer la sortie", stopOutput: "Arrêter la sortie",
@@ -135,6 +139,7 @@ const fr: EditorTexts = {
 };
 
 const it: EditorTexts = {
+  tabLive: "Stazioni in diretta", tabFile: "File di multiplex (avanzato)", tabs: "Parti della pagina di diffusione", cs_none: "fermo", cs_running: "in funzione", cs_starting: "in avvio", cs_degraded: "con allarmi",
   clip: "CLIP", noData: "Nessun dato", silence: "Silenzio", measured: "Audio misurato",
   ensembleEdit: "Modifica il nome del multiplex", ensembleLabel: "Nome del multiplex (16, senza accenti)", ensembleShort: "Nome breve (8)", eid: "Identificativo del multiplex EId (4 cifre esadecimali)",
   ecc: "Codice paese ECC (2 cifre esadecimali)", mode: "Modo I", outputOn: "Uscita attiva", outputOff: "Uscita ferma", startOutput: "Avvia l'uscita", stopOutput: "Ferma l'uscita",
@@ -166,6 +171,7 @@ const it: EditorTexts = {
 };
 
 const ja: EditorTexts = {
+  tabLive: "放送局（ライブ）", tabFile: "多重ファイル（詳細）", tabs: "放送ページの切り替え", cs_none: "停止中", cs_running: "動作中", cs_starting: "起動中", cs_degraded: "警報あり",
   clip: "クリップ", noData: "データなし", silence: "無音", measured: "測定した音声",
   ensembleEdit: "多重の名前を編集", ensembleLabel: "多重の名前（16文字、アクセントなし）", ensembleShort: "短い名前（8文字）", eid: "多重識別子 EId（16進4桁）",
   ecc: "国コード ECC（16進2桁）", mode: "モード I", outputOn: "出力中", outputOff: "出力停止", startOutput: "出力を開始", stopOutput: "出力を停止",
@@ -197,6 +203,7 @@ const ja: EditorTexts = {
 };
 
 const pt: EditorTexts = {
+  tabLive: "Estações em direto", tabFile: "Ficheiro de multiplex (avançado)", tabs: "Partes da página de emissão", cs_none: "parado", cs_running: "a funcionar", cs_starting: "a arrancar", cs_degraded: "com alarmes",
   clip: "SATURA", noData: "Sem dados", silence: "Silêncio", measured: "Áudio medido",
   ensembleEdit: "Editar o nome do multiplex", ensembleLabel: "Nome do multiplex (16, sem acentos)", ensembleShort: "Nome curto (8)", eid: "Identificador do multiplex EId (4 algarismos hexadecimais)",
   ecc: "Código de país ECC (2 algarismos hexadecimais)", mode: "Modo I", outputOn: "Saída a funcionar", outputOff: "Saída parada", startOutput: "Arrancar a saída", stopOutput: "Parar a saída",
@@ -228,6 +235,7 @@ const pt: EditorTexts = {
 };
 
 const zh: EditorTexts = {
+  tabLive: "实时电台", tabFile: "复用文件（高级）", tabs: "广播页面的分区", cs_none: "未运行", cs_running: "运行中", cs_starting: "启动中", cs_degraded: "有告警",
   clip: "削波", noData: "无数据", silence: "静音", measured: "实测音频",
   ensembleEdit: "编辑复用名称", ensembleLabel: "复用名称（16 个字符，不带重音）", ensembleShort: "短名称（8 个）", eid: "复用标识 EId（4 位十六进制）",
   ecc: "国家代码 ECC（2 位十六进制）", mode: "模式 I", outputOn: "输出运行中", outputOff: "输出已停止", startOutput: "启动输出", stopOutput: "停止输出",

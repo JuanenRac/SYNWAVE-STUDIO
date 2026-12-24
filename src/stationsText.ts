@@ -8,6 +8,7 @@
 import type { Language } from "./i18n";
 
 const en = {
+  a_BLOCKED: "The address is not allowed: only internet addresses, or a network the station service was told to permit (private_networks)",
   title: "Streaming stations (DAB+)",
   intro: "Internet radio streams that the server computer encodes into one DAB+ multiplex. It runs in software on real audio; there is no radio output and nothing here transmits.",
   off: "The server is not set up for streaming stations.",
@@ -37,6 +38,7 @@ const en = {
 export type StationTexts = typeof en;
 
 const es: StationTexts = {
+  a_BLOCKED: "Dirección no permitida: solo direcciones de internet, o una red que se haya autorizado en el servicio de emisoras (private_networks)",
   title: "Emisoras de streaming (DAB+)",
   intro: "Radios por internet que el equipo del servidor codifica en un múltiplex DAB+. Funciona por software con audio real; no hay salida de radio y nada de aquí emite.",
   off: "El servidor no está configurado para emisoras de streaming.",
@@ -64,6 +66,7 @@ const es: StationTexts = {
 };
 
 const de: StationTexts = {
+  a_BLOCKED: "Adresse nicht erlaubt: nur Internetadressen oder ein Netz, das dem Senderdienst freigegeben wurde (private_networks)",
   title: "Streaming-Sender (DAB+)",
   intro: "Internetradios, die der Serverrechner in einen DAB+-Multiplex codiert. Es läuft in Software mit echtem Ton; es gibt keinen Funkausgang und nichts hier sendet.",
   off: "Der Server ist nicht für Streaming-Sender eingerichtet.",
@@ -91,6 +94,7 @@ const de: StationTexts = {
 };
 
 const fr: StationTexts = {
+  a_BLOCKED: "Adresse non autorisée : seulement des adresses internet, ou un réseau autorisé dans le service des stations (private_networks)",
   title: "Stations en streaming (DAB+)",
   intro: "Des radios par internet que l'ordinateur du serveur encode dans un multiplex DAB+. Cela fonctionne en logiciel sur du son réel ; il n'y a aucune sortie radio et rien ici n'émet.",
   off: "Le serveur n'est pas réglé pour les stations en streaming.",
@@ -118,6 +122,7 @@ const fr: StationTexts = {
 };
 
 const it: StationTexts = {
+  a_BLOCKED: "Indirizzo non consentito: solo indirizzi internet, o una rete autorizzata nel servizio delle stazioni (private_networks)",
   title: "Stazioni in streaming (DAB+)",
   intro: "Radio via internet che il computer del server codifica in un multiplex DAB+. Funziona via software con audio reale; non c'è uscita radio e nulla qui trasmette.",
   off: "Il server non è configurato per le stazioni in streaming.",
@@ -145,6 +150,7 @@ const it: StationTexts = {
 };
 
 const ja: StationTexts = {
+  a_BLOCKED: "このアドレスは許可されていません。インターネットのアドレスか、放送局サービスで許可したネットワーク（private_networks）のみです",
   title: "ストリーミング局（DAB+）",
   intro: "サーバーのコンピューターがインターネットラジオを一つの DAB+ マルチプレックスに符号化します。実際の音声をソフトウェアで処理します。無線出力はなく、ここから送信されるものはありません。",
   off: "サーバーはストリーミング局用に設定されていません。",
@@ -172,6 +178,7 @@ const ja: StationTexts = {
 };
 
 const zh: StationTexts = {
+  a_BLOCKED: "不允许使用该地址：只允许互联网地址，或在电台服务中放行的网络（private_networks）",
   title: "网络流电台（DAB+）",
   intro: "服务器计算机把网络电台编码到一个 DAB+ 复用中。它以软件处理真实音频；没有无线输出，这里的任何操作都不会发射。",
   off: "服务器未配置网络流电台。",
@@ -199,6 +206,7 @@ const zh: StationTexts = {
 };
 
 const pt: StationTexts = {
+  a_BLOCKED: "Endereço não permitido: apenas endereços da internet, ou uma rede autorizada no serviço de estações (private_networks)",
   title: "Estações em streaming (DAB+)",
   intro: "Rádios pela internet que o computador do servidor codifica num multiplex DAB+. Funciona por software com áudio real; não há saída de rádio e nada aqui emite.",
   off: "O servidor não está configurado para estações em streaming.",

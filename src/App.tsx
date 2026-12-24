@@ -20,8 +20,7 @@ import { Dashboard } from "./views/Dashboard";
 import { Help, ScreenHelp } from "./views/Help";
 import { SystemPanel } from "./views/SystemPanel";
 import { Login, type Credentials } from "./views/Login";
-import { Multiplex } from "./views/Multiplex";
-import { Stations } from "./views/Stations";
+import { BroadcastArea } from "./views/BroadcastArea";
 import { InputModules } from "./views/InputModules";
 import { Nodes } from "./views/Nodes";
 import { Equipment } from "./views/Equipment";
@@ -161,13 +160,7 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected }: 
             <InputModules text={text} language={language} client={client} me={state.me} />
           </>
         )}
-        {area === "broadcast" && (
-          <>
-            <h1>{text.broadcast}</h1>
-            <Stations language={language} text={text} client={client} me={state.me} />
-            <Multiplex language={language} client={client} me={state.me} />
-          </>
-        )}
+        {area === "broadcast" && <BroadcastArea language={language} text={text} client={client} me={state.me} />}
         {programmeOpened && <div hidden={area !== "programme"}><Programme text={text} language={language} client={client} me={state.me} /></div>}
         {rdsOpened && <div hidden={area !== "rds"}><Rds text={text} language={language} client={client} me={state.me} /></div>}
         {/* Stays mounted, so that leaving the area does not lose an open transaction. */}

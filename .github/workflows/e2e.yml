@@ -34,7 +34,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: JuanenRac/SYNWAVE-SERVER
-          ref: 3804ef67cb94d056c69e3cefb01fa965f4912082
+          ref: 27dfce05be7049839414d9076d91773cd4fa2310
           path: synwave-server
           persist-credentials: false
       - name: Check out SYNWAVE-MUX
@@ -78,5 +78,68 @@ jobs:
         with:
           name: e2e-test-results
           path: tools/e2e/test-results
+          retention-days: 7
+          if-no-files-found: ignore
+
+  stations:
+    name: Ten stations from Studio to the multiplex
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    # The system of the CM5, with the encoders from its own archive.
+    container: debian:trixie
+    steps:
+      - name: Install git
+        run: apt-get update && apt-get install -y --no-install-recommends git ca-certificates
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check out SYNWAVE-SERVER
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: JuanenRac/SYNWAVE-SERVER
+          ref: 27dfce05be7049839414d9076d91773cd4fa2310
+          path: synwave-server
+          persist-credentials: false
+      - name: Check out SYNWAVE-MUX
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: JuanenRac/SYNWAVE-MUX
+          path: synwave-mux
+          persist-credentials: false
+      - name: Install the multiplexer and the encoders
+        run: sh synwave-mux/tools/install_stations.sh --no-service
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+      - name: Build the server
+        working-directory: synwave-server
+        run: |
+          npm ci
+          npm run build
+      - name: Build Studio
+        run: |
+          npm ci
+          npm run build
+      - name: Install the browser tests
+        working-directory: tools/e2e
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: Run the tests of the stations
+        working-directory: tools/e2e
+        run: |
+          SYNWAVE_SERVER_DIR="$GITHUB_WORKSPACE/synwave-server" SYNWAVE_MUX_DIR="$GITHUB_WORKSPACE/synwave-mux" \
+          SYNWAVE_E2E_STATIONS=1 SYNWAVE_MUXD=/opt/synwave/dab/synwave-muxd SYNWAVE_E2E_SHOTS="$GITHUB_WORKSPACE/tools/e2e/shots" \
+          npx playwright test tests/stations.e2e.ts
+      - name: Keep the pictures and the traces
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: stations-pictures
+          path: |
+            tools/e2e/shots
+            tools/e2e/test-results
           retention-days: 7
           if-no-files-found: ignore

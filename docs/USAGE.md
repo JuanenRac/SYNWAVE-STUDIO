@@ -26,6 +26,23 @@ server sends them without the content policy. `SYNWAVE_SECURITY_HEADERS=0` switc
 
 Without `SYNWAVE_ALLOWED_ORIGINS` Studio still works by asking every 2 s, but it receives no events.
 
+## Streaming stations (DAB+)
+
+With a server that has the streaming stations of SYNWAVE-MUX set up, the Broadcast area has two parts, **Live stations** and **Multiplex file**. In Live stations:
+
+1. Name the multiplex ("Edit multiplex name").
+2. Try an address before adding it ("Test a stream before adding it").
+3. "Add station": name, stream address, text, programme type and, if wished, its logo.
+4. Watch the level meters; "Listen here" plays a station in the browser.
+5. Change, reorder, save the whole multiplex under a name, stop and start the output.
+
+The output is ETI and EDI only: there is no radio output and nothing is transmitted. The pictures below come from the browser test of
+GitHub Actions, with ten synthetic streams and made-up station names.
+
+<img src="screenshots/stations.png" alt="Ten streaming stations in the multiplex, with logos and level meters (synthetic streams)" width="90%">
+
+<img src="screenshots/stations-phone.png" alt="The streaming stations on a narrow screen (synthetic streams)" width="40%">
+
 ## Sign in
 
 Sign in with a token of the security file. Studio asks the server who it is (`GET /api/v1/me`), so no user name is typed, and offers only what the role may
