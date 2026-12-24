@@ -488,6 +488,20 @@ export interface FmSnapshot {
 type Count = number | null;
 
 /** The DAB chain service of the server computer, beside the channels of GET /api/v1/telemetry/dab when the server reads it. */
+/** Applying a multiplex to the DAB chain service of the server computer, as the server says it. */
+export interface DabMultiplexView {
+  enabled: boolean;
+  origin: "SIMULATED";
+  link: DabChain["link"] | null;
+  state: "idle" | "pending" | "applying" | "applied" | "rejected" | "rolled_back" | "no_answer" | null;
+  action: "apply" | "revert" | null;
+  request_id: string | null;
+  detail: string | null;
+  revision: string | null;
+  can_apply: boolean;
+  can_revert: boolean;
+}
+
 export interface DabChain {
   link: "ok" | "stale" | "unreadable" | "invalid";
   origin: "SIMULATED";

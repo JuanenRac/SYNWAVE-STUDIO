@@ -9,7 +9,7 @@ import type { Language } from "./i18n";
 
 const en = {
   title: "DAB multiplex",
-  intro: "Build a DAB or DAB+ multiplex: ensemble, sub-channels and services. It is a document kept in this browser and saved to a file: Studio does not send it to the equipment, and nothing here starts transmission.",
+  intro: "Build a DAB or DAB+ multiplex: ensemble, sub-channels and services. It is a document kept in this browser and saved to a file: It reaches the equipment only when you apply it below, and nothing here starts transmission.",
   newDoc: "New", newConfirm: "Discard this draft and start a new one?", open: "Open file", saveJson: "Save as JSON", saveConf: "Save as multiplex.conf",
   unreadable: "This file is not a multiplex configuration that Studio can read. The draft is unchanged.",
   ensemble: "Ensemble", eid: "Ensemble identifier (4 hexadecimal digits)", label: "Label (up to 16 characters)", short: "Short label (up to 8)",
@@ -38,7 +38,7 @@ export type MultiplexTexts = typeof en;
 
 const es: MultiplexTexts = {
   title: "Múltiplex DAB",
-  intro: "Cree un múltiplex DAB o DAB+: conjunto, subcanales y servicios. Es un documento que se guarda en este navegador y en un fichero: Studio no lo envía al equipo y nada de aquí inicia la emisión.",
+  intro: "Cree un múltiplex DAB o DAB+: conjunto, subcanales y servicios. Es un documento que se guarda en este navegador y en un fichero: Solo llega al equipo si lo aplica más abajo, y nada de aquí inicia la emisión.",
   newDoc: "Nuevo", newConfirm: "¿Descartar este borrador y empezar otro?", open: "Abrir fichero", saveJson: "Guardar como JSON", saveConf: "Guardar como multiplex.conf",
   unreadable: "Este fichero no es una configuración de múltiplex que Studio sepa leer. El borrador no cambia.",
   ensemble: "Conjunto", eid: "Identificador del conjunto (4 dígitos hexadecimales)", label: "Etiqueta (hasta 16 caracteres)", short: "Etiqueta corta (hasta 8)",
@@ -65,7 +65,7 @@ const es: MultiplexTexts = {
 
 const de: MultiplexTexts = {
   title: "DAB-Multiplex",
-  intro: "Einen DAB- oder DAB+-Multiplex zusammenstellen: Ensemble, Subkanäle und Dienste. Das Dokument bleibt in diesem Browser und wird in eine Datei gespeichert: Studio sendet es nicht an das Gerät, und nichts hier startet die Aussendung.",
+  intro: "Einen DAB- oder DAB+-Multiplex zusammenstellen: Ensemble, Subkanäle und Dienste. Das Dokument bleibt in diesem Browser und wird in eine Datei gespeichert: An das Gerät gelangt es nur, wenn Sie es unten anwenden, und nichts hier startet die Aussendung.",
   newDoc: "Neu", newConfirm: "Diesen Entwurf verwerfen und neu beginnen?", open: "Datei öffnen", saveJson: "Als JSON speichern", saveConf: "Als multiplex.conf speichern",
   unreadable: "Diese Datei ist keine Multiplex-Konfiguration, die Studio lesen kann. Der Entwurf bleibt unverändert.",
   ensemble: "Ensemble", eid: "Ensemble-Kennung (4 Hexadezimalziffern)", label: "Bezeichnung (bis 16 Zeichen)", short: "Kurzbezeichnung (bis 8)",
@@ -92,7 +92,7 @@ const de: MultiplexTexts = {
 
 const fr: MultiplexTexts = {
   title: "Multiplex DAB",
-  intro: "Composez un multiplex DAB ou DAB+ : ensemble, sous-canaux et services. C'est un document gardé dans ce navigateur et enregistré dans un fichier : Studio ne l'envoie pas à l'équipement, et rien ici ne lance l'émission.",
+  intro: "Composez un multiplex DAB ou DAB+ : ensemble, sous-canaux et services. C'est un document gardé dans ce navigateur et enregistré dans un fichier : Il n'atteint l'équipement que si vous l'appliquez ci-dessous, et rien ici ne lance l'émission.",
   newDoc: "Nouveau", newConfirm: "Abandonner ce brouillon et en commencer un autre ?", open: "Ouvrir un fichier", saveJson: "Enregistrer en JSON", saveConf: "Enregistrer en multiplex.conf",
   unreadable: "Ce fichier n'est pas une configuration de multiplex que Studio sait lire. Le brouillon ne change pas.",
   ensemble: "Ensemble", eid: "Identifiant de l'ensemble (4 chiffres hexadécimaux)", label: "Libellé (16 caractères au plus)", short: "Libellé court (8 au plus)",
@@ -119,7 +119,7 @@ const fr: MultiplexTexts = {
 
 const it: MultiplexTexts = {
   title: "Multiplex DAB",
-  intro: "Componi un multiplex DAB o DAB+: insieme, sottocanali e servizi. È un documento conservato in questo browser e salvato in un file: Studio non lo invia all'apparato e nulla qui avvia la trasmissione.",
+  intro: "Componi un multiplex DAB o DAB+: insieme, sottocanali e servizi. È un documento conservato in questo browser e salvato in un file: Arriva all'apparato solo se lo applica qui sotto, e nulla qui avvia la trasmissione.",
   newDoc: "Nuovo", newConfirm: "Scartare questa bozza e iniziarne un'altra?", open: "Apri file", saveJson: "Salva come JSON", saveConf: "Salva come multiplex.conf",
   unreadable: "Questo file non è una configurazione di multiplex che Studio sappia leggere. La bozza non cambia.",
   ensemble: "Insieme", eid: "Identificativo dell'insieme (4 cifre esadecimali)", label: "Etichetta (fino a 16 caratteri)", short: "Etichetta breve (fino a 8)",
@@ -146,7 +146,7 @@ const it: MultiplexTexts = {
 
 const ja: MultiplexTexts = {
   title: "DABマルチプレックス",
-  intro: "DABまたはDAB+のマルチプレックス（アンサンブル、サブチャンネル、サービス）を作成します。文書はこのブラウザーに保持され、ファイルに保存できます。Studioはこれを装置に送らず、ここでの操作で送信が始まることはありません。",
+  intro: "DABまたはDAB+のマルチプレックス（アンサンブル、サブチャンネル、サービス）を作成します。文書はこのブラウザーに保持され、ファイルに保存できます。下の「装置に適用」を行ったときだけ装置に送られ、ここでの操作で送信が始まることはありません。",
   newDoc: "新規", newConfirm: "この下書きを破棄して新しく始めますか。", open: "ファイルを開く", saveJson: "JSONで保存", saveConf: "multiplex.confで保存",
   unreadable: "このファイルはStudioが読めるマルチプレックス設定ではありません。下書きは変わりません。",
   ensemble: "アンサンブル", eid: "アンサンブル識別子（16進4桁）", label: "ラベル（16文字まで）", short: "短縮ラベル（8文字まで）",
@@ -173,7 +173,7 @@ const ja: MultiplexTexts = {
 
 const zh: MultiplexTexts = {
   title: "DAB 复用",
-  intro: "编制 DAB 或 DAB+ 复用：群组、子信道和业务。这是保存在本浏览器中并可存为文件的文档：Studio 不会把它发送到设备，此处的任何操作都不会启动发射。",
+  intro: "编制 DAB 或 DAB+ 复用：群组、子信道和业务。这是保存在本浏览器中并可存为文件的文档：只有在下方应用时才会发送到设备，此处的任何操作都不会启动发射。",
   newDoc: "新建", newConfirm: "丢弃此草稿并新建一个吗？", open: "打开文件", saveJson: "保存为 JSON", saveConf: "保存为 multiplex.conf",
   unreadable: "此文件不是 Studio 能读取的复用配置。草稿保持不变。",
   ensemble: "群组", eid: "群组标识（4 位十六进制）", label: "标签（最多 16 个字符）", short: "短标签（最多 8 个）",
@@ -200,7 +200,7 @@ const zh: MultiplexTexts = {
 
 const pt: MultiplexTexts = {
   title: "Multiplex DAB",
-  intro: "Componha um multiplex DAB ou DAB+: conjunto, subcanais e serviços. É um documento guardado neste navegador e num ficheiro: o Studio não o envia ao equipamento, e nada aqui inicia a emissão.",
+  intro: "Componha um multiplex DAB ou DAB+: conjunto, subcanais e serviços. É um documento guardado neste navegador e num ficheiro: só chega ao equipamento se o aplicar abaixo, e nada aqui inicia a emissão.",
   newDoc: "Novo", newConfirm: "Descartar este rascunho e começar outro?", open: "Abrir ficheiro", saveJson: "Guardar como JSON", saveConf: "Guardar como multiplex.conf",
   unreadable: "Este ficheiro não é uma configuração de multiplex que o Studio saiba ler. O rascunho não muda.",
   ensemble: "Conjunto", eid: "Identificador do conjunto (4 algarismos hexadecimais)", label: "Etiqueta (até 16 caracteres)", short: "Etiqueta curta (até 8)",

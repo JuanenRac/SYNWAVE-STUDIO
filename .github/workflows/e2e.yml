@@ -34,8 +34,14 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: JuanenRac/SYNWAVE-SERVER
-          ref: 2840c2ddfd2605df6f3ecccfc806a442dff8c613
+          ref: 3804ef67cb94d056c69e3cefb01fa965f4912082
           path: synwave-server
+          persist-credentials: false
+      - name: Check out SYNWAVE-MUX
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: JuanenRac/SYNWAVE-MUX
+          path: synwave-mux
           persist-credentials: false
       - name: Set up Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -46,6 +52,10 @@ jobs:
         run: |
           npm ci
           npm run build
+      - name: Build the multiplexer
+        run: |
+          cmake -S synwave-mux -B "$RUNNER_TEMP/mux" -DCMAKE_BUILD_TYPE=Release
+          cmake --build "$RUNNER_TEMP/mux" --target synwave-muxd
       - name: Build Studio
         run: |
           npm ci
@@ -59,6 +69,8 @@ jobs:
         working-directory: tools/e2e
         env:
           SYNWAVE_SERVER_DIR: ${{ github.workspace }}/synwave-server
+          SYNWAVE_MUX_DIR: ${{ github.workspace }}/synwave-mux
+          SYNWAVE_MUXD: ${{ runner.temp }}/mux/synwave-muxd
         run: npx playwright test
       - name: Keep the traces of a failure
         if: ${{ failure() }}
