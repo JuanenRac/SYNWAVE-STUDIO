@@ -28,6 +28,9 @@ const en = {
   a_SILENCE: "Silence: no source gives audio", a_BACKUP: "The backup stream is on air of the multiplex", a_FILE: "The fallback file is playing",
   a_DEAD_AIR: "The stream sends only silence", a_ENCODER: "The encoder is not running", a_MUX_INPUT: "The multiplexer receives no audio of this station",
   a_CHAIN: "The multiplexer is not running",
+  sbr: "HE-AAC (SBR)",
+  sbrHelp: "Off as shipped. Meant for about 32 to 80 kbit/s. Only checked with software decoders, not with a DAB+ receiver.",
+  sbrMissing: "The station service of this server does not offer this choice yet.",
   events: "Source changes",
 };
 
@@ -54,6 +57,9 @@ const es: StationTexts = {
   a_SILENCE: "Silencio: ninguna fuente da audio", a_BACKUP: "Está entrando el streaming de reserva", a_FILE: "Está sonando el fichero de reserva",
   a_DEAD_AIR: "El streaming solo envía silencio", a_ENCODER: "El codificador no está funcionando", a_MUX_INPUT: "El multiplexor no recibe audio de esta emisora",
   a_CHAIN: "El multiplexor no está funcionando",
+  sbr: "HE-AAC (SBR)",
+  sbrHelp: "Apagado de fábrica. Pensado para unos 32 a 80 kbit/s. Solo comprobado con decodificadores por software, no con un receptor DAB+.",
+  sbrMissing: "El servicio de emisoras de este servidor todavía no ofrece esta opción.",
   events: "Cambios de fuente",
 };
 
@@ -78,6 +84,9 @@ const de: StationTexts = {
   a_SILENCE: "Stille: keine Quelle liefert Ton", a_BACKUP: "Der Ersatz-Stream läuft", a_FILE: "Die Ersatzdatei läuft",
   a_DEAD_AIR: "Der Stream sendet nur Stille", a_ENCODER: "Der Encoder läuft nicht", a_MUX_INPUT: "Der Multiplexer erhält keinen Ton dieses Senders",
   a_CHAIN: "Der Multiplexer läuft nicht",
+  sbr: "HE-AAC (SBR)",
+  sbrHelp: "Ab Werk aus. Gedacht für etwa 32 bis 80 kbit/s. Nur mit Software-Decodern geprüft, nicht mit einem DAB+-Empfänger.",
+  sbrMissing: "Der Senderdienst dieses Servers bietet diese Wahl noch nicht an.",
   events: "Quellenwechsel",
 };
 
@@ -102,6 +111,9 @@ const fr: StationTexts = {
   a_SILENCE: "Silence : aucune source ne donne de son", a_BACKUP: "Le flux de secours est utilisé", a_FILE: "Le fichier de secours est joué",
   a_DEAD_AIR: "Le flux n'envoie que du silence", a_ENCODER: "Le codeur ne fonctionne pas", a_MUX_INPUT: "Le multiplexeur ne reçoit pas le son de cette station",
   a_CHAIN: "Le multiplexeur ne fonctionne pas",
+  sbr: "HE-AAC (SBR)",
+  sbrHelp: "Désactivé d'origine. Prévu pour environ 32 à 80 kbit/s. Vérifié uniquement avec des décodeurs logiciels, pas avec un récepteur DAB+.",
+  sbrMissing: "Le service des stations de ce serveur ne propose pas encore ce choix.",
   events: "Changements de source",
 };
 
@@ -126,6 +138,9 @@ const it: StationTexts = {
   a_SILENCE: "Silenzio: nessuna fonte dà audio", a_BACKUP: "È in uso il flusso di riserva", a_FILE: "Sta suonando il file di riserva",
   a_DEAD_AIR: "Il flusso invia solo silenzio", a_ENCODER: "Il codificatore non funziona", a_MUX_INPUT: "Il multiplatore non riceve l'audio di questa stazione",
   a_CHAIN: "Il multiplatore non funziona",
+  sbr: "HE-AAC (SBR)",
+  sbrHelp: "Spento di fabbrica. Pensato per circa 32-80 kbit/s. Verificato solo con decodificatori software, non con un ricevitore DAB+.",
+  sbrMissing: "Il servizio delle stazioni di questo server non offre ancora questa scelta.",
   events: "Cambi di fonte",
 };
 
@@ -150,6 +165,9 @@ const ja: StationTexts = {
   a_SILENCE: "無音：どの音源にも音声がありません", a_BACKUP: "予備ストリームを使用中です", a_FILE: "予備ファイルを再生中です",
   a_DEAD_AIR: "ストリームは無音しか送っていません", a_ENCODER: "エンコーダーが動いていません", a_MUX_INPUT: "マルチプレクサーにこの局の音声が届いていません",
   a_CHAIN: "マルチプレクサーが動いていません",
+  sbr: "HE-AAC (SBR)",
+  sbrHelp: "初期状態はオフです。約 32～80 kbit/s 向けです。ソフトウェアのデコーダーでのみ確認しており、DAB+ 受信機では確認していません。",
+  sbrMissing: "このサーバーの局サービスは、まだこの選択に対応していません。",
   events: "音源の切り替え",
 };
 
@@ -174,6 +192,9 @@ const zh: StationTexts = {
   a_SILENCE: "静音：没有任何来源提供音频", a_BACKUP: "正在使用备用流", a_FILE: "正在播放备用文件",
   a_DEAD_AIR: "流只发送静音", a_ENCODER: "编码器未运行", a_MUX_INPUT: "复用器没有收到此电台的音频",
   a_CHAIN: "复用器未运行",
+  sbr: "HE-AAC (SBR)",
+  sbrHelp: "出厂时关闭。适用于约 32 到 80 kbit/s。仅用软件解码器验证过，未用 DAB+ 接收机验证。",
+  sbrMissing: "此服务器的电台服务尚未提供此选项。",
   events: "来源切换",
 };
 
@@ -198,6 +219,9 @@ const pt: StationTexts = {
   a_SILENCE: "Silêncio: nenhuma fonte dá áudio", a_BACKUP: "Está a ser usado o streaming de reserva", a_FILE: "Está a tocar o ficheiro de reserva",
   a_DEAD_AIR: "O streaming só envia silêncio", a_ENCODER: "O codificador não está a funcionar", a_MUX_INPUT: "O multiplexador não recebe o áudio desta estação",
   a_CHAIN: "O multiplexador não está a funcionar",
+  sbr: "HE-AAC (SBR)",
+  sbrHelp: "Desligado de fábrica. Pensado para cerca de 32 a 80 kbit/s. Só verificado com descodificadores por software, não com um recetor DAB+.",
+  sbrMissing: "O serviço de estações deste servidor ainda não oferece esta opção.",
   events: "Mudanças de fonte",
 };
 

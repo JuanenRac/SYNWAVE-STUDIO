@@ -703,6 +703,8 @@ export interface StationFields {
   loudness: boolean;
   enabled: boolean;
   logo_from_stream: boolean;
+  /** HE-AAC (SBR); only there when the station service offers the choice. */
+  sbr?: boolean;
 }
 
 export interface Station extends StationFields {
@@ -724,6 +726,8 @@ export interface StationAlarm {
 }
 
 export interface StationsReport {
+  /** True when a station can be asked for HE-AAC. */
+  sbr_available?: boolean;
   on_air_rf: false;
   channel: string;
   encoder: string;
