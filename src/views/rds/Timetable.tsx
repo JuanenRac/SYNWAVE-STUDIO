@@ -11,7 +11,7 @@ import { activeAt, conflicts, DAYS, dayName, dayParts, EMPTY_TIMETABLE, nextChan
 import { changed, Check, Field, Panel, Select } from "./Fields";
 import { fromForm, toForm, type EditorProps } from "./form";
 
-function Days({ name, days, language, onChange }: { name: string; days: number[]; language: Language; onChange: (days: number[]) => void }) {
+export function Days({ name, days, language, onChange }: { name: string; days: number[]; language: Language; onChange: (days: number[]) => void }) {
   return (
     <span className="rds-days">
       {DAYS.map((day) => (

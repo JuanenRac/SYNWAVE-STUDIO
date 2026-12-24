@@ -129,3 +129,9 @@ The name is static from the factory. The broadcast standard IEC 62106 advises ag
 Marked on screen as not sent yet, because the encoder gets a fixed name and radio text: the moving name modes and the turns of radio texts. Shown switched
 off: programme type name, long name, country and language codes, RadioText Plus, free groups, ODA, TMC and UECP. Data sources never switch a traffic
 announcement on. These settings need a SYNWAVE-SERVER of the same generation; with an older one Studio offers what that server knows.
+
+## Output level timetable
+
+On the PA page, when the server offers it. It only lowers the level set for the transmitter, never switches RF on and is off from the factory. Basic: a day
+and a night level. Intermediate: slots by weekday. Advanced: date exceptions, the level of the hours left and a manual override until a time. Complete: a
+ramp between levels. The licensed limit is set by whoever may change the level ceiling. The level is that of the simulated output.

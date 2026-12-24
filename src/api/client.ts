@@ -13,7 +13,7 @@ import {
   type Account, type AuditCheck, type AuditEntry, type BackupDocument, type UserList,
   type LogLine, type ServerInfo, type SystemInfo,
   type ProgrammeFields, type ProgrammePreview, type ProgrammeView, type StoredTimetable, type Timetable,
-  type RdsSettings, type RdsSource, type RdsSourcesView, type RdsSourceTest, type RdsView,
+  type RdsSettings, type RdsSource, type PowerTimetable, PowerView, RdsSourcesView, type RdsSourceTest, type RdsView,
   type Capabilities, type LevelCeiling, type Destination, type NodeList, type InputModuleList, type QuantityCatalog, type HistorySeries, type HistoryExport,
   type FmSnapshot, type DabSnapshot, type DabChain, DabMultiplexView, type SettingsCatalog, type SettingsView,
   type AnalyzerAnswer, type AnalyzerDocument, type AnalyzerSummary, type NotificationsView, type SupervisorService,
@@ -537,6 +537,18 @@ export class Client {
 
   setPreferences(changes: Record<string, string>) {
     return this.order<unknown>("/api/v1/preferences", "preferences.write", "preferences", { changes });
+  }
+
+  powerTimetable() {
+    return this.request<PowerView>("GET", "/api/power/timetable");
+  }
+
+  setPowerTimetable(baseRevision: number, timetable: PowerTimetable) {
+    return this.request<PowerView>("POST", "/api/power/timetable", { base_revision: baseRevision, timetable });
+  }
+
+  setPowerLimit(baseRevision: number, maxLevelDb: number | null) {
+    return this.request<PowerView>("POST", "/api/power/limit", { base_revision: baseRevision, max_level_db: maxLevelDb });
   }
 
   rdsSources() {
