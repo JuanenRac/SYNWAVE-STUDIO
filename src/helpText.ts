@@ -45,7 +45,7 @@ const en: HelpTexts = {
     ],
     broadcast: [
       "A DAB multiplex editor: ensemble, sub-channels with their protection and bit rate, services and components, the capacity used of 864 units and every problem found.",
-      "The draft stays in this browser. You can open and save the JSON document, and save multiplex.conf when there is no problem. Studio does not send it to the equipment and nothing here starts transmission.",
+      "The draft stays in this browser. You can open and save the JSON document, and save multiplex.conf when there is no problem. A role that may configure can apply it, after a confirmation, to the DAB chain service of the server computer: it is checked there, the outputs stop for a moment and the previous one comes back if it does not run; you can also go back to the previous one. It needs a server set up for it; it is a simulation and nothing here starts transmission.",
     ],
     fm: [
       "For each channel, as the server reports it: frequency, input levels and peaks, processing, MPX spectrum, pilot, deviation and RDS data. It only reads.",
@@ -137,7 +137,7 @@ const es: HelpTexts = {
     ],
     broadcast: [
       "Un editor de multiplex DAB: ensemble, subcanales con su protección y tasa binaria, servicios y componentes, la capacidad usada de 864 unidades y todos los problemas encontrados.",
-      "El borrador queda en este navegador. Puede abrir y guardar el documento JSON, y guardar multiplex.conf cuando no hay problemas. Studio no lo envía al equipo y nada de aquí inicia la emisión.",
+      "El borrador queda en este navegador. Puede abrir y guardar el documento JSON, y guardar multiplex.conf cuando no hay problemas. Un rol que puede configurar puede aplicarlo, tras una confirmación, al servicio de la cadena DAB del equipo del servidor: allí se comprueba, las salidas se paran un momento y vuelve el anterior si no funciona; también se puede volver al anterior. Requiere un servidor configurado para ello; es una simulación y nada de aquí inicia la emisión.",
     ],
     fm: [
       "Por canal, tal como lo informa el servidor: frecuencia, niveles y picos de entrada, procesado, espectro MPX, piloto, desviación y datos RDS. Solo lee.",
@@ -229,7 +229,7 @@ const de: HelpTexts = {
     ],
     broadcast: [
       "Ein Editor für DAB-Multiplexe: Ensemble, Unterkanäle mit Schutz und Bitrate, Dienste und Komponenten, die belegte Kapazität von 864 Einheiten und alle gefundenen Probleme.",
-      "Der Entwurf bleibt in diesem Browser. Sie können das JSON-Dokument öffnen und speichern und multiplex.conf speichern, wenn kein Problem vorliegt. Studio sendet ihn nicht an das Gerät, und nichts hier startet die Aussendung.",
+      "Der Entwurf bleibt in diesem Browser. Sie können das JSON-Dokument öffnen und speichern und multiplex.conf speichern, wenn kein Problem vorliegt. Eine Rolle mit Konfigurationsrecht kann ihn nach einer Bestätigung auf den DAB-Kettendienst des Serverrechners anwenden: dort wird er geprüft, die Ausgänge halten kurz an, und läuft er nicht, kommt der vorige zurück; auch von Hand kann man zum vorigen zurück. Dafür muss der Server eingerichtet sein; es ist eine Simulation, und nichts hier startet die Aussendung.",
     ],
     fm: [
       "Je Kanal, wie vom Server gemeldet: Frequenz, Eingangspegel und Spitzen, Verarbeitung, MPX-Spektrum, Pilot, Hub und RDS-Daten. Nur Anzeige.",
@@ -321,7 +321,7 @@ const fr: HelpTexts = {
     ],
     broadcast: [
       "Un éditeur de multiplex DAB : ensemble, sous-canaux avec leur protection et leur débit, services et composantes, la capacité utilisée sur 864 unités et tous les problèmes trouvés.",
-      "Le brouillon reste dans ce navigateur. Vous pouvez ouvrir et enregistrer le document JSON, et enregistrer multiplex.conf quand il n'y a aucun problème. Studio ne l'envoie pas à l'appareil et rien ici ne démarre l'émission.",
+      "Le brouillon reste dans ce navigateur. Vous pouvez ouvrir et enregistrer le document JSON, et enregistrer multiplex.conf quand il n'y a aucun problème. Un rôle autorisé à configurer peut l'appliquer, après confirmation, au service de la chaîne DAB de l'ordinateur du serveur : il y est vérifié, les sorties s'arrêtent un instant et le précédent revient s'il ne fonctionne pas ; on peut aussi revenir au précédent. Il faut un serveur réglé pour cela ; c'est une simulation et rien ici ne démarre l'émission.",
     ],
     fm: [
       "Pour chaque canal, tel que le serveur le signale : fréquence, niveaux et crêtes d'entrée, traitement, spectre MPX, pilote, déviation et données RDS. Lecture seule.",
@@ -413,7 +413,7 @@ const it: HelpTexts = {
     ],
     broadcast: [
       "Un editor di multiplex DAB: ensemble, sottocanali con protezione e bit rate, servizi e componenti, la capacità usata su 864 unità e tutti i problemi trovati.",
-      "La bozza resta in questo browser. Si può aprire e salvare il documento JSON, e salvare multiplex.conf quando non ci sono problemi. Studio non lo invia all'apparato e qui nulla avvia la trasmissione.",
+      "La bozza resta in questo browser. Si può aprire e salvare il documento JSON, e salvare multiplex.conf quando non ci sono problemi. Un ruolo che può configurare può applicarlo, dopo una conferma, al servizio della catena DAB del computer del server: lì viene controllato, le uscite si fermano un momento e torna il precedente se non funziona; si può anche tornare al precedente. Serve un server predisposto; è una simulazione e qui nulla avvia la trasmissione.",
     ],
     fm: [
       "Per ogni canale, come lo riferisce il server: frequenza, livelli e picchi d'ingresso, elaborazione, spettro MPX, pilota, deviazione e dati RDS. Sola lettura.",
@@ -505,7 +505,7 @@ const ja: HelpTexts = {
     ],
     broadcast: [
       "DAB 多重の編集画面です。アンサンブル、保護とビットレートを持つサブチャンネル、サービスとコンポーネント、864 ユニットに対する使用容量、見つかった問題を表示します。",
-      "下書きはこのブラウザーに残ります。JSON 文書を開いて保存でき、問題がないときは multiplex.conf も保存できます。Studio は機器に送信せず、ここから送信は始まりません。",
+      "下書きはこのブラウザーに残ります。JSON 文書を開いて保存でき、問題がないときは multiplex.conf も保存できます。設定権限のある役割は、確認のうえサーバー機の DAB チェーンサービスに適用できます。内容はそこで確認され、出力は一時的に止まり、動かなければ前の設定に戻ります。手動で前の設定に戻すこともできます。サーバー側の設定が必要です。これはシミュレーションで、ここから送信は始まりません。",
     ],
     fm: [
       "チャンネルごとに、サーバーの報告どおり、周波数、入力レベルとピーク、処理、MPX スペクトル、パイロット、偏移、RDS データを表示します。読み取りのみです。",
@@ -597,7 +597,7 @@ const zh: HelpTexts = {
     ],
     broadcast: [
       "DAB 复用编辑器：复合体、带保护级别和比特率的子信道、业务和组件、864 个容量单元中的已用容量以及发现的所有问题。",
-      "草稿保存在本浏览器中。可打开和保存 JSON 文档，无问题时可保存 multiplex.conf。Studio 不会将其发送到设备，此处任何操作都不会开始发射。",
+      "草稿保存在本浏览器中。可打开和保存 JSON 文档，无问题时可保存 multiplex.conf。有配置权限的角色在确认后可将其应用到服务器计算机上的 DAB 链服务：在那里先检查，输出短暂停止，若无法运行则退回上一个；也可手动退回上一个。需要服务器已为此设置；这是模拟，此处任何操作都不会开始发射。",
     ],
     fm: [
       "按服务器报告逐信道显示：频率、输入电平与峰值、处理、MPX 频谱、导频、频偏和 RDS 数据。仅供读取。",
@@ -689,7 +689,7 @@ const pt: HelpTexts = {
     ],
     broadcast: [
       "Um editor de multiplex DAB: ensemble, subcanais com a sua proteção e débito, serviços e componentes, a capacidade usada de 864 unidades e todos os problemas encontrados.",
-      "O rascunho fica neste navegador. Pode abrir e guardar o documento JSON, e guardar multiplex.conf quando não há problemas. O Studio não o envia ao equipamento e nada aqui inicia a emissão.",
+      "O rascunho fica neste navegador. Pode abrir e guardar o documento JSON, e guardar multiplex.conf quando não há problemas. Uma função que pode configurar pode aplicá-lo, após uma confirmação, ao serviço da cadeia DAB do computador do servidor: aí é verificado, as saídas param por um momento e volta o anterior se não funcionar; também se pode voltar ao anterior. Precisa de um servidor preparado para isso; é uma simulação e nada aqui inicia a emissão.",
     ],
     fm: [
       "Por canal, tal como o servidor o comunica: frequência, níveis e picos de entrada, processamento, espetro MPX, piloto, desvio e dados RDS. Apenas leitura.",

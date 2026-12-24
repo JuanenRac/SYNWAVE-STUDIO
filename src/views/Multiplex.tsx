@@ -4,15 +4,19 @@
 // GPL-3.0-or-later - see LICENSE
 // =============================================================================
 // The editor of the DAB multiplex: a document of this browser, saved to a file.
-// Nothing here is sent to the server, and nothing leads to transmission.
+// It goes to the server only when a person applies it (ApplyMultiplex.tsx), and
+// nothing leads to transmission.
 import { useEffect, useState } from "react";
-import type { Language } from "../i18n";
+import type { Client } from "../api/client";
+import type { Identity } from "../api/types";
+import { TEXT, type Language } from "../i18n";
 import {
   ANNOUNCEMENT_TYPES, CAPACITY_CU, COMPONENT_TYPES, emptyMultiplex, largestBitrate, levelsOf, PROTECTIONS, problems, readMultiplex, saveDraft,
   savedDraft, sizeCu, toMuxConfig, usedCu,
   type AnnouncementType, type ComponentType, type Protection, type MultiplexDocument, type MuxEnsemble, type MuxService, type MuxSubchannel, type Problem,
 } from "../multiplex";
 import { MULTIPLEX_TEXT, type MultiplexTexts } from "../multiplexText";
+import { ApplyMultiplex } from "./ApplyMultiplex";
 
 const fill = (template: string, ...values: (string | number)[]) =>
   values.reduce<string>((done, value, index) => done.replace(`{${index}}`, String(value)), template);
@@ -68,7 +72,7 @@ function ClusterList({ value, onChange }: { value: number[] | undefined; onChang
   );
 }
 
-export function Multiplex({ language }: { language: Language }) {
+export function Multiplex({ language, client, me = null }: { language: Language; client?: Client; me?: Identity | null }) {
   const own = MULTIPLEX_TEXT[language];
   const [doc, setDoc] = useState<MultiplexDocument>(savedDraft);
   // A new number for each document opened, so that the fields with their own text start over.
@@ -254,6 +258,7 @@ export function Multiplex({ language }: { language: Language }) {
           {found.map((problem, n) => <li key={n} data-code={problem.code}>{place(own, problem)}: {own[`p_${problem.code}`]}</li>)}
         </ul>
       )}
+      {client && <ApplyMultiplex language={language} text={TEXT[language]} client={client} me={me} conf={found.length === 0 ? toMuxConfig(doc) : null} />}
     </section>
   );
 }

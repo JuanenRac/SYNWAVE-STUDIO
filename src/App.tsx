@@ -163,7 +163,7 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected }: 
         {area === "broadcast" && (
           <>
             <h1>{text.broadcast}</h1>
-            <Multiplex language={language} />
+            <Multiplex language={language} client={client} me={state.me} />
           </>
         )}
         {programmeOpened && <div hidden={area !== "programme"}><Programme text={text} language={language} client={client} me={state.me} /></div>}
