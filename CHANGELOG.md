@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- DAB area: a card for the DAB chain service of the server computer (ensemble, sub-channels, frames, restarts and the age of the data), in the eight languages, marked as simulated. Old or unreadable statistics show no figures. It appears only when the server is set to read them.
 - README and architecture page written again from the shared sources: the number of automated tests of the CI, and the analyzer and notice channels in the eight languages.
 - Test against the server: the operator permissions that a newer server adds for arming and transmitting are accepted.
 - Emission screen in the RF area, in the eight languages: ask to arm (towards the dummy load unless chosen), read the summary and its time limit, confirm and activate; each order shows whether it was requested, confirmed by a reading, not confirmed or refused. A Stop button is always in the header. Arm and activation need their permission and a confirmation, are off unless the server switches them on and are simulated: nothing is transmitted.

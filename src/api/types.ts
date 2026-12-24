@@ -479,6 +479,26 @@ export interface FmSnapshot {
 
 type Count = number | null;
 
+/** The DAB chain service of the server computer, beside the channels of GET /api/v1/telemetry/dab when the server reads it. */
+export interface DabChain {
+  link: "ok" | "stale" | "unreadable" | "invalid";
+  origin: "SIMULATED";
+  age_ms: number | null;
+  timestamp_utc: string | null;
+  state: "starting" | "running" | "degraded" | "stopped" | null;
+  uptime_s: number | null;
+  ensemble: { eid: string | null; label: string | null; short_label: string | null } | null;
+  frames: number | null;
+  alarms: number | null;
+  restarts: number | null;
+  stalls: number | null;
+  processes: { name: string; state: "running" | "waiting"; restarts: number; stalls: number; last_exit: number | null; uptime_s: number | null }[];
+  subchannels: {
+    id: number; source: "silence" | "external" | "file" | "none" | null; bitrate_kbps: number | null;
+    input_state: "ok" | "silence" | "stale" | "buffering" | "silent" | null; underruns: number | null; encoder_frames: number | null;
+  }[];
+}
+
 /** GET /api/v1/telemetry/dab. */
 export interface DabSnapshot {
   origin?: "HARDWARE" | "SIMULATED";

@@ -10,7 +10,8 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Client } from "../api/client";
-import type { DabSnapshot, FmSnapshot } from "../api/types";
+import type { DabChain, DabSnapshot, FmSnapshot } from "../api/types";
+import { CHAIN_TEXT } from "../chainText";
 import { BROADCAST_TEXT } from "../broadcastText";
 import { LANGUAGE_NAMES, TEXT, type Language } from "../i18n";
 import { Dab } from "./Dab";
@@ -48,10 +49,10 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-async function render(panel: "fm" | "dab", channels: unknown[], language: Language = "en", status = 200) {
+async function render(panel: "fm" | "dab", channels: unknown[], language: Language = "en", status = 200, extra: object = {}) {
   let failing = false;
   const transport = (async () => new Response(JSON.stringify(status === 200 && !failing
-    ? { status: "ok", data: { channels } } : { status: "error", error: { code: "NOT_FOUND" } }), { status: failing ? 500 : status })) as typeof fetch;
+    ? { status: "ok", data: { channels, ...extra } } : { status: "error", error: { code: "NOT_FOUND" } }), { status: failing ? 500 : status })) as typeof fetch;
   box = document.createElement("div");
   document.body.append(box);
   root = createRoot(box);
@@ -121,5 +122,47 @@ describe("the DAB panel", () => {
     }
     await render("dab", [dab], "ja");
     expect(box.textContent).toContain(BROADCAST_TEXT.ja.capacity);
+  });
+});
+
+const chain: DabChain = {
+  link: "ok", origin: "SIMULATED", age_ms: 1500, timestamp_utc: "2000-01-01T00:00:00.000Z", state: "running", uptime_s: 12,
+  ensemble: { eid: "4FFF", label: "Laboratory", short_label: null }, frames: 500, alarms: 0, restarts: 3, stalls: 0,
+  processes: [{ name: "mux", state: "running", restarts: 1, stalls: 0, last_exit: null, uptime_s: 3 }],
+  subchannels: [{ id: 1, source: "silence", bitrate_kbps: 64, input_state: "ok", underruns: 0, encoder_frames: null }],
+};
+
+describe("the DAB chain card", () => {
+  it("is not there when the server does not report the chain", async () => {
+    await render("dab", [dab]);
+    expect(box.querySelector('[data-testid="chain"]')).toBeNull();
+  });
+
+  it("shows the ensemble, sub-channels, frames, restarts and age, marked as simulated", async () => {
+    await render("dab", [dab], "en", 200, { chain });
+    expect(facts("chain")).toEqual(["Current", "1.5 s", "Running", "Laboratory", "—", "4FFF", "500", "3", "0", "0"]);
+    expect(box.querySelector('[data-testid="chain-subchannels"] tbody tr')!.textContent).toBe("1Silence64Data arriving0—");
+    expect(box.querySelector('[data-testid="chain"] [data-testid="simulated"]')).not.toBeNull();
+  });
+
+  it("writes no figure of statistics that are old", async () => {
+    await render("dab", [dab], "es", 200, { chain: { ...chain, link: "stale", age_ms: 60_000 } });
+    expect(facts("chain")).toEqual([CHAIN_TEXT.es.link_stale, "60.0 s", "—", "—", "—", "—", "—", "—", "—", "—"]);
+    expect(box.querySelector('[data-testid="chain-subchannels"]')).toBeNull();
+  });
+
+  it("drops the figures when the answers stop arriving", async () => {
+    vi.useFakeTimers();
+    const server = await render("dab", [dab], "en", 200, { chain });
+    server.fail();
+    await act(async () => { await vi.advanceTimersByTimeAsync(4000); });
+    expect(facts("chain")).toEqual([CHAIN_TEXT.en.link_old, "—", "—", "—", "—", "—", "—", "—", "—", "—"]);
+  });
+
+  it("is written in the eight languages without an empty text", () => {
+    for (const language of Object.keys(LANGUAGE_NAMES) as Language[]) {
+      expect(Object.keys(CHAIN_TEXT[language])).toEqual(Object.keys(CHAIN_TEXT.en));
+      expect(Object.values(CHAIN_TEXT[language]).every((value) => value.length > 0)).toBe(true);
+    }
   });
 });
