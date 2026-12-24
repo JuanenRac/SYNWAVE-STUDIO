@@ -185,7 +185,12 @@ function Users({ text, client, me, run }: { text: Texts; client: Client; me: str
 
 function Audit({ text, client, run }: { text: Texts; client: Client; run: Run }) {
   const [entries, setEntries] = useState<AuditEntry[] | null>(null);
-  const read = useCallback(() => run(async () => setEntries((await client.audit()).data.entries)), [client, run]);
+  const read = useCallback(() => run(async () => {
+    const list = (await client.audit()).data?.entries;
+    // An answer without the list is an error to show, not an empty audit.
+    if (!Array.isArray(list)) throw new ApiFailure("INTERNAL_FAULT");
+    setEntries(list);
+  }), [client, run]);
   useEffect(() => {
     void read();
   }, [read]);

@@ -53,6 +53,16 @@ describe("the security area", () => {
     expect(host.querySelector('[data-testid="audit"]')?.textContent).toContain("auth.login");
   });
 
+  it("shows an error, and no empty audit, for an audit answer without entries", async () => {
+    const kept = answers["/api/v1/audit/events"];
+    answers["/api/v1/audit/events"] = {};
+    await start({ actor: "ana", role: "viewer", permissions: ["read", "audit"] });
+    answers["/api/v1/audit/events"] = kept;
+    expect(host.querySelector('[role="alert"]')?.textContent).toBe(TEXT.en.err_INTERNAL_FAULT);
+    expect(host.querySelector('[data-testid="security"]')?.textContent).not.toContain(TEXT.en.noAudit);
+    expect(host.querySelector('[data-testid="audit"]')).toBeNull();
+  });
+
   it("offers a viewer only the own account", async () => {
     await start({ actor: "ana", role: "viewer", permissions: ["read"] });
     expect(seen).toEqual(["GET /api/auth/account"]);

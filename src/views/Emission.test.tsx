@@ -35,6 +35,7 @@ let root: Root;
 let sent: { path: string; body: Record<string, unknown> }[];
 let switchedOn: boolean;
 let refusal: Record<string, string>;
+let reason: string | null;
 
 const transport = (async (input: RequestInfo | URL, init: RequestInit = {}) => {
   const path = String(input);
@@ -42,9 +43,10 @@ const transport = (async (input: RequestInfo | URL, init: RequestInit = {}) => {
     new Response(JSON.stringify({ status: status < 300 ? "ok" : "error", ...rest }), { status });
   if (path.endsWith("/me")) return reply(200, { data: { actor: "maria", role: "operator", permissions: [] } });
   if (path.endsWith("/capabilities")) return reply(200, { data: { simulated: true, arm: switchedOn } });
+  if (path.endsWith("/level-ceiling")) return reply(200, { data: { level_dbm: null, set_by: null, set_at: null, simulated: true } });
   sent.push({ path, body: JSON.parse(String(init.body)) as Record<string, unknown> });
   const refused = Object.entries(refusal).find(([part]) => path.endsWith(part));
-  if (refused) return reply(423, { error: { code: refused[1] } });
+  if (refused) return reply(423, { error: { code: refused[1], ...(reason === null ? {} : { details: { reason } }) } });
   return reply(202, { data: { resource: idle } });
 }) as typeof fetch;
 
@@ -73,6 +75,7 @@ beforeEach(() => {
   sent = [];
   switchedOn = true;
   refusal = {};
+  reason = null;
   host = document.createElement("div");
   document.body.append(host);
   root = createRoot(host);
@@ -123,6 +126,15 @@ describe("the emission screen", () => {
     await show(armed, ["read"]);
     expect(find('[data-action="arm"]')).toBeNull();
     expect(find('[data-action="activate"]')).toBeNull();
+  });
+
+  it("says that a ceiling is needed when the arming is refused for lack of one", async () => {
+    refusal = { "/arm-request": "INVALID_STATE" };
+    reason = "no_level_ceiling";
+    await show(idle);
+    await click('[data-action="arm"]');
+    await click('[data-action="arm-confirm"]');
+    expect(find('[data-testid="ceiling-needed"]')!.textContent).toBe(EMISSION_TEXT.en.ceilingNeeded);
   });
 
   it("says when the server refuses, in every language", async () => {

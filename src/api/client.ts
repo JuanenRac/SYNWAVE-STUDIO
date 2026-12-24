@@ -14,7 +14,7 @@ import {
   type LogLine, type ServerInfo, type SystemInfo,
   type ProgrammeFields, type ProgrammePreview, type ProgrammeView, type StoredTimetable, type Timetable,
   type RdsSettings, type RdsView,
-  type Capabilities, type Destination, type NodeList, type InputModuleList, type QuantityCatalog, type HistorySeries, type HistoryExport,
+  type Capabilities, type LevelCeiling, type Destination, type NodeList, type InputModuleList, type QuantityCatalog, type HistorySeries, type HistoryExport,
   type FmSnapshot, type DabSnapshot, type DabChain, type SettingsCatalog, type SettingsView,
   type AnalyzerAnswer, type AnalyzerSummary, type NotificationsView, type SupervisorService,
 } from "./types";
@@ -383,6 +383,15 @@ export class Client {
   /** The order of a person, once confirmed: a new period without the time reference, FM only. It arms and starts nothing. */
   renewHoldover() {
     return this.order<Transmitter>("/api/v1/clock/holdover/renew", "holdover.renew", "clock", { confirm: true });
+  }
+
+  levelCeiling() {
+    return this.request<LevelCeiling>("GET", "/api/v1/transmitter/level-ceiling");
+  }
+
+  /** The ceiling of the output level; `confirm` after the person confirmed a raise. It arms and starts nothing. */
+  setLevelCeiling(levelDbm: number, confirm: boolean) {
+    return this.order<LevelCeiling>("/api/v1/transmitter/level-ceiling", "ceiling.set", "transmitter", { level_dbm: levelDbm, confirm });
   }
 
   /** Closes a latched alarm; the server does it only when the cause is verified gone. */

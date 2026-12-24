@@ -45,7 +45,7 @@ GPL-3.0-or-later - see LICENSE
 | 技術構成 | React 19, TypeScript, Vite |
 | 対象 | Web ブラウザー |
 | ライセンス | GPL-3.0-or-later |
-| テスト | 376 (`vitest`) |
+| テスト | 386 (`vitest`) |
 
 ## 📡 これは何か
 

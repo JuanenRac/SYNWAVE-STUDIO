@@ -115,6 +115,15 @@ const CASES: Case[] = [
     name: "holdover-renew", method: "POST", path: "/api/v1/clock/holdover/renew", template: "/api/v1/clock/holdover/renew",
     action: "holdover.renew", target: "clock", parameters: ["confirm"], studio: (c) => c.renewHoldover(), sdk: (s) => s.renewHoldover(true),
   },
+  {
+    name: "level-ceiling", method: "GET", path: "/api/v1/transmitter/level-ceiling", template: "/api/v1/transmitter/level-ceiling",
+    studio: (c) => c.levelCeiling(), sdk: (s) => s.levelCeiling(),
+  },
+  {
+    name: "level-ceiling-set", method: "POST", path: "/api/v1/transmitter/level-ceiling", template: "/api/v1/transmitter/level-ceiling",
+    action: "ceiling.set", target: "transmitter", parameters: ["confirm", "level_dbm"],
+    studio: (c) => c.setLevelCeiling(3, true), sdk: (s) => s.setLevelCeiling(3, true),
+  },
   ...STEPS.map((step): Case => ({
     name: `transaction-${step}`, method: "POST", path: `/api/v1/config-transactions/t1/${step}`,
     template: `/api/v1/config-transactions/{id}/${step}`, action: `config.${step}`, target: "t1",
@@ -221,7 +230,9 @@ describe("Studio client against the contract", () => {
   });
 
   it("has no route towards emission but the two simulated orders and stop", () => {
-    const towards = CASES.filter((item) => /\barm|transmit|tx\.|start/i.test(`${item.action ?? ""} ${item.template}`));
+    // The ceiling of the output level lives under the transmitter; it only limits and never puts anything on air.
+    const towards = CASES.filter((item) => /\barm|transmit|tx\.|start/i.test(`${item.action ?? ""} ${item.template}`)
+      && !item.template.endsWith("/level-ceiling"));
     expect(towards.map((item) => item.name)).toEqual(["arm-request", "activate-request", "transmitter-stop"]);
   });
 
