@@ -103,7 +103,7 @@ export function average(frames: Frame[], depth: number): number[] | null {
 }
 
 /** The DAB blocks of band III (EN 50248 centre frequencies, in kHz). Each one is 1.536 MHz wide. */
-const BLOCKS: [string, number][] = [
+export const DAB_BLOCKS: [string, number][] = [
   ["5A", 174928], ["5B", 176640], ["5C", 178352], ["5D", 180064], ["6A", 181936], ["6B", 183648], ["6C", 185360], ["6D", 187072],
   ["7A", 188928], ["7B", 190640], ["7C", 192352], ["7D", 194064], ["8A", 195936], ["8B", 197648], ["8C", 199360], ["8D", 201072],
   ["9A", 202928], ["9B", 204640], ["9C", 206352], ["9D", 208064], ["10A", 209936], ["10B", 211648], ["10C", 213360], ["10D", 215072],
@@ -121,7 +121,7 @@ export interface Band {
 export function bandsIn(from: number, to: number): Band[] {
   const all: Band[] = [
     { name: "FM 87.5–108", from: 87_500_000, to: 108_000_000 },
-    ...BLOCKS.map(([name, khz]) => ({ name: `DAB ${name}`, from: khz * 1000 - 768_000, to: khz * 1000 + 768_000 })),
+    ...DAB_BLOCKS.map(([name, khz]) => ({ name: `DAB ${name}`, from: khz * 1000 - 768_000, to: khz * 1000 + 768_000 })),
   ];
   return all.filter((band) => band.to > from && band.from < to);
 }

@@ -145,7 +145,7 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected }: 
             <NoticeChannels language={language} text={text} client={client} me={state.me} />
           </>
         )}
-        {area === "analyzer" && <Analyzer language={language} text={text} client={client} />}
+        {area === "analyzer" && <Analyzer language={language} text={text} client={client} me={state.me} />}
         {(area === "pa" || area === "power") && (
           <Equipment key={area} language={language} text={text} client={client} state={state} now={now} trend={trend} title={text[area]}
             groups={area === "pa" ? PA_GROUPS : POWER_GROUPS} />

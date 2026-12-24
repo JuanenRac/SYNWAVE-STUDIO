@@ -6,19 +6,21 @@
 // What the RF analyzer received, as the server passes it on: the link, the live
 // spectrum and waterfall (LiveSpectrum), the channel, the signals found,
 // the FM and DAB figures, the DAB constellation and impulse response and the DAB
-// mask. Levels are relative and uncalibrated. It only reads.
+// mask. Levels are relative and uncalibrated. The one thing it changes is where
+// the receiver listens (AnalyzerTuner): reception only.
 import { useEffect, useState } from "react";
 import { ANALYZER_TEXT, type AnalyzerTexts } from "../analyzerText";
 import { ApiFailure, type Client } from "../api/client";
-import type { AnalyzerAnswer, AnalyzerDocument, AnalyzerMask, AnalyzerSummary } from "../api/types";
+import type { AnalyzerAnswer, AnalyzerDocument, AnalyzerMask, AnalyzerSummary, Identity } from "../api/types";
 import type { Language, Texts } from "../i18n";
-import { STATE_STALE_MS } from "../model";
+import { may, STATE_STALE_MS } from "../model";
+import { AnalyzerTuner } from "./AnalyzerTuner";
 import { LiveSpectrum } from "./LiveSpectrum";
 import { Mark } from "./Marks";
 import { Facts, MISSING } from "./snapshotParts";
 
 /** How often the server is asked: the spectrum is shown as soon as the server has a new one. */
-export const LIVE_POLL_MS = 1000;
+export const LIVE_POLL_MS = 500;
 /** The top of the decibel figures: what is above or below the floor of a plot stays at the edge. */
 const CEILING = 0;
 /** The composite is drawn in dB against this deviation, down to the floor below. */
@@ -364,7 +366,7 @@ function Dab({ own, reading }: { own: AnalyzerTexts; reading: AnalyzerDocument }
   );
 }
 
-export function Analyzer({ language, text, client }: { language: Language; text: Texts; client: Client }) {
+export function Analyzer({ language, text, client, me = null }: { language: Language; text: Texts; client: Client; me?: Identity | null }) {
   const own = ANALYZER_TEXT[language];
   const write = writer(own);
   const { summary, parts, at, now, problem } = useAnalyzer(client);
@@ -400,6 +402,9 @@ export function Analyzer({ language, text, client }: { language: Language; text:
             [own.age, write(age, "s", 0)],
           ]} />
           {word(reading.error) !== null && <p role="alert" className="problem">{word(reading.error)}</p>}
+          {typeof reading.tuning === "object" && reading.tuning !== null && (
+            <AnalyzerTuner language={language} client={client} tuning={object(reading.tuning)} allowed={may(me, "configure") || may(me, "administer")} />
+          )}
           {parts !== null && <LiveSpectrum language={language} spectrum={object(parts.spectrum.reading)} waterfall={object(parts.waterfall.reading)} />}
           <Channel own={own} reading={reading} />
           <Signals own={own} signals={reading.signals} />

@@ -16,7 +16,8 @@ import { CHANNEL_TEXT } from "../channelText";
 import { LANGUAGE_NAMES, TEXT, type Language } from "../i18n";
 import { colour } from "../spectrumMath";
 import { SPECTRUM_TEXT } from "../spectrumText";
-import { Analyzer, fold } from "./Analyzer";
+import { TUNING_TEXT } from "../tuningText";
+import { Analyzer, fold, LIVE_POLL_MS } from "./Analyzer";
 import { NoticeChannels } from "./NoticeChannels";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -120,7 +121,7 @@ describe("the panel of the RF analyzer", () => {
     const data = answers();
     const { asked, fail } = await render(analyzer(), data);
     expect(asked).toHaveLength(5);
-    await act(async () => { await vi.advanceTimersByTimeAsync(1000); });
+    await act(async () => { await vi.advanceTimersByTimeAsync(LIVE_POLL_MS); });
     expect(asked).toHaveLength(6);
     fail(500);
     await act(async () => { await vi.advanceTimersByTimeAsync(8000); });
@@ -154,6 +155,69 @@ describe("the panel of the RF analyzer", () => {
     expect(fold([1, 2], 4)).toEqual([1, 2]);
     expect(colour(-500)).toBe(colour(-120));
     expect(colour(0)).not.toBe(colour(-120));
+  });
+});
+
+/** React reads a field from its own setter: this one is noticed. */
+function type(field: HTMLInputElement | HTMLSelectElement, value: string) {
+  const prototype = field instanceof HTMLSelectElement ? HTMLSelectElement.prototype : HTMLInputElement.prototype;
+  Object.getOwnPropertyDescriptor(prototype, "value")!.set!.call(field, value);
+  field.dispatchEvent(new Event(field instanceof HTMLSelectElement ? "change" : "input", { bubbles: true }));
+}
+
+function tunable(tunableNow = true) {
+  const data = answers();
+  const summary = data["/api/v1/analyzer"] as { reading: Record<string, unknown> };
+  summary.reading.tuning = { tunable: tunableNow, frequency_hz: 98_000_000, sample_rate_hz: 1_024_000, gain_db: 20, spans_hz: [1_024_000, 2_048_000] };
+  return data;
+}
+
+const tuner = (permissions: Action[]) => (client: Client) =>
+  <Analyzer language="en" text={TEXT.en} client={client} me={{ actor: "a", role: "engineer", permissions }} />;
+const field = <T extends Element = HTMLInputElement>(name: string) => box.querySelector(`[name="${name}"]`) as unknown as T;
+
+describe("the tuner of the RF analyzer", () => {
+  it("sends only what was changed, as numbers, and never an order to the transmitter", async () => {
+    const { asked } = await render(tuner(["read", "configure"]), tunable());
+    expect(box.querySelector('[data-testid="tuner-readout"]')!.textContent).toContain("98.000");
+    const apply = box.querySelector<HTMLButtonElement>('.tuner button[type="submit"]')!;
+    expect(apply.disabled).toBe(true);
+    await act(async () => type(field("tuner-frequency"), "101.3"));
+    await act(async () => type(field<HTMLSelectElement>("tuner-width"), "2048000"));
+    await act(async () => apply.click());
+    expect(asked.filter((one) => one.method === "POST")).toEqual([
+      { method: "POST", path: "/api/analyzer/tuning", body: { frequency_hz: 101_300_000, sample_rate_hz: 2_048_000 } },
+    ]);
+    expect(box.querySelector(".tuner")!.textContent).toContain(TUNING_TEXT.en.sent);
+  });
+
+  it("steps and picks a DAB block, refuses figures out of range and says a refusal", async () => {
+    const { asked, fail } = await render(tuner(["read", "configure"]), tunable());
+    await act(async () => box.querySelector<HTMLButtonElement>('button[aria-label="Up 1 MHz"]')!.click());
+    expect(field("tuner-frequency").value).toBe("99");
+    await act(async () => type(field<HTMLSelectElement>("tuner-block"), "227.36"));
+    expect(field("tuner-frequency").value).toBe("227.36");
+    const apply = box.querySelector<HTMLButtonElement>('.tuner button[type="submit"]')!;
+    await act(async () => type(field("tuner-frequency"), "5"));
+    await act(async () => apply.click());
+    expect(box.querySelector(".tuner")!.textContent).toContain(TUNING_TEXT.en.invalid);
+    expect(asked.filter((one) => one.method === "POST")).toHaveLength(0);
+    await act(async () => type(field("tuner-gain"), "31"));
+    await act(async () => type(field("tuner-frequency"), "100"));
+    fail(409);
+    await act(async () => apply.click());
+    expect(box.querySelector(".tuner")!.textContent).toContain(TUNING_TEXT.en.refused);
+  });
+
+  it("is locked for a role that only reads and for a recording", async () => {
+    await render(tuner(["read"]), tunable());
+    expect(field("tuner-frequency").disabled).toBe(true);
+    expect(box.querySelector(".tuner")!.textContent).toContain(TUNING_TEXT.en.notAllowed);
+    act(() => root.unmount());
+    box.remove();
+    await render(tuner(["read", "configure"]), tunable(false));
+    expect(field("tuner-frequency").disabled).toBe(true);
+    expect(box.querySelector(".tuner")!.textContent).toContain(TUNING_TEXT.en.notTunable);
   });
 });
 

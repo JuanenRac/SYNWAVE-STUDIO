@@ -16,7 +16,7 @@ import {
   type RdsSettings, type RdsView,
   type Capabilities, type LevelCeiling, type Destination, type NodeList, type InputModuleList, type QuantityCatalog, type HistorySeries, type HistoryExport,
   type FmSnapshot, type DabSnapshot, type DabChain, DabMultiplexView, type SettingsCatalog, type SettingsView,
-  type AnalyzerAnswer, type AnalyzerSummary, type NotificationsView, type SupervisorService,
+  type AnalyzerAnswer, type AnalyzerDocument, type AnalyzerSummary, type NotificationsView, type SupervisorService,
   type StationFields, type StationsView, type StationLevelsView, type Ensemble,
 } from "./types";
 
@@ -150,6 +150,11 @@ export class Client {
   /** The link with the RF analyzer, its channel figures and the verdict of the DAB mask. Levels are relative and uncalibrated. */
   analyzer() {
     return this.request<AnalyzerSummary>("GET", "/api/v1/analyzer");
+  }
+
+  /** Where the receiver of the analyzer listens: frequency_hz, sample_rate_hz, gain_db. Reception only. */
+  tuneAnalyzer(changes: Record<string, number>) {
+    return this.request<{ tuning: AnalyzerDocument }>("POST", "/api/analyzer/tuning", changes);
   }
 
   analyzerSpectrum() {
