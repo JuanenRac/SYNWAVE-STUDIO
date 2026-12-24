@@ -705,6 +705,56 @@ export interface StationFields {
   logo_from_stream: boolean;
   /** HE-AAC (SBR); only there when the station service offers the choice. */
   sbr?: boolean;
+  /** "dab+" or "dab" (MPEG Layer II); only there when the station service takes the choice. */
+  codec?: "dab+" | "dab";
+  /** Equal error protection 1-A to 4-A. */
+  protection?: number;
+}
+
+/** Measured levels in dBFS. */
+export interface Levels {
+  peak_l: number | null;
+  peak_r: number | null;
+  rms_l: number | null;
+  rms_r: number | null;
+  hold_l?: number | null;
+  hold_r?: number | null;
+  clip_l?: boolean;
+  clip_r?: boolean;
+  silent?: boolean;
+}
+
+export interface StationPreview {
+  station: number | null;
+  url: string;
+  on_air: string;
+  title: string;
+  failed: boolean;
+  levels: Levels | null;
+  seconds_left: number;
+}
+
+export interface StationLevels {
+  stations: { id: number; on_air: string; levels: Levels | null }[];
+  preview: StationPreview | null;
+}
+
+export interface StationLevelsView {
+  enabled: boolean;
+  report: StationLevels | null;
+}
+
+export interface Ensemble {
+  label: string;
+  short_label: string;
+  id: string;
+  ecc: string;
+}
+
+export interface SavedMultiplex {
+  name: string;
+  stations: number;
+  used_cu: number;
 }
 
 export interface Station extends StationFields {
@@ -715,7 +765,8 @@ export interface Station extends StationFields {
   title: string;
   label_on_air: string;
   /** Peak and RMS in dBFS; null without audio. */
-  levels: Record<"peak_l" | "peak_r" | "rms_l" | "rms_r", number | null> | null;
+  levels: Levels | null;
+  capacity_units?: number;
   alarms: StationAlarm[];
 }
 
@@ -731,7 +782,13 @@ export interface StationsReport {
   on_air_rf: false;
   channel: string;
   encoder: string;
-  ensemble: { id: string; label: string };
+  ensemble: { id: string; label: string; short_label?: string; ecc?: string };
+  /** The fields below are only there with a station service that edits whole multiplexes. */
+  mode?: string;
+  output?: boolean;
+  setup?: { name: string | null; modified: boolean };
+  setups?: SavedMultiplex[];
+  preview?: StationPreview | null;
   capacity: { used: number; total: number };
   monitor: number | null;
   chain: { state: string | null; frames: number | null };

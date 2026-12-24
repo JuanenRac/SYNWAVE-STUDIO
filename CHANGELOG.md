@@ -4,6 +4,15 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Multiplex editor and level meters (Broadcast, streaming stations)
+
+- The multiplex is made and changed from Studio: name, short name, EId and ECC; add, edit, remove and reorder stations; DAB+ or DAB (Layer II) and error protection; capacity used and free; start and stop of the output.
+- Whole multiplexes are saved, loaded, duplicated, deleted and started empty; the page says whether the one in use is saved, what restarts the multiplexer and asks before anything is interrupted or lost.
+- Broadcast level meters for every station and for a stream under test, with RMS, held peak, full scale lamp and silence; a station without audio says that there is no data.
+- Refusals of the station service are said in the eight languages.
+
+- Streaming stations: HE-AAC (SBR) can be chosen for each station when adding or editing it, off as shipped, with help in the eight languages saying that it has only been checked with software decoders. The box is greyed out, and nothing is sent, until the station service of the server says that it offers it.
+
 - Streaming stations: HE-AAC (SBR) can be chosen for each station when adding or editing it, off as shipped. The help, in the eight languages, says what the encoder chooses with the box off (HE-AAC v2 up to 48 kbit/s, HE-AAC from 56 to 80, AAC LC from 88), what ticking it changes (nothing from 56 to 80, SBR instead of AAC LC from 88, no parametric stereo up to 48, which may sound worse) and that it has only been checked with software decoders. The box is greyed out, and nothing is sent, until the station service of the server says that it offers it.
 - RF analyzer: live spectrum and waterfall in one view, with zoom and drag (mouse, touch and keyboard), two markers with the difference between them, marker to peak, pause, max hold and average that can be restarted, level range, FM band and DAB block names, and export to PNG and CSV. The server is asked every second. Simulated data is written across the picture and in the CSV. Levels are relative and uncalibrated. Eight languages, help included. Tried on synthetic data only.
 - RF analyzer panel: the list of signals found (frequency, width, level, estimated signal to noise ratio, band and DAB block), max hold and average over the spectrum, the signal to noise ratio of the channel and of DAB, the DAB constellation and impulse response. Eight languages, help included. An analyzer or a server that does not give them leaves them out. Tried on synthetic data only.

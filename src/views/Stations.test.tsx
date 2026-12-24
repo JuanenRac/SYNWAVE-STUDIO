@@ -14,6 +14,7 @@ import type { Identity, Station, StationsView } from "../api/types";
 import { LANGUAGE_NAMES, TEXT, type Language } from "../i18n";
 import { frames } from "../stationsAudio";
 import { STATION_TEXT } from "../stationsText";
+import { EDITOR_TEXT, refusalWords } from "../multiplexEditorText";
 import { Stations } from "./Stations";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -68,7 +69,7 @@ describe("the streaming stations", () => {
       for (const text of [own.o_backup, own.a_BACKUP, own.notAir, "A song", "SYNWAVE TEST", "-6 dBFS", "—"]) {
         expect(box.textContent, `${language} ${text}`).toContain(text);
       }
-      expect(box.querySelectorAll("meter")).toHaveLength(2);
+      expect(box.querySelectorAll('[role="meter"]')).toHaveLength(2);
       await act(async () => root!.unmount());
       root = null;
       box.remove();
@@ -180,5 +181,60 @@ describe("the streaming stations", () => {
     const second = frames(first.rest, new Uint8Array([0, 0, 0]));
     expect(second.left).toHaveLength(1);
     expect(second.rest).toHaveLength(0);
+  });
+});
+
+const editable: StationsView = {
+  enabled: true,
+  report: {
+    ...view.report!, output: true, mode: "I", ensemble: { id: "E5F0", label: "SYNWAVE TEST", short_label: "SYNWAVE", ecc: "E2" },
+    setup: { name: "Sunday", modified: true }, setups: [{ name: "Sunday", stations: 1, used_cu: 72 }], preview: null,
+    stations: [{ ...station, codec: "dab+", protection: 3 }, { ...station, id: 2, name: "Test Two", codec: "dab", protection: 2, bitrate_kbps: 128, levels: null }],
+  },
+};
+
+describe("the multiplex editor", () => {
+  it("shows what is saved, the capacity and the meters, and says when there is no data", async () => {
+    await show({ view: editable });
+    expect(box.querySelector('[data-testid="saved-state"]')!.textContent).toContain("Changes not saved");
+    expect(box.querySelector('[data-testid="multiplex"]')!.textContent).toContain("ECC E2");
+    const meters = [...box.querySelectorAll('[data-testid="vu"]')];
+    expect(meters.map((meter) => meter.getAttribute("data-state"))).toEqual(["audio", "none"]);
+    expect(box.textContent).toContain("DAB · 128 kbit/s · 2 · 116 CU");
+  });
+
+  it("stops the output and loads or deletes a saved multiplex only after a confirmation", async () => {
+    const sent = await show({ view: editable });
+    await click("output-stop");
+    expect(orders(sent)).toHaveLength(0);
+    await click("output-stop-confirm");
+    await click("setups-open");
+    await click("setup-load");
+    await click("setup-load-confirm");
+    await click("setup-delete");
+    await click("setup-delete-cancel");
+    await click("station-down");
+    expect(orders(sent).map((one) => [one.path, one.body])).toEqual([
+      ["/api/stations/output", { running: false }],
+      ["/api/stations/setups", { action: "load", name: "Sunday" }],
+      ["/api/stations/order", { ids: [2, 1] }],
+    ]);
+  });
+
+  it("warns that saving restarts the multiplexer and sends the coding and the protection", async () => {
+    const sent = await show({ view: editable });
+    await click("station-edit");
+    expect(box.querySelector('[data-testid="interrupts"]')!.textContent).toContain("only the audio");
+    await click("station-save");
+    expect(orders(sent)[0]!.body).toMatchObject({ codec: "dab+", protection: 3 });
+  });
+
+  it("says why an order was refused, in the eight languages", () => {
+    for (const language of Object.keys(LANGUAGE_NAMES) as Language[]) {
+      const said = refusalWords(EDITOR_TEXT[language], { code: "capacity", field: "bitrate_kbps", params: { used: 900, total: 864 } });
+      expect(said, language).toContain("900");
+      expect(Object.values(EDITOR_TEXT[language]).every((value) => value !== ""), language).toBe(true);
+    }
+    expect(refusalWords(EDITOR_TEXT.en, {})).toBeNull();
   });
 });
