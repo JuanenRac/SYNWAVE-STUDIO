@@ -1,0 +1,118 @@
+/* SYNWAVE-STUDIO - src/design.css
+   Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+   GPL-3.0-or-later - see LICENSE */
+/* The layout and the shape of everything: side menu, top bar, cards, tables, forms and empty or failed states. Every colour
+   comes from the tokens of the theme (src/themes.css), so all the themes share these rules. Read after themes.css. */
+body { font-size: 15px; line-height: 1.45; -webkit-font-smoothing: antialiased; }
+.shell { grid-template-columns: 15.5rem minmax(0, 1fr); grid-template-rows: auto auto 1fr; }
+
+/* ---- side menu -------------------------------------------------------------------------------------------------------- */
+.sidebar { grid-column: 1; grid-row: 1 / -1; background: var(--surface); border-right: 1px solid color-mix(in srgb, var(--line) 55%, transparent); }
+.sidebar-inner { position: sticky; top: 0; display: flex; flex-direction: column; max-height: 100vh; }
+.brand { padding: 0.9rem 1rem 0.8rem; border-bottom: 2px solid var(--accent); }
+.brand strong, .welcome header strong { display: block; font-size: 1.15rem; color: var(--strong); letter-spacing: 0.1em; }
+.brand strong span, .welcome header strong span { color: var(--alarm); }
+.sidebar nav { flex: 1 1 auto; min-height: 0; overflow-y: auto; gap: 0.9rem; padding: 0.8rem 0.6rem 1.2rem; border-right: 0; scrollbar-width: thin; }
+.nav-group { display: flex; flex-direction: column; gap: 2px; }
+.nav-title { padding: 0 0.6rem 0.2rem; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.sidebar nav button { display: flex; align-items: center; gap: 0.65rem; width: 100%; padding: 0.42rem 0.6rem; border: 1px solid transparent; border-left: 3px solid transparent; border-radius: 8px; line-height: 1.25; }
+.sidebar nav button:hover { background: color-mix(in srgb, var(--strong) 7%, transparent); }
+.sidebar nav button[aria-current="page"] { border-color: color-mix(in srgb, var(--accent) 45%, transparent); border-left-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--strong); }
+.area-icon { flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---- top bar ---------------------------------------------------------------------------------------------------------- */
+.shell > header { grid-column: 2; gap: 0.5rem 1.25rem; padding: 0.55rem 1.25rem; justify-content: space-between; }
+.top-status, .top-tools, .danger-zone { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; min-width: 0; }
+.top-status { flex: 1 1 22rem; }
+.chip { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; padding: 0.2rem 0.7rem; min-height: 1.9rem; border: 1px solid color-mix(in srgb, var(--line) 55%, transparent); border-radius: 999px; background: var(--bg); font-size: 0.86rem; }
+.chip[data-condition="ACTIVE"], .chip[data-condition="FAULT-MUTED"], .chip-alarm { border: 2px solid var(--alarm); }
+.danger-zone { padding: 0.25rem 0.6rem; border-left: 3px solid var(--alarm); border-right: 3px solid var(--alarm); border-radius: 8px; }
+.danger-zone button { margin: 0; }
+.top-tools { justify-content: flex-end; font-size: 0.86rem; }
+.top-tools label { display: inline-flex; align-items: center; color: var(--muted); }
+.top-tools button { margin: 0; }
+.user { color: var(--muted); }
+.shell > .banner { grid-column: 2; align-items: center; gap: 0.3rem 1.5rem; padding: 0.35rem 1.25rem; font-size: 0.86rem; background: color-mix(in srgb, var(--strong) 4%, var(--bg)); border-bottom-color: color-mix(in srgb, var(--line) 55%, transparent); }
+.shell > main { grid-column: 2; grid-row: 3; padding: 1.25rem 1.5rem 2.5rem; }
+
+/* ---- headings --------------------------------------------------------------------------------------------------------- */
+h1 { margin: 0 0 1rem; font-size: 1.55rem; line-height: 1.2; }
+h1::after { content: ""; display: block; width: 3rem; height: 3px; margin-top: 0.4rem; border-radius: 2px; background: var(--accent); }
+h2 { margin: 1.6rem 0 0.7rem; font-size: 1.12rem; }
+h3 { margin: 1.1rem 0 0.5rem; font-size: 0.98rem; }
+
+/* ---- buttons and fields ------------------------------------------------------------------------------------------------ */
+button { min-height: 2.15rem; border-color: color-mix(in srgb, var(--line) 80%, transparent); border-radius: 8px; font: inherit; font-size: 0.88rem; font-weight: 600; }
+button:hover:not(:disabled) { border-color: var(--strong); }
+button[type="submit"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+button[type="submit"]:disabled { background: transparent; border-color: var(--muted); color: var(--muted); }
+/* Controls that lead towards RF or undo a protection carry the red border of danger. */
+button[data-action="arm"], button[data-action="arm-confirm"], button[data-action="activate"], button[data-action="activate-confirm"], button[data-action="clear-fault"], button[data-action="clear-confirm"] { border: 2px solid var(--alarm); }
+.danger-zone button[data-action="stop"] { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.4rem 1.4rem; min-height: 2.5rem; border: 2px solid var(--strong); background: var(--alarm-fill); color: var(--on-alarm); font-size: 1rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.danger-zone button[data-action="stop"]::before { content: ""; width: 0.75rem; height: 0.75rem; border-radius: 2px; background: currentColor; }
+.danger-zone [data-testid="rf-mute"] button[data-action="mute"] { min-height: 2.5rem; }
+select, input:not([type="checkbox"]):not([type="radio"]):not([type="file"]) { min-height: 2.15rem; box-sizing: border-box; border-color: color-mix(in srgb, var(--line) 80%, transparent); border-radius: 8px; padding: 0.3rem 0.6rem; font: inherit; font-size: 0.9rem; }
+input[type="checkbox"], input[type="radio"] { width: 1.05rem; height: 1.05rem; accent-color: var(--accent); }
+input[type="file"] { max-width: 100%; }
+
+/* ---- cards ------------------------------------------------------------------------------------------------------------- */
+.card, .broadcast .channel, fieldset, .programme .week > div { border-radius: 12px; }
+.card { gap: 0.35rem; padding: 0.8rem 1rem; border-color: color-mix(in srgb, var(--line) 55%, transparent); }
+.card > .hint { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.card strong { font-size: 1.45rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.status-cards { grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr)); gap: 0.75rem; }
+.broadcast .channel, .programme fieldset, .multiplex fieldset, .settings fieldset { background: var(--surface); border-color: color-mix(in srgb, var(--line) 55%, transparent); padding: 0.6rem 1rem 1rem; }
+.broadcast .channel select, .broadcast .channel input, fieldset select, fieldset input { background: var(--bg); }
+legend { padding: 0 0.4rem; font-weight: 700; color: var(--strong); }
+.facts { padding: 0.8rem 1rem; gap: 0.35rem 1.5rem; background: var(--surface); border: 1px solid color-mix(in srgb, var(--line) 55%, transparent); border-radius: 12px; }
+.channel .facts, fieldset .facts, .card .facts { padding: 0; background: none; border: 0; }
+.confirm { border-radius: 10px; background: var(--surface); }
+
+/* ---- tables and lists -------------------------------------------------------------------------------------------------- */
+table { font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+th, td { padding: 0.45rem 0.9rem 0.45rem 0.6rem; border-bottom-color: color-mix(in srgb, var(--line) 45%, transparent); }
+thead th { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); border-bottom: 2px solid color-mix(in srgb, var(--line) 70%, transparent); }
+tbody tr:hover { background: color-mix(in srgb, var(--strong) 5%, transparent); }
+.alarms, .events, .panel-alarms { display: flex; flex-direction: column; gap: 0.4rem; }
+.alarms li, .events li, .panel-alarms li { gap: 0.4rem 1rem; padding: 0.55rem 0.9rem; background: var(--surface); border: 1px solid color-mix(in srgb, var(--line) 55%, transparent); border-radius: 10px; }
+.alarms li[data-severity="CRITICAL"], .panel-alarms li[data-severity="CRITICAL"], .alarms li[data-severity="ERROR"], .panel-alarms li[data-severity="ERROR"] { border-left: 4px solid var(--alarm); }
+
+/* ---- empty and failed states ------------------------------------------------------------------------------------------- */
+.problem { padding: 0.6rem 0.9rem; border: 1px solid color-mix(in srgb, var(--strong) 35%, transparent); border-left: 4px double var(--strong); border-radius: 10px; background: color-mix(in srgb, var(--alarm) 10%, var(--surface)); }
+span.problem { display: inline-block; padding: 0.3rem 0.6rem; }
+[data-testid="panel-no-alarms"] { padding: 0.9rem 1rem; border: 1px dashed color-mix(in srgb, var(--line) 80%, transparent); border-radius: 12px; color: var(--muted); text-align: center; }
+main > p.hint, main section > p.hint { max-width: 75ch; }
+
+/* ---- sign-in page ------------------------------------------------------------------------------------------------------ */
+.welcome header { justify-content: flex-start; }
+.welcome main { max-width: 28rem; }
+.welcome form.login { padding: 1.4rem 1.5rem 1.6rem; background: var(--surface); border: 1px solid color-mix(in srgb, var(--line) 55%, transparent); border-top: 3px solid var(--accent); border-radius: 14px; }
+.welcome form.login h1, .welcome form.login h2 { margin-top: 0; }
+.welcome form.login button[type="submit"] { width: 100%; margin: 0.8rem 0 0; }
+
+/* ---- narrower windows: the menu goes back above the page --------------------------------------------------------------- */
+@media (max-width: 62rem) {
+  .shell { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; }
+  .shell > header, .shell > .banner, .shell > main, .sidebar { grid-column: 1; grid-row: auto; }
+  .sidebar { border-right: 0; border-bottom: 1px solid color-mix(in srgb, var(--line) 55%, transparent); }
+  .sidebar-inner { position: static; max-height: none; }
+  .brand { padding: 0.5rem 0.75rem; }
+  .sidebar nav { flex-direction: row; flex-wrap: wrap; align-items: flex-start; gap: 0.6rem 1.2rem; overflow: visible; padding: 0.6rem; }
+  .nav-group { flex-direction: row; flex-wrap: wrap; align-items: center; min-width: 0; }
+  .nav-title { flex-basis: 100%; }
+  .sidebar nav button { width: auto; }
+}
+@media (max-width: 40rem) {
+  .shell > main { padding: 0.75rem; }
+  .shell > header { padding: 0.5rem 0.75rem; }
+  .top-status { flex-basis: 100%; }
+  /* A phone: the header scrolls away with the page; stop and mute stay at the bottom. */
+  .shell .danger-zone { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; justify-content: center; padding: 0.35rem 0.5rem; border: 0; border-top: 2px solid var(--alarm); border-radius: 0; background: var(--surface); }
+  .shell .danger-zone [data-testid="rf-mute"] { position: static; justify-content: center; }
+  .shell:has(.danger-zone) { padding-bottom: 7rem; }
+  .shell:has([data-testid="rf-mute"]) { padding-bottom: 7rem; }
+}
+@media (forced-colors: active) {
+  .danger-zone button[data-action="stop"] { border-color: CanvasText; }
+  .sidebar nav button[aria-current="page"] { border-color: Highlight; }
+}
