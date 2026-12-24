@@ -77,6 +77,27 @@ tbody tr:hover { background: color-mix(in srgb, var(--strong) 5%, transparent); 
 .alarms li, .events li, .panel-alarms li { gap: 0.4rem 1rem; padding: 0.55rem 0.9rem; background: var(--surface); border: 1px solid color-mix(in srgb, var(--line) 55%, transparent); border-radius: 10px; }
 .alarms li[data-severity="CRITICAL"], .panel-alarms li[data-severity="CRITICAL"], .alarms li[data-severity="ERROR"], .panel-alarms li[data-severity="ERROR"] { border-left: 4px solid var(--alarm); }
 
+/* ---- readings at a glance ---------------------------------------------------------------------------------------------- */
+.glance-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(30rem, 100%), 1fr)); gap: 0.75rem; }
+.glance-group { min-width: 0; padding: 0.6rem 0.75rem 0.75rem; background: var(--surface); border: 1px solid color-mix(in srgb, var(--line) 55%, transparent); border-top: 3px solid var(--accent); border-radius: 12px; }
+.glance-group h3 { margin: 0 0 0.5rem; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(9.5rem, 100%), 1fr)); gap: 0.5rem; }
+.tile { display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; padding: 0.5rem 0.65rem; background: var(--bg); border: 1px solid color-mix(in srgb, var(--line) 45%, transparent); border-radius: 9px; overflow-wrap: anywhere; }
+.tile[data-old="true"] { border: 2px dashed var(--muted); }
+.tile-name { font-size: 0.78rem; color: var(--muted); }
+.tile-value { font-size: 1.5rem; font-weight: 700; line-height: 1.2; color: var(--strong); font-variant-numeric: tabular-nums; }
+.tile-value small { font-size: 0.8rem; font-weight: 400; color: var(--muted); }
+.tile-origin, .tile .mark { font-size: 0.75rem; color: var(--muted); }
+.tile .mark svg { width: 14px; height: 14px; }
+
+/* ---- the whole telemetry, in a window of its own on a wide screen ------------------------------------------------------- */
+.telemetry { max-width: 100%; overflow-x: auto; background: var(--surface); border: 1px solid color-mix(in srgb, var(--line) 55%, transparent); border-radius: 12px; }
+.telemetry table { width: 100%; }
+@media (min-width: 62.01rem) {
+  .telemetry { max-height: 30rem; overflow-y: auto; }
+  .telemetry thead th { position: sticky; top: 0; background: var(--surface); }
+}
+
 /* ---- empty and failed states ------------------------------------------------------------------------------------------- */
 .problem { padding: 0.6rem 0.9rem; border: 1px solid color-mix(in srgb, var(--strong) 35%, transparent); border-left: 4px double var(--strong); border-radius: 10px; background: color-mix(in srgb, var(--alarm) 10%, var(--surface)); }
 span.problem { display: inline-block; padding: 0.3rem 0.6rem; }

@@ -4,14 +4,16 @@
 // GPL-3.0-or-later - see LICENSE
 // =============================================================================
 import type { Client } from "../api/client";
-import { label, type Texts } from "../i18n";
+import { label, type Language, type Texts } from "../i18n";
+import { Glance } from "./Glance";
 import { StatusPanel } from "./StatusPanel";
 import { isFresh, shownReading, shownValue } from "../model";
 import type { StudioState } from "../useStudio";
 import { isReal, readingKey } from "../quantities";
 import { Mark, QualityMark } from "./Marks";
 
-export function Dashboard({ text, client, state, now, onChanged }: {
+export function Dashboard({ language, text, client, state, now, onChanged }: {
+  language: Language;
   text: Texts;
   client: Client;
   state: StudioState;
@@ -26,6 +28,7 @@ export function Dashboard({ text, client, state, now, onChanged }: {
       <h1>{text.dashboard}</h1>
       <StatusPanel text={text} client={client} state={state} now={now} onChanged={onChanged} />
       {!fresh && <p role="alert" className="problem">{text.notFresh}</p>}
+      <Glance language={language} text={text} readings={state.readings} since={state.offline ? Number.POSITIVE_INFINITY : since} />
       <dl className="facts">
         <dt>{text.health}</dt>
         <dd data-testid="health">{label(text, "health", fresh && system ? system.health : "UNKNOWN")}</dd>
@@ -39,6 +42,7 @@ export function Dashboard({ text, client, state, now, onChanged }: {
         </dd>
       </dl>
       <h2>{text.telemetry}</h2>
+      <div className="telemetry">
       <table>
         <thead>
           <tr><th>{text.metric}</th><th>{text.value}</th><th>{text.quality}</th><th>{text.age}</th></tr>
@@ -58,6 +62,7 @@ export function Dashboard({ text, client, state, now, onChanged }: {
           })}
         </tbody>
       </table>
+      </div>
     </>
   );
 }
