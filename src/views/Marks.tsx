@@ -6,7 +6,7 @@
 // Red is the brand colour, so no state is told by colour alone: every mark is
 // a shape of its own, a sign inside it and its words.
 import type { Quality, RfCondition, Severity } from "../api/types";
-import type { MuteState } from "../model";
+import type { MuteState, OrderState } from "../model";
 
 export type Shape = "circle" | "triangle" | "diamond" | "octagon" | "square" | "dashed";
 
@@ -74,4 +74,17 @@ const MUTE: Record<MuteState, { shape: Shape; sign: string; tone: "plain" | "att
 
 export function MuteMark({ state, text }: { state: MuteState; text: string }) {
   return <Mark {...MUTE[state]} text={text} />;
+}
+
+const ORDER: Record<OrderState, { shape: Shape; sign: string; tone: "plain" | "attention" | "alarm" }> = {
+  REQUESTED: { shape: "triangle", sign: "…", tone: "attention" },
+  CONFIRMED: { shape: "square", sign: "✓", tone: "plain" },
+  UNCONFIRMED: { shape: "octagon", sign: "!", tone: "alarm" },
+  REFUSED: { shape: "diamond", sign: "×", tone: "alarm" },
+  ENDED: { shape: "dashed", sign: "–", tone: "attention" },
+  UNKNOWN: { shape: "dashed", sign: "?", tone: "attention" },
+};
+
+export function OrderMark({ state, text }: { state: OrderState; text: string }) {
+  return <Mark {...ORDER[state]} text={text} />;
 }

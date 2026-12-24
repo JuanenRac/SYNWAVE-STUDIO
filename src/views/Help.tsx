@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 import studio from "../../package.json";
 import type { Client } from "../api/client";
 import type { Language, Texts } from "../i18n";
+import { EMISSION_TEXT } from "../emissionText";
 import { SETTINGS_TEXT } from "../settingsText";
 import { SYSTEM_TEXT } from "../systemText";
 
@@ -29,7 +30,7 @@ export function Help({ language, text, client }: { language: Language; text: Tex
       <p>{own.helpSafety}</p>
       <p className="hint">{own.helpIntro}</p>
       <ul>
-        {[own.helpDashboard, own.helpProgramme, own.helpProfiles, own.helpAlarms, own.helpNodes, own.helpMaintenance, own.helpSecurity, own.helpMute, SETTINGS_TEXT[language].help_fm, SETTINGS_TEXT[language].help_dab, SETTINGS_TEXT[language].help_settings].map((entry) => <li key={entry}>{entry}</li>)}
+        {[own.helpDashboard, own.helpProgramme, own.helpProfiles, own.helpAlarms, own.helpNodes, own.helpMaintenance, own.helpSecurity, own.helpMute, EMISSION_TEXT[language].help, SETTINGS_TEXT[language].help_fm, SETTINGS_TEXT[language].help_dab, SETTINGS_TEXT[language].help_settings].map((entry) => <li key={entry}>{entry}</li>)}
       </ul>
       <h2>{own.about}</h2>
       <dl>

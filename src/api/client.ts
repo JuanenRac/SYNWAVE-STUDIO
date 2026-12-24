@@ -4,7 +4,8 @@
 // GPL-3.0-or-later - see LICENSE
 // =============================================================================
 // Reads and orders of the server. The token travels only in the Authorization
-// header, never in an address. No order here leads to transmission.
+// header, never in an address. Only requestArm and requestActivate lead towards
+// emission, both simulated, and each is sent once for one action of a person.
 import {
   API_CODES, type Alarm, type Answer, type ApiCode, type Identity, type Reading, type ServerEvent, type Settings, type SystemView,
   type Transaction, type Transmitter,
@@ -13,7 +14,7 @@ import {
   type LogLine, type ServerInfo, type SystemInfo,
   type ProgrammeFields, type ProgrammePreview, type ProgrammeView, type StoredTimetable, type Timetable,
   type RdsSettings, type RdsView,
-  type NodeList, type InputModuleList, type QuantityCatalog, type HistorySeries, type HistoryExport,
+  type Capabilities, type Destination, type NodeList, type InputModuleList, type QuantityCatalog, type HistorySeries, type HistoryExport,
   type FmSnapshot, type DabSnapshot, type SettingsCatalog, type SettingsView,
   type AnalyzerAnswer, type AnalyzerSummary, type NotificationsView,
 } from "./types";
@@ -47,6 +48,7 @@ export function newId(): string {
 interface Envelope {
   status?: string;
   system_boot_id?: string;
+  timestamp_utc?: string;
   config_generation?: number;
   data?: unknown;
   error?: { code?: string; message?: string; details?: Record<string, unknown> };
@@ -89,7 +91,7 @@ export class Client {
       const code = API_CODES.find((known) => known === error?.code) ?? "INTERNAL_FAULT";
       throw new ApiFailure(code, error?.message, error?.details);
     }
-    return { data: envelope.data as T, boot_id: envelope.system_boot_id ?? "", config_generation: envelope.config_generation ?? 0 };
+    return { data: envelope.data as T, boot_id: envelope.system_boot_id ?? "", config_generation: envelope.config_generation ?? 0, at: envelope.timestamp_utc };
   }
 
   private async order<T>(path: string, action: string, target: string, parameters?: Record<string, unknown>): Promise<T> {
@@ -355,6 +357,27 @@ export class Client {
   /** Asks to mute. It can only ever take RF away. */
   inhibit() {
     return this.order<Transmitter>("/api/v1/rf/inhibit", "rf.inhibit", "rf");
+  }
+
+  capabilities() {
+    return this.request<Capabilities>("GET", "/api/v1/capabilities");
+  }
+
+  /** The first of two orders. Simulation only: nothing is transmitted. */
+  requestArm(configGeneration: number, bootId: string, destination: Destination) {
+    return this.order<Transmitter>("/api/v1/transmitter/arm-request", "transmitter.arm", "transmitter",
+      { config_generation: configGeneration, boot_id: bootId, destination });
+  }
+
+  /** The second order, the confirmation of the first, with the number and the digest of what was read. */
+  requestActivate(armId: string, summaryDigest: string) {
+    return this.order<Transmitter>("/api/v1/transmitter/activate-request", "transmitter.activate", "transmitter",
+      { arm_id: armId, summary_digest: summaryDigest });
+  }
+
+  /** Asks to stop and disarm. It can only ever take RF away. */
+  stopTransmitter() {
+    return this.order<Transmitter>("/api/v1/transmitter/stop", "transmitter.stop", "transmitter");
   }
 
   /** Closes a latched alarm; the server does it only when the cause is verified gone. */

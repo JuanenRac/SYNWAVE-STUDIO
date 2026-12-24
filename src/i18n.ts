@@ -63,6 +63,6 @@ export function saveLanguage(language: Language): void {
 }
 
 /** The text of a code of the server (state, quality, severity…); the code itself when there is none. */
-export function label(texts: Texts, prefix: string, code: string): string {
+export function label(texts: object, prefix: string, code: string): string {
   return (texts as Record<string, string>)[`${prefix}_${code}`] ?? code;
 }

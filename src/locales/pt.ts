@@ -17,7 +17,7 @@ export const pt: Texts = {
   signIn: "Entrar", signingIn: "A entrar…", signOut: "Sair",
 
   connected: "Em direto", reconnecting: "Canal em direto fechado; consulta a cada 2 s", offline: "O servidor não responde",
-  simulated: "Subsistema simulado: nada aqui é hardware real.", noTransmit: "Emissão inibida. Nenhuma ação aqui inicia a emissão.",
+  simulated: "Subsistema simulado: nada aqui é hardware real.", noTransmit: "Apenas simulação: nada é transmitido. Nada é armado nem vai para o ar sem a sua ação e confirmação.",
   transmitterState: "Transmissor", rfCondition: "Condição de RF", user: "Utilizador",
   roleNote: "Só se apresenta o que a sua função pode fazer; o servidor verifica cada ordem.", criticalAlarms: "Alarmes críticos",
   role_viewer: "Observador", role_operator: "Operador", role_engineer: "Engenheiro", role_service: "Assistência técnica",
@@ -265,4 +265,5 @@ simulatedReading: "Simulado",
   acc_weak_passphrase: "A frase-passe precisa de pelo menos 12 carateres.",
   acc_bad_backup: "Não é uma cópia válida.",
   acc_wrong_passphrase: "Frase-passe errada, ou o ficheiro foi alterado.",
+  err_LOCAL_ONLY: "Recusado: o equipamento está bloqueado em controlo local", err_FAULT_LATCHED: "Recusado: há uma avaria retida", err_EXPIRED: "Recusado: o armamento expirou", err_UNSUPPORTED_CAPABILITY: "Recusado: o servidor não tem isto ativado",
 };

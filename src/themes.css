@@ -29,7 +29,7 @@ body { margin: 0; background: var(--bg); color: var(--text); font-family: "Segoe
 header { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.6rem 1.5rem; align-items: center; padding: 0.6rem 1rem; border-bottom: 2px solid var(--accent); background: var(--surface); }
 /* The header, with the request to mute RF, stays in view while the page scrolls. */
 header { position: sticky; top: 0; z-index: 10; }
-[data-testid="rf-mute"] button[data-action="mute"] { border: 2px solid var(--alarm); font-weight: 700; color: var(--strong); }
+[data-testid="rf-mute"] button[data-action="mute"], button[data-action="stop"] { border: 2px solid var(--alarm); font-weight: 700; color: var(--strong); }
 header strong { color: var(--strong); letter-spacing: 0.1em; }
 header strong span { color: var(--alarm); }
 .spacer { margin-left: auto; }

@@ -18,6 +18,8 @@ export interface StudioState {
   me: Identity | null;
   system: SystemView | null;
   systemAt: number | null;
+  /** Time of the server in that same answer, when it says it. */
+  serverAt?: number;
   alarms: Alarm[];
   readings: Reading[];
   readingsAt: number | null;
@@ -86,7 +88,7 @@ export function useStudio(client: Client, onRejected: () => void, socket?: Socke
         }
         boot(system.boot_id);
         const at = Date.now();
-        setState((old) => ({ ...old, system: system.data, systemAt: at, alarms: alarms.data.alarms, offline: false }));
+        setState((old) => ({ ...old, system: system.data, systemAt: at, serverAt: Date.parse(system.at ?? ""), alarms: alarms.data.alarms, offline: false }));
         if (!live.current) {
           const telemetry = await client.telemetry();
           setState((old) => ({ ...old, readings: telemetry.data.readings, readingsAt: Date.now() }));

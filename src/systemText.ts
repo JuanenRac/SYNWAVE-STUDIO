@@ -28,7 +28,7 @@ const en = {
   helpMaintenance: "Maintenance, for an administrator: server information, log, diagnostics, restart, updates and backups.",
   helpSecurity: "Security: your password, two-step verification, users and the audit.",
   helpMute: "The mute button in the header only asks to take RF away. Trust the RF condition, not the request.",
-  helpSafety: "Studio cannot start transmission. The subsystem is simulated: nothing shown here is real hardware.",
+  helpSafety: "Arming and activation exist only towards a simulated supervisor, are off unless the server switches them on, and need your confirmation. Nothing shown here is real hardware.",
   about: "About", studioVersion: "Studio version", serverVersion: "Server version", license: "License", author: "Author", source: "Source code",
 };
 
@@ -55,7 +55,7 @@ const es: SystemTexts = {
   helpMaintenance: "Mantenimiento, para un administrador: información del servidor, registro, diagnóstico, reinicio, actualizaciones y copias.",
   helpSecurity: "Seguridad: su contraseña, la verificación en dos pasos, los usuarios y la auditoría.",
   helpMute: "El botón de silencio de la cabecera solo pide quitar la RF. Fíese de la condición de RF, no de la petición.",
-  helpSafety: "Studio no puede iniciar la transmisión. El subsistema es simulado: nada de lo que se ve es hardware real.",
+  helpSafety: "El armado y la activación existen solo hacia un supervisor simulado, están apagados salvo que el servidor los active y piden su confirmación. Nada de lo que se ve es hardware real.",
   about: "Acerca de", studioVersion: "Versión de Studio", serverVersion: "Versión del servidor", license: "Licencia", author: "Autor", source: "Código fuente",
 };
 
@@ -80,7 +80,7 @@ const de: SystemTexts = {
   helpMaintenance: "Wartung, für Administratoren: Serverinformationen, Protokoll, Diagnose, Neustart, Aktualisierungen und Sicherungen.",
   helpSecurity: "Sicherheit: Ihr Passwort, die Bestätigung in zwei Schritten, die Benutzer und das Audit.",
   helpMute: "Die Stummschalttaste in der Kopfzeile verlangt nur, die HF wegzunehmen. Verlassen Sie sich auf den HF-Zustand, nicht auf die Anforderung.",
-  helpSafety: "Studio kann keine Sendung starten. Das Teilsystem ist simuliert: nichts hier ist echte Hardware.",
+  helpSafety: "Scharfschalten und Aktivieren gibt es nur zu einer simulierten Überwachung, sie sind aus, solange der Server sie nicht einschaltet, und verlangen Ihre Bestätigung. Nichts hier ist echte Hardware.",
   about: "Über", studioVersion: "Version von Studio", serverVersion: "Version des Servers", license: "Lizenz", author: "Autor", source: "Quellcode",
 };
 
@@ -105,7 +105,7 @@ const fr: SystemTexts = {
   helpMaintenance: "Maintenance, pour un administrateur : informations du serveur, journal, diagnostic, redémarrage, mises à jour et sauvegardes.",
   helpSecurity: "Sécurité : votre mot de passe, la vérification en deux étapes, les utilisateurs et l'audit.",
   helpMute: "Le bouton de coupure de l'en-tête demande seulement de retirer la RF. Fiez-vous à la condition RF, pas à la demande.",
-  helpSafety: "Studio ne peut pas lancer une émission. Le sous-système est simulé : rien de ce qui est affiché n'est du matériel réel.",
+  helpSafety: "L'armement et l'activation n'existent que vers un superviseur simulé, sont coupés tant que le serveur ne les active pas et demandent votre confirmation. Rien de ce qui est affiché n'est du matériel réel.",
   about: "À propos", studioVersion: "Version de Studio", serverVersion: "Version du serveur", license: "Licence", author: "Auteur", source: "Code source",
 };
 
@@ -130,7 +130,7 @@ const it: SystemTexts = {
   helpMaintenance: "Manutenzione, per un amministratore: informazioni del server, registro, diagnostica, riavvio, aggiornamenti e copie.",
   helpSecurity: "Sicurezza: la propria password, la verifica in due passaggi, gli utenti e l'audit.",
   helpMute: "Il pulsante di silenziamento in alto chiede solo di togliere la RF. Fidarsi della condizione RF, non della richiesta.",
-  helpSafety: "Studio non può avviare una trasmissione. Il sottosistema è simulato: niente di ciò che si vede è hardware reale.",
+  helpSafety: "Armamento e attivazione esistono solo verso un supervisore simulato, sono spenti finché il server non li attiva e richiedono la sua conferma. Niente di ciò che si vede è hardware reale.",
   about: "Informazioni", studioVersion: "Versione di Studio", serverVersion: "Versione del server", license: "Licenza", author: "Autore", source: "Codice sorgente",
 };
 
@@ -155,7 +155,7 @@ const ja: SystemTexts = {
   helpMaintenance: "保守（管理者向け）：サーバー情報、ログ、診断、再起動、更新、バックアップ。",
   helpSecurity: "セキュリティ：自分のパスワード、二段階認証、ユーザー、監査記録。",
   helpMute: "上部のミュートボタンは RF を止める要求を出すだけです。要求ではなく RF の状態を信頼してください。",
-  helpSafety: "Studio から送信を開始することはできません。サブシステムは模擬であり、表示内容は実機のものではありません。",
+  helpSafety: "アームと送信開始は模擬の監視装置に対してのみあり、サーバーで有効にしない限り無効で、確認が必要です。表示内容は実機のものではありません。",
   about: "このソフトウェアについて", studioVersion: "Studio のバージョン", serverVersion: "サーバーのバージョン", license: "ライセンス", author: "作者", source: "ソースコード",
 };
 
@@ -180,7 +180,7 @@ const zh: SystemTexts = {
   helpMaintenance: "维护（管理员）：服务器信息、日志、诊断、重启、更新和备份。",
   helpSecurity: "安全：你的密码、两步验证、用户和审计记录。",
   helpMute: "页眉中的静音按钮只是请求关闭射频。请以射频状况为准，而不是以请求为准。",
-  helpSafety: "Studio 无法启动发射。子系统为模拟：这里显示的内容都不是真实硬件。",
+  helpSafety: "待发和启动仅面向模拟的监控器，除非服务器启用否则处于关闭状态，并且需要您确认。这里显示的内容都不是真实硬件。",
   about: "关于", studioVersion: "Studio 版本", serverVersion: "服务器版本", license: "许可证", author: "作者", source: "源代码",
 };
 
@@ -205,7 +205,7 @@ const pt: SystemTexts = {
   helpMaintenance: "Manutenção, para um administrador: informação do servidor, registo, diagnóstico, reinício, atualizações e cópias de segurança.",
   helpSecurity: "Segurança: a sua palavra-passe, a verificação em dois passos, os utilizadores e a auditoria.",
   helpMute: "O botão de silêncio no cabeçalho apenas pede que se retire a RF. Confie na condição de RF, não no pedido.",
-  helpSafety: "O Studio não pode iniciar uma emissão. O subsistema é simulado: nada do que se vê é equipamento real.",
+  helpSafety: "O armamento e a ativação existem apenas para um supervisor simulado, estão desligados salvo se o servidor os ativar e pedem a sua confirmação. Nada do que se vê é equipamento real.",
   about: "Acerca de", studioVersion: "Versão do Studio", serverVersion: "Versão do servidor", license: "Licença", author: "Autor", source: "Código-fonte",
 };
 

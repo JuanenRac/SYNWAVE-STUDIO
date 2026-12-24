@@ -14,7 +14,7 @@ export const en = {
   signIn: "Sign in", signingIn: "Signing in…", signOut: "Sign out",
 
   connected: "Live", reconnecting: "Live channel closed; asking every 2 s", offline: "No answer from the server",
-  simulated: "Simulated subsystem: nothing here is real hardware.", noTransmit: "Transmission inhibited. No action here starts transmission.",
+  simulated: "Simulated subsystem: nothing here is real hardware.", noTransmit: "Simulation only: nothing is transmitted. Nothing is armed or put on air without your action and confirmation.",
   transmitterState: "Transmitter", rfCondition: "RF condition", user: "User", roleNote: "Only what your role may do is offered; the server checks every order.",
   criticalAlarms: "Critical alarms",
   role_viewer: "Viewer", role_operator: "Operator", role_engineer: "Engineer", role_service: "Service", role_administrator: "Administrator", role_auditor: "Auditor",
@@ -258,6 +258,7 @@ simulatedReading: "Simulated",
   acc_weak_passphrase: "The passphrase needs at least 12 characters.",
   acc_bad_backup: "This is not a valid backup.",
   acc_wrong_passphrase: "Wrong passphrase, or the file was changed.",
+  err_LOCAL_ONLY: "Refused: the unit is locked to local control", err_FAULT_LATCHED: "Refused: a fault is latched", err_EXPIRED: "Refused: the time of the arming ran out", err_UNSUPPORTED_CAPABILITY: "Refused: the server does not have this switched on",
 };
 
 export type Texts = typeof en;

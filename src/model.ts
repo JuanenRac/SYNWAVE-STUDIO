@@ -5,8 +5,8 @@
 // =============================================================================
 // The rules of the views, without React: what may still be believed, which
 // order makes sense in each state and what a valid setting is.
-import { MUTE_STATUSES } from "./api/types";
-import type { Action, Alarm, ConfigState, Identity, MuteStatus, Quality, Reading, ServerEvent, Settings, SettingValue, Transmitter } from "./api/types";
+import { MUTE_STATUSES, TX_STATUSES } from "./api/types";
+import type { Action, Alarm, ConfigState, Identity, MuteStatus, Quality, Reading, ServerEvent, Settings, SettingValue, Transmitter, TxStatus } from "./api/types";
 import type { TransactionStep } from "./api/client";
 
 /** Display rules of Studio, not limits of the equipment: after this long without news, what is shown is old. */
@@ -81,6 +81,31 @@ export function muteState(transmitter: Transmitter | undefined): MuteState {
   if (status === undefined) return "UNKNOWN";
   if (status === "CONFIRMED" && transmitter.rf_condition !== "MUTED" && transmitter.rf_condition !== "FAULT-MUTED") return "UNCONFIRMED";
   return status;
+}
+
+/** What may be said of an order to arm or activate. ENDED: an arming that was confirmed and is no longer in force. */
+export type OrderState = TxStatus | "ENDED" | "UNKNOWN";
+
+/**
+ * The state of the last order, from a transmitter view that is still fresh (undefined when it is not); null when there is
+ * none. A confirmed activation is shown only while the unit still reads on air; anything not understood is UNKNOWN.
+ */
+export function orderState(transmitter: Transmitter | undefined): OrderState | null {
+  if (transmitter === undefined) return "UNKNOWN";
+  const request = transmitter.tx_request;
+  if (request === undefined) return null;
+  const status = TX_STATUSES.find((known) => known === request?.status);
+  if (status === undefined) return "UNKNOWN";
+  if (status !== "CONFIRMED") return status;
+  if (request.kind === "arm") return transmitter.arm === undefined ? "ENDED" : "CONFIRMED";
+  return transmitter.canonical_state === "TX_ACTIVE" && transmitter.rf_condition === "ACTIVE" ? "CONFIRMED" : "UNCONFIRMED";
+}
+
+/** Seconds an arming has left, counted on the clock of the server when it gives its time; the server has the last word. */
+export function secondsLeft(expiresAt: string, serverAt: number | undefined, receivedAt: number | null, now: number): number | null {
+  const reference = serverAt !== undefined && Number.isFinite(serverAt) && receivedAt !== null ? serverAt + (now - receivedAt) : now;
+  const left = (Date.parse(expiresAt) - reference) / 1000;
+  return Number.isFinite(left) ? Math.max(0, Math.floor(left)) : null;
 }
 
 /** Whether an action is offered: only when the server said the role may do it. The server still checks. */

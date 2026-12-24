@@ -1,0 +1,162 @@
+// =============================================================================
+// SYNWAVE - src/views/Emission.tsx
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
+// =============================================================================
+// Arm, read the summary, activate, stop. Simulation only: nothing is transmitted.
+// Each order is sent once, after the person confirms it; nothing here sends one by
+// itself. What became of it is what the server reads, never what was asked.
+import { useEffect, useState } from "react";
+import { ApiFailure, type Client, type FailureCode } from "../api/client";
+import { DESTINATIONS, type Destination } from "../api/types";
+import { EMISSION_TEXT } from "../emissionText";
+import { label, type Language, type Texts } from "../i18n";
+import { isFresh, may, muteState, orderState, secondsLeft } from "../model";
+import type { StudioState } from "../useStudio";
+import { MuteMark, OrderMark, RfMark } from "./Marks";
+
+/** Whether the server takes arm and activate. */
+type Switch = "ON" | "OFF" | "TOO_OLD" | "UNKNOWN";
+
+/** What the person is being asked to confirm; an activation is bound to the arming that was on screen. */
+type Asked = { kind: "arm" } | { kind: "activate"; armId: string; digest: string };
+
+export function Emission({ language, text, client, state, now, onChanged }: {
+  language: Language;
+  text: Texts;
+  client: Client;
+  state: StudioState;
+  now: number;
+  onChanged: () => void;
+}) {
+  const own = EMISSION_TEXT[language];
+  const [arming, setArming] = useState<Switch>("UNKNOWN");
+  const [destination, setDestination] = useState<Destination>("LOAD");
+  const [asked, setAsked] = useState<Asked | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState<FailureCode | null>(null);
+
+  useEffect(() => {
+    let shown = true;
+    void client.capabilities().then(
+      (answer) => shown && setArming(answer.data?.arm === true ? "ON" : "OFF"),
+      (failure: unknown) => shown && setArming(failure instanceof ApiFailure && failure.code === "NOT_FOUND" ? "TOO_OLD" : "UNKNOWN"),
+    );
+    return () => {
+      shown = false;
+    };
+  }, [client, state.bootId, state.offline]);
+
+  const fresh = isFresh(state.systemAt, now) && !state.offline;
+  const transmitter = fresh ? state.system?.transmitter : undefined;
+  const arm = transmitter?.arm;
+  const order = transmitter?.tx_request;
+  const status = orderState(transmitter);
+  const mute = muteState(transmitter);
+  const canonical = transmitter?.canonical_state;
+  const pending = busy || status === "REQUESTED";
+  const ready = arming === "ON" && transmitter !== undefined && !pending;
+  // A confirmation asked for an arming that is gone or changed is withdrawn.
+  const confirming = asked !== null && ready
+    && (asked.kind === "arm" ? arm === undefined : arm?.arm_id === asked.armId && arm.summary_digest === asked.digest) ? asked : null;
+
+  useEffect(() => {
+    if (asked !== null && confirming === null && !busy) setAsked(null);
+  }, [asked, confirming, busy]);
+
+  const send = async (what: Asked) => {
+    setBusy(true);
+    setFailed(null);
+    try {
+      if (what.kind === "activate") await client.requestActivate(what.armId, what.digest);
+      else if (state.system && state.bootId !== null) await client.requestArm(state.system.config_generation, state.bootId, destination);
+    } catch (failure) {
+      setFailed(failure instanceof ApiFailure ? failure.code : "INTERNAL_FAULT");
+    }
+    setBusy(false);
+    setAsked(null);
+    onChanged();
+  };
+
+  const confirmation = (what: Asked, question: string) => (
+    <div className="confirm" role="alertdialog" aria-label={question}>
+      <p>{question}</p>
+      <button type="button" data-action={`${what.kind}-confirm`} disabled={busy} onClick={() => void send(what)}>{text.confirm}</button>
+      <button type="button" data-action={`${what.kind}-cancel`} onClick={() => setAsked(null)}>{text.cancel}</button>
+    </div>
+  );
+
+  const left = arm ? secondsLeft(arm.expires_at, state.serverAt, state.systemAt, now) : null;
+
+  return (
+    <section data-testid="emission">
+      <h1>{own.title}</h1>
+      <p><strong>{own.simulated}</strong> {own.intro}</p>
+      {!fresh && <p role="alert" className="problem">{text.notFresh}</p>}
+      {arming === "OFF" && <p role="status" data-testid="arming-off">{own.off}</p>}
+      {arming === "TOO_OLD" && <p role="status">{own.tooOld}</p>}
+      {arming === "UNKNOWN" && <p role="status">{own.unknownSwitch}</p>}
+      <dl className="facts">
+        <dt>{own.unit}</dt>
+        <dd data-testid="unit">{canonical === undefined ? "—" : <>{label(own, "canon", canonical) !== canonical && `${label(own, "canon", canonical)} `}<code>{canonical}</code></>}</dd>
+        <dt>{text.rfCondition}</dt>
+        <dd><RfMark condition={transmitter?.rf_condition ?? "UNKNOWN"} text={label(text, "rf", transmitter?.rf_condition ?? "UNKNOWN")} /></dd>
+        {mute !== "NO_REPORT" && mute !== "UNKNOWN" && (
+          <>
+            <dt>{text.muteState}</dt>
+            <dd><MuteMark state={mute} text={label(text, "mute", mute)} /></dd>
+          </>
+        )}
+        {status !== null && (
+          <>
+            <dt>{own.order}</dt>
+            <dd data-testid="order" data-status={status}>
+              {order && `${label(own, "kind", order.kind)}: `}
+              <OrderMark state={status} text={label(own, "state", status)} />
+              {status === "REFUSED" && order?.detail && <> <code>{order.detail}</code></>}
+            </dd>
+          </>
+        )}
+      </dl>
+      {failed !== null && (
+        <p role="alert" className="problem" data-testid="order-error">
+          {failed === "NETWORK" ? `${own.state_UNCONFIRMED} (${label(text, "err", failed)})` : `${own.state_REFUSED}: ${label(text, "err", failed)}`}
+        </p>
+      )}
+
+      {arm === undefined ? (
+        may(state.me, "arm") ? (
+          <>
+            <label>
+              {own.destination}
+              <select name="destination" value={destination} disabled={!ready} onChange={(event) => setDestination(event.target.value as Destination)}>
+                {DESTINATIONS.map((id) => <option key={id} value={id}>{label(own, "dest", id)}</option>)}
+              </select>
+            </label>{" "}
+            {confirming?.kind === "arm" ? confirmation(confirming, own.armConfirm) : (
+              <button type="button" data-action="arm" disabled={!ready} onClick={() => { setFailed(null); setAsked({ kind: "arm" }); }}>{own.arm}</button>
+            )}
+          </>
+        ) : <p>{own.noArm}</p>
+      ) : (
+        <>
+          <h2>{own.summary}</h2>
+          <dl className="facts" data-testid="arm-summary">
+            <dt>{own.mode}</dt><dd>{label(own, "mode", arm.summary.mode)}</dd>
+            <dt>{own.destination}</dt><dd>{label(own, "dest", arm.summary.destination)}</dd>
+            <dt>{own.generation}</dt><dd>{arm.summary.config_generation}</dd>
+            <dt>{own.warnings}</dt><dd>{arm.summary.warnings.length === 0 ? own.none : <code>{arm.summary.warnings.join(" ")}</code>}</dd>
+            <dt>{own.expires}</dt><dd data-testid="arm-expires">{arm.expires_at}{left !== null && ` (${left} ${own.left})`}</dd>
+            <dt>{own.digest}</dt><dd><code>{arm.summary_digest.slice(0, 19)}</code></dd>
+          </dl>
+          {may(state.me, "transmit") ? (
+            confirming?.kind === "activate" ? confirmation(confirming, own.activateConfirm) : (
+              <button type="button" data-action="activate" disabled={!ready}
+                onClick={() => { setFailed(null); setAsked({ kind: "activate", armId: arm.arm_id, digest: arm.summary_digest }); }}>{own.activate}</button>
+            )
+          ) : <p>{own.noActivate}</p>}
+        </>
+      )}
+    </section>
+  );
+}
