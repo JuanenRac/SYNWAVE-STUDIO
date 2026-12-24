@@ -161,6 +161,10 @@ export interface Identity {
 export interface Reading {
   metric_id: string;
   source_id: string;
+  /** Where the number comes from; a reading that does not say HARDWARE is not a real one. */
+  origin?: "HARDWARE" | "SIMULATED";
+  /** Which one of several: module, supply, fan, rail or channel. */
+  instance?: string;
   value: number | string | boolean | null;
   unit: string;
   quality: Quality;
@@ -407,4 +411,42 @@ export interface InputModuleList {
 export interface NodeList {
   simulated: boolean;
   nodes: NodeView[];
+}
+
+/** GET /api/v1/telemetry/catalog: the quantities of the equipment, as SYNWAVE-CORE describes them. */
+export interface QuantitySpec {
+  id: string;
+  group: string;
+  names: Record<string, string>;
+  unit: string;
+  type: "number" | "flag" | "enum";
+  decimals?: number;
+  values?: Record<string, string> | null;
+  instance: { dimension: string } | null;
+  limits: Record<"low_alarm" | "low_warning" | "high_warning" | "high_alarm", number | null>;
+}
+
+/** GET /api/v1/history: what the server kept of one reading; a point without a good figure is null. */
+export interface HistorySeries {
+  metric_id: string;
+  instance?: string;
+  unit: string;
+  origin?: "HARDWARE" | "SIMULATED" | null;
+  from: string;
+  to: string;
+  thinned: boolean;
+  points: { t: string; value: number | null; min: number | null; max: number | null }[];
+}
+
+export interface HistoryExport {
+  filename: string;
+  rows: number;
+  truncated: boolean;
+  csv: string;
+}
+
+export interface QuantityCatalog {
+  catalog_version: string;
+  groups: Record<string, Record<string, string>>;
+  quantities: QuantitySpec[];
 }

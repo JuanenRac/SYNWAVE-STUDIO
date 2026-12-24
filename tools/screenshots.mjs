@@ -163,7 +163,30 @@ try {
   await area("alarms");
   await shot("alarms");
 
+  // A multiplex made in the editor: a document of the browser, nothing is sent to the server.
   await area("broadcast");
+  await page.fill('input[name="ensemble-label"]', "SYNWAVE Demo");
+  await page.fill('input[name="ensemble-short"]', "SYNWAVE");
+  for (const [index, [label, short]] of [["Radio One", "One"], ["Radio Two", "Two"]].entries()) {
+    await page.click('[data-action="add-sub"]');
+    await page.click('[data-action="add-service"]');
+    await page.locator('input[name="service-label"]').nth(index).fill(label);
+    await page.locator('input[name="service-short"]').nth(index).fill(short);
+  }
+  await page.locator('[data-testid="multiplex-ok"]').waitFor();
+  await shot("multiplex");
+
+  // The readings of the simulated equipment; a few seconds give the graphs something to draw.
+  for (const panel of ["pa", "power"]) {
+    await area(panel);
+    await page.locator(".equipment .card").first().waitFor();
+    await page.waitForTimeout(4000);
+    await page.click('[data-action="show-history"]');
+    await page.locator('[data-testid="history-graph"]').waitFor();
+    await shot(`panel-${panel}`);
+  }
+
+  await area("analyzer");
   await shot("area-pending");
 
   await page.setViewportSize({ width: 390, height: 844 });

@@ -33,7 +33,21 @@ describe.skipIf(base === "")("against SYNWAVE-SERVER", () => {
     expect(system).toMatchObject({ simulated: true, health: "ONLINE", transmitter: { state: "STOPPED", rf_condition: "MUTED", transmit: "inhibited" } });
     const readings = (await client("viewer").telemetry()).data.readings;
     expect(readings.length).toBeGreaterThan(0);
-    expect(readings.every((reading) => reading.quality === "VALID" && typeof reading.age_ms === "number")).toBe(true);
+    // A quantity the simulated plant has no figure for is reported without a value, never as zero.
+    expect(readings.every((reading) => (reading.quality === "VALID" ? typeof reading.value === "number" : reading.value === null))).toBe(true);
+    expect(readings.every((reading) => typeof reading.age_ms === "number")).toBe(true);
+    expect(readings.some((reading) => reading.quality === "VALID")).toBe(true);
+  });
+
+  it("serves the catalog and the history that the panels read", async () => {
+    const catalog = (await client("viewer").quantityCatalog()).data;
+    expect(catalog.quantities.map((quantity) => quantity.id)).toContain("pa.forward_power");
+    const from = new Date(Date.now() - 3_600_000).toISOString().replace(/\.\d+Z$/, "Z");
+    const series = (await client("viewer").history("pa.forward_power", "1", from, 240)).data;
+    expect(series).toMatchObject({ metric_id: "pa.forward_power", unit: "W" });
+    expect(Array.isArray(series.points)).toBe(true);
+    const file = (await client("viewer").historyExport(["pa.forward_power#1"], from)).data;
+    expect(file.csv.startsWith("timestamp_utc,metric_id,instance,value,unit,origin")).toBe(true);
   });
 
   it("learns the user, role and permissions of each token", async () => {

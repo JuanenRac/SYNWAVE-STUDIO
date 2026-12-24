@@ -77,7 +77,7 @@ test("the status of the station is shown", async () => {
   await expect(page.getByTestId("transmitter")).toContainText("Stopped");
   await expect(page.getByTestId("rf")).toContainText("Muted");
   await expect(page.getByTestId("health")).toHaveText("Online");
-  await expect(page.locator("tbody tr", { hasText: "sim.supply.voltage" })).toContainText("12 V");
+  await expect(page.locator("tbody tr", { hasText: "supply.rail_voltage#fpga" })).toContainText("12 V");
 });
 
 test("a configuration change goes through each step, and a blocked one is abandoned", async () => {

@@ -8,7 +8,8 @@ import { label, type Texts } from "../i18n";
 import { StatusPanel } from "./StatusPanel";
 import { isFresh, shownReading, shownValue } from "../model";
 import type { StudioState } from "../useStudio";
-import { QualityMark } from "./Marks";
+import { isReal, readingKey } from "../quantities";
+import { Mark, QualityMark } from "./Marks";
 
 export function Dashboard({ text, client, state, now, onChanged }: {
   text: Texts;
@@ -47,9 +48,9 @@ export function Dashboard({ text, client, state, now, onChanged }: {
             const shown = shownReading(reading, since);
             const value = shownValue(shown);
             return (
-              <tr key={reading.metric_id} data-quality={shown.quality}>
-                <td><code>{reading.metric_id}</code></td>
-                <td className={shown.quality === "VALID" ? undefined : "old"}>{value === null ? "—" : `${value} ${reading.unit}`}</td>
+              <tr key={readingKey(reading)} data-quality={shown.quality}>
+                <td><code>{readingKey(reading)}</code></td>
+                <td className={shown.quality === "VALID" ? undefined : "old"}>{value === null ? "—" : `${value} ${reading.unit}`}{value !== null && !isReal(reading) && <> <Mark shape="triangle" sign="!" tone="attention" text={text.simulatedReading} /></>}</td>
                 <td><QualityMark quality={shown.quality} text={label(text, "q", shown.quality)} /></td>
                 <td>{shown.ageMs === null || !Number.isFinite(shown.ageMs) ? "—" : `${Math.round(shown.ageMs / 1000)} s`}</td>
               </tr>
