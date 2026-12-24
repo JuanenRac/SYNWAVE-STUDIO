@@ -413,6 +413,106 @@ export interface NodeList {
   nodes: NodeView[];
 }
 
+/** GET /api/v1/telemetry/fm: one snapshot for each channel. A figure that is not known is null, never zero. */
+export interface FmSnapshot {
+  origin?: "HARDWARE" | "SIMULATED";
+  quality: Quality;
+  channel: number;
+  timestamp: string;
+  frequency_hz: number | null;
+  on_air: boolean | null;
+  input: {
+    source: string | null;
+    level_left_dbfs: number | null; level_right_dbfs: number | null;
+    peak_left_dbfs: number | null; peak_right_dbfs: number | null;
+    silence: boolean | null;
+  };
+  processing: { preemphasis_us: number | null; stereo: boolean | null; limiter: boolean | null };
+  mpx: {
+    deviation_peak_hz: number | null; power_dbr: number | null; pilot_deviation_hz: number | null;
+    pilot_frequency_hz: number | null; rds_deviation_hz: number | null;
+    spectrum: { start_hz: number; step_hz: number; level_db: number[] } | null;
+  };
+  rds: {
+    enabled: boolean | null; pi: string | null; ps: string | null; rt: string | null; pty: number | null;
+    tp: boolean | null; ta: boolean | null; ms: boolean | null; ct: string | null; af_hz: number[];
+    groups_per_second: number | null; block_error_rate: number | null;
+  };
+}
+
+type Count = number | null;
+
+/** GET /api/v1/telemetry/dab. */
+export interface DabSnapshot {
+  origin?: "HARDWARE" | "SIMULATED";
+  quality: Quality;
+  channel: number;
+  timestamp: string;
+  block: string | null;
+  frequency_hz: number | null;
+  on_air: boolean | null;
+  ensemble: { eid: string; ecc: string | null; label: string; short_label: string | null; mode: number };
+  capacity: { total_cu: number; used_cu: number };
+  subchannels: { id: number; start_cu: number; size_cu: number; bitrate_kbps: number; protection: { profile: string; level: number } }[];
+  services: {
+    sid: string; label: string; short_label: string | null; kind: "AUDIO" | "DATA"; codec: "DAB_PLUS" | "DAB_MP2" | null;
+    subchannel_ids: number[]; programme_type: number | null; language: number | null;
+    audio: { level_left_dbfs: number | null; level_right_dbfs: number | null; silence: boolean | null } | null;
+    dls: string | null; slideshow: boolean | null;
+  }[];
+  fic: { fibs: Count; crc_errors: Count };
+  msc: { frames: Count; rs_corrected: Count; rs_uncorrected: Count; au_crc_errors: Count };
+  eti: { active: boolean | null; frames: Count; frame_bytes: Count; fct: Count; fp: Count; crc_errors: Count; lost_frames: Count };
+  edi: {
+    active: boolean | null; transport: "UDP" | "TCP" | null; destination: string | null; pft: boolean | null; fec: Count;
+    packets: Count; lost_packets: Count; bits_per_second: Count;
+  };
+  tist: { present: boolean | null; ticks: Count; offset_ms: number | null };
+  errors: { input_underruns: Count; input_losses: Count; late_frames: Count };
+}
+
+export type ApplyMode = "live" | "live_gap" | "rf_off";
+
+/** One setting of GET /api/v1/settings/catalog; an id with `{channel}` has one key for each channel. */
+export interface SettingSpec {
+  id: string;
+  group: string;
+  names: Record<string, string>;
+  type: "boolean" | "string" | "enum" | "number" | "integer";
+  unit: string | null;
+  min: number | null;
+  max: number | null;
+  step: number | null;
+  values: (string | number)[] | null;
+  max_length: number | null;
+  default: SettingValue;
+  permission: Action;
+  apply: ApplyMode;
+  instance: { dimension: string; max: number } | null;
+}
+
+export interface SettingsCatalog {
+  settings_version: string;
+  groups: Record<string, Record<string, string>>;
+  alarm_limits: { pattern: string; fields: string[]; permission: Action; apply: ApplyMode };
+  settings: SettingSpec[];
+}
+
+/** GET /api/v1/settings. `rf_off` null: not known, which blocks what needs RF off. */
+export interface SettingsView {
+  settings_version: string;
+  generation: number;
+  rf_off: boolean | null;
+  can_rollback: boolean;
+  values: Settings;
+}
+
+export interface SettingError {
+  setting: string;
+  code: string;
+  reason: string;
+}
+
 /** GET /api/v1/telemetry/catalog: the quantities of the equipment, as SYNWAVE-CORE describes them. */
 export interface QuantitySpec {
   id: string;

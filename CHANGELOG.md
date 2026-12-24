@@ -4,6 +4,9 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- FM and DAB areas, in the eight languages: per channel, input levels and peaks, processing, the MPX spectrum, pilot, deviation and the RDS data; ensemble, services, sub-channels, capacity in CU, ETI frames, EDI packets, time stamps and error counters. A missing value is a dash, never zero, simulated figures are marked, and what stops arriving is shown as old. They need a server with those routes.
+- Settings area, in the eight languages: every setting of the server catalog, alarm limits included, with search and a channel chooser; changes are sent whole on the generation they were made on, confirmed when they are not live, and the last one can be undone. What the role may not change, or what needs RF off without it being confirmed, is locked. No setting turns RF on.
+
 - README (eight languages): pictures of the multiplex editor and of the PA and power panels, what they do and the number of automated tests.
 ### Added
 

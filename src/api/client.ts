@@ -14,6 +14,7 @@ import {
   type ProgrammeFields, type ProgrammePreview, type ProgrammeView, type StoredTimetable, type Timetable,
   type RdsSettings, type RdsView,
   type NodeList, type InputModuleList, type QuantityCatalog, type HistorySeries, type HistoryExport,
+  type FmSnapshot, type DabSnapshot, type SettingsCatalog, type SettingsView,
 } from "./types";
 
 export type FailureCode = ApiCode | "NETWORK";
@@ -118,6 +119,33 @@ export class Client {
 
   telemetry() {
     return this.request<{ readings: Reading[] }>("GET", "/api/v1/telemetry");
+  }
+
+  fm() {
+    return this.request<{ channels: FmSnapshot[] }>("GET", "/api/v1/telemetry/fm");
+  }
+
+  dab() {
+    return this.request<{ channels: DabSnapshot[] }>("GET", "/api/v1/telemetry/dab");
+  }
+
+  settingsCatalog() {
+    return this.request<SettingsCatalog>("GET", "/api/v1/settings/catalog");
+  }
+
+  settings() {
+    return this.request<SettingsView>("GET", "/api/v1/settings");
+  }
+
+  /** All or nothing. A change that is not live needs `confirm`; nothing here arms or transmits. */
+  writeSettings(baseGeneration: number, changes: Settings, confirm = false) {
+    return this.order<SettingsView>("/api/v1/settings", "settings.write", "settings",
+      { base_generation: baseGeneration, changes, ...(confirm ? { confirm: true } : {}) });
+  }
+
+  rollbackSettings(baseGeneration: number, confirm = false) {
+    return this.order<SettingsView>("/api/v1/settings/rollback", "settings.rollback", "settings",
+      { base_generation: baseGeneration, ...(confirm ? { confirm: true } : {}) });
   }
 
   quantityCatalog() {
