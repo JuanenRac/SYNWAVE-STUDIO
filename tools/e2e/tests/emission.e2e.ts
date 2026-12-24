@@ -19,6 +19,7 @@ function supervisor(orders: string[]): Server {
     return `${JSON.stringify({
       v: 1, status: "completed", state, rf_requested: onAir || state === "ARMED_MUTED", fault: "",
       command_mute: !onAir, rf_permit: onAir || state === "ARMED_MUTED", rf_silent: !onAir, blockers: "", simulated: true,
+      level_ceiling_dbm: 0, // Nothing is armed without a ceiling of the output level.
     })}\n`;
   };
   return createServer((client) => {
