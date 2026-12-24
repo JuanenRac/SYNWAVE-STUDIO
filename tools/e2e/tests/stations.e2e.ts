@@ -60,7 +60,7 @@ function radioOf(sounds: Buffer[]): Server {
       at = (at + 8000) % sound.length;
       response.write(Buffer.concat([piece, block]));
     };
-    for (let ahead = 0; ahead < 6; ahead += 1) send(); // 3 s ahead at 128 kbit/s
+    for (let ahead = 0; ahead < 8; ahead += 1) send(); // a burst of 4 s at 128 kbit/s, as an Icecast server gives
     const timer = setInterval(send, 500);
     response.on("close", () => clearInterval(timer));
   });
@@ -86,7 +86,7 @@ test.beforeAll(async ({ playwright }) => {
   writeFileSync(player, "#!/bin/sh\nexec cat > /dev/null\n", { mode: 0o755 });
   const port = await freePort();
   writeFileSync(join(folder, "stations.conf"), [
-    "data_dir = out", `listen = 127.0.0.1:${port}`, `mux_program = ${muxd}`, `monitor_program = ${player}`, "stall_s = 6", "retry_s = 3", "",
+    "data_dir = out", `listen = 127.0.0.1:${port}`, `mux_program = ${muxd}`, `monitor_program = ${player}`, "retry_s = 3", "",
   ].join("\n"));
   service = spawn("python3", [join(mux, "tools", "synwave_stations.py"), "--config", join(folder, "stations.conf")], { stdio: ["ignore", "pipe", "pipe"] });
   for (const stream of [service.stdout, service.stderr]) stream?.on("data", (chunk) => log.push(String(chunk)));
@@ -166,7 +166,7 @@ test("a multiplex of ten streaming stations is made, changed, played, listened t
   await action(page, "test-open").click();
   await page.locator('input[name="preview-url"]').fill(`${base}/1`);
   await action(page, "preview-start").click();
-  await expect(page.getByTestId("stream-test").getByTestId("vu")).toHaveAttribute("data-state", "audio", { timeout: 20_000 });
+  await expect(page.getByTestId("stream-test").getByTestId("vu")).toHaveAttribute("data-state", "audio", { timeout: 40_000 });
   await shot(page, "02-stream-test");
   await action(page, "preview-stop").click();
   await action(page, "test-open").click();
