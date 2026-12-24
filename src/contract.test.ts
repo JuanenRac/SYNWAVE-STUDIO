@@ -116,6 +116,20 @@ const CASES: Case[] = [
     action: "holdover.renew", target: "clock", parameters: ["confirm"], studio: (c) => c.renewHoldover(), sdk: (s) => s.renewHoldover(true),
   },
   {
+    name: "dab-multiplex", method: "GET", path: "/api/v1/dab/multiplex", template: "/api/v1/dab/multiplex",
+    studio: (c) => c.dabMultiplex(), sdk: (s) => s.dabMultiplex(),
+  },
+  {
+    name: "dab-multiplex-apply", method: "POST", path: "/api/v1/dab/multiplex", template: "/api/v1/dab/multiplex",
+    action: "multiplex.apply", target: "multiplex", parameters: ["confirm", "multiplex"],
+    studio: (c) => c.applyDabMultiplex("[ensemble]"), sdk: (s) => s.applyDabMultiplex("[ensemble]", true),
+  },
+  {
+    name: "dab-multiplex-revert", method: "POST", path: "/api/v1/dab/multiplex/revert", template: "/api/v1/dab/multiplex/revert",
+    action: "multiplex.revert", target: "multiplex", parameters: ["confirm"],
+    studio: (c) => c.revertDabMultiplex(), sdk: (s) => s.revertDabMultiplex(true),
+  },
+  {
     name: "level-ceiling", method: "GET", path: "/api/v1/transmitter/level-ceiling", template: "/api/v1/transmitter/level-ceiling",
     studio: (c) => c.levelCeiling(), sdk: (s) => s.levelCeiling(),
   },

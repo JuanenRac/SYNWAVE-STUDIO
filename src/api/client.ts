@@ -15,7 +15,7 @@ import {
   type ProgrammeFields, type ProgrammePreview, type ProgrammeView, type StoredTimetable, type Timetable,
   type RdsSettings, type RdsView,
   type Capabilities, type LevelCeiling, type Destination, type NodeList, type InputModuleList, type QuantityCatalog, type HistorySeries, type HistoryExport,
-  type FmSnapshot, type DabSnapshot, type DabChain, type SettingsCatalog, type SettingsView,
+  type FmSnapshot, type DabSnapshot, type DabChain, DabMultiplexView, type SettingsCatalog, type SettingsView,
   type AnalyzerAnswer, type AnalyzerSummary, type NotificationsView, type SupervisorService,
 } from "./types";
 
@@ -130,6 +130,20 @@ export class Client {
 
   dab() {
     return this.request<{ channels: DabSnapshot[]; chain?: DabChain }>("GET", "/api/v1/telemetry/dab");
+  }
+
+  dabMultiplex() {
+    return this.request<DabMultiplexView>("GET", "/api/v1/dab/multiplex");
+  }
+
+  /** The order of a person, once confirmed: the text of multiplex.conf for the DAB chain service. */
+  applyDabMultiplex(multiplex: string) {
+    return this.order<DabMultiplexView>("/api/v1/dab/multiplex", "multiplex.apply", "multiplex", { multiplex, confirm: true });
+  }
+
+  /** The order of a person, once confirmed: the configuration that ran before the last one kept. */
+  revertDabMultiplex() {
+    return this.order<DabMultiplexView>("/api/v1/dab/multiplex/revert", "multiplex.revert", "multiplex", { confirm: true });
   }
 
   /** The link with the RF analyzer, its channel figures and the verdict of the DAB mask. Levels are relative and uncalibrated. */

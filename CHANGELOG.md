@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Broadcast area: the multiplex of the editor can be applied to the DAB chain service of the server computer and taken back, by a role that may configure, after a confirmation, with what became of the order; eight languages, help included. It needs a server with those routes set up for it. Simulation only. A browser test runs it against the server and the multiplexer of SYNWAVE-MUX.
 - Emission area: the ceiling of the output level is shown and changed after a confirmation, only as the role may (needs `level_ceiling`), in the eight languages, with its help; a refused arming for lack of a ceiling says so. Simulation only.
 - Security area: an audit answer without its list of entries shows an error instead of breaking the screen.
 - The list of permissions knows `level_ceiling`, the one that raises the ceiling of the output level.
