@@ -290,7 +290,8 @@ function Logo({ client, station, own }: { client: Client; station: Station; own:
   const [source, setSource] = useState<string | null>(null);
   useEffect(() => {
     setSource(null);
-    if (!station.logo) return;
+    // The station service says "none" for a station without a picture.
+    if (!station.logo || station.logo === "none") return;
     let gone = false;
     client.stationLogo(station.id).then((picture) => {
       const reader = new FileReader();
