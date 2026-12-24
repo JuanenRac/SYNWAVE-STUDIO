@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Test against the server: the operator permissions that a newer server adds for arming and transmitting are accepted.
 - Analyzer area, in the eight languages: link with the RF analyzer, channel figures, spectrum and waterfall, FM and DAB figures and the DAB mask alarm. Levels are relative and uncalibrated, a synthetic or unknown origin is marked, a missing value is a dash, and what stops arriving is shown as old. It needs a server with the analyzer routes.
 - Notice channels in the Alarms area, in the eight languages: which of webhook, syslog, e-mail and Telegram are on, what waits, what was sent or dropped and the last error; an administrator can queue a test notice. It needs a server with the notification routes.
 - FM and DAB areas, in the eight languages: per channel, input levels and peaks, processing, the MPX spectrum, pilot, deviation and the RDS data; ensemble, services, sub-channels, capacity in CU, ETI frames, EDI packets, time stamps and error counters. A missing value is a dash, never zero, simulated figures are marked, and what stops arriving is shown as old. They need a server with those routes.
