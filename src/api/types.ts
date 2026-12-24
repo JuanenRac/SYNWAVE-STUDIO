@@ -583,6 +583,16 @@ export interface QuantitySpec {
   limits: Record<"low_alarm" | "low_warning" | "high_warning" | "high_alarm", number | null>;
 }
 
+/** What GET /api/v1/telemetry says of the supervisor besides the readings; null is unknown. */
+export interface SupervisorService {
+  origin: "SIMULATED" | null;
+  service_usb: boolean | null;
+  front_leds: boolean | null;
+  fan_test: string | null;
+  fans_saved: boolean | null;
+  alarms: string[] | null;
+}
+
 /** GET /api/v1/history: what the server kept of one reading; a point without a good figure is null. */
 export interface HistorySeries {
   metric_id: string;

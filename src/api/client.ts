@@ -16,7 +16,7 @@ import {
   type RdsSettings, type RdsView,
   type Capabilities, type Destination, type NodeList, type InputModuleList, type QuantityCatalog, type HistorySeries, type HistoryExport,
   type FmSnapshot, type DabSnapshot, type DabChain, type SettingsCatalog, type SettingsView,
-  type AnalyzerAnswer, type AnalyzerSummary, type NotificationsView,
+  type AnalyzerAnswer, type AnalyzerSummary, type NotificationsView, type SupervisorService,
 } from "./types";
 
 export type FailureCode = ApiCode | "NETWORK";
@@ -121,7 +121,7 @@ export class Client {
   }
 
   telemetry() {
-    return this.request<{ readings: Reading[] }>("GET", "/api/v1/telemetry");
+    return this.request<{ readings: Reading[]; supervisor?: SupervisorService }>("GET", "/api/v1/telemetry");
   }
 
   fm() {

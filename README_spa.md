@@ -45,7 +45,7 @@ GPL-3.0-or-later - see LICENSE
 | Tecnología | React 19, TypeScript, Vite |
 | Destino | Navegador web |
 | Licencia | GPL-3.0-or-later |
-| Pruebas | 374 (`vitest`) |
+| Pruebas | 376 (`vitest`) |
 
 ## 📡 Qué es
 

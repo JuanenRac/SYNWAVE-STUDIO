@@ -15,6 +15,7 @@ import { PANEL_TEXT, type PanelTexts } from "../panelText";
 import { inGroups, isReal, levelOf, readingKey, scaleOf, unitText, type Trend } from "../quantities";
 import type { StudioState } from "../useStudio";
 import { History } from "./History";
+import { ServiceLoads } from "./ServiceLoads";
 import { Mark, QualityMark } from "./Marks";
 
 const fill = (template: string, ...values: (string | number)[]) =>
@@ -72,7 +73,9 @@ function Card({ own, text, language, spec, reading, since, points }: {
   const round = (value: number) => value.toFixed(spec.decimals ?? 1);
   const value = written === null ? "—"
     : spec.type === "flag" ? (number === 1 ? own.yes : number === 0 ? own.no : written)
-      : spec.type === "enum" ? (spec.values?.[written] ?? written)
+      : spec.type === "enum" ? (spec.id === "supply.load_shed"
+        ? (own as Record<string, string>)[`load_${spec.values?.[written]}`] ?? spec.values?.[written] ?? written
+        : spec.values?.[written] ?? written)
         : `${written} ${unitText(reading.unit)}`;
   return (
     <div className="card" data-key={readingKey(reading)} data-quality={shown.quality} data-level={level ?? undefined}
@@ -154,6 +157,7 @@ export function Equipment({ language, text, client, state, now, trend, title, gr
           </div>
         </div>
       ))}
+      {groups.includes("supply") && <ServiceLoads language={language} text={text} client={client} offline={state.offline} />}
       {shown.length > 0 && (
         <History language={language} text={text} client={client} choices={shown.flatMap(({ entries }) => entries.flatMap(({ spec, readings }) => (
           spec.type !== "number" ? [] : readings.map((reading) => ({

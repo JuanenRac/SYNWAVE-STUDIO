@@ -17,6 +17,7 @@ const en = {
   failed: "The catalog of quantities could not be read.", retry: "Try again", none: "The server sends no reading of this kind.",
   history: "History kept by the server", reading: "Reading", period: "Period", h1: "1 hour", h6: "6 hours", h24: "24 hours", d7: "7 days", show: "Show", exportCsv: "Export CSV", noHistory: "The server kept no good figure in this period.", range: "Lowest {0}, highest {1}. From {2} to {3}.", truncated: "The file holds only the first 100000 rows.", noHistoryRoute: "This server keeps no history. Update SYNWAVE-SERVER.", historyFailed: "The history could not be read.",
   rail_compute: "compute", rail_fpga: "FPGA", rail_general: "general", rail_dac_module: "DAC module", rail_safety: "safety",
+  load_NONE: "None", load_USB_SERVICE: "Service USB", load_USB_SERVICE_AND_LEDS: "Service USB and front LEDs",
 };
 
 export type PanelTexts = typeof en;
@@ -31,6 +32,7 @@ const es: PanelTexts = {
   failed: "No se ha podido leer el catálogo de magnitudes.", retry: "Reintentar", none: "El servidor no envía ninguna lectura de este tipo.",
   history: "Histórico guardado por el servidor", reading: "Lectura", period: "Periodo", h1: "1 hora", h6: "6 horas", h24: "24 horas", d7: "7 días", show: "Ver", exportCsv: "Exportar CSV", noHistory: "El servidor no guardó ningún valor válido en este periodo.", range: "Mínimo {0}, máximo {1}. Desde {2} hasta {3}.", truncated: "El fichero solo contiene las primeras 100000 filas.", noHistoryRoute: "Este servidor no guarda histórico. Actualice SYNWAVE-SERVER.", historyFailed: "No se ha podido leer el histórico.",
   rail_compute: "de cómputo", rail_fpga: "de la FPGA", rail_general: "general", rail_dac_module: "del módulo DAC", rail_safety: "de seguridad",
+  load_NONE: "Ninguna", load_USB_SERVICE: "USB de servicio", load_USB_SERVICE_AND_LEDS: "USB de servicio y LED frontales",
 };
 
 const de: PanelTexts = {
@@ -43,6 +45,7 @@ const de: PanelTexts = {
   failed: "Der Größenkatalog konnte nicht gelesen werden.", retry: "Erneut versuchen", none: "Der Server sendet keinen Messwert dieser Art.",
   history: "Vom Server gespeicherter Verlauf", reading: "Messwert", period: "Zeitraum", h1: "1 Stunde", h6: "6 Stunden", h24: "24 Stunden", d7: "7 Tage", show: "Anzeigen", exportCsv: "CSV exportieren", noHistory: "Der Server hat in diesem Zeitraum keinen gültigen Wert gespeichert.", range: "Niedrigster {0}, höchster {1}. Von {2} bis {3}.", truncated: "Die Datei enthält nur die ersten 100000 Zeilen.", noHistoryRoute: "Dieser Server speichert keinen Verlauf. Aktualisieren Sie SYNWAVE-SERVER.", historyFailed: "Der Verlauf konnte nicht gelesen werden.",
   rail_compute: "Rechner", rail_fpga: "FPGA", rail_general: "allgemein", rail_dac_module: "DAC-Modul", rail_safety: "Sicherheit",
+  load_NONE: "Keine", load_USB_SERVICE: "Service-USB", load_USB_SERVICE_AND_LEDS: "Service-USB und Front-LEDs",
 };
 
 const fr: PanelTexts = {
@@ -55,6 +58,7 @@ const fr: PanelTexts = {
   failed: "Le catalogue des grandeurs n'a pas pu être lu.", retry: "Réessayer", none: "Le serveur n'envoie aucune mesure de ce type.",
   history: "Historique gardé par le serveur", reading: "Mesure", period: "Période", h1: "1 heure", h6: "6 heures", h24: "24 heures", d7: "7 jours", show: "Afficher", exportCsv: "Exporter en CSV", noHistory: "Le serveur n'a gardé aucune valeur valable sur cette période.", range: "Minimum {0}, maximum {1}. Du {2} au {3}.", truncated: "Le fichier ne contient que les 100000 premières lignes.", noHistoryRoute: "Ce serveur ne garde pas d'historique. Mettez SYNWAVE-SERVER à jour.", historyFailed: "L'historique n'a pas pu être lu.",
   rail_compute: "calcul", rail_fpga: "FPGA", rail_general: "générale", rail_dac_module: "module DAC", rail_safety: "sécurité",
+  load_NONE: "Aucune", load_USB_SERVICE: "USB de service", load_USB_SERVICE_AND_LEDS: "USB de service et LED de façade",
 };
 
 const it: PanelTexts = {
@@ -67,6 +71,7 @@ const it: PanelTexts = {
   failed: "Non è stato possibile leggere il catalogo delle grandezze.", retry: "Riprova", none: "Il server non invia letture di questo tipo.",
   history: "Storico conservato dal server", reading: "Lettura", period: "Periodo", h1: "1 ora", h6: "6 ore", h24: "24 ore", d7: "7 giorni", show: "Mostra", exportCsv: "Esporta CSV", noHistory: "Il server non ha conservato alcun valore valido in questo periodo.", range: "Minimo {0}, massimo {1}. Da {2} a {3}.", truncated: "Il file contiene solo le prime 100000 righe.", noHistoryRoute: "Questo server non conserva lo storico. Aggiorna SYNWAVE-SERVER.", historyFailed: "Non è stato possibile leggere lo storico.",
   rail_compute: "di calcolo", rail_fpga: "FPGA", rail_general: "generale", rail_dac_module: "modulo DAC", rail_safety: "di sicurezza",
+  load_NONE: "Nessuno", load_USB_SERVICE: "USB di servizio", load_USB_SERVICE_AND_LEDS: "USB di servizio e LED frontali",
 };
 
 const ja: PanelTexts = {
@@ -79,6 +84,7 @@ const ja: PanelTexts = {
   failed: "物理量の一覧を読み込めませんでした。", retry: "再試行", none: "この種類の測定値はサーバーから届いていません。",
   history: "サーバーが保存した履歴", reading: "測定値", period: "期間", h1: "1時間", h6: "6時間", h24: "24時間", d7: "7日間", show: "表示", exportCsv: "CSVを書き出す", noHistory: "この期間にサーバーが保存した有効な値はありません。", range: "最小 {0}、最大 {1}。{2} から {3} まで。", truncated: "ファイルには最初の100000行だけが含まれます。", noHistoryRoute: "このサーバーは履歴を保存しません。SYNWAVE-SERVERを更新してください。", historyFailed: "履歴を読み込めませんでした。",
   rail_compute: "演算部", rail_fpga: "FPGA", rail_general: "共通", rail_dac_module: "DACモジュール", rail_safety: "安全",
+  load_NONE: "なし", load_USB_SERVICE: "サービスUSB", load_USB_SERVICE_AND_LEDS: "サービスUSBと前面LED",
 };
 
 const zh: PanelTexts = {
@@ -91,6 +97,7 @@ const zh: PanelTexts = {
   failed: "无法读取物理量目录。", retry: "重试", none: "服务器没有发送此类读数。",
   history: "服务器保存的历史记录", reading: "读数", period: "时间段", h1: "1 小时", h6: "6 小时", h24: "24 小时", d7: "7 天", show: "显示", exportCsv: "导出 CSV", noHistory: "服务器在此时间段内没有保存有效数值。", range: "最低 {0}，最高 {1}。从 {2} 到 {3}。", truncated: "文件只包含前 100000 行。", noHistoryRoute: "此服务器不保存历史记录。请更新 SYNWAVE-SERVER。", historyFailed: "无法读取历史记录。",
   rail_compute: "计算", rail_fpga: "FPGA", rail_general: "通用", rail_dac_module: "DAC 模块", rail_safety: "安全",
+  load_NONE: "无", load_USB_SERVICE: "维护 USB", load_USB_SERVICE_AND_LEDS: "维护 USB 和前面板 LED",
 };
 
 const pt: PanelTexts = {
@@ -103,6 +110,7 @@ const pt: PanelTexts = {
   failed: "Não foi possível ler o catálogo de grandezas.", retry: "Tentar de novo", none: "O servidor não envia nenhuma leitura deste tipo.",
   history: "Histórico guardado pelo servidor", reading: "Leitura", period: "Período", h1: "1 hora", h6: "6 horas", h24: "24 horas", d7: "7 dias", show: "Ver", exportCsv: "Exportar CSV", noHistory: "O servidor não guardou nenhum valor válido neste período.", range: "Mínimo {0}, máximo {1}. De {2} a {3}.", truncated: "O ficheiro contém apenas as primeiras 100000 linhas.", noHistoryRoute: "Este servidor não guarda histórico. Atualize o SYNWAVE-SERVER.", historyFailed: "Não foi possível ler o histórico.",
   rail_compute: "de computação", rail_fpga: "da FPGA", rail_general: "geral", rail_dac_module: "do módulo DAC", rail_safety: "de segurança",
+  load_NONE: "Nenhuma", load_USB_SERVICE: "USB de serviço", load_USB_SERVICE_AND_LEDS: "USB de serviço e LED frontais",
 };
 
 export const PANEL_TEXT: Record<Language, PanelTexts> = { en, es, de, fr, it, ja, zh, pt };
