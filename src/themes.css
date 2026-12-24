@@ -159,3 +159,4 @@ span.confirm button { margin: 0; }
 .analyzer [data-old="true"] { border: 2px dashed var(--muted); border-radius: 6px; padding: 0 0.7rem; }
 .analyzer table, .channels-table { font-size: 0.9rem; margin-bottom: 0.8rem; }
 .channels-table button { margin: 0; }
+.screen-help article, [data-testid="help"] article { max-width: 70ch; }

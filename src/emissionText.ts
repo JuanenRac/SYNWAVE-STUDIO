@@ -24,7 +24,6 @@ const en = {
   state_REFUSED: "Refused", state_ENDED: "The arming is no longer in force", state_UNKNOWN: "Unknown",
   summary: "Arming summary", mode: "Mode", mode_SIMULATION: "Simulation", generation: "Configuration generation",
   warnings: "Active alarms", none: "None", expires: "Expires", left: "seconds left", digest: "Summary digest",
-  help: "RF: ask to arm, read the summary and its time limit, then activate. Every order shows whether it was requested, confirmed, not confirmed or refused.",
 };
 
 export type EmissionTexts = typeof en;
@@ -46,7 +45,6 @@ const es: EmissionTexts = {
   state_REFUSED: "Rechazada", state_ENDED: "El armado ya no está en vigor", state_UNKNOWN: "Desconocido",
   summary: "Resumen del armado", mode: "Modo", mode_SIMULATION: "Simulación", generation: "Generación de la configuración",
   warnings: "Alarmas activas", none: "Ninguna", expires: "Caduca", left: "segundos restantes", digest: "Huella del resumen",
-  help: "RF: pida el armado, lea el resumen y su plazo, y active. Cada orden dice si está pedida, confirmada, sin confirmar o rechazada.",
 };
 
 const de: EmissionTexts = {
@@ -66,7 +64,6 @@ const de: EmissionTexts = {
   state_REFUSED: "Abgelehnt", state_ENDED: "Die Scharfschaltung gilt nicht mehr", state_UNKNOWN: "Unbekannt",
   summary: "Zusammenfassung der Scharfschaltung", mode: "Betriebsart", mode_SIMULATION: "Simulation", generation: "Konfigurationsgeneration",
   warnings: "Aktive Alarme", none: "Keine", expires: "Läuft ab", left: "Sekunden übrig", digest: "Prüfsumme der Zusammenfassung",
-  help: "RF: Scharfschalten anfordern, Zusammenfassung und Frist lesen, dann aktivieren. Jeder Befehl zeigt, ob er angefordert, bestätigt, nicht bestätigt oder abgelehnt ist.",
 };
 
 const fr: EmissionTexts = {
@@ -86,7 +83,6 @@ const fr: EmissionTexts = {
   state_REFUSED: "Refusé", state_ENDED: "L'armement n'est plus en vigueur", state_UNKNOWN: "Inconnu",
   summary: "Résumé de l'armement", mode: "Mode", mode_SIMULATION: "Simulation", generation: "Génération de la configuration",
   warnings: "Alarmes actives", none: "Aucune", expires: "Expire", left: "secondes restantes", digest: "Empreinte du résumé",
-  help: "RF : demandez l'armement, lisez le résumé et son délai, puis activez. Chaque ordre indique s'il est demandé, confirmé, non confirmé ou refusé.",
 };
 
 const it: EmissionTexts = {
@@ -106,7 +102,6 @@ const it: EmissionTexts = {
   state_REFUSED: "Rifiutato", state_ENDED: "L'armamento non è più in vigore", state_UNKNOWN: "Sconosciuto",
   summary: "Riepilogo dell'armamento", mode: "Modo", mode_SIMULATION: "Simulazione", generation: "Generazione della configurazione",
   warnings: "Allarmi attivi", none: "Nessuno", expires: "Scade", left: "secondi rimasti", digest: "Impronta del riepilogo",
-  help: "RF: chieda l'armamento, legga il riepilogo e la scadenza, poi attivi. Ogni ordine indica se è richiesto, confermato, non confermato o rifiutato.",
 };
 
 const ja: EmissionTexts = {
@@ -126,7 +121,6 @@ const ja: EmissionTexts = {
   state_REFUSED: "拒否されました", state_ENDED: "アームはもう有効ではありません", state_UNKNOWN: "不明",
   summary: "アームの内容", mode: "モード", mode_SIMULATION: "シミュレーション", generation: "設定の世代",
   warnings: "発生中のアラーム", none: "なし", expires: "有効期限", left: "秒（残り）", digest: "内容のダイジェスト",
-  help: "RF：アームを要求し、内容と期限を読んでから開始します。各指令は、要求済み、確認済み、未確認、拒否のいずれかを表示します。",
 };
 
 const zh: EmissionTexts = {
@@ -146,7 +140,6 @@ const zh: EmissionTexts = {
   state_REFUSED: "已拒绝", state_ENDED: "待发已不再有效", state_UNKNOWN: "未知",
   summary: "待发摘要", mode: "模式", mode_SIMULATION: "模拟", generation: "配置代次",
   warnings: "当前告警", none: "无", expires: "到期时间", left: "秒（剩余）", digest: "摘要指纹",
-  help: "RF：请求待发，阅读摘要和时限，然后启动。每条指令都会显示是已请求、已确认、未确认还是已拒绝。",
 };
 
 const pt: EmissionTexts = {
@@ -166,7 +159,6 @@ const pt: EmissionTexts = {
   state_REFUSED: "Recusada", state_ENDED: "O armamento já não está em vigor", state_UNKNOWN: "Desconhecido",
   summary: "Resumo do armamento", mode: "Modo", mode_SIMULATION: "Simulação", generation: "Geração da configuração",
   warnings: "Alarmes ativos", none: "Nenhum", expires: "Expira", left: "segundos restantes", digest: "Impressão do resumo",
-  help: "RF: peça o armamento, leia o resumo e o prazo e ative. Cada ordem indica se está pedida, confirmada, por confirmar ou recusada.",
 };
 
 export const EMISSION_TEXT: Record<Language, EmissionTexts> = { en, es, de, fr, it, ja, zh, pt };

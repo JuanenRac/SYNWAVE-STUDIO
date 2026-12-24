@@ -1,0 +1,770 @@
+// =============================================================================
+// SYNWAVE - src/helpText.ts
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
+// =============================================================================
+// The help of every screen of Studio, in the eight languages. It says what the code does; what is
+// simulated or not there yet is said. A screen added to the menu does not compile without its help.
+import { AREAS, TEXT, type Area, type Language } from "./i18n";
+
+/** A screen of Studio: every area of the menu, the sign-in page and the header that is always there. */
+export type HelpTopic = "signin" | "header" | Area;
+export const HELP_TOPICS: readonly HelpTopic[] = ["signin", "header", ...AREAS];
+
+export interface HelpTexts {
+  search: string;
+  noMatch: string;
+  forScreen: string;
+  title_signin: string;
+  title_header: string;
+  /** The paragraphs of each screen. */
+  topics: Record<HelpTopic, string[]>;
+}
+
+const pendingEn = "This screen is not implemented yet: it shows nothing and does nothing.";
+const en: HelpTexts = {
+  search: "Search the help",
+  noMatch: "No help matches the search.",
+  forScreen: "Help for this screen",
+  title_signin: "Sign in",
+  title_header: "Header",
+  topics: {
+    signin: [
+      "Sign in with a token of the security file of the server, or with a user name and password; the one-time code, or a recovery code, is asked for when two-step verification is on. Studio asks the server who you are and offers only what your role may do; the server checks every order again.",
+      "“Remember me” keeps the session encrypted in this browser until you sign out. It needs HTTPS or localhost, and anyone who uses the browser is then signed in.",
+    ],
+    header: [
+      "Always visible: the link with the server (live, asking every 2 s or no answer), the state of the transmitter, the RF condition, the mute request, the number of critical alarms, your user and role, the theme and the language.",
+      "Stop is one press without confirmation and only asks to take RF away. “Request RF mute” asks for confirmation. Both are offered to the roles that may use them. Trust the RF condition, not the request.",
+      "A simulated subsystem is announced under the header: nothing there is real hardware.",
+    ],
+    dashboard: [
+      "The state of the transmitter, the RF condition, the mute request, the telemetry and the first active alarms, which can be acknowledged here; then subsystem health, configuration generation, transmit conditions not met and the table of readings.",
+      "Time reference and “local only” lock appear when the server sends them. Without the reference, a role that may arm can renew the time left after a confirmation, for FM only; nothing is armed or transmitted.",
+      "A reading that stops arriving is shown as old after a few seconds, and old state is shown as unknown. Readings that do not come from hardware are marked as simulated.",
+    ],
+    broadcast: [
+      "A DAB multiplex editor: ensemble, sub-channels with their protection and bit rate, services and components, the capacity used of 864 units and every problem found.",
+      "The draft stays in this browser. You can open and save the JSON document, and save multiplex.conf when there is no problem. Studio does not send it to the equipment and nothing here starts transmission.",
+    ],
+    fm: [
+      "For each channel, as the server reports it: frequency, input levels and peaks, processing, MPX spectrum, pilot, deviation and RDS data. It only reads.",
+      "A missing value is a dash, never zero; simulated figures are marked and figures that stop arriving are shown as old. It needs a server with these routes.",
+    ],
+    dab: [
+      "For each channel, as the server reports it: ensemble, services, sub-channels, capacity in CU, ETI, EDI, time stamps and error counters. It only reads.",
+      "The DAB chain card (software encoder and multiplexer of the server computer) appears only when the server is set to read it; nothing of it is on air. A missing value is a dash and simulated figures are marked.",
+    ],
+    programme: [
+      "What is in force and where each field comes from (service names, texts, audio source and announcements), the next changes, the weekly grid and one-off events.",
+      "A role that may change the programme can override it for a time or until released; a role that may configure edits the timetable, and the server lists the conflicts it finds. It never starts transmission. The server does not send the programme to an encoder yet.",
+    ],
+    rds: [
+      "The values the encoder would take, traffic announcements with a time limit and the settings (PI, PS, RadioText, PTY, alternative frequencies, clock and other stations), with the settings text for the encoder.",
+      "What you may change depends on your role. The server does not send these settings to an encoder and they have not been checked on any receiver.",
+    ],
+    profiles: [
+      "A configuration change in steps: create, stage, validate, prepare and commit, or abort. Committing asks for confirmation, shows what blocks it and expires after a while.",
+      "It changes parameters only; it never arms or transmits. Named profiles are not implemented yet.",
+    ],
+    validation: [pendingEn],
+    rf: [
+      "Emission, which is simulated: nothing is transmitted. Ask to arm (towards the dummy load unless you choose the antenna), read the arming summary and its time limit, then confirm the activation.",
+      "Every order is shown as requested, confirmed by a reading, not confirmed or refused. It needs a role that may arm or transmit and a server with arming switched on, which is off by default. Stop is in the header.",
+    ],
+    analyzer: [
+      "What the RF analyzer received, as the server passes it on: link, DAB mask alarm, channel figures, spectrum and waterfall, and FM and DAB figures.",
+      "Levels are relative to the full scale of the receiver and uncalibrated: they are not transmitted power. A synthetic or unknown origin is marked, a missing value is a dash and old data is marked. The analyzer is configured on the server.",
+    ],
+    pa: [
+      "Power amplifier readings (forward and reflected power, standing wave ratio, temperatures and fans) as cards with their quality, a meter against the limits and a graph of what arrived since the page was opened.",
+      "The history kept by the server can be drawn and exported as CSV (1 hour to 7 days). The limits are provisional and protect nothing: the hardware protection is independent. Readings not coming from hardware are marked as simulated.",
+    ],
+    sync: [pendingEn],
+    power: [
+      "Supply voltages, currents and consumption as cards with their quality, meters and graphs, with the history and CSV export of the server.",
+      "With a server linked to the supervisor it also shows the service USB, front LEDs, fan test, fan hours and notices; what the supervisor does not say is shown as unknown. Readings not coming from hardware are marked as simulated.",
+    ],
+    network: [pendingEn],
+    nodes: [
+      "The modules of the unit: which answer, which are enrolled and how each one is. An administrator enrols the exact unit shown, or removes it, each time with a confirmation.",
+      "Below, the network input modules: authorizing one (with a role that may administer) lets its streams be used; revoking stops it. Neither starts transmission.",
+    ],
+    alarms: [
+      "Active and closed alarms. Acknowledging does not clear an alarm; a latched one is cleared only after a confirmation and only when the server finds its cause gone.",
+      "Also: browser notices (off by default, only while the page is open, over HTTPS or localhost), the events since this session started and the notice channels of the server. Channels are set on the unit; an administrator can queue a test.",
+    ],
+    settings: [
+      "Every setting of the server catalog and the alarm limits, with search and a channel chooser. Changes are applied together or not at all, on the version they were made on.",
+      "A change that is not live asks for confirmation and the last one can be undone. What your role may not change is locked, and so is what needs RF off while that is not confirmed. No setting turns RF on.",
+    ],
+    maintenance: [
+      "For an administrator: server information, log, a diagnostics file without passwords or keys, restart (when the server allows it), updates and an encrypted backup with a passphrase of at least 12 characters. Restoring ends every session.",
+      "Updates come from GitHub or from a signed package, are confirmed twice, can be scheduled or undone; checking a package installs nothing. A service user sees only the updates.",
+    ],
+    security: [
+      "Your password (at least 10 characters) and two-step verification with a QR code and recovery codes; a token of the security file has no password here.",
+      "An administrator manages users and reads the audit; the auditor role reads only the audit. “Check the chain” asks the server whether the audit is intact: it detects changes, it stops nothing.",
+    ],
+    help: [
+      "This help, screen by screen, with search; each screen also has a “Help for this screen” button. At the end, the versions of Studio and server.",
+    ],
+  },
+};
+
+const pendingEs = "Esta pantalla aún no está implementada: no muestra ni hace nada.";
+const es: HelpTexts = {
+  search: "Buscar en la ayuda",
+  noMatch: "Ninguna ayuda coincide con la búsqueda.",
+  forScreen: "Ayuda de esta pantalla",
+  title_signin: "Inicio de sesión",
+  title_header: "Cabecera",
+  topics: {
+    signin: [
+      "Entre con un token del fichero de seguridad del servidor, o con usuario y contraseña; el código de un solo uso, o un código de recuperación, se pide cuando la verificación en dos pasos está activada. Studio pregunta al servidor quién es usted y ofrece solo lo que su perfil puede hacer; el servidor vuelve a comprobar cada orden.",
+      "«Recordarme» guarda la sesión cifrada en este navegador hasta que cierre la sesión. Necesita HTTPS o localhost, y quien use el navegador entrará sin más.",
+    ],
+    header: [
+      "Siempre visible: el enlace con el servidor (en directo, preguntando cada 2 s o sin respuesta), el estado del transmisor, la condición de RF, la petición de silencio, el número de alarmas críticas, su usuario y perfil, el tema y el idioma.",
+      "Parar es una sola pulsación sin confirmación y solo pide quitar la RF. «Solicitar silencio de RF» pide confirmación. Ambos se ofrecen a los perfiles que pueden usarlos. Fíese de la condición de RF, no de la petición.",
+      "Un subsistema simulado se anuncia bajo la cabecera: nada de él es hardware real.",
+    ],
+    dashboard: [
+      "El estado del transmisor, la condición de RF, la petición de silencio, la telemetría y las primeras alarmas activas, que se pueden reconocer aquí; después la salud de los subsistemas, la generación de configuración, las condiciones de emisión sin cumplir y la tabla de lecturas.",
+      "La referencia de tiempo y el bloqueo «solo local» aparecen cuando el servidor los envía. Sin referencia, un perfil que puede armar puede renovar el tiempo restante tras confirmarlo, solo para FM; no arma ni emite nada.",
+      "Una lectura que deja de llegar se muestra como antigua a los pocos segundos, y un estado antiguo como desconocido. Las lecturas que no vienen del hardware se marcan como simuladas.",
+    ],
+    broadcast: [
+      "Un editor de multiplex DAB: ensemble, subcanales con su protección y tasa binaria, servicios y componentes, la capacidad usada de 864 unidades y todos los problemas encontrados.",
+      "El borrador queda en este navegador. Puede abrir y guardar el documento JSON, y guardar multiplex.conf cuando no hay problemas. Studio no lo envía al equipo y nada de aquí inicia la emisión.",
+    ],
+    fm: [
+      "Por canal, tal como lo informa el servidor: frecuencia, niveles y picos de entrada, procesado, espectro MPX, piloto, desviación y datos RDS. Solo lee.",
+      "Un valor que falta es un guion, nunca un cero; las cifras simuladas se marcan y las que dejan de llegar se muestran como antiguas. Necesita un servidor con estas rutas.",
+    ],
+    dab: [
+      "Por canal, tal como lo informa el servidor: ensemble, servicios, subcanales, capacidad en CU, ETI, EDI, marcas de tiempo y contadores de errores. Solo lee.",
+      "La ficha de la cadena DAB (codificador y multiplexor por software del equipo del servidor) aparece solo si el servidor está configurado para leerla; nada de ella está en antena. Un valor que falta es un guion y las cifras simuladas se marcan.",
+    ],
+    programme: [
+      "Lo que está en vigor y de dónde viene cada campo (nombres de servicio, textos, fuente de audio y avisos), los próximos cambios, la parrilla semanal y los eventos puntuales.",
+      "Un perfil que puede cambiar la programación puede anularla durante un tiempo o hasta liberarla; un perfil que puede configurar edita la parrilla, y el servidor enumera los conflictos que encuentra. Nunca inicia la emisión. El servidor aún no envía la programación a un codificador.",
+    ],
+    rds: [
+      "Los valores que tomaría el codificador, los avisos de tráfico con límite de tiempo y los ajustes (PI, PS, RadioText, PTY, frecuencias alternativas, reloj y otras emisoras), con el texto de ajustes para el codificador.",
+      "Lo que puede cambiar depende de su perfil. El servidor no envía estos ajustes a un codificador y no se han comprobado en ningún receptor.",
+    ],
+    profiles: [
+      "Un cambio de configuración por pasos: crear, cargar, validar, preparar y aplicar, o cancelar. Aplicar pide confirmación, muestra lo que lo bloquea y caduca al cabo de un tiempo.",
+      "Solo cambia parámetros; nunca arma ni emite. Los perfiles con nombre aún no están implementados.",
+    ],
+    validation: [pendingEs],
+    rf: [
+      "Emisión, que es simulada: no se transmite nada. Pida el armado (hacia la carga artificial salvo que elija la antena), lea el resumen del armado y su plazo, y confirme la activación.",
+      "Cada orden se muestra como solicitada, confirmada por una lectura, sin confirmar o rechazada. Requiere un perfil que pueda armar o emitir y un servidor con el armado activado, apagado por defecto. Parar está en la cabecera.",
+    ],
+    analyzer: [
+      "Lo que recibió el analizador de RF, tal como lo pasa el servidor: enlace, alarma de máscara DAB, cifras del canal, espectro y cascada, y cifras de FM y DAB.",
+      "Los niveles son relativos al fondo de escala del receptor y sin calibrar: no son potencia emitida. Un origen sintético o desconocido se marca, un valor que falta es un guion y los datos antiguos se marcan. El analizador se configura en el servidor.",
+    ],
+    pa: [
+      "Lecturas del amplificador de potencia (potencia directa y reflejada, relación de onda estacionaria, temperaturas y ventiladores) en fichas con su calidad, un medidor frente a los límites y una gráfica de lo recibido desde que se abrió la página.",
+      "El histórico del servidor se puede dibujar y exportar en CSV (de 1 hora a 7 días). Los límites son provisionales y no protegen nada: la protección de hardware es independiente. Las lecturas que no vienen del hardware se marcan como simuladas.",
+    ],
+    sync: [pendingEs],
+    power: [
+      "Tensiones de alimentación, corrientes y consumos en fichas con su calidad, medidores y gráficas, con el histórico y la exportación CSV del servidor.",
+      "Con un servidor conectado al supervisor muestra además el USB de servicio, los LED frontales, la prueba de ventiladores, sus horas y los avisos; lo que el supervisor no dice se muestra como desconocido. Las lecturas que no vienen del hardware se marcan como simuladas.",
+    ],
+    network: [pendingEs],
+    nodes: [
+      "Los módulos del equipo: cuáles responden, cuáles están dados de alta y cómo está cada uno. Un administrador da de alta exactamente la unidad mostrada, o la da de baja, siempre con confirmación.",
+      "Debajo, los módulos de entrada de red: autorizar uno (con un perfil que puede administrar) permite usar sus flujos; revocarlo lo detiene. Ninguna de las dos cosas inicia la emisión.",
+    ],
+    alarms: [
+      "Alarmas activas y cerradas. Reconocer no borra una alarma; una enclavada solo se borra tras confirmarlo y cuando el servidor comprueba que su causa ha desaparecido.",
+      "También: avisos del navegador (apagados por defecto, solo con la página abierta, por HTTPS o localhost), los eventos desde que empezó esta sesión y los canales de aviso del servidor. Los canales se configuran en el equipo; un administrador puede enviar una prueba.",
+    ],
+    settings: [
+      "Todos los ajustes del catálogo del servidor y los límites de alarma, con búsqueda y selector de canal. Los cambios se aplican juntos o no se aplican, sobre la versión en la que se hicieron.",
+      "Un cambio que no es en caliente pide confirmación y el último se puede deshacer. Lo que su perfil no puede cambiar está bloqueado, igual que lo que exige la RF apagada mientras no esté confirmado. Ningún ajuste enciende la RF.",
+    ],
+    maintenance: [
+      "Para un administrador: información del servidor, registro, un fichero de diagnóstico sin contraseñas ni claves, reinicio (si el servidor lo permite), actualizaciones y una copia cifrada con una frase de al menos 12 caracteres. Restaurar cierra todas las sesiones.",
+      "Las actualizaciones vienen de GitHub o de un paquete firmado, se confirman dos veces y se pueden programar o deshacer; comprobar un paquete no instala nada. Un usuario de servicio solo ve las actualizaciones.",
+    ],
+    security: [
+      "Su contraseña (10 caracteres como mínimo) y la verificación en dos pasos con código QR y códigos de recuperación; un token del fichero de seguridad no tiene contraseña aquí.",
+      "Un administrador gestiona usuarios y lee la auditoría; el perfil auditor solo lee la auditoría. «Comprobar la cadena» pregunta al servidor si la auditoría está íntegra: detecta cambios, no detiene nada.",
+    ],
+    help: [
+      "Esta ayuda, pantalla por pantalla y con búsqueda; cada pantalla tiene además el botón «Ayuda de esta pantalla». Al final, las versiones de Studio y del servidor.",
+    ],
+  },
+};
+
+const pendingDe = "Diese Ansicht ist noch nicht umgesetzt: Sie zeigt nichts und tut nichts.";
+const de: HelpTexts = {
+  search: "Hilfe durchsuchen",
+  noMatch: "Kein Hilfetext passt zur Suche.",
+  forScreen: "Hilfe zu dieser Ansicht",
+  title_signin: "Anmeldung",
+  title_header: "Kopfzeile",
+  topics: {
+    signin: [
+      "Melden Sie sich mit einem Token aus der Sicherheitsdatei des Servers oder mit Benutzername und Passwort an; der Einmalcode oder ein Wiederherstellungscode wird bei aktiver Bestätigung in zwei Schritten verlangt. Studio fragt den Server, wer Sie sind, und bietet nur an, was Ihre Rolle darf; der Server prüft jeden Befehl erneut.",
+      "„Angemeldet bleiben“ speichert die Sitzung verschlüsselt in diesem Browser bis zur Abmeldung. Dafür braucht es HTTPS oder localhost, und wer den Browser benutzt, ist dann angemeldet.",
+    ],
+    header: [
+      "Immer sichtbar: die Verbindung zum Server (live, Abfrage alle 2 s oder keine Antwort), der Zustand des Senders, der HF-Zustand, die Stummschaltanforderung, die Zahl der kritischen Alarme, Benutzer und Rolle, Farbschema und Sprache.",
+      "„Stopp“ wirkt mit einem Druck ohne Rückfrage und verlangt nur, die HF wegzunehmen. „HF-Stummschaltung anfordern“ fragt nach. Beides wird Rollen angeboten, die es dürfen. Verlassen Sie sich auf den HF-Zustand, nicht auf die Anforderung.",
+      "Ein simuliertes Teilsystem wird unter der Kopfzeile angekündigt: Nichts davon ist echte Hardware.",
+    ],
+    dashboard: [
+      "Zustand des Senders, HF-Zustand, Stummschaltanforderung, Telemetrie und die ersten aktiven Alarme, die hier quittiert werden können; dann Zustand der Teilsysteme, Konfigurationsstand, nicht erfüllte Sendebedingungen und die Messwerttabelle.",
+      "Zeitreferenz und Sperre „nur lokal“ erscheinen, wenn der Server sie sendet. Ohne Referenz kann eine Rolle, die scharfschalten darf, nach Bestätigung die Restzeit erneuern, nur für FM; nichts wird scharfgeschaltet oder gesendet.",
+      "Ein Messwert, der ausbleibt, wird nach wenigen Sekunden als veraltet gezeigt, ein veralteter Zustand als unbekannt. Messwerte, die nicht von Hardware stammen, sind als simuliert markiert.",
+    ],
+    broadcast: [
+      "Ein Editor für DAB-Multiplexe: Ensemble, Unterkanäle mit Schutz und Bitrate, Dienste und Komponenten, die belegte Kapazität von 864 Einheiten und alle gefundenen Probleme.",
+      "Der Entwurf bleibt in diesem Browser. Sie können das JSON-Dokument öffnen und speichern und multiplex.conf speichern, wenn kein Problem vorliegt. Studio sendet ihn nicht an das Gerät, und nichts hier startet die Aussendung.",
+    ],
+    fm: [
+      "Je Kanal, wie vom Server gemeldet: Frequenz, Eingangspegel und Spitzen, Verarbeitung, MPX-Spektrum, Pilot, Hub und RDS-Daten. Nur Anzeige.",
+      "Ein fehlender Wert ist ein Strich, nie null; simulierte Werte sind markiert, ausbleibende Werte werden als veraltet gezeigt. Dafür braucht es einen Server mit diesen Routen.",
+    ],
+    dab: [
+      "Je Kanal, wie vom Server gemeldet: Ensemble, Dienste, Unterkanäle, Kapazität in CU, ETI, EDI, Zeitstempel und Fehlerzähler. Nur Anzeige.",
+      "Die Karte der DAB-Kette (Software-Encoder und -Multiplexer des Serverrechners) erscheint nur, wenn der Server sie auslesen soll; davon ist nichts auf Sendung. Ein fehlender Wert ist ein Strich, simulierte Werte sind markiert.",
+    ],
+    programme: [
+      "Was gerade gilt und woher jedes Feld kommt (Dienstnamen, Texte, Audioquelle und Durchsagen), die nächsten Änderungen, das Wochenraster und die einmaligen Ereignisse.",
+      "Eine Rolle, die das Programm ändern darf, kann es befristet oder bis zur Freigabe übersteuern; eine Rolle mit Konfigurationsrecht bearbeitet den Zeitplan, und der Server nennt die gefundenen Konflikte. Er startet nie die Aussendung. Der Server sendet das Programm noch an keinen Encoder.",
+    ],
+    rds: [
+      "Die Werte, die der Encoder übernehmen würde, befristete Verkehrsdurchsagen und die Einstellungen (PI, PS, RadioText, PTY, Alternativfrequenzen, Uhrzeit und andere Sender) mit dem Einstellungstext für den Encoder.",
+      "Was Sie ändern dürfen, hängt von Ihrer Rolle ab. Der Server sendet diese Einstellungen an keinen Encoder, und sie wurden an keinem Empfänger geprüft.",
+    ],
+    profiles: [
+      "Eine Konfigurationsänderung in Schritten: anlegen, laden, prüfen, vorbereiten und übernehmen oder abbrechen. Das Übernehmen fragt nach, zeigt, was es blockiert, und läuft nach einer Weile ab.",
+      "Sie ändert nur Parameter und schaltet nie scharf und sendet nie. Benannte Profile sind noch nicht umgesetzt.",
+    ],
+    validation: [pendingDe],
+    rf: [
+      "Aussendung, die nur simuliert ist: Es wird nichts gesendet. Scharfschalten anfordern (auf die künstliche Antenne, sofern Sie nicht die Antenne wählen), Zusammenfassung und Frist lesen und die Aktivierung bestätigen.",
+      "Jeder Befehl wird als angefordert, durch eine Messung bestätigt, nicht bestätigt oder abgelehnt angezeigt. Nötig sind eine Rolle, die scharfschalten oder senden darf, und ein Server mit eingeschaltetem Scharfschalten (standardmäßig aus). „Stopp“ steht in der Kopfzeile.",
+    ],
+    analyzer: [
+      "Was der HF-Analysator empfangen hat, wie der Server es weitergibt: Verbindung, DAB-Maskenalarm, Kanalwerte, Spektrum und Wasserfall sowie FM- und DAB-Werte.",
+      "Pegel sind auf den Vollausschlag des Empfängers bezogen und unkalibriert: Sie sind keine Sendeleistung. Synthetische oder unbekannte Herkunft ist markiert, ein fehlender Wert ist ein Strich, alte Daten sind markiert. Der Analysator wird auf dem Server konfiguriert.",
+    ],
+    pa: [
+      "Messwerte der Endstufe (Vorlauf- und Rücklaufleistung, Stehwellenverhältnis, Temperaturen und Lüfter) als Karten mit Qualität, einem Zeiger gegen die Grenzwerte und einer Kurve der seit dem Öffnen empfangenen Werte.",
+      "Der Verlauf des Servers lässt sich zeichnen und als CSV exportieren (1 Stunde bis 7 Tage). Die Grenzwerte sind vorläufig und schützen nichts: Der Hardwareschutz ist unabhängig. Nicht von Hardware stammende Messwerte sind als simuliert markiert.",
+    ],
+    sync: [pendingDe],
+    power: [
+      "Versorgungsspannungen, Ströme und Verbrauch als Karten mit Qualität, Zeigern und Kurven, mit Verlauf und CSV-Export des Servers.",
+      "Mit einem an die Überwachung angeschlossenen Server werden zusätzlich Service-USB, Front-LEDs, Lüftertest, Lüfterstunden und Hinweise angezeigt; was die Überwachung nicht meldet, gilt als unbekannt. Nicht von Hardware stammende Messwerte sind als simuliert markiert.",
+    ],
+    network: [pendingDe],
+    nodes: [
+      "Die Module des Geräts: welche antworten, welche angemeldet sind und wie es jedem geht. Ein Administrator meldet genau das angezeigte Gerät an oder entfernt es, jeweils mit Bestätigung.",
+      "Darunter die Netzwerk-Eingangsmodule: Das Zulassen (mit einer Rolle, die verwalten darf) erlaubt die Nutzung ihrer Datenströme, das Widerrufen beendet sie. Beides startet keine Aussendung.",
+    ],
+    alarms: [
+      "Aktive und geschlossene Alarme. Quittieren löscht keinen Alarm; ein verriegelter wird nur nach Bestätigung gelöscht und nur, wenn der Server die Ursache als beseitigt erkennt.",
+      "Außerdem: Browser-Benachrichtigungen (standardmäßig aus, nur bei geöffneter Seite, über HTTPS oder localhost), die Ereignisse seit Sitzungsbeginn und die Benachrichtigungskanäle des Servers. Die Kanäle werden am Gerät eingerichtet; ein Administrator kann einen Test senden.",
+    ],
+    settings: [
+      "Alle Einstellungen aus dem Katalog des Servers und die Alarmgrenzen, mit Suche und Kanalwahl. Änderungen werden gemeinsam oder gar nicht übernommen, auf dem Stand, auf dem sie gemacht wurden.",
+      "Eine Änderung, die nicht im laufenden Betrieb wirkt, verlangt eine Bestätigung, und die letzte lässt sich rückgängig machen. Was Ihre Rolle nicht ändern darf, ist gesperrt, ebenso was HF aus verlangt, solange das nicht bestätigt ist. Keine Einstellung schaltet HF ein.",
+    ],
+    maintenance: [
+      "Für Administratoren: Serverinformationen, Protokoll, eine Diagnosedatei ohne Passwörter oder Schlüssel, Neustart (wenn der Server es erlaubt), Aktualisierungen und eine verschlüsselte Sicherung mit einer Kennwortphrase von mindestens 12 Zeichen. Eine Wiederherstellung beendet alle Sitzungen.",
+      "Aktualisierungen kommen von GitHub oder aus einem signierten Paket, werden zweimal bestätigt und lassen sich planen oder zurücknehmen; das Prüfen eines Pakets installiert nichts. Ein Servicebenutzer sieht nur die Aktualisierungen.",
+    ],
+    security: [
+      "Ihr Passwort (mindestens 10 Zeichen) und die Bestätigung in zwei Schritten mit QR-Code und Wiederherstellungscodes; ein Token aus der Sicherheitsdatei hat hier kein Passwort.",
+      "Ein Administrator verwaltet Benutzer und liest das Audit; die Rolle Auditor liest nur das Audit. „Kette prüfen“ fragt den Server, ob das Audit unversehrt ist: Es erkennt Änderungen, es verhindert nichts.",
+    ],
+    help: [
+      "Diese Hilfe, Ansicht für Ansicht und mit Suche; jede Ansicht hat außerdem die Schaltfläche „Hilfe zu dieser Ansicht“. Am Ende stehen die Versionen von Studio und Server.",
+    ],
+  },
+};
+
+const pendingFr = "Cet écran n'est pas encore réalisé : il n'affiche rien et ne fait rien.";
+const fr: HelpTexts = {
+  search: "Rechercher dans l'aide",
+  noMatch: "Aucune aide ne correspond à la recherche.",
+  forScreen: "Aide de cet écran",
+  title_signin: "Connexion",
+  title_header: "En-tête",
+  topics: {
+    signin: [
+      "Connectez-vous avec un jeton du fichier de sécurité du serveur, ou avec un nom d'utilisateur et un mot de passe ; le code à usage unique, ou un code de récupération, est demandé quand la vérification en deux étapes est activée. Studio demande au serveur qui vous êtes et ne propose que ce que votre rôle permet ; le serveur vérifie de nouveau chaque ordre.",
+      "« Se souvenir de moi » garde la session chiffrée dans ce navigateur jusqu'à la déconnexion. Il faut HTTPS ou localhost, et quiconque utilise le navigateur est alors connecté.",
+    ],
+    header: [
+      "Toujours visibles : la liaison avec le serveur (en direct, interrogation toutes les 2 s ou pas de réponse), l'état de l'émetteur, la condition RF, la demande de coupure, le nombre d'alarmes critiques, votre utilisateur et rôle, le thème et la langue.",
+      "« Arrêter » agit d'une seule pression sans confirmation et demande seulement de retirer la RF. « Demander la coupure RF » demande confirmation. Les deux sont proposés aux rôles autorisés. Fiez-vous à la condition RF, pas à la demande.",
+      "Un sous-système simulé est annoncé sous l'en-tête : rien n'y est du matériel réel.",
+    ],
+    dashboard: [
+      "L'état de l'émetteur, la condition RF, la demande de coupure, la télémesure et les premières alarmes actives, que l'on peut acquitter ici ; puis la santé des sous-systèmes, la génération de configuration, les conditions d'émission non remplies et le tableau des mesures.",
+      "La référence de temps et le verrou « local seulement » apparaissent quand le serveur les envoie. Sans référence, un rôle qui peut armer peut renouveler le temps restant après confirmation, en FM seulement ; rien n'est armé ni émis.",
+      "Une mesure qui cesse d'arriver est montrée comme ancienne après quelques secondes, et un état ancien comme inconnu. Les mesures qui ne viennent pas du matériel sont marquées comme simulées.",
+    ],
+    broadcast: [
+      "Un éditeur de multiplex DAB : ensemble, sous-canaux avec leur protection et leur débit, services et composantes, la capacité utilisée sur 864 unités et tous les problèmes trouvés.",
+      "Le brouillon reste dans ce navigateur. Vous pouvez ouvrir et enregistrer le document JSON, et enregistrer multiplex.conf quand il n'y a aucun problème. Studio ne l'envoie pas à l'appareil et rien ici ne démarre l'émission.",
+    ],
+    fm: [
+      "Pour chaque canal, tel que le serveur le signale : fréquence, niveaux et crêtes d'entrée, traitement, spectre MPX, pilote, déviation et données RDS. Lecture seule.",
+      "Une valeur absente est un tiret, jamais zéro ; les valeurs simulées sont marquées et celles qui cessent d'arriver sont montrées comme anciennes. Il faut un serveur disposant de ces routes.",
+    ],
+    dab: [
+      "Pour chaque canal, tel que le serveur le signale : ensemble, services, sous-canaux, capacité en CU, ETI, EDI, horodatages et compteurs d'erreurs. Lecture seule.",
+      "La fiche de la chaîne DAB (codeur et multiplexeur logiciels de l'ordinateur du serveur) n'apparaît que si le serveur est réglé pour la lire ; rien n'en est à l'antenne. Une valeur absente est un tiret et les valeurs simulées sont marquées.",
+    ],
+    programme: [
+      "Ce qui est en vigueur et d'où vient chaque champ (noms de service, textes, source audio et annonces), les prochains changements, la grille hebdomadaire et les événements ponctuels.",
+      "Un rôle qui peut modifier la programmation peut la forcer pour une durée ou jusqu'à libération ; un rôle qui peut configurer modifie la grille, et le serveur liste les conflits trouvés. Elle ne démarre jamais l'émission. Le serveur n'envoie pas encore la programmation à un codeur.",
+    ],
+    rds: [
+      "Les valeurs que le codeur prendrait, les annonces de circulation à durée limitée et les réglages (PI, PS, RadioText, PTY, fréquences alternatives, heure et autres stations), avec le texte de réglages pour le codeur.",
+      "Ce que vous pouvez modifier dépend de votre rôle. Le serveur n'envoie pas ces réglages à un codeur et ils n'ont été vérifiés sur aucun récepteur.",
+    ],
+    profiles: [
+      "Un changement de configuration par étapes : créer, charger, valider, préparer et appliquer, ou abandonner. L'application demande confirmation, montre ce qui la bloque et expire au bout d'un moment.",
+      "Il ne change que des paramètres ; il n'arme ni n'émet jamais. Les profils nommés ne sont pas encore réalisés.",
+    ],
+    validation: [pendingFr],
+    rf: [
+      "Émission, qui est simulée : rien n'est émis. Demandez l'armement (vers la charge fictive sauf si vous choisissez l'antenne), lisez le résumé et son délai, puis confirmez l'activation.",
+      "Chaque ordre est montré comme demandé, confirmé par une mesure, non confirmé ou refusé. Il faut un rôle qui peut armer ou émettre et un serveur dont l'armement est activé (désactivé par défaut). « Arrêter » est dans l'en-tête.",
+    ],
+    analyzer: [
+      "Ce que l'analyseur RF a reçu, tel que le serveur le transmet : liaison, alarme de gabarit DAB, valeurs du canal, spectre et cascade, et valeurs FM et DAB.",
+      "Les niveaux sont relatifs à la pleine échelle du récepteur et non étalonnés : ce n'est pas la puissance émise. Une origine synthétique ou inconnue est marquée, une valeur absente est un tiret et les données anciennes sont marquées. L'analyseur se configure sur le serveur.",
+    ],
+    pa: [
+      "Les mesures de l'amplificateur de puissance (puissance directe et réfléchie, rapport d'ondes stationnaires, températures et ventilateurs) en fiches avec leur qualité, un indicateur face aux limites et une courbe des valeurs reçues depuis l'ouverture de la page.",
+      "L'historique conservé par le serveur peut être tracé et exporté en CSV (de 1 heure à 7 jours). Les limites sont provisoires et ne protègent rien : la protection matérielle est indépendante. Les mesures qui ne viennent pas du matériel sont marquées comme simulées.",
+    ],
+    sync: [pendingFr],
+    power: [
+      "Les tensions d'alimentation, courants et consommations en fiches avec leur qualité, indicateurs et courbes, avec l'historique et l'export CSV du serveur.",
+      "Avec un serveur relié au superviseur s'affichent aussi l'USB de service, les voyants de façade, le test des ventilateurs, leurs heures et les avis ; ce que le superviseur ne dit pas est montré comme inconnu. Les mesures qui ne viennent pas du matériel sont marquées comme simulées.",
+    ],
+    network: [pendingFr],
+    nodes: [
+      "Les modules de l'appareil : lesquels répondent, lesquels sont inscrits et comment va chacun. Un administrateur inscrit exactement l'unité montrée, ou la retire, avec confirmation à chaque fois.",
+      "En dessous, les modules d'entrée réseau : en autoriser un (avec un rôle qui peut administrer) permet d'utiliser ses flux ; le révoquer l'arrête. Aucune des deux actions ne démarre l'émission.",
+    ],
+    alarms: [
+      "Alarmes actives et closes. Acquitter n'efface pas une alarme ; une alarme verrouillée n'est effacée qu'après confirmation et seulement si le serveur constate que sa cause a disparu.",
+      "Aussi : notifications du navigateur (désactivées par défaut, seulement page ouverte, en HTTPS ou localhost), les événements depuis le début de la session et les canaux d'avis du serveur. Les canaux se règlent sur l'appareil ; un administrateur peut envoyer un essai.",
+    ],
+    settings: [
+      "Tous les réglages du catalogue du serveur et les limites d'alarme, avec recherche et choix du canal. Les changements s'appliquent ensemble ou pas du tout, sur la version sur laquelle ils ont été faits.",
+      "Un changement qui ne se fait pas à chaud demande confirmation et le dernier peut être annulé. Ce que votre rôle ne peut pas modifier est verrouillé, comme ce qui exige la RF coupée tant que ce n'est pas confirmé. Aucun réglage n'allume la RF.",
+    ],
+    maintenance: [
+      "Pour un administrateur : informations du serveur, journal, un fichier de diagnostic sans mots de passe ni clés, redémarrage (si le serveur le permet), mises à jour et sauvegarde chiffrée avec une phrase secrète d'au moins 12 caractères. Restaurer met fin à toutes les sessions.",
+      "Les mises à jour viennent de GitHub ou d'un paquet signé, sont confirmées deux fois et peuvent être programmées ou annulées ; vérifier un paquet n'installe rien. Un utilisateur de service ne voit que les mises à jour.",
+    ],
+    security: [
+      "Votre mot de passe (10 caractères au minimum) et la vérification en deux étapes avec code QR et codes de récupération ; un jeton du fichier de sécurité n'a pas de mot de passe ici.",
+      "Un administrateur gère les utilisateurs et lit l'audit ; le rôle auditeur ne lit que l'audit. « Vérifier la chaîne » demande au serveur si l'audit est intact : cela détecte les changements, cela n'empêche rien.",
+    ],
+    help: [
+      "Cette aide, écran par écran et avec recherche ; chaque écran a aussi le bouton « Aide de cet écran ». À la fin, les versions de Studio et du serveur.",
+    ],
+  },
+};
+
+const pendingIt = "Questa schermata non è ancora realizzata: non mostra né fa nulla.";
+const it: HelpTexts = {
+  search: "Cerca nella guida",
+  noMatch: "Nessuna guida corrisponde alla ricerca.",
+  forScreen: "Guida di questa schermata",
+  title_signin: "Accesso",
+  title_header: "Intestazione",
+  topics: {
+    signin: [
+      "Accedere con un token del file di sicurezza del server, o con nome utente e password; il codice monouso, o un codice di recupero, viene chiesto quando la verifica in due passaggi è attiva. Studio chiede al server chi è l'utente e offre solo ciò che il suo ruolo può fare; il server ricontrolla ogni ordine.",
+      "«Ricordami» conserva la sessione cifrata in questo browser fino all'uscita. Richiede HTTPS o localhost, e chiunque usi il browser risulta poi collegato.",
+    ],
+    header: [
+      "Sempre visibili: il collegamento con il server (in diretta, richiesta ogni 2 s o nessuna risposta), lo stato del trasmettitore, la condizione RF, la richiesta di silenziamento, il numero di allarmi critici, utente e ruolo, il tema e la lingua.",
+      "«Ferma» agisce con un solo tocco senza conferma e chiede solo di togliere la RF. «Richiedi silenziamento RF» chiede conferma. Entrambi sono offerti ai ruoli che possono usarli. Fidarsi della condizione RF, non della richiesta.",
+      "Un sottosistema simulato è annunciato sotto l'intestazione: lì niente è hardware reale.",
+    ],
+    dashboard: [
+      "Stato del trasmettitore, condizione RF, richiesta di silenziamento, telemetria e i primi allarmi attivi, di cui si può prendere visione qui; poi salute dei sottosistemi, generazione della configurazione, condizioni di trasmissione non soddisfatte e la tabella delle letture.",
+      "Il riferimento di tempo e il blocco «solo locale» compaiono quando il server li invia. Senza riferimento, un ruolo che può armare può rinnovare il tempo residuo dopo conferma, solo per FM; non arma né trasmette nulla.",
+      "Una lettura che smette di arrivare è mostrata come vecchia dopo pochi secondi, e uno stato vecchio come sconosciuto. Le letture che non vengono dall'hardware sono segnate come simulate.",
+    ],
+    broadcast: [
+      "Un editor di multiplex DAB: ensemble, sottocanali con protezione e bit rate, servizi e componenti, la capacità usata su 864 unità e tutti i problemi trovati.",
+      "La bozza resta in questo browser. Si può aprire e salvare il documento JSON, e salvare multiplex.conf quando non ci sono problemi. Studio non lo invia all'apparato e qui nulla avvia la trasmissione.",
+    ],
+    fm: [
+      "Per ogni canale, come lo riferisce il server: frequenza, livelli e picchi d'ingresso, elaborazione, spettro MPX, pilota, deviazione e dati RDS. Sola lettura.",
+      "Un valore mancante è un trattino, mai zero; le cifre simulate sono segnate e quelle che smettono di arrivare sono mostrate come vecchie. Serve un server con queste rotte.",
+    ],
+    dab: [
+      "Per ogni canale, come lo riferisce il server: ensemble, servizi, sottocanali, capacità in CU, ETI, EDI, marche temporali e contatori di errori. Sola lettura.",
+      "La scheda della catena DAB (codificatore e multiplatore software del computer del server) compare solo se il server è impostato per leggerla; nulla di essa è in onda. Un valore mancante è un trattino e le cifre simulate sono segnate.",
+    ],
+    programme: [
+      "Ciò che è in vigore e da dove viene ogni campo (nomi del servizio, testi, sorgente audio e annunci), i prossimi cambi, la griglia settimanale e gli eventi singoli.",
+      "Un ruolo che può cambiare il palinsesto può forzarlo per un tempo o fino al rilascio; un ruolo che può configurare modifica l'orario, e il server elenca i conflitti trovati. Non avvia mai la trasmissione. Il server non invia ancora il palinsesto a un codificatore.",
+    ],
+    rds: [
+      "I valori che il codificatore prenderebbe, gli annunci sul traffico a tempo e le impostazioni (PI, PS, RadioText, PTY, frequenze alternative, orario e altre emittenti), con il testo delle impostazioni per il codificatore.",
+      "Cosa si può cambiare dipende dal ruolo. Il server non invia queste impostazioni a un codificatore e non sono state verificate su alcun ricevitore.",
+    ],
+    profiles: [
+      "Una modifica della configurazione per passi: creare, caricare, convalidare, preparare e applicare, oppure annullare. L'applicazione chiede conferma, mostra cosa la blocca e scade dopo un po'.",
+      "Cambia solo parametri; non arma né trasmette mai. I profili con nome non sono ancora realizzati.",
+    ],
+    validation: [pendingIt],
+    rf: [
+      "Emissione, che è simulata: non viene trasmesso nulla. Richiedere l'armamento (verso il carico fittizio se non si sceglie l'antenna), leggere il riepilogo e la sua scadenza, poi confermare l'attivazione.",
+      "Ogni ordine è mostrato come richiesto, confermato da una lettura, non confermato o rifiutato. Serve un ruolo che possa armare o trasmettere e un server con l'armamento attivato (spento in origine). «Ferma» è nell'intestazione.",
+    ],
+    analyzer: [
+      "Quanto ricevuto dall'analizzatore RF, come lo passa il server: collegamento, allarme di maschera DAB, cifre del canale, spettro e cascata, e cifre FM e DAB.",
+      "I livelli sono relativi al fondo scala del ricevitore e non calibrati: non sono potenza trasmessa. Un'origine sintetica o sconosciuta è segnata, un valore mancante è un trattino e i dati vecchi sono segnati. L'analizzatore si configura sul server.",
+    ],
+    pa: [
+      "Letture dell'amplificatore di potenza (potenza diretta e riflessa, rapporto d'onda stazionaria, temperature e ventole) in schede con la loro qualità, un indicatore rispetto ai limiti e un grafico di quanto arrivato dall'apertura della pagina.",
+      "Lo storico del server si può disegnare ed esportare in CSV (da 1 ora a 7 giorni). I limiti sono provvisori e non proteggono nulla: la protezione hardware è indipendente. Le letture che non vengono dall'hardware sono segnate come simulate.",
+    ],
+    sync: [pendingIt],
+    power: [
+      "Tensioni di alimentazione, correnti e consumi in schede con la loro qualità, indicatori e grafici, con lo storico e l'esportazione CSV del server.",
+      "Con un server collegato al supervisore mostra anche l'USB di servizio, i LED frontali, la prova delle ventole, le loro ore e gli avvisi; ciò che il supervisore non dice è mostrato come sconosciuto. Le letture che non vengono dall'hardware sono segnate come simulate.",
+    ],
+    network: [pendingIt],
+    nodes: [
+      "I moduli dell'apparato: quali rispondono, quali sono registrati e come sta ciascuno. Un amministratore registra esattamente l'unità mostrata, o la rimuove, sempre con conferma.",
+      "Sotto, i moduli di ingresso di rete: autorizzarne uno (con un ruolo che può amministrare) consente di usarne i flussi; revocarlo li ferma. Nessuna delle due azioni avvia la trasmissione.",
+    ],
+    alarms: [
+      "Allarmi attivi e chiusi. La presa visione non cancella un allarme; uno memorizzato si cancella solo dopo conferma e solo se il server constata che la causa è sparita.",
+      "Inoltre: notifiche del browser (spente in origine, solo con la pagina aperta, con HTTPS o localhost), gli eventi dall'inizio della sessione e i canali di avviso del server. I canali si impostano sull'apparato; un amministratore può inviare una prova.",
+    ],
+    settings: [
+      "Tutte le impostazioni del catalogo del server e i limiti di allarme, con ricerca e scelta del canale. Le modifiche si applicano insieme o per nulla, sulla versione su cui sono state fatte.",
+      "Una modifica non applicabile a caldo chiede conferma e l'ultima si può annullare. Ciò che il ruolo non può cambiare è bloccato, come ciò che richiede la RF spenta finché non è confermato. Nessuna impostazione accende la RF.",
+    ],
+    maintenance: [
+      "Per un amministratore: informazioni del server, registro, un file di diagnostica senza password né chiavi, riavvio (se il server lo consente), aggiornamenti e una copia cifrata con una frase segreta di almeno 12 caratteri. Il ripristino chiude tutte le sessioni.",
+      "Gli aggiornamenti vengono da GitHub o da un pacchetto firmato, si confermano due volte e si possono programmare o annullare; il controllo di un pacchetto non installa nulla. Un utente di servizio vede solo gli aggiornamenti.",
+    ],
+    security: [
+      "La propria password (almeno 10 caratteri) e la verifica in due passaggi con codice QR e codici di recupero; un token del file di sicurezza qui non ha password.",
+      "Un amministratore gestisce gli utenti e legge l'audit; il ruolo auditor legge solo l'audit. «Controlla la catena» chiede al server se l'audit è integro: rileva le modifiche, non ferma nulla.",
+    ],
+    help: [
+      "Questa guida, schermata per schermata e con ricerca; ogni schermata ha anche il pulsante «Guida di questa schermata». In fondo, le versioni di Studio e del server.",
+    ],
+  },
+};
+
+const pendingJa = "この画面はまだ実装されていません。何も表示せず、何も行いません。";
+const ja: HelpTexts = {
+  search: "ヘルプを検索",
+  noMatch: "検索に一致するヘルプはありません。",
+  forScreen: "この画面のヘルプ",
+  title_signin: "サインイン",
+  title_header: "ヘッダー",
+  topics: {
+    signin: [
+      "サーバーのセキュリティファイルのトークン、またはユーザー名とパスワードでサインインします。二段階認証が有効な場合はワンタイムコードか回復コードを求められます。Studio はあなたの身元をサーバーに確認し、役割で許される操作だけを提示します。サーバーはすべての命令を改めて確認します。",
+      "「ログイン状態を保持」はサインアウトするまでセッションを暗号化してこのブラウザーに保存します。HTTPS か localhost が必要で、このブラウザーを使う人は誰でもサインインした状態になります。",
+    ],
+    header: [
+      "常に表示されるもの：サーバーとの接続（ライブ、2 秒ごとの問い合わせ、応答なし）、送信機の状態、RF の状態、ミュート要求、重大アラームの件数、ユーザーと役割、テーマと言語。",
+      "「停止」は確認なしの 1 回の操作で、RF を止めるよう求めるだけです。「RF ミュートを要求」は確認を求めます。どちらも使える役割にだけ表示されます。要求ではなく RF の状態を信頼してください。",
+      "模擬サブシステムの場合はヘッダーの下に表示されます。そこにあるものは実際のハードウェアではありません。",
+    ],
+    dashboard: [
+      "送信機の状態、RF の状態、ミュート要求、テレメトリと、ここで確認できる有効なアラーム。続いて各サブシステムの状態、設定の世代、満たされていない送信条件、測定値の表です。",
+      "時刻基準と「ローカル限定」ロックは、サーバーが送る場合に表示されます。基準がない場合、アーム可能な役割は確認のうえ残り時間を更新できます（FM のみ）。アームも送信もされません。",
+      "届かなくなった測定値は数秒後に古いと表示され、古い状態は不明になります。ハードウェアに由来しない測定値には模擬の印が付きます。",
+    ],
+    broadcast: [
+      "DAB 多重の編集画面です。アンサンブル、保護とビットレートを持つサブチャンネル、サービスとコンポーネント、864 ユニットに対する使用容量、見つかった問題を表示します。",
+      "下書きはこのブラウザーに残ります。JSON 文書を開いて保存でき、問題がないときは multiplex.conf も保存できます。Studio は機器に送信せず、ここから送信は始まりません。",
+    ],
+    fm: [
+      "チャンネルごとに、サーバーの報告どおり、周波数、入力レベルとピーク、処理、MPX スペクトル、パイロット、偏移、RDS データを表示します。読み取りのみです。",
+      "値がない場合は 0 ではなく「—」です。模擬の値には印が付き、届かなくなった値は古いと表示されます。これらの経路を持つサーバーが必要です。",
+    ],
+    dab: [
+      "チャンネルごとに、サーバーの報告どおり、アンサンブル、サービス、サブチャンネル、CU 単位の容量、ETI、EDI、時刻印、エラー数を表示します。読み取りのみです。",
+      "DAB チェーンのカード（サーバー機のソフトウェア符号化器と多重化器）は、サーバーが読み取る設定のときだけ表示されます。いずれも放送されていません。値がない場合は「—」で、模擬の値には印が付きます。",
+    ],
+    programme: [
+      "現在有効な内容と各項目の出どころ（サービス名、テキスト、音声ソース、告知）、次の変更、週間の枠、単発イベントを表示します。",
+      "番組を変更できる役割は、一定時間または解除するまで上書きできます。設定できる役割は時間表を編集し、サーバーは見つけた競合を一覧表示します。送信を開始することはありません。サーバーはまだ番組を符号化器へ送りません。",
+    ],
+    rds: [
+      "符号化器が受け取る値、時間制限付きの交通情報、設定（PI、PS、ラジオテキスト、PTY、代替周波数、時刻、他局）と符号化器向けの設定テキストです。",
+      "変更できる内容は役割によります。サーバーはこれらの設定を符号化器へ送らず、どの受信機でも確認されていません。",
+    ],
+    profiles: [
+      "段階を踏んだ設定変更です。作成、読込、検証、準備、適用、または中止します。適用は確認を求め、妨げている条件を表示し、一定時間で期限切れになります。",
+      "変わるのはパラメーターだけで、アームも送信もしません。名前付きプロファイルはまだ実装されていません。",
+    ],
+    validation: [pendingJa],
+    rf: [
+      "送出は模擬で、何も送信されません。アームを要求し（アンテナを選ばなければ擬似負荷向け）、アームの要約と期限を読んで、起動を確認します。",
+      "各命令は、要求中、測定で確認、未確認、拒否のいずれかで表示されます。アームや送信ができる役割と、アームを有効にしたサーバー（初期状態は無効）が必要です。停止はヘッダーにあります。",
+    ],
+    analyzer: [
+      "RF アナライザーが受信した内容をサーバーが中継して表示します。接続、DAB マスク警報、チャンネルの値、スペクトルとウォーターフォール、FM と DAB の値です。",
+      "レベルは受信機のフルスケールに対する相対値で未校正です。送信電力ではありません。合成または出所不明のデータには印が付き、値がない場合は「—」、古いデータには印が付きます。アナライザーはサーバー側で設定します。",
+    ],
+    pa: [
+      "電力増幅器の測定値（進行波と反射波の電力、定在波比、温度、ファン）を、品質、限界値に対するメーター、ページを開いてからのグラフとともにカードで表示します。",
+      "サーバーが保持する履歴をグラフ表示し、CSV で書き出せます（1 時間から 7 日）。限界値は暫定で何も保護しません。ハードウェア保護は独立しています。ハードウェアに由来しない測定値には模擬の印が付きます。",
+    ],
+    sync: [pendingJa],
+    power: [
+      "電源電圧、電流、消費を、品質、メーター、グラフとともにカードで表示し、サーバーの履歴と CSV 書き出しも使えます。",
+      "監視装置に接続したサーバーでは、保守用 USB、前面 LED、ファン試験、ファンの稼働時間、通知も表示します。監視装置が伝えないものは不明になります。ハードウェアに由来しない測定値には模擬の印が付きます。",
+    ],
+    network: [pendingJa],
+    nodes: [
+      "機器のモジュールです。どれが応答し、どれが登録済みで、それぞれの状態がどうかを示します。管理者は表示されているその機体を、確認のうえで登録または削除します。",
+      "下にはネットワーク入力モジュールがあります。管理できる役割が認可するとそのストリームを使えるようになり、取り消すと使われなくなります。どちらも送信は始まりません。",
+    ],
+    alarms: [
+      "有効なアラームと終了したアラームです。確認してもアラームは消えません。保持されたアラームは、確認のうえ、サーバーが原因の解消を認めた場合にだけ解除されます。",
+      "ほかに、ブラウザー通知（初期状態は無効、ページを開いている間のみ、HTTPS か localhost）、このセッション開始以降のイベント、サーバーの通知経路があります。経路は機器側で設定し、管理者は試験送信できます。",
+    ],
+    settings: [
+      "サーバーのカタログにある全設定とアラーム限界値を、検索とチャンネル選択つきで表示します。変更は、行った時点の版に対してまとめて適用されるか、まったく適用されません。",
+      "稼働中に反映できない変更は確認を求め、直前の変更は元に戻せます。役割で変更できない項目はロックされ、RF 停止が必要な項目も停止が確認されるまでロックされます。どの設定も RF を入れません。",
+    ],
+    maintenance: [
+      "管理者向け：サーバー情報、ログ、パスワードや鍵を含まない診断ファイル、再起動（サーバーが許可する場合）、更新、12 文字以上のパスフレーズによる暗号化バックアップ。復元するとすべてのセッションが終了します。",
+      "更新は GitHub か署名付きパッケージから行い、2 回確認し、予約や取り消しができます。パッケージの検査では何もインストールされません。保守ユーザーには更新だけが表示されます。",
+    ],
+    security: [
+      "自分のパスワード（10 文字以上）と、QR コードと回復コードによる二段階認証です。セキュリティファイルのトークンにはここでのパスワードはありません。",
+      "管理者はユーザーを管理し監査記録を読みます。監査担当の役割は監査記録だけを読みます。「チェーンを確認」は監査記録が無傷かをサーバーに尋ねます。変更を検出するだけで、何かを止めることはありません。",
+    ],
+    help: [
+      "画面ごとのヘルプで、検索できます。各画面には「この画面のヘルプ」ボタンもあります。末尾に Studio とサーバーのバージョンがあります。",
+    ],
+  },
+};
+
+const pendingZh = "此页面尚未实现：不显示任何内容，也不执行任何操作。";
+const zh: HelpTexts = {
+  search: "搜索帮助",
+  noMatch: "没有与搜索匹配的帮助。",
+  forScreen: "本页帮助",
+  title_signin: "登录",
+  title_header: "页眉",
+  topics: {
+    signin: [
+      "使用服务器安全文件中的令牌，或用户名和密码登录；启用两步验证时需输入一次性验证码或恢复码。Studio 向服务器询问您的身份，只提供您的角色允许的操作；服务器会再次检查每条命令。",
+      "“记住我”会将会话加密保存在本浏览器中，直到退出登录。需要 HTTPS 或 localhost，使用该浏览器的任何人都将处于登录状态。",
+    ],
+    header: [
+      "始终显示：与服务器的连接（实时、每 2 秒轮询或无应答）、发射机状态、射频状况、静默请求、严重告警数量、您的用户和角色、主题和语言。",
+      "“停止”一按即生效，无需确认，且只请求撤除射频。“请求射频静默”需要确认。两者只提供给有权限的角色。请以射频状况为准，而不是请求。",
+      "模拟子系统会在页眉下方注明：其中没有任何真实硬件。",
+    ],
+    dashboard: [
+      "发射机状态、射频状况、静默请求、遥测以及前几条活动告警（可在此确认）；其后为子系统健康、配置代次、未满足的发射条件和读数表。",
+      "时间基准和“仅本地”锁定仅在服务器发送时显示。没有基准时，可武装的角色经确认后可续期剩余时间（仅 FM）；不会武装或发射任何内容。",
+      "停止到达的读数数秒后显示为过期，过期状态显示为未知。非硬件来源的读数标记为模拟。",
+    ],
+    broadcast: [
+      "DAB 复用编辑器：复合体、带保护级别和比特率的子信道、业务和组件、864 个容量单元中的已用容量以及发现的所有问题。",
+      "草稿保存在本浏览器中。可打开和保存 JSON 文档，无问题时可保存 multiplex.conf。Studio 不会将其发送到设备，此处任何操作都不会开始发射。",
+    ],
+    fm: [
+      "按服务器报告逐信道显示：频率、输入电平与峰值、处理、MPX 频谱、导频、频偏和 RDS 数据。仅供读取。",
+      "缺失的值显示为“—”，绝不显示为零；模拟数值带标记，停止到达的数值显示为过期。需要提供这些接口的服务器。",
+    ],
+    dab: [
+      "按服务器报告逐信道显示：复合体、业务、子信道、以 CU 计的容量、ETI、EDI、时间戳和错误计数。仅供读取。",
+      "DAB 链路卡片（服务器计算机上的软件编码器和复用器）仅在服务器配置为读取时显示；其中没有任何内容在播出。缺失的值显示为“—”，模拟数值带标记。",
+    ],
+    programme: [
+      "当前生效内容及各字段来源（业务名称、文本、音频源和通告）、下一次变更、每周节目表和一次性事件。",
+      "可更改节目的角色能限时或直到解除地手动覆盖；可配置的角色可编辑时间表，服务器列出发现的冲突。它从不启动发射。服务器尚未将节目发送给编码器。",
+    ],
+    rds: [
+      "编码器将采用的值、限时的交通通告以及设置（PI、PS、RadioText、PTY、备选频率、时钟和其他电台），附编码器用的设置文本。",
+      "可修改的内容取决于您的角色。服务器不会将这些设置发送给编码器，也未在任何接收机上验证过。",
+    ],
+    profiles: [
+      "分步骤的配置变更：创建、载入、验证、准备、提交，或中止。提交需确认，会显示阻止原因，并在一段时间后过期。",
+      "只更改参数，从不武装或发射。命名配置文件尚未实现。",
+    ],
+    validation: [pendingZh],
+    rf: [
+      "发射为模拟：不会发射任何内容。请求武装（除非选择天线，否则指向假负载），阅读武装摘要和时限，然后确认启动。",
+      "每条命令显示为已请求、已由读数确认、未确认或被拒绝。需要可武装或可发射的角色，以及启用了武装功能的服务器（默认关闭）。“停止”在页眉中。",
+    ],
+    analyzer: [
+      "由服务器转发的射频分析仪接收结果：连接、DAB 模板告警、信道数值、频谱和瀑布图以及 FM 与 DAB 数值。",
+      "电平相对于接收机满量程且未经校准：不是发射功率。合成或来源不明的数据带标记，缺失的值显示为“—”，过期数据带标记。分析仪在服务器上配置。",
+    ],
+    pa: [
+      "功率放大器读数（正向与反射功率、驻波比、温度和风扇）以卡片显示，含质量、相对限值的指示条，以及打开页面以来的曲线。",
+      "服务器保存的历史可绘图并导出为 CSV（1 小时至 7 天）。限值为暂定值，不提供任何保护：硬件保护是独立的。非硬件来源的读数标记为模拟。",
+    ],
+    sync: [pendingZh],
+    power: [
+      "供电电压、电流和功耗以卡片显示，含质量、指示条和曲线，以及服务器的历史和 CSV 导出。",
+      "服务器连接到监控器时，还显示维护 USB、前面板指示灯、风扇测试、风扇运行时间和提示；监控器未说明的内容显示为未知。非硬件来源的读数标记为模拟。",
+    ],
+    network: [pendingZh],
+    nodes: [
+      "设备的模块：哪些有应答、哪些已登记以及各自状态。管理员对显示的确切单元进行登记或移除，每次都需确认。",
+      "下方为网络输入模块：由可管理的角色授权后才能使用其数据流；撤销即停止使用。两者都不会启动发射。",
+    ],
+    alarms: [
+      "活动和已关闭的告警。确认不会清除告警；锁存告警须经确认且服务器核实原因已消除后才能清除。",
+      "另有：浏览器通知（默认关闭，仅在页面打开时，需 HTTPS 或 localhost）、本次会话以来的事件以及服务器的通知渠道。渠道在设备上设置；管理员可发送测试。",
+    ],
+    settings: [
+      "服务器目录中的全部设置和告警限值，支持搜索和信道选择。更改基于编辑时的版本整体应用，或完全不应用。",
+      "非运行中生效的更改需要确认，最近一次更改可撤销。角色无权修改的项目被锁定，需要关闭射频的项目在确认关闭前也被锁定。任何设置都不会开启射频。",
+    ],
+    maintenance: [
+      "面向管理员：服务器信息、日志、不含密码和密钥的诊断文件、重启（服务器允许时）、更新，以及使用至少 12 个字符口令的加密备份。恢复会结束所有会话。",
+      "更新来自 GitHub 或签名软件包，需确认两次，可定时或撤销；检查软件包不会安装任何内容。维护用户只能看到更新。",
+    ],
+    security: [
+      "您的密码（至少 10 个字符）以及带二维码和恢复码的两步验证；安全文件中的令牌在此没有密码。",
+      "管理员管理用户并查看审计记录；审计员角色只能查看审计记录。“检查链”询问服务器审计记录是否完整：只能发现改动，不会阻止任何操作。",
+    ],
+    help: [
+      "逐页面的帮助，支持搜索；每个页面还有“本页帮助”按钮。末尾为 Studio 和服务器版本。",
+    ],
+  },
+};
+
+const pendingPt = "Este ecrã ainda não está implementado: não mostra nem faz nada.";
+const pt: HelpTexts = {
+  search: "Pesquisar na ajuda",
+  noMatch: "Nenhuma ajuda corresponde à pesquisa.",
+  forScreen: "Ajuda deste ecrã",
+  title_signin: "Início de sessão",
+  title_header: "Cabeçalho",
+  topics: {
+    signin: [
+      "Entre com um token do ficheiro de segurança do servidor, ou com nome de utilizador e palavra-passe; o código de utilização única, ou um código de recuperação, é pedido quando a verificação em dois passos está ativa. O Studio pergunta ao servidor quem é e oferece apenas o que o seu perfil pode fazer; o servidor volta a verificar cada ordem.",
+      "«Lembrar-me» guarda a sessão cifrada neste navegador até terminar a sessão. Precisa de HTTPS ou localhost, e quem usar o navegador fica com a sessão iniciada.",
+    ],
+    header: [
+      "Sempre visíveis: a ligação ao servidor (em direto, a perguntar a cada 2 s ou sem resposta), o estado do emissor, a condição de RF, o pedido de silêncio, o número de alarmes críticos, o utilizador e o perfil, o tema e o idioma.",
+      "«Parar» atua com um único toque, sem confirmação, e apenas pede para retirar a RF. «Pedir silêncio de RF» pede confirmação. Ambos são oferecidos aos perfis que os podem usar. Confie na condição de RF, não no pedido.",
+      "Um subsistema simulado é anunciado sob o cabeçalho: nada ali é hardware real.",
+    ],
+    dashboard: [
+      "O estado do emissor, a condição de RF, o pedido de silêncio, a telemetria e os primeiros alarmes ativos, que se podem reconhecer aqui; depois a saúde dos subsistemas, a geração da configuração, as condições de emissão por cumprir e a tabela de leituras.",
+      "A referência de tempo e o bloqueio «apenas local» aparecem quando o servidor os envia. Sem referência, um perfil que pode armar pode renovar o tempo restante após confirmação, apenas para FM; nada é armado nem emitido.",
+      "Uma leitura que deixa de chegar é mostrada como antiga ao fim de poucos segundos, e um estado antigo como desconhecido. As leituras que não vêm do hardware são assinaladas como simuladas.",
+    ],
+    broadcast: [
+      "Um editor de multiplex DAB: ensemble, subcanais com a sua proteção e débito, serviços e componentes, a capacidade usada de 864 unidades e todos os problemas encontrados.",
+      "O rascunho fica neste navegador. Pode abrir e guardar o documento JSON, e guardar multiplex.conf quando não há problemas. O Studio não o envia ao equipamento e nada aqui inicia a emissão.",
+    ],
+    fm: [
+      "Por canal, tal como o servidor o comunica: frequência, níveis e picos de entrada, processamento, espetro MPX, piloto, desvio e dados RDS. Apenas leitura.",
+      "Um valor em falta é um traço, nunca zero; os valores simulados são assinalados e os que deixam de chegar são mostrados como antigos. Precisa de um servidor com estas rotas.",
+    ],
+    dab: [
+      "Por canal, tal como o servidor o comunica: ensemble, serviços, subcanais, capacidade em CU, ETI, EDI, marcas de tempo e contadores de erros. Apenas leitura.",
+      "A ficha da cadeia DAB (codificador e multiplexador por software do computador do servidor) só aparece se o servidor estiver configurado para a ler; nada dela está no ar. Um valor em falta é um traço e os valores simulados são assinalados.",
+    ],
+    programme: [
+      "O que está em vigor e de onde vem cada campo (nomes de serviço, textos, fonte de áudio e avisos), as próximas alterações, a grelha semanal e os eventos pontuais.",
+      "Um perfil que pode alterar a programação pode sobrepô-la durante um tempo ou até a libertar; um perfil que pode configurar edita o horário, e o servidor enumera os conflitos que encontra. Nunca inicia a emissão. O servidor ainda não envia a programação a um codificador.",
+    ],
+    rds: [
+      "Os valores que o codificador assumiria, os avisos de trânsito com limite de tempo e as definições (PI, PS, RadioText, PTY, frequências alternativas, relógio e outras estações), com o texto de definições para o codificador.",
+      "O que pode alterar depende do seu perfil. O servidor não envia estas definições a um codificador e não foram verificadas em nenhum recetor.",
+    ],
+    profiles: [
+      "Uma alteração de configuração por passos: criar, carregar, validar, preparar e aplicar, ou anular. Aplicar pede confirmação, mostra o que o impede e expira ao fim de algum tempo.",
+      "Apenas muda parâmetros; nunca arma nem emite. Os perfis com nome ainda não estão implementados.",
+    ],
+    validation: [pendingPt],
+    rf: [
+      "Emissão, que é simulada: nada é emitido. Peça o armamento (para a carga fictícia, salvo se escolher a antena), leia o resumo e o seu prazo e confirme a ativação.",
+      "Cada ordem é mostrada como pedida, confirmada por uma leitura, por confirmar ou recusada. Precisa de um perfil que possa armar ou emitir e de um servidor com o armamento ligado (desligado de origem). «Parar» está no cabeçalho.",
+    ],
+    analyzer: [
+      "O que o analisador de RF recebeu, tal como o servidor o passa: ligação, alarme de máscara DAB, valores do canal, espetro e cascata, e valores de FM e DAB.",
+      "Os níveis são relativos ao fundo de escala do recetor e não calibrados: não são potência emitida. Uma origem sintética ou desconhecida é assinalada, um valor em falta é um traço e os dados antigos são assinalados. O analisador configura-se no servidor.",
+    ],
+    pa: [
+      "Leituras do amplificador de potência (potência direta e refletida, relação de onda estacionária, temperaturas e ventoinhas) em fichas com a sua qualidade, um medidor face aos limites e um gráfico do que chegou desde que a página foi aberta.",
+      "O histórico guardado pelo servidor pode ser desenhado e exportado em CSV (de 1 hora a 7 dias). Os limites são provisórios e não protegem nada: a proteção de hardware é independente. As leituras que não vêm do hardware são assinaladas como simuladas.",
+    ],
+    sync: [pendingPt],
+    power: [
+      "Tensões de alimentação, correntes e consumos em fichas com a sua qualidade, medidores e gráficos, com o histórico e a exportação CSV do servidor.",
+      "Com um servidor ligado ao supervisor mostra também o USB de serviço, os LED frontais, o teste das ventoinhas, as suas horas e os avisos; o que o supervisor não diz é mostrado como desconhecido. As leituras que não vêm do hardware são assinaladas como simuladas.",
+    ],
+    network: [pendingPt],
+    nodes: [
+      "Os módulos do equipamento: quais respondem, quais estão registados e como está cada um. Um administrador regista exatamente a unidade mostrada, ou remove-a, sempre com confirmação.",
+      "Por baixo, os módulos de entrada de rede: autorizar um (com um perfil que pode administrar) permite usar os seus fluxos; revogá-lo deixa de os usar. Nenhuma das ações inicia a emissão.",
+    ],
+    alarms: [
+      "Alarmes ativos e fechados. Reconhecer não apaga um alarme; um alarme retido só é apagado após confirmação e quando o servidor verifica que a causa desapareceu.",
+      "Também: avisos do navegador (desligados de origem, apenas com a página aberta, por HTTPS ou localhost), os eventos desde o início desta sessão e os canais de aviso do servidor. Os canais configuram-se no equipamento; um administrador pode enviar um teste.",
+    ],
+    settings: [
+      "Todas as definições do catálogo do servidor e os limites de alarme, com pesquisa e escolha do canal. As alterações são aplicadas em conjunto ou não são aplicadas, sobre a versão em que foram feitas.",
+      "Uma alteração que não se faz em funcionamento pede confirmação e a última pode ser anulada. O que o seu perfil não pode alterar está bloqueado, tal como o que exige a RF desligada enquanto isso não estiver confirmado. Nenhuma definição liga a RF.",
+    ],
+    maintenance: [
+      "Para um administrador: informações do servidor, registo, um ficheiro de diagnóstico sem palavras-passe nem chaves, reinício (se o servidor o permitir), atualizações e uma cópia cifrada com uma frase-passe de pelo menos 12 caracteres. Restaurar termina todas as sessões.",
+      "As atualizações vêm do GitHub ou de um pacote assinado, são confirmadas duas vezes e podem ser agendadas ou anuladas; verificar um pacote não instala nada. Um utilizador de serviço só vê as atualizações.",
+    ],
+    security: [
+      "A sua palavra-passe (pelo menos 10 caracteres) e a verificação em dois passos com código QR e códigos de recuperação; um token do ficheiro de segurança não tem palavra-passe aqui.",
+      "Um administrador gere os utilizadores e lê a auditoria; o perfil auditor só lê a auditoria. «Verificar a cadeia» pergunta ao servidor se a auditoria está íntegra: deteta alterações, não impede nada.",
+    ],
+    help: [
+      "Esta ajuda, ecrã a ecrã e com pesquisa; cada ecrã tem também o botão «Ajuda deste ecrã». No fim, as versões do Studio e do servidor.",
+    ],
+  },
+};
+
+export const HELP_TEXT: Record<Language, HelpTexts> = { en, es, de, fr, it, ja, zh, pt };
+
+export function helpTitle(language: Language, topic: HelpTopic): string {
+  if (topic === "signin") return HELP_TEXT[language].title_signin;
+  if (topic === "header") return HELP_TEXT[language].title_header;
+  return TEXT[language][topic];
+}
+
+/** Lower case and without accents, so that a search finds "programacion" in "Programación". */
+const plain = (value: string) => value.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLocaleLowerCase();
+
+/** The screens whose title or help holds every word searched for. */
+export function searchHelp(language: Language, search: string): HelpTopic[] {
+  const words = plain(search).split(/\s+/).filter(Boolean);
+  return HELP_TOPICS.filter((topic) => {
+    const all = plain([helpTitle(language, topic), ...HELP_TEXT[language].topics[topic]].join(" "));
+    return words.every((word) => all.includes(word));
+  });
+}

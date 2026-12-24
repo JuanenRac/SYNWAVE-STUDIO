@@ -17,7 +17,7 @@ import { Analyzer } from "./views/Analyzer";
 import { NoticeChannels } from "./views/NoticeChannels";
 import { Configuration } from "./views/Configuration";
 import { Dashboard } from "./views/Dashboard";
-import { Help } from "./views/Help";
+import { Help, ScreenHelp } from "./views/Help";
 import { SystemPanel } from "./views/SystemPanel";
 import { Login, type Credentials } from "./views/Login";
 import { Multiplex } from "./views/Multiplex";
@@ -127,6 +127,7 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected }: 
         ))}
       </nav>
       <main>
+        {area !== "help" && <ScreenHelp key={`help-${area}`} language={language} topic={area} />}
         {area === "dashboard" && <Dashboard text={text} client={client} state={state} now={now} onChanged={changed} />}
         {area === "alarms" && (
           <>
@@ -276,6 +277,7 @@ export function App({ initial, connections = {} }: { initial?: Language; connect
         {picker}
       </header>
       <main>
+        <ScreenHelp language={language} topic="signin" />
         <Login text={text} busy={busy} error={error} reason={reason}
           onPassword={(credentials, remember) => void signInWithPassword(credentials, remember)} onSignIn={(session, remember) => void signIn(session, remember)} />
       </main>

@@ -8,12 +8,33 @@ import { useEffect, useState } from "react";
 import studio from "../../package.json";
 import type { Client } from "../api/client";
 import type { Language, Texts } from "../i18n";
-import { EMISSION_TEXT } from "../emissionText";
-import { SETTINGS_TEXT } from "../settingsText";
+import { HELP_TEXT, helpTitle, searchHelp, type HelpTopic } from "../helpText";
 import { SYSTEM_TEXT } from "../systemText";
+
+function Topic({ language, topic }: { language: Language; topic: HelpTopic }) {
+  return (
+    <article data-topic={topic}>
+      <h2>{helpTitle(language, topic)}</h2>
+      {HELP_TEXT[language].topics[topic].map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+    </article>
+  );
+}
+
+/** The help of the screen on view, opened only when asked for. */
+export function ScreenHelp({ language, topic }: { language: Language; topic: HelpTopic }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="screen-help">
+      <button type="button" data-action="screen-help" aria-expanded={open} onClick={() => setOpen((old) => !old)}>{HELP_TEXT[language].forScreen}</button>
+      {open && <Topic language={language} topic={topic} />}
+    </div>
+  );
+}
 
 export function Help({ language, text, client }: { language: Language; text: Texts; client: Client }) {
   const own = SYSTEM_TEXT[language];
+  const [search, setSearch] = useState("");
+  const found = searchHelp(language, search);
   const [server, setServer] = useState<string | null>(null);
 
   useEffect(() => {
@@ -29,9 +50,9 @@ export function Help({ language, text, client }: { language: Language; text: Tex
       <h1>{text.help}</h1>
       <p>{own.helpSafety}</p>
       <p className="hint">{own.helpIntro}</p>
-      <ul>
-        {[own.helpDashboard, own.helpProgramme, own.helpProfiles, own.helpAlarms, own.helpNodes, own.helpMaintenance, own.helpSecurity, own.helpMute, EMISSION_TEXT[language].help, SETTINGS_TEXT[language].help_fm, SETTINGS_TEXT[language].help_dab, SETTINGS_TEXT[language].help_settings].map((entry) => <li key={entry}>{entry}</li>)}
-      </ul>
+      <label>{HELP_TEXT[language].search}<input type="search" name="help-search" value={search} onChange={(event) => setSearch(event.target.value)} /></label>
+      {found.length === 0 && <p role="status">{HELP_TEXT[language].noMatch}</p>}
+      {found.map((topic) => <Topic key={topic} language={language} topic={topic} />)}
       <h2>{own.about}</h2>
       <dl>
         <dt>{own.studioVersion}</dt><dd data-testid="studio-version">{studio.version}</dd>
