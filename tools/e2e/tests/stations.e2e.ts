@@ -162,6 +162,8 @@ test("a multiplex of ten streaming stations is made, changed, played, listened t
   await stations.locator('input[name="ensemble-short_label"]').fill("Valle");
   await stations.locator('input[name="ensemble-id"]').fill("E1C1");
   await action(page, "ensemble-save").click();
+  // The output runs, so what starts the multiplexer again is confirmed first.
+  await action(page, "ensemble-restart-confirm").click();
   await expect(stations.getByTestId("multiplex")).toContainText("SYNWAVE Valle");
 
   // A stream is tried before it is added.
@@ -184,6 +186,7 @@ test("a multiplex of ten streaming stations is made, changed, played, listened t
     await form.locator('input[name="logo"]').setInputFiles(join(folder, `logo${index + 1}.png`));
     if (index === 0) await shot(page, "03-add-form");
     await action(page, "station-save").click();
+    await action(page, "station-restart-confirm").click();
     await expect(page.getByTestId("station-form")).toHaveCount(0, { timeout: 20_000 });
     await expect(page.locator("[data-station]")).toHaveCount(index + 1, { timeout: 20_000 });
   }
@@ -226,6 +229,7 @@ test("a multiplex of ten streaming stations is made, changed, played, listened t
   await page.getByTestId("station-form").locator('select[name="bitrate_kbps"]').selectOption("128");
   await shot(page, "06-edit-form");
   await action(page, "station-save").click();
+  await action(page, "station-restart-confirm").click();
   await expect(page.getByTestId("station-form")).toHaveCount(0, { timeout: 20_000 });
   await expect(page.locator('[data-station="1"]')).toContainText("128 kbit/s");
   await page.locator('[data-station="2"] [data-action="station-edit"]').click();
@@ -233,8 +237,10 @@ test("a multiplex of ten streaming stations is made, changed, played, listened t
   await page.getByTestId("station-form").locator('input[name="label"]').fill("Brisa Norte");
   await page.getByTestId("station-form").locator('input[name="short_label"]').fill("Brisa");
   await action(page, "station-save").click();
+  await action(page, "station-restart-confirm").click();
   await expect(page.getByTestId("station-form")).toHaveCount(0, { timeout: 20_000 });
   await page.locator('[data-station="2"] [data-action="station-up"]').click();
+  await action(page, "station-order-confirm").click();
   await expect(page.locator("[data-station]").first()).toHaveAttribute("data-station", "2");
   await allOnAir();
 
