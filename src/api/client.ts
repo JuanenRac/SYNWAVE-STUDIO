@@ -13,7 +13,7 @@ import {
   type LogLine, type ServerInfo, type SystemInfo,
   type ProgrammeFields, type ProgrammePreview, type ProgrammeView, type StoredTimetable, type Timetable,
   type RdsSettings, type RdsView,
-  type NodeList, type InputModuleList,
+  type NodeList, type InputModuleList, type QuantityCatalog, type HistorySeries, type HistoryExport,
 } from "./types";
 
 export type FailureCode = ApiCode | "NETWORK";
@@ -118,6 +118,21 @@ export class Client {
 
   telemetry() {
     return this.request<{ readings: Reading[] }>("GET", "/api/v1/telemetry");
+  }
+
+  quantityCatalog() {
+    return this.request<QuantityCatalog>("GET", "/api/v1/telemetry/catalog");
+  }
+
+  history(metricId: string, instance: string | undefined, from: string, limit: number) {
+    const query = new URLSearchParams({ metric_id: metricId, ...(instance === undefined ? {} : { instance }), from, limit: String(limit) });
+    return this.request<HistorySeries>("GET", `/api/v1/history?${query.toString()}`);
+  }
+
+  /** `keys` name quantities, each optionally with #instance. */
+  historyExport(keys: string[], from: string) {
+    const query = new URLSearchParams({ metric_id: keys.join(","), from });
+    return this.request<HistoryExport>("GET", `/api/v1/history/export?${query.toString()}`);
   }
 
   alarms() {

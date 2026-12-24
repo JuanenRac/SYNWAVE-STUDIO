@@ -114,3 +114,19 @@ span.confirm button { margin: 0; }
 .multiplex .checks { display: flex; flex-wrap: wrap; gap: 0.3rem; }
 .multiplex meter { width: min(20rem, 100%); vertical-align: middle; }
 .scroll { overflow-x: auto; max-width: 100%; }
+/* The panels of the power amplifier and of the supplies: one card for each reading. */
+.equipment .status-cards { grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); }
+.equipment .card { min-width: 0; overflow-wrap: anywhere; }
+.equipment meter { width: 100%; }
+.equipment .trend { width: 100%; height: 3rem; }
+.equipment .trend polyline { fill: none; stroke: var(--accent); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.equipment .trend circle { fill: var(--accent); }
+.equipment .scale { display: flex; justify-content: space-between; color: var(--muted); font-size: 0.8rem; }
+.equipment .card[data-level$="alarm"] { border: 2px solid var(--alarm); }
+.equipment .card[data-level$="warning"] { border: 2px solid var(--strong); }
+.equipment .history .row label { display: flex; flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+.equipment .history select { margin: 0; max-width: 100%; }
+.equipment .history svg { width: 100%; height: 12rem; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
+.equipment .history polyline { fill: none; stroke: var(--accent); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.equipment .history circle { fill: var(--accent); }
+.equipment .history line { stroke: var(--muted); stroke-width: 1; vector-effect: non-scaling-stroke; opacity: 0.6; }

@@ -176,6 +176,16 @@ try {
   await page.locator('[data-testid="multiplex-ok"]').waitFor();
   await shot("multiplex");
 
+  // The readings of the simulated equipment; a few seconds give the graphs something to draw.
+  for (const panel of ["pa", "power"]) {
+    await area(panel);
+    await page.locator(".equipment .card").first().waitFor();
+    await page.waitForTimeout(4000);
+    await page.click('[data-action="show-history"]');
+    await page.locator('[data-testid="history-graph"]').waitFor();
+    await shot(`panel-${panel}`);
+  }
+
   await area("analyzer");
   await shot("area-pending");
 
