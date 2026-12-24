@@ -5,6 +5,9 @@ All notable changes to this project are documented here.
 ## [Unreleased]
 
 - Broadcast area: DAB+ streaming stations of the server computer. They are added, changed and removed (stream and backup address or fallback file, names, programme type, language, identifier, bit rate, loudness), with their logo, live level meters, the source in use, the stream title and the alarms; each one can be heard in the browser or on the audio output of the server computer. Eight languages, help included. It needs a server with those routes set up for it. There is no radio output and nothing is transmitted; not tried on hardware.
+
+## [0.0.5] - Level ceiling, DAB chain card and built-in help
+
 - README (eight languages): the screenshots taken again with the new layout; inside cards, a unit or a checksum is no longer written in capitals.
 - Dashboard: the readings that matter (amplifier power, VSWR and temperature, supply voltages and consumption, carrier frequency and FM deviation, DAB capacity and lost ETI frames and EDI packets) as tiles at a glance, in the eight languages, each with its simulated or old mark; the whole telemetry table scrolls in its own window on a wide screen.
 - New layout: a side menu grouped by areas (station, signal, RF and power, connections, system) with an icon for each, a top bar with the state at a glance, stop and RF mute set apart, and cards, tables, forms and error states with one shared look in every theme. No control or permission changes.
