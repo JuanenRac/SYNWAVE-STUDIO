@@ -32,7 +32,7 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-**Stato reale:** Questo repository è uno scheletro. Non è implementato nulla oltre a quanto elencato sotto e nulla è stato eseguito su hardware SYNWAVE reale.
+**Stato reale:** Questo repository è in una fase iniziale. È implementato solo quanto elencato sotto e nulla è stato eseguito su hardware SYNWAVE reale.
 
 ---
 
@@ -41,7 +41,7 @@ GPL-3.0-or-later - see LICENSE
 | | |
 |---|---|
 | Versione | `0.0.4` |
-| Maturità | Scheletro |
+| Maturità | Fase iniziale |
 | Tecnologie | React 19, TypeScript, Vite |
 | Destinazione | Browser web |
 | Licenza | GPL-3.0-or-later |
@@ -179,7 +179,7 @@ Prese dallo Studio in esecuzione contro SYNWAVE-SERVER con il suo sottosistema s
 
 | Voce | Stato |
 |---|---|
-| Scheletro, test e CI | 🟡 |
+| Struttura, test e CI | 🟡 |
 | Funzioni | 🟡 |
 | Validazione su hardware reale | 🔴 |
 

@@ -19,5 +19,5 @@
   "parent": "SYNWAVE-CORE",
   "native_version": "0.0.4",
   "build": "npm ci && npm run build && npm test",
-  "notes": "First Studio over the draft API of SYNWAVE-SERVER: token sign-in, dashboard with telemetry quality and freshness, alarms, events and configuration transaction, in eight languages; tests against the simulated subsystem. No action leads to transmission. Nothing has run on SYNWAVE hardware."
+  "notes": "Web console over the draft API of SYNWAVE-SERVER with sign-in, roles, dashboard, alarms, events and configuration transactions in eight languages, tried against the simulated subsystem. No action leads to transmission. Nothing has run on SYNWAVE hardware."
 }
