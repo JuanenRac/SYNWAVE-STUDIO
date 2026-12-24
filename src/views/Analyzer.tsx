@@ -4,8 +4,9 @@
 // GPL-3.0-or-later - see LICENSE
 // =============================================================================
 // What the RF analyzer received, as the server passes it on: the link, the channel,
-// the spectrum and its waterfall, the FM and DAB figures and the DAB mask. Levels
-// are relative and uncalibrated. It only reads.
+// the signals found, the spectrum (with max hold and average) and its waterfall,
+// the FM and DAB figures, the DAB constellation and impulse response and the DAB
+// mask. Levels are relative and uncalibrated. It only reads.
 import { useEffect, useRef, useState } from "react";
 import { ANALYZER_TEXT, type AnalyzerTexts } from "../analyzerText";
 import { ApiFailure, type Client } from "../api/client";
@@ -22,6 +23,10 @@ const CEILING = 0;
 /** The composite is drawn in dB against this deviation, down to the floor below. */
 const FULL_DEVIATION_HZ = 75_000;
 const COMPOSITE_FLOOR = -80;
+/** The impulse response is given against its strongest path, down to this. */
+const IMPULSE_FLOOR = -60;
+/** The constellation is scaled to a mean size of one: points further out than this stay at the edge. */
+const CONSTELLATION_EDGE = 1.6;
 /** Most points of a line or columns of the waterfall; more bins are folded, keeping the strongest. */
 const POINTS = 600;
 
@@ -112,15 +117,52 @@ export function fold(values: number[], points = POINTS): number[] {
   });
 }
 
-function Line({ values, floor, name, caption }: { values: number[]; floor: number; name: string; caption: string }) {
-  const drawn = fold(values);
-  const x = (index: number) => (index / Math.max(1, drawn.length - 1)) * 100;
+/** A further line of the same plot: told apart by its dashes and its name, not by colour alone. */
+interface Trace {
+  id: "max" | "average";
+  name: string;
+  values: number[];
+}
+
+function Line({ values, floor, name, caption, own, traces = [] }: { values: number[]; floor: number; name: string; caption: string; own?: string; traces?: Trace[] }) {
   const y = (level: number) => ((CEILING - Math.min(CEILING, Math.max(floor, level))) / (CEILING - floor)) * 40;
+  const points = (series: number[]) => {
+    const drawn = fold(series);
+    return drawn.map((level, index) => `${((index / Math.max(1, drawn.length - 1)) * 100).toFixed(2)},${y(level).toFixed(2)}`).join(" ");
+  };
   return (
     <figure className="plot">
       <svg viewBox="0 0 100 40" preserveAspectRatio="none" role="img" aria-label={name}>
         <title>{name}</title>
-        <polyline points={drawn.map((level, index) => `${x(index).toFixed(2)},${y(level).toFixed(2)}`).join(" ")} />
+        {traces.map((trace) => <polyline key={trace.id} data-trace={trace.id} points={points(trace.values)} />)}
+        <polyline data-trace="latest" points={points(values)} />
+      </svg>
+      <figcaption>
+        {traces.length > 0 && (
+          <span className="legend">
+            {[{ id: "latest", name: own ?? name }, ...traces].map((trace) => (
+              <span key={trace.id} data-legend={trace.id}>
+                <svg viewBox="0 0 24 4" aria-hidden="true"><line data-trace={trace.id} x1="0" y1="2" x2="24" y2="2" /></svg> {trace.name}
+              </span>
+            ))}
+          </span>
+        )}
+        {caption}
+      </figcaption>
+    </figure>
+  );
+}
+
+/** The differential symbols of a DAB frame: four tight clouds are a clean signal. */
+function Constellation({ i, q, name, caption }: { i: number[]; q: number[]; name: string; caption: string }) {
+  const at = (value: number) => Math.min(CONSTELLATION_EDGE, Math.max(-CONSTELLATION_EDGE, value)).toFixed(3);
+  return (
+    <figure className="plot constellation">
+      <svg viewBox={`${-CONSTELLATION_EDGE} ${-CONSTELLATION_EDGE} ${2 * CONSTELLATION_EDGE} ${2 * CONSTELLATION_EDGE}`} role="img" aria-label={name}>
+        <title>{name}</title>
+        <line x1={-CONSTELLATION_EDGE} y1="0" x2={CONSTELLATION_EDGE} y2="0" />
+        <line x1="0" y1={-CONSTELLATION_EDGE} x2="0" y2={CONSTELLATION_EDGE} />
+        {i.map((value, index) => <circle key={index} cx={at(value)} cy={at(-q[index]!)} r="0.025" />)}
       </svg>
       <figcaption>{caption}</figcaption>
     </figure>
@@ -192,10 +234,50 @@ function Channel({ own, reading }: { own: AnalyzerTexts; reading: AnalyzerDocume
         [own.power, write(number(channel.power_dbfs), "dBFS", 1)], [own.peak, write(number(channel.peak_dbfs), "dBFS", 1)],
         [own.peakOffset, write(number(channel.peak_offset_hz), "Hz", 0)], [own.bandwidth, write(number(channel.occupied_bandwidth_hz), "Hz", 0)],
         [own.floor, write(number(channel.floor_dbfs_per_bin), "dBFS", 1)],
+        [own.snr, write(number(channel.snr_estimate_db), "dB", 1)],
         [own.clipped, write(clipped === null ? null : clipped * 100, "%", 2)],
         [own.overload, write(typeof reading.overload === "boolean" ? reading.overload : null)],
       ]} />
     </>
+  );
+}
+
+/** What stands out of the floor. An analyzer that gives no list draws nothing; an empty list says there is nothing. */
+function Signals({ own, signals }: { own: AnalyzerTexts; signals: unknown }) {
+  const write = writer(own);
+  if (!Array.isArray(signals)) return null;
+  const rows = signals.map(object);
+  // A recording of unknown tuning only gives the distance from its centre.
+  const offsets = rows.some((signal) => number(signal.frequency_hz) === null && number(signal.offset_hz) !== null);
+  return (
+    <section data-testid="analyzer-signals">
+      <h2>{own.signals}</h2>
+      {rows.length === 0 ? <p className="hint">{own.noSignals}</p> : (
+        <div className="scroll">
+          <table>
+            <thead><tr><th>{offsets ? own.atOffset : own.frequency}</th><th>{own.width}</th><th>{own.level}</th><th>{own.snr}</th><th>{own.band}</th></tr></thead>
+            <tbody>
+              {rows.map((signal, index) => {
+                const frequency = number(signal.frequency_hz);
+                const width = number(signal.width_hz);
+                const band = word(signal.band);
+                const block = word(signal.dab_block);
+                const named = band === null ? MISSING : (own as Record<string, string>)[`band_${band}`] ?? band;
+                return (
+                  <tr key={index}>
+                    <td>{frequency === null ? write(number(signal.offset_hz), "Hz", 0) : write(frequency / 1e6, "MHz", 3)}</td>
+                    <td>{write(width === null ? null : width / 1000, "kHz", 0)}{signal.partial === true && <span className="hint"> ({own.partial})</span>}</td>
+                    <td>{write(number(signal.power_dbfs), "dBFS", 1)}</td>
+                    <td>{write(number(signal.snr_estimate_db), "dB", 1)}</td>
+                    <td>{block === null ? named : `${named} · ${block}`}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </section>
   );
 }
 
@@ -206,11 +288,16 @@ function Spectrum({ own, spectrum, waterfall }: { own: AnalyzerTexts; spectrum: 
   const bin = number(document.bin_hz);
   const rows = (Array.isArray(waterfall.rows) ? waterfall.rows : []).map((row) => numbers(object(row).levels)).filter((row) => row.length > 1);
   const span = first === null || bin === null ? MISSING : `${(first / 1000).toFixed(0)}…${((first + bin * (levels.length - 1)) / 1000).toFixed(0)} kHz`;
+  const traces = ([["max", own.maxHold, document.max_hold], ["average", own.average, document.average]] as const)
+    .map(([id, name, values]) => ({ id, name, values: numbers(values) }))
+    .filter((trace) => trace.values.length === levels.length);
+  const blocks = number(document.trace_blocks);
   return (
     <>
       <h2>{own.spectrum}</h2>
       {levels.length > 1
-        ? <Line values={levels} floor={FLOOR} name={own.spectrum} caption={`${span} · ${FLOOR}…${CEILING} dBFS`} />
+        ? <Line values={levels} floor={FLOOR} name={own.spectrum} own={own.latest} traces={traces}
+            caption={`${span} · ${FLOOR}…${CEILING} dBFS${traces.length > 0 && blocks !== null ? ` · ${own.accumulated}: ${blocks}` : ""}`} />
         : <p className="hint">{own.spectrum}: {MISSING}</p>}
       <h2>{own.waterfall}</h2>
       {rows.length > 0 ? <Waterfall rows={rows} name={own.waterfall} caption={`${own.oldestFirst} · ${FLOOR}…${CEILING} dBFS`} /> : <p className="hint">{own.waterfall}: {MISSING}</p>}
@@ -274,17 +361,37 @@ function Dab({ own, reading }: { own: AnalyzerTexts; reading: AnalyzerDocument }
   const services = Array.isArray(multiplex.services) ? multiplex.services.map(object) : [];
   const used = number(capacity.used_cu);
   const carriers = number(occupancy.active_carriers);
+  const points = object(dab.constellation);
+  const i = numbers(points.i);
+  const q = numbers(points.q);
+  const impulse = object(dab.impulse_response);
+  const echoes = numbers(impulse.level_db);
+  const step = number(impulse.step_us);
+  const start = number(impulse.first_us);
   return (
     <section data-testid="analyzer-dab">
       <h2>{own.dab}</h2>
       {status !== "ok" ? <p data-testid="dab-status">{why(own, status)}</p> : (
         <>
           <Facts name="analyzer-dab" rows={[
-            [own.mer, write(number(dab.mer_db), "dB", 1)], [own.frequencyError, write(number(sync.frequency_offset_hz), "Hz", 0)],
+            [own.mer, write(number(dab.mer_db), "dB", 1)], [own.snr, write(number(dab.snr_db), "dB", 1)], [own.frequencyError, write(number(sync.frequency_offset_hz), "Hz", 0)],
             [own.frames, write(number(sync.frames_analysed))], [own.bandwidth, write(number(occupancy.occupied_bandwidth_hz), "Hz", 0)],
             [own.carriers, carriers === null ? MISSING : `${carriers} / ${write(number(occupancy.carriers))}`],
             [own.nullDepth, write(number(occupancy.null_depth_db), "dB", 1)],
           ]} />
+          {i.length > 0 && i.length === q.length && (
+            <>
+              <h3>{own.constellation}</h3>
+              <Constellation i={i} q={q} name={own.constellation} caption={`${i.length} ${own.points}`} />
+            </>
+          )}
+          {echoes.length > 1 && step !== null && start !== null && (
+            <>
+              <h3>{own.impulse}</h3>
+              <Line values={echoes} floor={IMPULSE_FLOOR} name={own.impulse}
+                caption={`${start.toFixed(0)}…${(start + step * (echoes.length - 1)).toFixed(0)} µs · ${IMPULSE_FLOOR}…${CEILING} dB (0 dB = ${own.strongest})`} />
+            </>
+          )}
           <h3>{own.masks}</h3>
           <div className="scroll">
             <table data-testid="analyzer-masks">
@@ -365,6 +472,7 @@ export function Analyzer({ language, text, client }: { language: Language; text:
           ]} />
           {word(reading.error) !== null && <p role="alert" className="problem">{word(reading.error)}</p>}
           <Channel own={own} reading={reading} />
+          <Signals own={own} signals={reading.signals} />
           {parts !== null && (
             <>
               <Spectrum own={own} spectrum={object(parts.spectrum.reading)} waterfall={object(parts.waterfall.reading)} />

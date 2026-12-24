@@ -156,6 +156,14 @@ span.confirm button { margin: 0; }
 .analyzer .plot canvas { image-rendering: pixelated; }
 .analyzer .plot polyline { fill: none; stroke: var(--accent); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 .analyzer .plot figcaption { color: var(--muted); font-size: 0.8rem; }
+.analyzer .plot polyline[data-trace="max"], .analyzer .legend line[data-trace="max"] { stroke: var(--strong); stroke-width: 1; stroke-dasharray: 6 3; }
+.analyzer .plot polyline[data-trace="average"], .analyzer .legend line[data-trace="average"] { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 2 2; }
+.analyzer .legend { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; }
+.analyzer .legend svg { display: inline-block; width: 1.5rem; height: 0.25rem; border: 0; background: none; vertical-align: middle; }
+.analyzer .legend line { stroke: var(--accent); stroke-width: 2; }
+.analyzer .constellation svg { width: auto; max-width: 100%; aspect-ratio: 1; }
+.analyzer .constellation line { stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.analyzer .constellation circle { fill: var(--accent); }
 .analyzer [data-old="true"] { border: 2px dashed var(--muted); border-radius: 6px; padding: 0 0.7rem; }
 .analyzer table, .channels-table { font-size: 0.9rem; margin-bottom: 0.8rem; }
 .channels-table button { margin: 0; }
