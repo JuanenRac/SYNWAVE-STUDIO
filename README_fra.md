@@ -45,7 +45,7 @@ GPL-3.0-or-later - see LICENSE
 | Technologies | React 19, TypeScript, Vite |
 | Cible | Navigateur web |
 | Licence | GPL-3.0-or-later |
-| Tests | 306 (`vitest`) |
+| Tests | 324 (`vitest`) |
 
 ## 📡 De quoi il s'agit
 
@@ -67,7 +67,7 @@ Les paquets d'une version sont signés avec Ed25519. La clé publique est [`synw
 
 ## 🔧 Ce qui existe aujourd'hui
 
-Un premier Studio sur l'API à l'état de brouillon de SYNWAVE-SERVER, essayé contre son sous-système simulé : connexion par jeton ou par utilisateur et mot de passe (code à usage unique facultatif), utilisateurs et rôles, audit et sauvegardes du serveur, seul ce que le rôle de l'utilisateur permet est proposé, tableau de bord avec qualité et fraîcheur de la télémétrie, alarmes avec acquittement et effacement des défauts verrouillés, demande de coupure RF, événements et transaction de configuration avec ses gardes, en huit langues. Un en-tête permanent reste visible avec un panneau d'état de l'émetteur (état, condition RF, résumé de la télémétrie qui avertit quand les mesures sont anciennes, et alarmes actives), et la demande de coupure RF est toujours à portée. Un test de contrat vérifie que chaque route, corps et code d'erreur utilisé par le client figure dans le contrat de SYNWAVE-CORE et dans le client TypeScript de SYNWAVE-SDK. Il a vingt thèmes, clairs, sombres et à fort contraste (le principal en blanc, argent, rouge et noir du logo), et peut suivre le réglage du système ; un thème ne change que les couleurs. Le panneau d'état indique si la coupure est demandée, confirmée par une mesure ou non confirmée. Pour un administrateur, la zone Maintenance propose la mise à jour des programmes depuis GitHub ou depuis un paquet signé, voies désactivées par défaut dans le serveur. La zone Programmation montre la grille, ce qui est en vigueur, les prochains changements et un forçage manuel. Le panneau d'état montre aussi la référence de temps et le verrou « local uniquement », les mises à jour sont confirmées deux fois et peuvent être planifiées, un administrateur voit les informations, le journal et le diagnostic du serveur, et une zone d'aide existe. Le reste du menu est encore vide. Aucune action ne mène à l'émission. Le lancement est décrit dans docs/USAGE.md.
+Un premier Studio sur l'API à l'état de brouillon de SYNWAVE-SERVER, essayé contre son sous-système simulé : connexion par jeton ou par utilisateur et mot de passe (code à usage unique facultatif), utilisateurs et rôles, audit et sauvegardes du serveur, seul ce que le rôle de l'utilisateur permet est proposé, tableau de bord avec qualité et fraîcheur de la télémétrie, alarmes avec acquittement et effacement des défauts verrouillés, demande de coupure RF, événements et transaction de configuration avec ses gardes, en huit langues. Un en-tête permanent reste visible avec un panneau d'état de l'émetteur (état, condition RF, résumé de la télémétrie qui avertit quand les mesures sont anciennes, et alarmes actives), et la demande de coupure RF est toujours à portée. Un test de contrat vérifie que chaque route, corps et code d'erreur utilisé par le client figure dans le contrat de SYNWAVE-CORE et dans le client TypeScript de SYNWAVE-SDK. Il a vingt thèmes, clairs, sombres et à fort contraste (le principal en blanc, argent, rouge et noir du logo), et peut suivre le réglage du système ; un thème ne change que les couleurs. Le panneau d'état indique si la coupure est demandée, confirmée par une mesure ou non confirmée. Pour un administrateur, la zone Maintenance propose la mise à jour des programmes depuis GitHub ou depuis un paquet signé, voies désactivées par défaut dans le serveur. La zone Programmation montre la grille, ce qui est en vigueur, les prochains changements et un forçage manuel. Le panneau d'état montre aussi la référence de temps et le verrou « local uniquement », les mises à jour sont confirmées deux fois et peuvent être planifiées, un administrateur voit les informations, le journal et le diagnostic du serveur, et une zone d'aide existe. Le reste du menu est encore vide. Aucune action ne mène à l'émission. Le lancement est décrit dans docs/USAGE.md. La zone de diffusion édite un multiplex DAB avec sa capacité et l'enregistre dans un fichier, sans l'envoyer à l'équipement ; les zones PA et alimentation montrent les mesures en direct, pour l'instant simulées, avec des jauges, des graphiques et l'historique du serveur.
 
 ## 📸 Captures d'écran
 
@@ -113,6 +113,24 @@ Prises sur le Studio en fonctionnement face à SYNWAVE-SERVER et son sous-systè
   <img src="docs/screenshots/configuration-complete.png" alt="Transaction de configuration terminée" width="90%">
   <br>
   <sub>Transaction de configuration terminée</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/multiplex.png" alt="Éditeur du multiplex DAB : sous-canaux, services et capacité" width="90%">
+  <br>
+  <sub>Éditeur du multiplex DAB : sous-canaux, services et capacité</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/panel-pa.png" alt="Panneau de l&#x27;amplificateur : puissance, ROS, températures et ventilateurs (simulés)" width="90%">
+  <br>
+  <sub>Panneau de l'amplificateur : puissance, ROS, températures et ventilateurs (simulés)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/panel-power.png" alt="Panneau d&#x27;alimentation : tensions, courants et consommations (simulés)" width="90%">
+  <br>
+  <sub>Panneau d'alimentation : tensions, courants et consommations (simulés)</sub>
 </p>
 
 <p align="center">
