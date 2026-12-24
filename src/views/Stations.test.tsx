@@ -200,7 +200,7 @@ describe("the multiplex editor", () => {
     expect(box.querySelector('[data-testid="multiplex"]')!.textContent).toContain("ECC E2");
     const meters = [...box.querySelectorAll('[data-testid="vu"]')];
     expect(meters.map((meter) => meter.getAttribute("data-state"))).toEqual(["audio", "none"]);
-    expect(box.textContent).toContain("2-A · 128 CU");
+    expect(box.textContent).toContain("DAB · 128 kbit/s · 2 · 116 CU");
   });
 
   it("stops the output and loads or deletes a saved multiplex only after a confirmation", async () => {

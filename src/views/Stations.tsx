@@ -26,7 +26,14 @@ const BITRATES = Array.from({ length: 21 }, (_, index) => 32 + index * 8);
 const MP2_BITRATES = [64, 96, 112, 128, 160, 192];
 const CU_PER_8K: Record<number, number> = { 1: 12, 2: 8, 3: 6, 4: 4 };
 const CAPACITY = 864;
-export const unitsOf = (bitrate: number, protection: number) => (bitrate / 8) * (CU_PER_8K[protection] ?? 6);
+// DAB (MPEG Layer II) takes unequal protection: the capacity units of EN 300 401 at levels 1 to 4; 0 without a profile.
+const MP2_CU: Record<number, number[]> = {
+  64: [70, 58, 48, 42], 80: [84, 70, 58, 52], 96: [104, 84, 70, 58], 112: [0, 104, 84, 70],
+  128: [140, 116, 96, 84], 160: [168, 140, 116, 104], 192: [208, 168, 140, 116],
+};
+export const unitsOf = (bitrate: number, protection: number, codec: string = "dab+") =>
+  codec === "dab" ? (MP2_CU[bitrate]?.[protection - 1] ?? 0) : (bitrate / 8) * (CU_PER_8K[protection] ?? 6);
+const levelName = (protection: number, codec: string) => (codec === "dab" ? String(protection) : `${protection}-A`);
 /** What a change of these restarts the multiplexer; the rest only restarts the audio of the station. */
 const MUX_FIELDS = ["label", "short_label", "genre", "language", "sid", "bitrate_kbps", "codec", "protection", "enabled", "name"] as const;
 
@@ -65,7 +72,7 @@ function StationForm({ own, more, language, text, start, adding, busy, sbr, edit
   const codec = fields.codec ?? "dab+";
   const protection = fields.protection ?? 3;
   const rates = codec === "dab" ? MP2_BITRATES : BITRATES;
-  const units = unitsOf(fields.bitrate_kbps, protection);
+  const units = unitsOf(fields.bitrate_kbps, protection, codec);
   const total = used - counted + (fields.enabled ? units : 0);
   const restarts = adding || MUX_FIELDS.some((key) => (fields[key] ?? "") !== (start[key] ?? ""));
   return (
@@ -114,7 +121,7 @@ function StationForm({ own, more, language, text, start, adding, busy, sbr, edit
           {editor && (
             <label>{more.protection}
               <select name="protection" value={protection} onChange={(event) => setFields({ ...fields, protection: Number(event.target.value) })}>
-                {[1, 2, 3, 4].map((level) => <option key={level} value={level}>{level}-A</option>)}
+                {[1, 2, 3, 4].map((level) => <option key={level} value={level}>{levelName(level, codec)}</option>)}
               </select>
               <span className="hint">{more.protectionHint}</span>
             </label>
@@ -388,7 +395,7 @@ export function Stations({ language, text, client, me }: { language: Language; t
   const form = (station: Station | null) => report && (
     <StationForm own={own} more={more} language={language} text={text} start={station ? fieldsOf(station) : EMPTY} adding={station === null} busy={busy}
       sbr={report.sbr_available === true} editor={editor} used={used} output={output}
-      counted={station && station.enabled ? unitsOf(station.bitrate_kbps, station.protection ?? 3) : 0}
+      counted={station && station.enabled ? unitsOf(station.bitrate_kbps, station.protection ?? 3, station.codec) : 0}
       onSave={(fields) => void save(fields)} onCancel={() => setEditing(null)} />
   );
 
@@ -417,8 +424,8 @@ export function Stations({ language, text, client, me }: { language: Language; t
             </div>
             <div className="capacity-bar" role="img" aria-label={fill(more.used, { used, total: report.capacity.total })}>
               {report.stations.filter((station) => station.enabled).map((station) => (
-                <span key={station.id} title={`${station.name}: ${unitsOf(station.bitrate_kbps, station.protection ?? 3)} CU`}
-                  style={{ width: `${(unitsOf(station.bitrate_kbps, station.protection ?? 3) / report.capacity.total) * 100}%` }} />
+                <span key={station.id} title={`${station.name}: ${unitsOf(station.bitrate_kbps, station.protection ?? 3, station.codec)} CU`}
+                  style={{ width: `${(unitsOf(station.bitrate_kbps, station.protection ?? 3, station.codec) / report.capacity.total) * 100}%` }} />
               ))}
             </div>
             <div className="capacity-line">
@@ -478,7 +485,7 @@ export function Stations({ language, text, client, me }: { language: Language; t
                 <VuMeter levels={levelsOf(station)} own={more} left={own.left} right={own.right} />
                 <span className="station-now">{own.title_now}: {station.title || "—"}</span>
                 <span className="station-now">{own.onReceiver}: {station.label_on_air || "—"}</span>
-                <span className="hint">{station.label} · {station.sid} · {station.codec === "dab" ? "DAB" : "DAB+"} · {station.bitrate_kbps} kbit/s{station.sbr === true ? " · HE-AAC" : ""}{editor ? ` · ${station.protection ?? 3}-A · ${unitsOf(station.bitrate_kbps, station.protection ?? 3)} CU` : ""}</span>
+                <span className="hint">{station.label} · {station.sid} · {station.codec === "dab" ? "DAB" : "DAB+"} · {station.bitrate_kbps} kbit/s{station.sbr === true ? " · HE-AAC" : ""}{editor ? ` · ${levelName(station.protection ?? 3, station.codec ?? "dab+")} · ${unitsOf(station.bitrate_kbps, station.protection ?? 3, station.codec)} CU` : ""}</span>
                 <div className="row">
                   <button type="button" data-action="station-listen" aria-pressed={listening === station.id} disabled={station.on_air === "off"} onClick={() => listen(station.id)}>
                     {listening === station.id ? own.stopListen : own.listen}
