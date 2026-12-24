@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.0.6] - Level ceiling, DAB chain card and built-in help
+
 - RF analyzer: tuner card (frequency with steps and DAB blocks, width seen, gain) for the engineer and the administrator, reception only, in the eight languages; the picture is now asked for every 500 ms (it was 1000). Needs a server and an analyzer that offer tuning; tried with a stand-in server only.
 
 ### Multiplex editor and level meters (Broadcast, streaming stations)
