@@ -49,9 +49,6 @@ const en = {
   why_PERMISSION_DENIED: "no permission",
   why_INVALID_STATE: "only with RF off",
   why_RF_PLAN_CONFLICT: "frequency or block already used",
-  help_fm: "FM: for each channel, the audio levels, the MPX spectrum, pilot, deviation and RDS data.",
-  help_dab: "DAB: ensemble, services, capacity, ETI, EDI and errors.",
-  help_settings: "Settings: change what your role allows, with search, confirmation and undo.",
 };
 
 export type SettingsTexts = typeof en;
@@ -99,9 +96,6 @@ const es: SettingsTexts = {
   why_PERMISSION_DENIED: "sin permiso",
   why_INVALID_STATE: "solo con la RF apagada",
   why_RF_PLAN_CONFLICT: "frecuencia o bloque ya en uso",
-  help_fm: "FM: por cada canal, niveles de audio, espectro MPX, piloto, desviación y datos RDS.",
-  help_dab: "DAB: conjunto, servicios, capacidad, ETI, EDI y errores.",
-  help_settings: "Ajustes: cambie lo que su perfil permita, con búsqueda, confirmación y vuelta atrás.",
 };
 
 const de: SettingsTexts = {
@@ -147,9 +141,6 @@ const de: SettingsTexts = {
   why_PERMISSION_DENIED: "keine Berechtigung",
   why_INVALID_STATE: "nur bei ausgeschalteter HF",
   why_RF_PLAN_CONFLICT: "Frequenz oder Block bereits belegt",
-  help_fm: "UKW: je Kanal Audiopegel, MPX-Spektrum, Pilotton, Hub und RDS-Daten.",
-  help_dab: "DAB: Ensemble, Programme, Kapazität, ETI, EDI und Fehler.",
-  help_settings: "Einstellungen: ändern, was Ihre Rolle erlaubt, mit Suche, Bestätigung und Rücknahme.",
 };
 
 const fr: SettingsTexts = {
@@ -195,9 +186,6 @@ const fr: SettingsTexts = {
   why_PERMISSION_DENIED: "pas d'autorisation",
   why_INVALID_STATE: "uniquement RF éteinte",
   why_RF_PLAN_CONFLICT: "fréquence ou bloc déjà utilisé",
-  help_fm: "FM : pour chaque canal, niveaux audio, spectre MPX, pilote, excursion et données RDS.",
-  help_dab: "DAB : ensemble, services, capacité, ETI, EDI et erreurs.",
-  help_settings: "Réglages : modifiez ce que votre rôle permet, avec recherche, confirmation et annulation.",
 };
 
 const it: SettingsTexts = {
@@ -243,9 +231,6 @@ const it: SettingsTexts = {
   why_PERMISSION_DENIED: "nessun permesso",
   why_INVALID_STATE: "solo con RF spenta",
   why_RF_PLAN_CONFLICT: "frequenza o blocco già in uso",
-  help_fm: "FM: per ogni canale, livelli audio, spettro MPX, pilota, deviazione e dati RDS.",
-  help_dab: "DAB: ensemble, servizi, capacità, ETI, EDI ed errori.",
-  help_settings: "Impostazioni: modifica ciò che il tuo ruolo consente, con ricerca, conferma e annullamento.",
 };
 
 const ja: SettingsTexts = {
@@ -291,9 +276,6 @@ const ja: SettingsTexts = {
   why_PERMISSION_DENIED: "権限がありません",
   why_INVALID_STATE: "RFオフのときのみ",
   why_RF_PLAN_CONFLICT: "周波数またはブロックが使用中",
-  help_fm: "FM：チャンネルごとの音声レベル、MPXスペクトル、パイロット、周波数偏移、RDSデータ。",
-  help_dab: "DAB：アンサンブル、サービス、容量、ETI、EDI、エラー。",
-  help_settings: "設定：役割で許可された項目を、検索・確認・取り消しつきで変更します。",
 };
 
 const zh: SettingsTexts = {
@@ -339,9 +321,6 @@ const zh: SettingsTexts = {
   why_PERMISSION_DENIED: "没有权限",
   why_INVALID_STATE: "仅在射频关闭时",
   why_RF_PLAN_CONFLICT: "频率或频率块已被占用",
-  help_fm: "FM：各通道的音频电平、MPX 频谱、导频、频偏和 RDS 数据。",
-  help_dab: "DAB：复用组、业务、容量、ETI、EDI 和错误。",
-  help_settings: "设置：在角色允许范围内更改，支持搜索、确认和撤销。",
 };
 
 const pt: SettingsTexts = {
@@ -387,9 +366,6 @@ const pt: SettingsTexts = {
   why_PERMISSION_DENIED: "sem permissão",
   why_INVALID_STATE: "só com a RF desligada",
   why_RF_PLAN_CONFLICT: "frequência ou bloco já em uso",
-  help_fm: "FM: para cada canal, níveis de áudio, espetro MPX, piloto, desvio e dados RDS.",
-  help_dab: "DAB: ensemble, serviços, capacidade, ETI, EDI e erros.",
-  help_settings: "Definições: altere o que o seu perfil permite, com procura, confirmação e anulação.",
 };
 
 export const SETTINGS_TEXT: Record<Language, SettingsTexts> = { en, es, de, fr, it, ja, zh, pt };
