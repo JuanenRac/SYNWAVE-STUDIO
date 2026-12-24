@@ -156,9 +156,9 @@ test("a multiplex of ten streaming stations is made, changed, played, listened t
 
   // Name the multiplex.
   await action(page, "ensemble-edit").click();
-  await page.locator('input[name="ensemble-label"]').fill("SYNWAVE Valle");
-  await page.locator('input[name="ensemble-short_label"]').fill("Valle");
-  await page.locator('input[name="ensemble-id"]').fill("E1C1");
+  await stations.locator('input[name="ensemble-label"]').fill("SYNWAVE Valle");
+  await stations.locator('input[name="ensemble-short_label"]').fill("Valle");
+  await stations.locator('input[name="ensemble-id"]').fill("E1C1");
   await action(page, "ensemble-save").click();
   await expect(stations.getByTestId("multiplex")).toContainText("SYNWAVE Valle");
 
