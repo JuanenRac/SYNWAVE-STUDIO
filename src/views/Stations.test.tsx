@@ -142,6 +142,8 @@ describe("the streaming stations", () => {
       await show({ language, view: offered });
       await click("station-add");
       expect(box.textContent, language).toContain(STATION_TEXT[language].sbrHelp);
+      for (const rate of ["48", "56", "80", "88"]) expect(STATION_TEXT[language].sbrHelp, language).toContain(rate);
+      expect(STATION_TEXT[language].sbrHelp, language).not.toContain("32");
     }
   });
 
