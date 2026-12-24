@@ -137,6 +137,24 @@ describe("the settings area", () => {
     expect(control("system.name").value).toBe("Something");
   });
 
+  it("says why a level above the licensed limit was refused, in the language of Studio", async () => {
+    const server = new Server();
+    catalog.settings.push(spec("fm.{channel}.level_db", { default: -6 }));
+    try {
+      await render(server, "es");
+      server.refuse = { code: "INVALID_STATE", details: {
+        reason: "above_licensed_limit", licensed_limit_db: -10,
+        errors: [{ setting: "fm.1.level_db", code: "INVALID_STATE", reason: "above the licensed limit of -10 dB" }],
+      } };
+      write("fm.1.level_db", "-3");
+      await click("apply");
+      expect(box.querySelector('[data-error="fm.1.level_db"]')!.textContent).toContain("por encima del límite de la licencia, -10 dB");
+      expect(control("fm.1.level_db").value).toBe("-3");
+    } finally {
+      catalog.settings.pop();
+    }
+  });
+
   it("says how many days of history the disk has room for, and why more were refused", async () => {
     const server = new Server();
     server.view = { ...server.view, values: { ...values, "system.history_days": 30 }, history_space: { bytes_per_day: 3_000_000, used_bytes: 2000, days_max: 40 } };

@@ -16,6 +16,7 @@ import { changed, Check, Field, Panel } from "../rds/Fields";
 import { Days } from "../rds/Timetable";
 import "../rds/rds.css";
 import { POWER } from "./texts";
+import { SETTINGS_TEXT } from "../../settingsText";
 
 /** The same grid as the RDS timetable, with the level written where that one names a preset. */
 export const asGrid = (table: Table): RdsTimetable => {
@@ -57,7 +58,11 @@ export function PowerTimetable({ text, language, client, me }: { text: Texts; la
   const failure = useCallback((thrown: unknown) => {
     const known = thrown instanceof ApiFailure ? thrown : new ApiFailure("INTERNAL_FAULT");
     const problems = Array.isArray(known.details.problems) ? (known.details.problems as { field: string; problem: string }[]) : [];
-    setError(`${label(text, "err", known.code)} ${problems.map((item) => `${item.field}: ${item.problem}`).join("; ")}`);
+    setError(`${label(text, "err", known.code)} ${problems.map((item) => {
+      // The server says the licensed limit in English; it is said here in the language of Studio.
+      const limit = /licensed limit of (-?[0-9.]+) dB/.exec(item.problem)?.[1];
+      return `${item.field}: ${limit === undefined ? item.problem : SETTINGS_TEXT[language].aboveLimit.replace("{0}", limit)}`;
+    }).join("; ")}`);
   }, [text]);
 
   const read = useCallback(async () => {

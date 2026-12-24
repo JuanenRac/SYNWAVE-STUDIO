@@ -47,6 +47,8 @@ const en: HelpTexts = {
       "A DAB multiplex editor: ensemble, sub-channels with their protection and bit rate, services and components, the capacity used of 864 units and every problem found.",
       "The draft stays in this browser. You can open and save the JSON document, and save multiplex.conf when there is no problem. A role that may configure can apply it, after a confirmation, to the DAB chain service of the server computer: it is checked there, the outputs stop for a moment and the previous one comes back if it does not run; you can also go back to the previous one. It needs a server set up for it; it is a simulation and nothing here starts transmission.",
       "Where the server has streaming stations, the page has two parts: Live stations and Multiplex file. The live part is for the DAB+ streaming stations of the server computer: add, change or remove internet radio streams with their backup, names, logo and bit rate, watch the level of each one, the source in use and the alarms, and listen here or on the audio output of that computer. Changing them needs a role that may configure or administer (engineer or administrator). It needs a server set up for it; there is no radio output and nothing is transmitted. Each station has an HE-AAC (SBR) box, off as shipped. Off does not mean AAC LC: the encoder chooses by bit rate (HE-AAC v2 up to 48 kbit/s, HE-AAC from 56 to 80, AAC LC from 88). On only acts above 48 kbit/s: it changes nothing from 56 to 80 and uses SBR from 88; at 48 or less the encoder keeps HE-AAC v2. It has only been checked with software decoders, and the box is greyed out while the station service does not offer it. Streams are taken from internet addresses only: one from your own network or from the server computer has to be named in private_networks in the configuration of the station service, else the station stays silent with the alarm that the address is not allowed.",
+      "Live stations is split into Services, Sub-channels, Outputs and Functions. A capacity bar shows the share of each sub-channel and refuses a multiplex that does not fit, saying by how much. The channel mode offers only what the codec and the server take; the rest is greyed out. Changing the ensemble, the order or restarting a running output is confirmed first. Under Functions every part of the editor can be switched off.",
+      "In the multiplex file, “Network inputs and outputs” writes the chain.conf lines for ZeroMQ encoder inputs, up to 16 further EDI destinations and live changes of the multiplex. All are off until chosen, and they cannot be applied from here: copy them by hand.",
     ],
     fm: [
       "For each channel, as the server reports it: frequency, input levels and peaks, processing, MPX spectrum, pilot, deviation and RDS data. It only reads.",
@@ -55,6 +57,7 @@ const en: HelpTexts = {
     dab: [
       "For each channel, as the server reports it: ensemble, services, sub-channels, capacity in CU, ETI, EDI, time stamps and error counters. It only reads.",
       "The DAB chain card (software encoder and multiplexer of the server computer) appears only when the server is set to read it; nothing of it is on air. A missing value is a dash and simulated figures are marked.",
+      "Where the chain reports them, the card also shows the levels of a ZeroMQ encoder, the further EDI destinations with their counters and the changes taken without stopping.",
     ],
     programme: [
       "What is in force and where each field comes from (service names, texts, audio source and announcements), the next changes, the weekly grid and one-off events.",
@@ -100,6 +103,7 @@ const en: HelpTexts = {
     settings: [
       "Every setting of the server catalog and the alarm limits, with search and a channel chooser. Changes are applied together or not at all, on the version they were made on.",
       "A change that is not live asks for confirmation and the last one can be undone. What your role may not change is locked, and so is what needs RF off while that is not confirmed. No setting turns RF on.",
+      "An output level above the licensed limit is refused, not cut: the screen says the limit and nothing is applied.",
     ],
     maintenance: [
       "For an administrator: server information, log, a diagnostics file without passwords or keys, restart (when the server allows it), updates and an encrypted backup with a passphrase of at least 12 characters. Restoring ends every session.",
@@ -141,6 +145,8 @@ const es: HelpTexts = {
       "Un editor de multiplex DAB: ensemble, subcanales con su protección y tasa binaria, servicios y componentes, la capacidad usada de 864 unidades y todos los problemas encontrados.",
       "El borrador queda en este navegador. Puede abrir y guardar el documento JSON, y guardar multiplex.conf cuando no hay problemas. Un rol que puede configurar puede aplicarlo, tras una confirmación, al servicio de la cadena DAB del equipo del servidor: allí se comprueba, las salidas se paran un momento y vuelve el anterior si no funciona; también se puede volver al anterior. Requiere un servidor configurado para ello; es una simulación y nada de aquí inicia la emisión.",
       "Si el servidor tiene emisoras de streaming, la página tiene dos partes: Emisoras en directo y Fichero de múltiplex. La parte en directo es la de las emisoras de streaming DAB+ del equipo del servidor: añadir, cambiar o quitar radios por internet con su reserva, nombres, logo y tasa binaria, ver el nivel de cada una, la fuente en uso y las alarmas, y escuchar aquí o por la salida de audio de ese equipo. Cambiarlas requiere un rol que pueda configurar o administrar (ingeniero o administrador). Necesita un servidor configurado para ello; no hay salida de radio y no se emite nada. Cada emisora tiene una casilla HE-AAC (SBR), apagada de fábrica. Apagada no significa AAC LC: el codificador elige según la tasa binaria (HE-AAC v2 hasta 48 kbit/s, HE-AAC de 56 a 80, AAC LC desde 88). Marcada solo actúa por encima de 48 kbit/s: no cambia nada de 56 a 80 y usa SBR desde 88; a 48 o menos el codificador mantiene HE-AAC v2. Solo se ha comprobado con decodificadores por software, y la casilla aparece desactivada mientras el servicio de emisoras no la ofrezca. Solo se admiten direcciones de internet: un origen de su propia red o del equipo del servidor hay que anotarlo en private_networks en la configuración del servicio de emisoras; si no, la emisora queda en silencio con la alarma de dirección no permitida.",
+      "Las emisoras en vivo se dividen en Servicios, Subcanales, Salidas y Funciones. Una barra de capacidad muestra la parte de cada subcanal y rechaza un múltiplex que no cabe, diciendo cuánto sobra. El modo de canal solo ofrece lo que admiten el códec y el servidor; lo demás sale desactivado. Cambiar el conjunto, el orden o reiniciar una salida en marcha se confirma antes. En Funciones se puede apagar cada parte del editor.",
+      "En el fichero de múltiplex, «Entradas y salidas de red» escribe las líneas de chain.conf para entradas de codificador ZeroMQ, hasta 16 destinos EDI más y cambios del múltiplex en caliente. Todo está apagado hasta que se elija, y no se puede aplicar desde aquí: se copian a mano.",
     ],
     fm: [
       "Por canal, tal como lo informa el servidor: frecuencia, niveles y picos de entrada, procesado, espectro MPX, piloto, desviación y datos RDS. Solo lee.",
@@ -149,6 +155,7 @@ const es: HelpTexts = {
     dab: [
       "Por canal, tal como lo informa el servidor: ensemble, servicios, subcanales, capacidad en CU, ETI, EDI, marcas de tiempo y contadores de errores. Solo lee.",
       "La ficha de la cadena DAB (codificador y multiplexor por software del equipo del servidor) aparece solo si el servidor está configurado para leerla; nada de ella está en antena. Un valor que falta es un guion y las cifras simuladas se marcan.",
+      "Cuando la cadena los comunica, la ficha muestra además los niveles de un codificador ZeroMQ, los destinos EDI añadidos con sus contadores y los cambios aceptados sin parar.",
     ],
     programme: [
       "Lo que está en vigor y de dónde viene cada campo (nombres de servicio, textos, fuente de audio y avisos), los próximos cambios, la parrilla semanal y los eventos puntuales.",
@@ -194,6 +201,7 @@ const es: HelpTexts = {
     settings: [
       "Todos los ajustes del catálogo del servidor y los límites de alarma, con búsqueda y selector de canal. Los cambios se aplican juntos o no se aplican, sobre la versión en la que se hicieron.",
       "Un cambio que no es en caliente pide confirmación y el último se puede deshacer. Lo que su perfil no puede cambiar está bloqueado, igual que lo que exige la RF apagada mientras no esté confirmado. Ningún ajuste enciende la RF.",
+      "Un nivel de salida por encima del límite de la licencia se rechaza, no se recorta: la pantalla dice el límite y no se aplica nada.",
     ],
     maintenance: [
       "Para un administrador: información del servidor, registro, un fichero de diagnóstico sin contraseñas ni claves, reinicio (si el servidor lo permite), actualizaciones y una copia cifrada con una frase de al menos 12 caracteres. Restaurar cierra todas las sesiones.",
@@ -235,6 +243,8 @@ const de: HelpTexts = {
       "Ein Editor für DAB-Multiplexe: Ensemble, Unterkanäle mit Schutz und Bitrate, Dienste und Komponenten, die belegte Kapazität von 864 Einheiten und alle gefundenen Probleme.",
       "Der Entwurf bleibt in diesem Browser. Sie können das JSON-Dokument öffnen und speichern und multiplex.conf speichern, wenn kein Problem vorliegt. Eine Rolle mit Konfigurationsrecht kann ihn nach einer Bestätigung auf den DAB-Kettendienst des Serverrechners anwenden: dort wird er geprüft, die Ausgänge halten kurz an, und läuft er nicht, kommt der vorige zurück; auch von Hand kann man zum vorigen zurück. Dafür muss der Server eingerichtet sein; es ist eine Simulation, und nichts hier startet die Aussendung.",
       "Hat der Server Streaming-Sender, besteht die Seite aus zwei Teilen: Sender live und Multiplex-Datei. Der Live-Teil gehört den DAB+-Streaming-Sendern des Serverrechners: Internetradios mit Ersatz, Namen, Logo und Bitrate hinzufügen, ändern oder entfernen, Pegel, aktive Quelle und Alarme jedes Senders sehen und hier oder über den Tonausgang jenes Rechners anhören. Ändern erfordert eine Rolle mit Konfigurations- oder Verwaltungsrecht (Ingenieur oder Administrator). Der Server muss dafür eingerichtet sein; es gibt keinen Funkausgang und nichts wird gesendet. Jeder Sender hat ein Kästchen HE-AAC (SBR), ab Werk aus. Aus bedeutet nicht AAC LC: Der Encoder wählt nach der Bitrate (HE-AAC v2 bis 48 kbit/s, HE-AAC von 56 bis 80, AAC LC ab 88). Ein wirkt nur über 48 kbit/s: Von 56 bis 80 ändert es nichts, ab 88 nutzt es SBR; bis 48 behält der Encoder HE-AAC v2. Geprüft ist es nur mit Software-Decodern, und das Kästchen ist ausgegraut, solange der Senderdienst es nicht anbietet. Angenommen werden nur Internetadressen: Eine Quelle aus dem eigenen Netz oder vom Serverrechner muss in der Konfiguration des Senderdienstes unter private_networks eingetragen sein, sonst bleibt der Sender stumm und meldet, dass die Adresse nicht erlaubt ist.",
+      "Die Live-Sender sind in Dienste, Unterkanäle, Ausgänge und Funktionen gegliedert. Ein Kapazitätsbalken zeigt den Anteil jedes Unterkanals und weist einen zu großen Multiplex mit der Überschreitung ab. Der Kanalmodus bietet nur, was Codec und Server annehmen; der Rest ist ausgegraut. Änderungen an Ensemble oder Reihenfolge und der Neustart eines laufenden Ausgangs werden erst bestätigt. Unter Funktionen lässt sich jeder Teil des Editors abschalten.",
+      "In der Multiplexdatei schreibt „Netzeingänge und -ausgänge“ die chain.conf-Zeilen für ZeroMQ-Encoder-Eingänge, bis zu 16 weitere EDI-Ziele und Änderungen im Betrieb. Alles ist aus, bis es gewählt wird, und lässt sich nicht von hier anwenden: von Hand übernehmen.",
     ],
     fm: [
       "Je Kanal, wie vom Server gemeldet: Frequenz, Eingangspegel und Spitzen, Verarbeitung, MPX-Spektrum, Pilot, Hub und RDS-Daten. Nur Anzeige.",
@@ -243,6 +253,7 @@ const de: HelpTexts = {
     dab: [
       "Je Kanal, wie vom Server gemeldet: Ensemble, Dienste, Unterkanäle, Kapazität in CU, ETI, EDI, Zeitstempel und Fehlerzähler. Nur Anzeige.",
       "Die Karte der DAB-Kette (Software-Encoder und -Multiplexer des Serverrechners) erscheint nur, wenn der Server sie auslesen soll; davon ist nichts auf Sendung. Ein fehlender Wert ist ein Strich, simulierte Werte sind markiert.",
+      "Meldet die Kette sie, zeigt die Karte auch die Pegel eines ZeroMQ-Encoders, die weiteren EDI-Ziele mit ihren Zählern und die ohne Anhalten übernommenen Änderungen.",
     ],
     programme: [
       "Was gerade gilt und woher jedes Feld kommt (Dienstnamen, Texte, Audioquelle und Durchsagen), die nächsten Änderungen, das Wochenraster und die einmaligen Ereignisse.",
@@ -288,6 +299,7 @@ const de: HelpTexts = {
     settings: [
       "Alle Einstellungen aus dem Katalog des Servers und die Alarmgrenzen, mit Suche und Kanalwahl. Änderungen werden gemeinsam oder gar nicht übernommen, auf dem Stand, auf dem sie gemacht wurden.",
       "Eine Änderung, die nicht im laufenden Betrieb wirkt, verlangt eine Bestätigung, und die letzte lässt sich rückgängig machen. Was Ihre Rolle nicht ändern darf, ist gesperrt, ebenso was HF aus verlangt, solange das nicht bestätigt ist. Keine Einstellung schaltet HF ein.",
+      "Ein Ausgangspegel über der lizenzierten Grenze wird abgewiesen, nicht gekappt: Die Ansicht nennt die Grenze und nichts wird angewendet.",
     ],
     maintenance: [
       "Für Administratoren: Serverinformationen, Protokoll, eine Diagnosedatei ohne Passwörter oder Schlüssel, Neustart (wenn der Server es erlaubt), Aktualisierungen und eine verschlüsselte Sicherung mit einer Kennwortphrase von mindestens 12 Zeichen. Eine Wiederherstellung beendet alle Sitzungen.",
@@ -329,6 +341,8 @@ const fr: HelpTexts = {
       "Un éditeur de multiplex DAB : ensemble, sous-canaux avec leur protection et leur débit, services et composantes, la capacité utilisée sur 864 unités et tous les problèmes trouvés.",
       "Le brouillon reste dans ce navigateur. Vous pouvez ouvrir et enregistrer le document JSON, et enregistrer multiplex.conf quand il n'y a aucun problème. Un rôle autorisé à configurer peut l'appliquer, après confirmation, au service de la chaîne DAB de l'ordinateur du serveur : il y est vérifié, les sorties s'arrêtent un instant et le précédent revient s'il ne fonctionne pas ; on peut aussi revenir au précédent. Il faut un serveur réglé pour cela ; c'est une simulation et rien ici ne démarre l'émission.",
       "Si le serveur a des stations en streaming, la page a deux parties : Stations en direct et Fichier de multiplex. La partie en direct est celle des stations en streaming DAB+ de l'ordinateur du serveur : ajouter, modifier ou retirer des radios internet avec leur secours, leurs noms, leur logo et leur débit, voir le niveau de chacune, la source utilisée et les alarmes, et écouter ici ou par la sortie audio de cet ordinateur. Les modifier demande un rôle autorisé à configurer ou à administrer (ingénieur ou administrateur). Il faut un serveur réglé pour cela ; il n'y a aucune sortie radio et rien n'est émis. Chaque station a une case HE-AAC (SBR), décochée d'origine. Décochée ne veut pas dire AAC LC : l'encodeur choisit selon le débit (HE-AAC v2 jusqu'à 48 kbit/s, HE-AAC de 56 à 80, AAC LC à partir de 88). Cochée, elle n'agit qu'au-dessus de 48 kbit/s : rien ne change de 56 à 80 et le SBR est utilisé à partir de 88 ; à 48 ou moins, l'encodeur garde le HE-AAC v2. Il n'a été vérifié qu'avec des décodeurs logiciels, et la case est grisée tant que le service des stations ne la propose pas. Seules les adresses internet sont acceptées : une source de votre réseau ou de l'ordinateur du serveur doit être inscrite dans private_networks, dans la configuration du service des stations, sinon la station reste muette avec l'alarme d'adresse non autorisée.",
+      "Les stations en direct sont réparties en Services, Sous-canaux, Sorties et Fonctions. Une barre de capacité montre la part de chaque sous-canal et refuse un multiplex qui ne tient pas, en disant de combien. Le mode de canal ne propose que ce que le codec et le serveur acceptent ; le reste est grisé. Changer l'ensemble, l'ordre ou redémarrer une sortie en marche se confirme d'abord. Sous Fonctions, chaque partie de l'éditeur peut être désactivée.",
+      "Dans le fichier de multiplex, « Entrées et sorties réseau » écrit les lignes de chain.conf pour les entrées d'encodeur ZeroMQ, jusqu'à 16 autres destinations EDI et les changements à chaud. Tout est désactivé tant qu'on ne le choisit pas, et rien ne s'applique d'ici : copiez-les à la main.",
     ],
     fm: [
       "Pour chaque canal, tel que le serveur le signale : fréquence, niveaux et crêtes d'entrée, traitement, spectre MPX, pilote, déviation et données RDS. Lecture seule.",
@@ -337,6 +351,7 @@ const fr: HelpTexts = {
     dab: [
       "Pour chaque canal, tel que le serveur le signale : ensemble, services, sous-canaux, capacité en CU, ETI, EDI, horodatages et compteurs d'erreurs. Lecture seule.",
       "La fiche de la chaîne DAB (codeur et multiplexeur logiciels de l'ordinateur du serveur) n'apparaît que si le serveur est réglé pour la lire ; rien n'en est à l'antenne. Une valeur absente est un tiret et les valeurs simulées sont marquées.",
+      "Quand la chaîne les signale, la carte montre aussi les niveaux d'un encodeur ZeroMQ, les autres destinations EDI avec leurs compteurs et les changements pris sans arrêt.",
     ],
     programme: [
       "Ce qui est en vigueur et d'où vient chaque champ (noms de service, textes, source audio et annonces), les prochains changements, la grille hebdomadaire et les événements ponctuels.",
@@ -382,6 +397,7 @@ const fr: HelpTexts = {
     settings: [
       "Tous les réglages du catalogue du serveur et les limites d'alarme, avec recherche et choix du canal. Les changements s'appliquent ensemble ou pas du tout, sur la version sur laquelle ils ont été faits.",
       "Un changement qui ne se fait pas à chaud demande confirmation et le dernier peut être annulé. Ce que votre rôle ne peut pas modifier est verrouillé, comme ce qui exige la RF coupée tant que ce n'est pas confirmé. Aucun réglage n'allume la RF.",
+      "Un niveau de sortie au-dessus de la limite autorisée est refusé, pas écrêté : l'écran indique la limite et rien n'est appliqué.",
     ],
     maintenance: [
       "Pour un administrateur : informations du serveur, journal, un fichier de diagnostic sans mots de passe ni clés, redémarrage (si le serveur le permet), mises à jour et sauvegarde chiffrée avec une phrase secrète d'au moins 12 caractères. Restaurer met fin à toutes les sessions.",
@@ -423,6 +439,8 @@ const it: HelpTexts = {
       "Un editor di multiplex DAB: ensemble, sottocanali con protezione e bit rate, servizi e componenti, la capacità usata su 864 unità e tutti i problemi trovati.",
       "La bozza resta in questo browser. Si può aprire e salvare il documento JSON, e salvare multiplex.conf quando non ci sono problemi. Un ruolo che può configurare può applicarlo, dopo una conferma, al servizio della catena DAB del computer del server: lì viene controllato, le uscite si fermano un momento e torna il precedente se non funziona; si può anche tornare al precedente. Serve un server predisposto; è una simulazione e qui nulla avvia la trasmissione.",
       "Se il server ha stazioni in streaming, la pagina ha due parti: Stazioni in diretta e File di multiplex. La parte in diretta è quella delle stazioni in streaming DAB+ del computer del server: aggiungere, cambiare o togliere radio via internet con riserva, nomi, logo e bit rate, vedere il livello di ciascuna, la fonte in uso e gli allarmi, e ascoltare qui o dall'uscita audio di quel computer. Cambiarle richiede un ruolo che possa configurare o amministrare (ingegnere o amministratore). Serve un server configurato; non c'è uscita radio e non si trasmette nulla. Ogni stazione ha una casella HE-AAC (SBR), spenta di fabbrica. Spenta non significa AAC LC: il codificatore sceglie in base al bit rate (HE-AAC v2 fino a 48 kbit/s, HE-AAC da 56 a 80, AAC LC da 88). Accesa agisce solo sopra 48 kbit/s: non cambia nulla da 56 a 80 e usa l'SBR da 88; a 48 o meno il codificatore mantiene HE-AAC v2. È stato verificato solo con decodificatori software, e la casella è disattivata finché il servizio delle stazioni non la offre. Si accettano solo indirizzi internet: una sorgente della propria rete o del computer del server va indicata in private_networks nella configurazione del servizio delle stazioni, altrimenti la stazione resta muta con l'allarme di indirizzo non consentito.",
+      "Le emittenti dal vivo sono divise in Servizi, Sottocanali, Uscite e Funzioni. Una barra di capacità mostra la parte di ogni sottocanale e rifiuta un multiplex che non ci sta, dicendo di quanto. Il modo di canale offre solo ciò che codec e server accettano; il resto è disattivato. Cambiare l'insieme, l'ordine o riavviare un'uscita attiva si conferma prima. In Funzioni si può spegnere ogni parte dell'editor.",
+      "Nel file del multiplex, «Ingressi e uscite di rete» scrive le righe di chain.conf per ingressi di codificatore ZeroMQ, fino a 16 altre destinazioni EDI e modifiche a caldo. È tutto spento finché non lo si sceglie, e non si applica da qui: si copiano a mano.",
     ],
     fm: [
       "Per ogni canale, come lo riferisce il server: frequenza, livelli e picchi d'ingresso, elaborazione, spettro MPX, pilota, deviazione e dati RDS. Sola lettura.",
@@ -431,6 +449,7 @@ const it: HelpTexts = {
     dab: [
       "Per ogni canale, come lo riferisce il server: ensemble, servizi, sottocanali, capacità in CU, ETI, EDI, marche temporali e contatori di errori. Sola lettura.",
       "La scheda della catena DAB (codificatore e multiplatore software del computer del server) compare solo se il server è impostato per leggerla; nulla di essa è in onda. Un valore mancante è un trattino e le cifre simulate sono segnate.",
+      "Quando la catena li comunica, la scheda mostra anche i livelli di un codificatore ZeroMQ, le altre destinazioni EDI con i contatori e le modifiche accettate senza fermare.",
     ],
     programme: [
       "Ciò che è in vigore e da dove viene ogni campo (nomi del servizio, testi, sorgente audio e annunci), i prossimi cambi, la griglia settimanale e gli eventi singoli.",
@@ -476,6 +495,7 @@ const it: HelpTexts = {
     settings: [
       "Tutte le impostazioni del catalogo del server e i limiti di allarme, con ricerca e scelta del canale. Le modifiche si applicano insieme o per nulla, sulla versione su cui sono state fatte.",
       "Una modifica non applicabile a caldo chiede conferma e l'ultima si può annullare. Ciò che il ruolo non può cambiare è bloccato, come ciò che richiede la RF spenta finché non è confermato. Nessuna impostazione accende la RF.",
+      "Un livello di uscita oltre il limite della licenza viene rifiutato, non tagliato: la schermata indica il limite e non si applica nulla.",
     ],
     maintenance: [
       "Per un amministratore: informazioni del server, registro, un file di diagnostica senza password né chiavi, riavvio (se il server lo consente), aggiornamenti e una copia cifrata con una frase segreta di almeno 12 caratteri. Il ripristino chiude tutte le sessioni.",
@@ -517,6 +537,8 @@ const ja: HelpTexts = {
       "DAB 多重の編集画面です。アンサンブル、保護とビットレートを持つサブチャンネル、サービスとコンポーネント、864 ユニットに対する使用容量、見つかった問題を表示します。",
       "下書きはこのブラウザーに残ります。JSON 文書を開いて保存でき、問題がないときは multiplex.conf も保存できます。設定権限のある役割は、確認のうえサーバー機の DAB チェーンサービスに適用できます。内容はそこで確認され、出力は一時的に止まり、動かなければ前の設定に戻ります。手動で前の設定に戻すこともできます。サーバー側の設定が必要です。これはシミュレーションで、ここから送信は始まりません。",
       "サーバーに放送局がある場合、このページは「放送局（ライブ）」と「多重ファイル」の二つに分かれます。ライブ側はサーバーのコンピューターの DAB+ ストリーミング局があります。予備、名前、ロゴ、ビットレートを含むインターネットラジオの追加・変更・削除、各局のレベル、使用中の音源、アラームの確認ができ、ここまたはサーバーの音声出力で試聴できます。変更には設定または管理ができる役割（エンジニアまたは管理者）が必要です。対応するサーバー設定が必要です。無線出力はなく、何も送信されません。局ごとに HE-AAC（SBR）のチェックボックスがあり、初期状態はオフです。オフは AAC LC という意味ではなく、エンコーダーがビットレートに応じて選びます（48 kbit/s 以下は HE-AAC v2、56～80 は HE-AAC、88 以上は AAC LC）。オンが効くのは 48 kbit/s を超える場合だけです。56～80 は変わらず、88 以上は SBR を使い、48 以下は HE-AAC v2 のままです。ソフトウェアのデコーダーでのみ確認しており、局サービスが対応していない間はチェックボックスを選べません。受け付けるのはインターネットのアドレスだけです。自分のネットワークやサーバーのコンピューターの音源は、局サービスの設定の private_networks に指定する必要があります。指定がないと、その局は無音のまま「許可されていないアドレス」の警報を出します。",
+      "ライブ局の画面はサービス、サブチャンネル、出力、機能に分かれています。容量バーは各サブチャンネルの割合を示し、収まらないマルチプレックスは超過量を示して拒否します。チャンネルモードはコーデックとサーバーが受け付けるものだけを選べ、他はグレー表示です。アンサンブルや順序の変更、稼働中の出力の再起動は先に確認します。「機能」でエディターの各部分を無効にできます。",
+      "マルチプレックスファイルの「ネットワーク入出力」は、ZeroMQ エンコーダー入力、最大 16 件の追加 EDI 送信先、稼働中の変更のための chain.conf の行を作成します。選ぶまではすべて無効で、ここからは適用できません。手でコピーしてください。",
     ],
     fm: [
       "チャンネルごとに、サーバーの報告どおり、周波数、入力レベルとピーク、処理、MPX スペクトル、パイロット、偏移、RDS データを表示します。読み取りのみです。",
@@ -525,6 +547,7 @@ const ja: HelpTexts = {
     dab: [
       "チャンネルごとに、サーバーの報告どおり、アンサンブル、サービス、サブチャンネル、CU 単位の容量、ETI、EDI、時刻印、エラー数を表示します。読み取りのみです。",
       "DAB チェーンのカード（サーバー機のソフトウェア符号化器と多重化器）は、サーバーが読み取る設定のときだけ表示されます。いずれも放送されていません。値がない場合は「—」で、模擬の値には印が付きます。",
+      "チェーンが通知する場合、ZeroMQ エンコーダーのレベル、追加の EDI 送信先とそのカウンター、停止せずに取り込んだ変更も表示します。",
     ],
     programme: [
       "現在有効な内容と各項目の出どころ（サービス名、テキスト、音声ソース、告知）、次の変更、週間の枠、単発イベントを表示します。",
@@ -570,6 +593,7 @@ const ja: HelpTexts = {
     settings: [
       "サーバーのカタログにある全設定とアラーム限界値を、検索とチャンネル選択つきで表示します。変更は、行った時点の版に対してまとめて適用されるか、まったく適用されません。",
       "稼働中に反映できない変更は確認を求め、直前の変更は元に戻せます。役割で変更できない項目はロックされ、RF 停止が必要な項目も停止が確認されるまでロックされます。どの設定も RF を入れません。",
+      "免許上の上限を超える出力レベルは、切り下げずに拒否します。画面に上限が表示され、何も適用されません。",
     ],
     maintenance: [
       "管理者向け：サーバー情報、ログ、パスワードや鍵を含まない診断ファイル、再起動（サーバーが許可する場合）、更新、12 文字以上のパスフレーズによる暗号化バックアップ。復元するとすべてのセッションが終了します。",
@@ -611,6 +635,8 @@ const zh: HelpTexts = {
       "DAB 复用编辑器：复合体、带保护级别和比特率的子信道、业务和组件、864 个容量单元中的已用容量以及发现的所有问题。",
       "草稿保存在本浏览器中。可打开和保存 JSON 文档，无问题时可保存 multiplex.conf。有配置权限的角色在确认后可将其应用到服务器计算机上的 DAB 链服务：在那里先检查，输出短暂停止，若无法运行则退回上一个；也可手动退回上一个。需要服务器已为此设置；这是模拟，此处任何操作都不会开始发射。",
       "当服务器设置了网络流电台时，页面分为两部分：实时电台和复用文件。实时部分是服务器计算机的 DAB+ 网络流电台：添加、修改或移除带备用源、名称、台标和比特率的网络电台，查看每个电台的电平、当前来源和告警，并在此处或通过该计算机的音频输出收听。修改需要具有配置或管理权限的角色（工程师或管理员）。需要相应配置的服务器；没有无线输出，也不发射任何信号。每个电台都有 HE-AAC（SBR）复选框，出厂时关闭。关闭并不表示 AAC LC：由编码器按比特率选择（48 kbit/s 及以下为 HE-AAC v2，56 到 80 为 HE-AAC，88 及以上为 AAC LC）。开启后仅在高于 48 kbit/s 时起作用：56 到 80 没有变化，88 及以上改用 SBR，48 及以下保持 HE-AAC v2。仅用软件解码器验证过，电台服务未提供时该复选框为灰色。只接受互联网地址：来自自己网络或服务器计算机的源，必须写入电台服务配置的 private_networks，否则该电台保持静音并报告“地址不允许”告警。",
+      "实时电台分为业务、子通道、输出和功能四部分。容量条显示每个子通道所占份额，放不下的复用会被拒绝并说明超出多少。声道模式只提供编解码器和服务器接受的选项，其余显示为灰色。修改集合、顺序或重启运行中的输出前需确认。在“功能”中可关闭编辑器的任一部分。",
+      "在复用文件中，“网络输入与输出”生成 chain.conf 的行：ZeroMQ 编码器输入、最多 16 个额外 EDI 目的地以及运行中修改。选择之前全部关闭，且无法从此处应用，需手工复制。",
     ],
     fm: [
       "按服务器报告逐信道显示：频率、输入电平与峰值、处理、MPX 频谱、导频、频偏和 RDS 数据。仅供读取。",
@@ -619,6 +645,7 @@ const zh: HelpTexts = {
     dab: [
       "按服务器报告逐信道显示：复合体、业务、子信道、以 CU 计的容量、ETI、EDI、时间戳和错误计数。仅供读取。",
       "DAB 链路卡片（服务器计算机上的软件编码器和复用器）仅在服务器配置为读取时显示；其中没有任何内容在播出。缺失的值显示为“—”，模拟数值带标记。",
+      "链路上报时，该卡片还显示 ZeroMQ 编码器电平、额外 EDI 目的地及其计数，以及不停机接收的修改。",
     ],
     programme: [
       "当前生效内容及各字段来源（业务名称、文本、音频源和通告）、下一次变更、每周节目表和一次性事件。",
@@ -664,6 +691,7 @@ const zh: HelpTexts = {
     settings: [
       "服务器目录中的全部设置和告警限值，支持搜索和信道选择。更改基于编辑时的版本整体应用，或完全不应用。",
       "非运行中生效的更改需要确认，最近一次更改可撤销。角色无权修改的项目被锁定，需要关闭射频的项目在确认关闭前也被锁定。任何设置都不会开启射频。",
+      "超过许可上限的输出电平会被拒绝而不是截断：页面显示上限，且不应用任何更改。",
     ],
     maintenance: [
       "面向管理员：服务器信息、日志、不含密码和密钥的诊断文件、重启（服务器允许时）、更新，以及使用至少 12 个字符口令的加密备份。恢复会结束所有会话。",
@@ -705,6 +733,8 @@ const pt: HelpTexts = {
       "Um editor de multiplex DAB: ensemble, subcanais com a sua proteção e débito, serviços e componentes, a capacidade usada de 864 unidades e todos os problemas encontrados.",
       "O rascunho fica neste navegador. Pode abrir e guardar o documento JSON, e guardar multiplex.conf quando não há problemas. Uma função que pode configurar pode aplicá-lo, após uma confirmação, ao serviço da cadeia DAB do computador do servidor: aí é verificado, as saídas param por um momento e volta o anterior se não funcionar; também se pode voltar ao anterior. Precisa de um servidor preparado para isso; é uma simulação e nada aqui inicia a emissão.",
       "Quando o servidor tem estações em streaming, a página tem duas partes: Estações em direto e Ficheiro de multiplex. A parte em direto é a das estações em streaming DAB+ do computador do servidor: adicionar, alterar ou retirar rádios pela internet com reserva, nomes, logótipo e débito binário, ver o nível de cada uma, a fonte em uso e os alarmes, e ouvir aqui ou pela saída de áudio desse computador. Alterá-las exige uma função que possa configurar ou administrar (engenheiro ou administrador). Precisa de um servidor configurado para isso; não há saída de rádio e nada é emitido. Cada estação tem uma caixa HE-AAC (SBR), desligada de fábrica. Desligada não significa AAC LC: o codificador escolhe conforme o débito binário (HE-AAC v2 até 48 kbit/s, HE-AAC de 56 a 80, AAC LC a partir de 88). Ligada só atua acima de 48 kbit/s: não muda nada de 56 a 80 e usa SBR a partir de 88; a 48 ou menos o codificador mantém HE-AAC v2. Só foi verificado com descodificadores por software, e a caixa aparece desativada enquanto o serviço de estações não a oferecer. Só se aceitam endereços da internet: uma origem da sua rede ou do computador do servidor tem de ser indicada em private_networks na configuração do serviço de estações; caso contrário, a estação fica em silêncio com o alarme de endereço não permitido.",
+      "As estações em direto dividem-se em Serviços, Subcanais, Saídas e Funções. Uma barra de capacidade mostra a parte de cada subcanal e recusa um multiplex que não cabe, dizendo quanto sobra. O modo de canal só oferece o que o codec e o servidor aceitam; o resto fica desativado. Mudar o conjunto, a ordem ou reiniciar uma saída em funcionamento confirma-se antes. Em Funções pode desligar cada parte do editor.",
+      "No ficheiro do multiplex, “Entradas e saídas de rede” escreve as linhas de chain.conf para entradas de codificador ZeroMQ, até mais 16 destinos EDI e alterações em funcionamento. Está tudo desligado até ser escolhido, e não se aplica a partir daqui: copie-as à mão.",
     ],
     fm: [
       "Por canal, tal como o servidor o comunica: frequência, níveis e picos de entrada, processamento, espetro MPX, piloto, desvio e dados RDS. Apenas leitura.",
@@ -713,6 +743,7 @@ const pt: HelpTexts = {
     dab: [
       "Por canal, tal como o servidor o comunica: ensemble, serviços, subcanais, capacidade em CU, ETI, EDI, marcas de tempo e contadores de erros. Apenas leitura.",
       "A ficha da cadeia DAB (codificador e multiplexador por software do computador do servidor) só aparece se o servidor estiver configurado para a ler; nada dela está no ar. Um valor em falta é um traço e os valores simulados são assinalados.",
+      "Quando a cadeia os comunica, a ficha mostra também os níveis de um codificador ZeroMQ, os outros destinos EDI com os contadores e as alterações aceites sem parar.",
     ],
     programme: [
       "O que está em vigor e de onde vem cada campo (nomes de serviço, textos, fonte de áudio e avisos), as próximas alterações, a grelha semanal e os eventos pontuais.",
@@ -758,6 +789,7 @@ const pt: HelpTexts = {
     settings: [
       "Todas as definições do catálogo do servidor e os limites de alarme, com pesquisa e escolha do canal. As alterações são aplicadas em conjunto ou não são aplicadas, sobre a versão em que foram feitas.",
       "Uma alteração que não se faz em funcionamento pede confirmação e a última pode ser anulada. O que o seu perfil não pode alterar está bloqueado, tal como o que exige a RF desligada enquanto isso não estiver confirmado. Nenhuma definição liga a RF.",
+      "Um nível de saída acima do limite licenciado é recusado, não cortado: o ecrã diz o limite e nada é aplicado.",
     ],
     maintenance: [
       "Para um administrador: informações do servidor, registo, um ficheiro de diagnóstico sem palavras-passe nem chaves, reinício (se o servidor o permitir), atualizações e uma cópia cifrada com uma frase-passe de pelo menos 12 caracteres. Restaurar termina todas as sessões.",

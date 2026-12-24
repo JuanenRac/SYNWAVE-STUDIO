@@ -17,7 +17,7 @@ import {
   type Capabilities, type LevelCeiling, type Destination, type NodeList, type InputModuleList, type QuantityCatalog, type HistorySeries, type HistoryExport,
   type FmSnapshot, type DabSnapshot, type DabChain, DabMultiplexView, type SettingsCatalog, type SettingsView,
   type AnalyzerAnswer, type AnalyzerDocument, type AnalyzerSummary, type NotificationsView, type SupervisorService,
-  type StationFields, type StationsView, type StationLevelsView, type Ensemble,
+  type StationFields, type StationSwitches, type StationsView, type StationLevelsView, type Ensemble,
 } from "./types";
 
 export type FailureCode = ApiCode | "NETWORK";
@@ -281,6 +281,10 @@ export class Client {
   /** Only the levels, asked many times each second. */
   stationLevels() {
     return this.request<StationLevelsView>("GET", "/api/stations/levels");
+  }
+
+  setStationSwitches(changes: Partial<StationSwitches>) {
+    return this.request<object>("POST", "/api/stations/switches", changes);
   }
 
   setEnsemble(ensemble: Ensemble) {

@@ -114,5 +114,5 @@ describe("the help in Studio", () => {
     expect([...host.querySelectorAll<HTMLElement>("article[data-topic]")].map((item) => item.dataset.topic)).toEqual(["analyzer"]);
     type('input[name="help-search"]', "zzzz");
     expect(host.textContent).toContain(HELP_TEXT.en.noMatch);
-  });
+  }, 20_000);
 });

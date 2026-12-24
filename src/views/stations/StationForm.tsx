@@ -1,0 +1,190 @@
+// =============================================================================
+// SYNWAVE - src/views/stations/StationForm.tsx
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
+// =============================================================================
+// One service of the live multiplex: what it is, where its audio comes from,
+// how it is coded and its picture.
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import type { ChannelMode, Station, StationFields, StationsReport } from "../../api/types";
+import { BITRATES, CAPACITY, CHANNEL_MODES, levelName, MP2_BITRATES, unitsOf } from "../../dabAudio";
+import type { Language, Texts } from "../../i18n";
+import { fill, type EditorTexts } from "../../multiplexEditorText";
+import type { StationEditorTexts } from "../../stationEditorText";
+import type { StationTexts } from "../../stationsText";
+import { Ask } from "./Ask";
+
+/** ETSI codes of the languages offered; the names come from the browser. */
+const LANGUAGES: readonly [number, string][] = [[10, "es"], [3, "ca"], [13, "eu"], [19, "gl"], [9, "en"], [15, "fr"], [8, "de"], [21, "it"], [33, "pt"]];
+/** What a change of these restarts the multiplexer; the rest only restarts the audio of the station. */
+const MUX_FIELDS = ["label", "short_label", "genre", "language", "sid", "bitrate_kbps", "codec", "protection", "enabled", "name", "channel_mode"] as const;
+
+export const EMPTY: StationFields = {
+  name: "", label: "", short_label: "", url: "", backup_url: "", fallback_file: "", text: "", genre: 0, language: 10, sid: "",
+  bitrate_kbps: 96, loudness: true, enabled: true, logo_from_stream: true, codec: "dab+", protection: 3,
+};
+export const fieldsOf = (station: Station) =>
+  ({
+    ...Object.fromEntries((Object.keys(EMPTY) as (keyof StationFields)[]).map((key) => [key, station[key] ?? EMPTY[key]])), sbr: station.sbr === true,
+    ...(station.channel_mode === undefined ? {} : { channel_mode: station.channel_mode }),
+  }) as unknown as StationFields;
+
+function languageName(code: string, shown: Language): string {
+  try {
+    return new Intl.DisplayNames([shown], { type: "language" }).of(code) ?? code;
+  } catch {
+    return code;
+  }
+}
+
+export function StationForm({ own, more, parts, modes, language, text, start, adding, busy, sbr, editor, used, counted, output, problem, onSave, onCancel, onLogo, onLogoRemove }: {
+  own: StationTexts; more: EditorTexts; parts: StationEditorTexts;
+  /** The channel modes the station service takes, per coding; null when it takes none. */
+  modes: StationsReport["channel_modes"] | null; language: Language; text: Texts; start: StationFields; adding: boolean; busy: boolean; sbr: boolean;
+  editor: boolean; used: number; counted: number; output: boolean; problem: string | null;
+  onSave: (fields: StationFields, picture: File | null) => void; onCancel: () => void;
+  onLogo?: (picture: File) => void; onLogoRemove?: () => void;
+}) {
+  const [fields, setFields] = useState(start);
+  // A new station has no number yet: its picture waits here until it is added.
+  const [picture, setPicture] = useState<File | null>(null);
+  const box = useRef<HTMLFormElement>(null);
+  const [asking, setAsking] = useState(false);
+  useEffect(() => {
+    box.current?.querySelector<HTMLInputElement>('input[name="name"]')?.focus({ preventScroll: true });
+    box.current?.scrollIntoView?.({ block: "nearest" });
+  }, []);
+  const input = (key: "name" | "label" | "short_label" | "url" | "backup_url" | "fallback_file" | "text" | "sid", title: string, max: number, type = "text") => (
+    <label>{title}
+      <input name={key} type={type} maxLength={max} value={fields[key]} required={key === "name"}
+        onChange={(event) => setFields({ ...fields, [key]: event.target.value })} />
+    </label>
+  );
+  const check = (key: "loudness" | "enabled" | "logo_from_stream", title: string) => (
+    <label className="check"><input name={key} type="checkbox" checked={fields[key]} onChange={(event) => setFields({ ...fields, [key]: event.target.checked })} /> {title}</label>
+  );
+  const listed = LANGUAGES.some(([code]) => code === fields.language);
+  const codec = fields.codec ?? "dab+";
+  const protection = fields.protection ?? 3;
+  const rates = codec === "dab" ? MP2_BITRATES : BITRATES;
+  const units = unitsOf(fields.bitrate_kbps, protection, codec);
+  const total = used - counted + (fields.enabled ? units : 0);
+  const restarts = adding || MUX_FIELDS.some((key) => (fields[key] ?? "") !== (start[key] ?? ""));
+  const offered = modes === null || modes === undefined ? null : (modes[codec] ?? []);
+  const mode = fields.channel_mode ?? "stereo";
+  const takes = (one: ChannelMode) => (offered === null ? one === "stereo" : offered.includes(one));
+  const save = () => {
+    // A service without a choice refuses the field, so it is only sent where it is offered.
+    const { sbr: chosen, codec: coding, protection: level, channel_mode: channels, ...rest } = fields;
+    onSave({
+      ...rest, ...(sbr ? { sbr: codec === "dab+" && chosen === true } : {}), ...(editor ? { codec: coding ?? "dab+", protection: level ?? 3 } : {}),
+      ...(offered !== null && offered.length > 0 ? { channel_mode: channels ?? "stereo" } : {}),
+    }, picture);
+  };
+  return (
+    <form ref={box} className="station-form" data-testid="station-form" onSubmit={(event: FormEvent) => {
+      event.preventDefault();
+      if (editor && output && restarts) setAsking(true);
+      else save();
+    }}>
+      <fieldset>
+        <legend>{fields.name || own.add}</legend>
+        <fieldset className="form-part" data-part="service">
+          <legend>{parts.serviceGroup}</legend>
+          <div className="form-grid">
+            {input("name", own.name, 64)}
+            {input("label", own.label, 16)}
+            {input("short_label", own.short, 8)}
+            {input("sid", own.sid, 4)}
+            {input("text", own.text, 128)}
+            <label>{own.genre}
+              <input name="genre" type="number" min={0} max={31} value={fields.genre} onChange={(event) => setFields({ ...fields, genre: Number(event.target.value) })} />
+            </label>
+            <label>{own.language}
+              <select name="language" value={fields.language} onChange={(event) => setFields({ ...fields, language: Number(event.target.value) })}>
+                {LANGUAGES.map(([code, iso]) => <option key={code} value={code}>{languageName(iso, language)}</option>)}
+                {!listed && <option value={fields.language}>{fields.language.toString(16).toUpperCase()}</option>}
+              </select>
+            </label>
+            {check("enabled", own.enabled)}
+          </div>
+        </fieldset>
+        <fieldset className="form-part" data-part="audio">
+          <legend>{parts.audioGroup}</legend>
+          <div className="form-grid">
+            {input("url", own.url, 500, "url")}
+            {input("backup_url", own.backup, 500, "url")}
+            {input("fallback_file", own.file, 128)}
+            {check("loudness", own.loudness)}
+            <label className="check"><input name="external-encoder" type="checkbox" checked={false} disabled aria-describedby="station-external-help" readOnly /> {parts.external}</label>
+          </div>
+          <p className="hint" id="station-external-help">{parts.externalWhy}</p>
+        </fieldset>
+        <fieldset className="form-part" data-part="coding">
+          <legend>{parts.codingGroup}</legend>
+          <div className="form-grid">
+            {editor && (
+              <label>{more.codec}
+                <select name="codec" value={codec} onChange={(event) => {
+                  const next = event.target.value === "dab" ? "dab" : "dab+";
+                  const kept = fields.channel_mode !== undefined && !CHANNEL_MODES[next].includes(fields.channel_mode) ? { channel_mode: "stereo" as const } : {};
+                  setFields({ ...fields, ...kept, codec: next, bitrate_kbps: next === "dab" && !MP2_BITRATES.includes(fields.bitrate_kbps) ? 128 : fields.bitrate_kbps });
+                }}>
+                  <option value="dab+">{more.dabPlus}</option>
+                  <option value="dab">{more.dabClassic}</option>
+                </select>
+              </label>
+            )}
+            {editor && (
+              <label>{parts.channelMode}
+                <select name="channel_mode" value={mode} disabled={offered === null} aria-describedby="station-channel-help"
+                  onChange={(event) => setFields({ ...fields, channel_mode: event.target.value as ChannelMode })}>
+                  {CHANNEL_MODES[codec].map((one) => <option key={one} value={one} disabled={!takes(one)}>{parts[`cm_${one}`]}</option>)}
+                </select>
+              </label>
+            )}
+            <label>{own.bitrate}
+              <select name="bitrate_kbps" value={fields.bitrate_kbps} onChange={(event) => setFields({ ...fields, bitrate_kbps: Number(event.target.value) })}>
+                {rates.map((rate) => <option key={rate} value={rate}>{rate}</option>)}
+              </select>
+            </label>
+            {editor && (
+              <label>{more.protection}
+                <select name="protection" value={protection} onChange={(event) => setFields({ ...fields, protection: Number(event.target.value) })}>
+                  {[1, 2, 3, 4].map((level) => <option key={level} value={level}>{levelName(level, codec)}</option>)}
+                </select>
+                <span className="hint">{more.protectionHint}</span>
+              </label>
+            )}
+            <label className="check"><input name="sbr" type="checkbox" checked={sbr && codec === "dab+" && fields.sbr === true} disabled={!sbr || codec === "dab"} aria-describedby="station-sbr-help"
+              onChange={(event) => setFields({ ...fields, sbr: event.target.checked })} /> {own.sbr}</label>
+          </div>
+          {editor && <p className="hint" id="station-channel-help">{offered === null ? parts.cmNone : parts.cmSome}</p>}
+          <p className="hint" id="station-sbr-help">{own.sbrHelp}{sbr ? "" : ` ${own.sbrMissing}`}</p>
+          <p className="hint">{own.defaults}</p>
+        </fieldset>
+        <fieldset className="form-part" data-part="picture">
+          <legend>{parts.pictureGroup}</legend>
+          {check("logo_from_stream", own.streamLogo)}
+          <div className="logo-field">
+            <label>{own.uploadLogo}
+              <input name="logo" type="file" accept="image/png,image/jpeg,image/gif,image/webp" disabled={busy} onChange={(event) => {
+                const chosen = event.target.files?.[0] ?? null;
+                if (onLogo) { if (chosen) onLogo(chosen); } else setPicture(chosen);
+              }} />
+            </label>
+            {onLogoRemove && <button type="button" data-action="station-logo-remove" disabled={busy} onClick={onLogoRemove}>{own.removeLogo}</button>}
+          </div>
+        </fieldset>
+        {problem !== null && <p role="alert" className="problem">{own.failed}: {problem}</p>}
+        {editor && <p data-testid="capacity-preview" className={total > CAPACITY ? "problem" : "hint"}>{fill(more.willUse, { units, total })}{total > CAPACITY ? ` ${more.tooFull}` : ""}</p>}
+        {editor && output && <p className="interrupt" data-testid="interrupts">{restarts ? more.restartsMux : more.restartsStation}</p>}
+        {asking && <Ask words={parts.confirmRestart} action="station-restart" busy={busy} text={text} onNo={() => setAsking(false)} onYes={() => { setAsking(false); save(); }} />}
+        <div className="row">
+          <button type="submit" data-action="station-save" disabled={busy || asking || (editor && total > CAPACITY)}>{own.save}</button>
+          <button type="button" data-action="station-cancel" onClick={onCancel}>{text.cancel}</button>
+        </div>
+      </fieldset>
+    </form>
+  );
+}

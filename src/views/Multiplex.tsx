@@ -16,7 +16,10 @@ import {
   type AnnouncementType, type ComponentType, type Protection, type MultiplexDocument, type MuxEnsemble, type MuxService, type MuxSubchannel, type Problem,
 } from "../multiplex";
 import { MULTIPLEX_TEXT, type MultiplexTexts } from "../multiplexText";
+import { STATION_EDITOR_TEXT } from "../stationEditorText";
 import { ApplyMultiplex } from "./ApplyMultiplex";
+import { CapacityBar } from "./CapacityBar";
+import { ChainNetworkPanel } from "./ChainNetworkPanel";
 
 const fill = (template: string, ...values: (string | number)[]) =>
   values.reduce<string>((done, value, index) => done.replace(`{${index}}`, String(value)), template);
@@ -74,6 +77,7 @@ function ClusterList({ value, onChange }: { value: number[] | undefined; onChang
 
 export function Multiplex({ language, client, me = null }: { language: Language; client?: Client; me?: Identity | null }) {
   const own = MULTIPLEX_TEXT[language];
+  const sections = STATION_EDITOR_TEXT[language];
   const [doc, setDoc] = useState<MultiplexDocument>(savedDraft);
   // A new number for each document opened, so that the fields with their own text start over.
   const [opened, setOpened] = useState(0);
@@ -148,11 +152,9 @@ export function Multiplex({ language, client, me = null }: { language: Language;
       {unreadable && <p role="alert" className="problem">{own.unreadable}</p>}
 
       <h3>{own.capacity}</h3>
-      <p data-testid="capacity" data-over={free < 0}>
-        <meter min={0} max={CAPACITY_CU} value={Math.min(used, CAPACITY_CU)} aria-label={own.capacity} />{" "}
-        {fill(own.used, used, CAPACITY_CU, Math.max(0, free))}
-      </p>
-      {free < 0 && <p role="alert" className="problem">{fill(own.over, -free)}</p>}
+      <CapacityBar total={CAPACITY_CU} label={own.capacity} legend={sections.capacityParts} free={sections.free} over={own.over}
+        parts={doc.subchannels.map((item, index) => ({ key: String(index), label: `${sections.subchannel} ${item.id}`, units: sizeCu(item.bitrate_kbps, item.level, item.protection) ?? 0 }))} />
+      <p data-testid="capacity" data-over={free < 0}>{fill(own.used, used, CAPACITY_CU, Math.max(0, free))}</p>
       <p className="hint" data-testid="fits">{fill(own.fits, "EEP-A 3", largestBitrate(Math.max(0, free), 3))}</p>
 
       <h3>{own.ensemble}</h3>
@@ -258,6 +260,7 @@ export function Multiplex({ language, client, me = null }: { language: Language;
           {found.map((problem, n) => <li key={n} data-code={problem.code}>{place(own, problem)}: {own[`p_${problem.code}`]}</li>)}
         </ul>
       )}
+      <ChainNetworkPanel language={language} subchannels={doc.subchannels.map((item) => item.id)} />
       {client && <ApplyMultiplex language={language} text={TEXT[language]} client={client} me={me} conf={found.length === 0 ? toMuxConfig(doc) : null} />}
     </section>
   );
