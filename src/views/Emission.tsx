@@ -13,6 +13,7 @@ import { EMISSION_TEXT } from "../emissionText";
 import { label, type Language, type Texts } from "../i18n";
 import { isFresh, may, muteState, orderState, secondsLeft } from "../model";
 import type { StudioState } from "../useStudio";
+import { LevelCeilingPanel } from "./LevelCeilingPanel";
 import { MuteMark, OrderMark, RfMark } from "./Marks";
 
 /** Whether the server takes arm and activate. */
@@ -35,6 +36,7 @@ export function Emission({ language, text, client, state, now, onChanged }: {
   const [asked, setAsked] = useState<Asked | null>(null);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState<FailureCode | null>(null);
+  const [noCeiling, setNoCeiling] = useState(false);
 
   useEffect(() => {
     let shown = true;
@@ -67,11 +69,13 @@ export function Emission({ language, text, client, state, now, onChanged }: {
   const send = async (what: Asked) => {
     setBusy(true);
     setFailed(null);
+    setNoCeiling(false);
     try {
       if (what.kind === "activate") await client.requestActivate(what.armId, what.digest);
       else if (state.system && state.bootId !== null) await client.requestArm(state.system.config_generation, state.bootId, destination);
     } catch (failure) {
       setFailed(failure instanceof ApiFailure ? failure.code : "INTERNAL_FAULT");
+      setNoCeiling(failure instanceof ApiFailure && failure.details.reason === "no_level_ceiling");
     }
     setBusy(false);
     setAsked(null);
@@ -124,6 +128,8 @@ export function Emission({ language, text, client, state, now, onChanged }: {
         </p>
       )}
 
+      {noCeiling && <p role="alert" className="problem" data-testid="ceiling-needed">{own.ceilingNeeded}</p>}
+
       {arm === undefined ? (
         may(state.me, "arm") ? (
           <>
@@ -157,6 +163,7 @@ export function Emission({ language, text, client, state, now, onChanged }: {
           ) : <p>{own.noActivate}</p>}
         </>
       )}
+      <LevelCeilingPanel own={own} text={text} client={client} state={state} fresh={fresh} onChanged={onChanged} />
     </section>
   );
 }

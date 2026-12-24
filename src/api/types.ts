@@ -205,6 +205,14 @@ export interface Capabilities {
   arm?: boolean;
 }
 
+/** GET /api/v1/transmitter/level-ceiling; `level_dbm` is null when none is set or it cannot be read. */
+export interface LevelCeiling {
+  level_dbm: number | null;
+  set_by: string | null;
+  set_at: string | null;
+  simulated: boolean;
+}
+
 export interface Transmitter {
   state: TransmitterState;
   rf_condition: RfCondition;

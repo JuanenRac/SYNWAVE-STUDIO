@@ -71,6 +71,7 @@ const en: HelpTexts = {
     rf: [
       "Emission, which is simulated: nothing is transmitted. Ask to arm (towards the dummy load unless you choose the antenna), read the arming summary and its time limit, then confirm the activation.",
       "Every order is shown as requested, confirmed by a reading, not confirmed or refused. It needs a role that may arm or transmit and a server with arming switched on, which is off by default. Stop is in the header.",
+      "Ceiling of the output level: the card shows the one in force and changes it after a confirmation, only with the RF off and disarmed. Changing it needs the permission level_ceiling (administrator by default), and arming needs one to be set unless the server is told otherwise. With the supervisor link it is the one the simulated supervisor holds. Simulated: no level is measured or limited.",
     ],
     analyzer: [
       "What the RF analyzer received, as the server passes it on: link, DAB mask alarm, channel figures, spectrum and waterfall, and FM and DAB figures.",
@@ -162,6 +163,7 @@ const es: HelpTexts = {
     rf: [
       "Emisión, que es simulada: no se transmite nada. Pida el armado (hacia la carga artificial salvo que elija la antena), lea el resumen del armado y su plazo, y confirme la activación.",
       "Cada orden se muestra como solicitada, confirmada por una lectura, sin confirmar o rechazada. Requiere un perfil que pueda armar o emitir y un servidor con el armado activado, apagado por defecto. Parar está en la cabecera.",
+      "Tope del nivel de salida: la ficha muestra el que está en vigor y lo cambia tras una confirmación, solo con la RF apagada y desarmado. Cambiarlo requiere el permiso level_ceiling (administrador por defecto), y para armar hace falta que haya uno, salvo que el servidor se configure de otro modo. Con el enlace al supervisor es el que guarda el supervisor simulado. Simulado: no se mide ni se limita ningún nivel.",
     ],
     analyzer: [
       "Lo que recibió el analizador de RF, tal como lo pasa el servidor: enlace, alarma de máscara DAB, cifras del canal, espectro y cascada, y cifras de FM y DAB.",
@@ -253,6 +255,7 @@ const de: HelpTexts = {
     rf: [
       "Aussendung, die nur simuliert ist: Es wird nichts gesendet. Scharfschalten anfordern (auf die künstliche Antenne, sofern Sie nicht die Antenne wählen), Zusammenfassung und Frist lesen und die Aktivierung bestätigen.",
       "Jeder Befehl wird als angefordert, durch eine Messung bestätigt, nicht bestätigt oder abgelehnt angezeigt. Nötig sind eine Rolle, die scharfschalten oder senden darf, und ein Server mit eingeschaltetem Scharfschalten (standardmäßig aus). „Stopp“ steht in der Kopfzeile.",
+      "Obergrenze des Ausgangspegels: Die Karte zeigt die gültige und ändert sie nach einer Bestätigung, nur bei ausgeschalteter HF und entschärft. Ändern braucht die Berechtigung level_ceiling (standardmäßig Administrator), und zum Scharfschalten muss eine gesetzt sein, sofern der Server nicht anders eingestellt ist. Mit Verbindung zum Supervisor gilt die des simulierten Supervisors. Simuliert: Es wird kein Pegel gemessen oder begrenzt.",
     ],
     analyzer: [
       "Was der HF-Analysator empfangen hat, wie der Server es weitergibt: Verbindung, DAB-Maskenalarm, Kanalwerte, Spektrum und Wasserfall sowie FM- und DAB-Werte.",
@@ -344,6 +347,7 @@ const fr: HelpTexts = {
     rf: [
       "Émission, qui est simulée : rien n'est émis. Demandez l'armement (vers la charge fictive sauf si vous choisissez l'antenne), lisez le résumé et son délai, puis confirmez l'activation.",
       "Chaque ordre est montré comme demandé, confirmé par une mesure, non confirmé ou refusé. Il faut un rôle qui peut armer ou émettre et un serveur dont l'armement est activé (désactivé par défaut). « Arrêter » est dans l'en-tête.",
+      "Plafond du niveau de sortie : la carte montre celui en vigueur et le change après une confirmation, seulement avec la RF coupée et désarmé. Le changer demande la permission level_ceiling (administrateur par défaut), et l'armement en demande un, sauf si le serveur est réglé autrement. Avec la liaison au superviseur, c'est celui du superviseur simulé. Simulé : aucun niveau n'est mesuré ni limité.",
     ],
     analyzer: [
       "Ce que l'analyseur RF a reçu, tel que le serveur le transmet : liaison, alarme de gabarit DAB, valeurs du canal, spectre et cascade, et valeurs FM et DAB.",
@@ -435,6 +439,7 @@ const it: HelpTexts = {
     rf: [
       "Emissione, che è simulata: non viene trasmesso nulla. Richiedere l'armamento (verso il carico fittizio se non si sceglie l'antenna), leggere il riepilogo e la sua scadenza, poi confermare l'attivazione.",
       "Ogni ordine è mostrato come richiesto, confermato da una lettura, non confermato o rifiutato. Serve un ruolo che possa armare o trasmettere e un server con l'armamento attivato (spento in origine). «Ferma» è nell'intestazione.",
+      "Limite massimo del livello di uscita: la scheda mostra quello in vigore e lo cambia dopo una conferma, solo con la RF spenta e disarmato. Cambiarlo richiede il permesso level_ceiling (amministratore in origine), e per armare ne serve uno, salvo diversa impostazione del server. Con il collegamento al supervisore è quello del supervisore simulato. Simulato: nessun livello viene misurato o limitato.",
     ],
     analyzer: [
       "Quanto ricevuto dall'analizzatore RF, come lo passa il server: collegamento, allarme di maschera DAB, cifre del canale, spettro e cascata, e cifre FM e DAB.",
@@ -526,6 +531,7 @@ const ja: HelpTexts = {
     rf: [
       "送出は模擬で、何も送信されません。アームを要求し（アンテナを選ばなければ擬似負荷向け）、アームの要約と期限を読んで、起動を確認します。",
       "各命令は、要求中、測定で確認、未確認、拒否のいずれかで表示されます。アームや送信ができる役割と、アームを有効にしたサーバー（初期状態は無効）が必要です。停止はヘッダーにあります。",
+      "出力レベルの上限：有効な上限を表示し、確認の後に変更します（RF オフかつ非アーム時のみ）。変更には level_ceiling 権限（初期状態は管理者）が必要です。サーバーで無効にしない限り、アームには上限の設定が必要です。スーパーバイザー接続時は、模擬スーパーバイザーが保持する値です。模擬のため、レベルの測定も制限もしません。",
     ],
     analyzer: [
       "RF アナライザーが受信した内容をサーバーが中継して表示します。接続、DAB マスク警報、チャンネルの値、スペクトルとウォーターフォール、FM と DAB の値です。",
@@ -617,6 +623,7 @@ const zh: HelpTexts = {
     rf: [
       "发射为模拟：不会发射任何内容。请求武装（除非选择天线，否则指向假负载），阅读武装摘要和时限，然后确认启动。",
       "每条命令显示为已请求、已由读数确认、未确认或被拒绝。需要可武装或可发射的角色，以及启用了武装功能的服务器（默认关闭）。“停止”在页眉中。",
+      "输出电平上限：卡片显示当前上限，并在确认后更改，仅限射频关闭且未待发时。更改需要 level_ceiling 权限（默认为管理员）；除非服务器另行设置，待发前必须已设置上限。连接监控器时，以模拟监控器保存的值为准。模拟：不测量也不限制任何电平。",
     ],
     analyzer: [
       "由服务器转发的射频分析仪接收结果：连接、DAB 模板告警、信道数值、频谱和瀑布图以及 FM 与 DAB 数值。",
@@ -708,6 +715,7 @@ const pt: HelpTexts = {
     rf: [
       "Emissão, que é simulada: nada é emitido. Peça o armamento (para a carga fictícia, salvo se escolher a antena), leia o resumo e o seu prazo e confirme a ativação.",
       "Cada ordem é mostrada como pedida, confirmada por uma leitura, por confirmar ou recusada. Precisa de um perfil que possa armar ou emitir e de um servidor com o armamento ligado (desligado de origem). «Parar» está no cabeçalho.",
+      "Limite máximo do nível de saída: o cartão mostra o que está em vigor e altera-o após uma confirmação, só com a RF desligada e desarmado. Alterá-lo requer a permissão level_ceiling (administrador por predefinição), e para armar é preciso que haja um, salvo se o servidor for configurado de outra forma. Com a ligação ao supervisor é o que o supervisor simulado guarda. Simulado: nenhum nível é medido nem limitado.",
     ],
     analyzer: [
       "O que o analisador de RF recebeu, tal como o servidor o passa: ligação, alarme de máscara DAB, valores do canal, espetro e cascata, e valores de FM e DAB.",

@@ -4,7 +4,9 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
-- The list of permissions knows `level_ceiling`, the one that raises the ceiling of the output level; Studio has no control for it yet.
+- Emission area: the ceiling of the output level is shown and changed after a confirmation, only as the role may (needs `level_ceiling`), in the eight languages, with its help; a refused arming for lack of a ceiling says so. Simulation only.
+- Security area: an audit answer without its list of entries shows an error instead of breaking the screen.
+- The list of permissions knows `level_ceiling`, the one that raises the ceiling of the output level.
 - Help inside Studio for every screen (sign-in, header and each area), in the eight languages: a "Help for this screen" button on each one and the Help area with search. It says what each screen does, what is simulated and which areas are not implemented yet. A test fails when a screen has no help.
 - Power panel: with a server linked to the supervisor it also shows the service USB, the front LEDs, the fan test, whether the fan hours are saved and the notices, marked as simulated and as unknown when not said; the loads switched off are written in words. Eight languages.
 - Status panel: without the time reference, whoever may arm can renew the time left, for FM only, after a confirmation, in the eight languages. The server refuses it while DAB is enabled; nothing is armed or transmitted. It needs a server with that route.
