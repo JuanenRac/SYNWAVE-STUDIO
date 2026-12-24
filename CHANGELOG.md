@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Streaming stations: the alarm of an address the station service refuses (outside the internet and not permitted) is said in words, in the eight languages.
+- Streaming stations: a station without a logo is no longer asked for one; a panel opened while the multiplex name is being saved stays open; on a phone the menu is one row that slides, and the help button stands beside the title.
 - Broadcast page: where the server has streaming stations, the live stations and the multiplex file of the editor are two parts, shown one at a time.
 - Streaming stations: a logo can be chosen while a station is added; the form being edited takes the whole width, gets the cursor and shows why an order was refused next to its Save button; the state of the multiplexer is said in words, in the eight languages, and the source changes show the local time of day.
 - A browser test in GitHub Actions makes a multiplex of ten streaming stations with the real server, multiplexer and encoders: names, texts, logos, changes, saving, stopping, starting, level meters and listening to every one. Synthetic streams only; nothing is transmitted.

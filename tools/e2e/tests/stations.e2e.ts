@@ -86,7 +86,9 @@ test.beforeAll(async ({ playwright }) => {
   writeFileSync(player, "#!/bin/sh\nexec cat > /dev/null\n", { mode: 0o755 });
   const port = await freePort();
   writeFileSync(join(folder, "stations.conf"), [
-    "data_dir = out", `listen = 127.0.0.1:${port}`, `mux_program = ${muxd}`, `monitor_program = ${player}`, "retry_s = 3", "",
+    "data_dir = out", `listen = 127.0.0.1:${port}`, `mux_program = ${muxd}`, `monitor_program = ${player}`, "retry_s = 3",
+    // The test streams are on this computer; any other address outside the internet stays refused.
+    "private_networks = 127.0.0.1", "",
   ].join("\n"));
   service = spawn("python3", [join(mux, "tools", "synwave_stations.py"), "--config", join(folder, "stations.conf")], { stdio: ["ignore", "pipe", "pipe"] });
   for (const stream of [service.stdout, service.stderr]) stream?.on("data", (chunk) => log.push(String(chunk)));
@@ -234,6 +236,19 @@ test("a multiplex of ten streaming stations is made, changed, played, listened t
   await expect(page.getByTestId("station-form")).toHaveCount(0, { timeout: 20_000 });
   await page.locator('[data-station="2"] [data-action="station-up"]').click();
   await expect(page.locator("[data-station]").first()).toHaveAttribute("data-station", "2");
+  await allOnAir();
+
+  // An address of another network is refused and said in words; the right one brings the station back.
+  const address = async (url: string) => {
+    await page.locator('[data-station="10"] [data-action="station-edit"]').click();
+    await page.getByTestId("station-form").locator('input[name="url"]').fill(url);
+    await action(page, "station-save").click();
+    await expect(page.getByTestId("station-form")).toHaveCount(0, { timeout: 20_000 });
+  };
+  await address("http://192.168.77.1/stream");
+  await expect(page.getByTestId("station-alarms")).toContainText("not allowed", { timeout: 30_000 });
+  await shot(page, "06b-blocked", false);
+  await address(`${base}/10`);
   await allOnAir();
 
   // Saved, one removed, the saved one loaded again.
