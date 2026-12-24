@@ -12,18 +12,19 @@ import type { Identity, QuantityCatalog, SettingError, SettingSpec, SettingsCata
 import { label, type Language, type Texts } from "../i18n";
 import { may } from "../model";
 import { alarmKey, CHANGES_MAX, changesOf, edit, keyOf, searchSettings, writtenValue, type Draft } from "../settingsForm";
+import { BROADCAST_TEXT } from "../broadcastText";
 import { SETTINGS_TEXT, type SettingsTexts } from "../settingsText";
 import { unitText } from "../quantities";
 
 const fill = (template: string, value: string | number) => template.replace("{0}", String(value));
 const word = (own: SettingsTexts, key: string) => (own as Record<string, string>)[key] ?? key;
 
-function Control({ spec, name, value, disabled, onChange }: { spec: SettingSpec; name: string; value: string; disabled: boolean; onChange: (value: string) => void }) {
+function Control({ spec, name, value, written, disabled, onChange }: { spec: SettingSpec; name: string; written: (value: string) => string; value: string; disabled: boolean; onChange: (value: string) => void }) {
   if (spec.type === "boolean" || spec.type === "enum") {
     const choices = spec.type === "boolean" ? ["false", "true"] : spec.values!.map(String);
     return (
       <select name={name} value={value} disabled={disabled} onChange={(event) => onChange(event.target.value)}>
-        {choices.map((choice) => <option key={choice} value={choice}>{choice}</option>)}
+        {choices.map((choice) => <option key={choice} value={choice}>{written(choice)}</option>)}
       </select>
     );
   }
@@ -100,6 +101,8 @@ export function SettingsPanel({ language, text, client, me, generation, onChange
   }
 
   const writer = may(me, "programme");
+  // Yes and no are written in the language of Studio; any other value is its own name.
+  const written = (value: string) => (value === "true" ? BROADCAST_TEXT[language].yes : value === "false" ? BROADCAST_TEXT[language].no : value);
   const pending = Object.keys(draft.values);
   const type = (key: string, value: string) => {
     setDone(false);
@@ -196,11 +199,11 @@ export function SettingsPanel({ language, text, client, me, generation, onChange
               <div className="setting" key={spec.id} data-setting={key} data-changed={key in draft.values || undefined}>
                 <label>
                   {spec.names[language] ?? spec.names.en}{spec.unit === null ? "" : ` (${unitText(spec.unit)})`}
-                  <Control spec={spec} name={key} value={draft.values[key] ?? writtenValue(view, key)} disabled={!allowed || blocked || busy}
+                  <Control spec={spec} name={key} written={written} value={draft.values[key] ?? writtenValue(view, key)} disabled={!allowed || blocked || busy}
                     onChange={(value) => type(key, value)} />
                 </label>
                 <small className="hint">
-                  <code>{key}</code> · {word(own, `apply_${spec.apply}`)} · {fill(own.factory, String(spec.default) || "—")}
+                  <code>{key}</code> · {word(own, `apply_${spec.apply}`)} · {fill(own.factory, written(String(spec.default)) || "—")}
                   {!allowed && ` · ${own.locked}`}
                 </small>
               </div>
@@ -250,7 +253,7 @@ export function SettingsPanel({ language, text, client, me, generation, onChange
         {pending.length > 0 && (
           <>
             <p data-testid="pending">{fill(own.pending, pending.length)}</p>
-            <ul>{pending.map((key) => <li key={key}>{nameOf(key)}: {writtenValue(view, key) || "—"} → {draft.values[key] || "—"}</li>)}</ul>
+            <ul>{pending.map((key) => <li key={key}>{nameOf(key)}: {written(writtenValue(view, key)) || "—"} → {written(draft.values[key] ?? "") || "—"}</li>)}</ul>
           </>
         )}
         {pending.length > CHANGES_MAX && <p role="alert" className="problem">{own.tooMany}</p>}

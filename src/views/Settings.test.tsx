@@ -94,6 +94,7 @@ describe("the settings area", () => {
   it("builds the fields from the catalog, for the channel chosen, and searches them", async () => {
     await render(new Server(), "es");
     expect(control("fm.1.frequency_hz").value).toBe("87500000");
+    expect(box.textContent).toContain("Valor de fábrica: 87500000");
     write("channel", "2");
     expect(control("fm.2.frequency_hz").value).toBe("90000000");
     write("search", "rds_ps");

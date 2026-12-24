@@ -194,7 +194,10 @@ try {
   }
   await area("settings");
   await page.locator(".settings [data-setting]").first().waitFor();
-  await shot("settings");
+  // The top of the page only: with every setting it is several screens long.
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForTimeout(400);
+  await page.screenshot({ path: join(output, "settings.png") });
 
   await area("analyzer");
   await shot("area-pending");
