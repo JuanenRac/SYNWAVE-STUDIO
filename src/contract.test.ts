@@ -65,6 +65,20 @@ const CASES: Case[] = [
     action: "config.create", target: "config", parameters: ["base_generation", "settings", "txn_id"],
     studio: (c) => c.createTransaction("t1", 3, SETTINGS), sdk: (s) => s.createConfigTransaction(SETTINGS, { txnId: "t1", baseGeneration: 3 }),
   },
+  ...(["", "Spectrum", "Waterfall", "Fm", "Dab"] as const).map((part): Case => {
+    const path = `/api/v1/analyzer${part === "" ? "" : `/${part.toLowerCase()}`}`;
+    const method = `analyzer${part}` as const;
+    return { name: method, method: "GET", path, template: path, studio: (c) => c[method](), sdk: (s) => s[method]() };
+  }),
+  {
+    name: "notifications", method: "GET", path: "/api/v1/notifications", template: "/api/v1/notifications",
+    studio: (c) => c.notifications(), sdk: (s) => s.notifications(),
+  },
+  {
+    name: "notifications-test", method: "POST", path: "/api/v1/notifications/test", template: "/api/v1/notifications/test",
+    action: "notifications.test", target: "webhook", parameters: ["channel"],
+    studio: (c) => c.testNotification("webhook"), sdk: (s) => s.testNotification("webhook"),
+  },
   { name: "fm", method: "GET", path: "/api/v1/telemetry/fm", template: "/api/v1/telemetry/fm", studio: (c) => c.fm(), sdk: (s) => s.fmTelemetry() },
   { name: "dab", method: "GET", path: "/api/v1/telemetry/dab", template: "/api/v1/telemetry/dab", studio: (c) => c.dab(), sdk: (s) => s.dabTelemetry() },
   { name: "settings", method: "GET", path: "/api/v1/settings", template: "/api/v1/settings", studio: (c) => c.settings(), sdk: (s) => s.settings() },

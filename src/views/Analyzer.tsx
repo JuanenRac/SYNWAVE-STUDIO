@@ -1,0 +1,379 @@
+// =============================================================================
+// SYNWAVE - src/views/Analyzer.tsx
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
+// =============================================================================
+// What the RF analyzer received, as the server passes it on: the link, the channel,
+// the spectrum and its waterfall, the FM and DAB figures and the DAB mask. Levels
+// are relative and uncalibrated. It only reads.
+import { useEffect, useRef, useState } from "react";
+import { ANALYZER_TEXT, type AnalyzerTexts } from "../analyzerText";
+import { ApiFailure, type Client } from "../api/client";
+import type { AnalyzerAnswer, AnalyzerDocument, AnalyzerMask, AnalyzerSummary } from "../api/types";
+import type { Language, Texts } from "../i18n";
+import { STATE_STALE_MS } from "../model";
+import { Mark } from "./Marks";
+import { Facts, MISSING } from "./snapshotParts";
+import { SNAPSHOT_POLL_MS } from "./useSnapshots";
+
+/** The levels drawn, in dB relative to full scale: what is below or above stays at the edge. */
+const FLOOR = -120;
+const CEILING = 0;
+/** The composite is drawn in dB against this deviation, down to the floor below. */
+const FULL_DEVIATION_HZ = 75_000;
+const COMPOSITE_FLOOR = -80;
+/** Most points of a line or columns of the waterfall; more bins are folded, keeping the strongest. */
+const POINTS = 600;
+
+interface Parts {
+  spectrum: AnalyzerAnswer;
+  waterfall: AnalyzerAnswer;
+  fm: AnalyzerAnswer;
+  dab: AnalyzerAnswer;
+}
+
+interface Seen {
+  summary: AnalyzerSummary | null;
+  parts: Parts | null;
+  at: number;
+  now: number;
+  problem: "tooOld" | "failed" | null;
+}
+
+/** The documents are untyped: whatever is not what it should be is missing. */
+const object = (value: unknown): AnalyzerDocument => (typeof value === "object" && value !== null && !Array.isArray(value) ? (value as AnalyzerDocument) : {});
+const number = (value: unknown): number | null => (typeof value === "number" && Number.isFinite(value) ? value : null);
+const word = (value: unknown): string | null => (typeof value === "string" && value !== "" ? value : null);
+const numbers = (value: unknown): number[] => (Array.isArray(value) && value.every((item) => number(item) !== null) ? (value as number[]) : []);
+
+/** Whether the large documents have to be asked again: something new was measured, or nothing is held. */
+function renewed(before: AnalyzerDocument | null | undefined, now: AnalyzerDocument): boolean {
+  return !before || before.sequence !== now.sequence || before.state !== now.state || (number(now.age_s) ?? 0) < (number(before.age_s) ?? 0);
+}
+
+function useAnalyzer(client: Client): Seen {
+  const [seen, setSeen] = useState<Seen>({ summary: null, parts: null, at: 0, now: 0, problem: null });
+  useEffect(() => {
+    let shown = true;
+    let busy = false;
+    let held: { summary: AnalyzerDocument; parts: Parts } | null = null;
+    const ask = async () => {
+      setSeen((old) => ({ ...old, now: Date.now() }));
+      if (busy) return;
+      busy = true;
+      try {
+        const summary = (await client.analyzer()).data;
+        if (typeof summary.link !== "string" || typeof summary.mask !== "object") throw new ApiFailure("INTERNAL_FAULT");
+        let parts: Parts | null = null;
+        if (summary.reading !== null) {
+          if (held !== null && !renewed(held.summary, summary.reading)) parts = held.parts;
+          else {
+            const [spectrum, waterfall, fm, dab] = await Promise.all([client.analyzerSpectrum(), client.analyzerWaterfall(), client.analyzerFm(), client.analyzerDab()]);
+            parts = { spectrum: spectrum.data, waterfall: waterfall.data, fm: fm.data, dab: dab.data };
+          }
+        }
+        // A part without its reading is asked again on the next turn.
+        held = parts !== null && summary.reading !== null && Object.values(parts).every((part) => part.reading !== null) ? { summary: summary.reading, parts } : null;
+        if (shown) setSeen({ summary, parts, at: Date.now(), now: Date.now(), problem: null });
+      } catch (failure) {
+        const problem = failure instanceof ApiFailure && failure.code === "NOT_FOUND" ? "tooOld" : "failed";
+        if (shown) setSeen((old) => ({ ...old, problem }));
+      }
+      busy = false;
+    };
+    void ask();
+    const timer = setInterval(() => void ask(), SNAPSHOT_POLL_MS);
+    return () => {
+      shown = false;
+      clearInterval(timer);
+    };
+  }, [client]);
+  return seen;
+}
+
+function writer(own: AnalyzerTexts) {
+  return (value: number | string | boolean | null | undefined, unit = "", decimals?: number) => {
+    if (value === null || value === undefined || value === "") return MISSING;
+    if (typeof value === "boolean") return value ? own.yes : own.no;
+    const shown = typeof value === "number" && decimals !== undefined ? value.toFixed(decimals) : String(value);
+    return unit === "" ? shown : `${shown} ${unit}`;
+  };
+}
+
+/** At most `POINTS` values: each one is the strongest of its stretch. */
+export function fold(values: number[], points = POINTS): number[] {
+  if (values.length <= points) return values;
+  return Array.from({ length: points }, (_, index) => {
+    const from = Math.floor((index * values.length) / points);
+    const to = Math.floor(((index + 1) * values.length) / points);
+    let strongest = values[from]!;
+    for (let at = from + 1; at < to; at += 1) strongest = Math.max(strongest, values[at]!);
+    return strongest;
+  });
+}
+
+function Line({ values, floor, name, caption }: { values: number[]; floor: number; name: string; caption: string }) {
+  const drawn = fold(values);
+  const x = (index: number) => (index / Math.max(1, drawn.length - 1)) * 100;
+  const y = (level: number) => ((CEILING - Math.min(CEILING, Math.max(floor, level))) / (CEILING - floor)) * 40;
+  return (
+    <figure className="plot">
+      <svg viewBox="0 0 100 40" preserveAspectRatio="none" role="img" aria-label={name}>
+        <title>{name}</title>
+        <polyline points={drawn.map((level, index) => `${x(index).toFixed(2)},${y(level).toFixed(2)}`).join(" ")} />
+      </svg>
+      <figcaption>{caption}</figcaption>
+    </figure>
+  );
+}
+
+/** From dark through red to white as the level rises, so that strength is also lightness. */
+export function colour(level: number): string {
+  const share = (Math.min(CEILING, Math.max(FLOOR, level)) - FLOOR) / (CEILING - FLOOR);
+  return `hsl(${Math.round(260 + share * 130) % 360} 85% ${Math.round(6 + share * 88)}%)`;
+}
+
+function Waterfall({ rows, name, caption }: { rows: number[][]; name: string; caption: string }) {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const folded = rows.map((row) => fold(row));
+  const width = Math.max(1, ...folded.map((row) => row.length));
+  useEffect(() => {
+    const context = canvas.current?.getContext("2d");
+    if (!context) return;
+    context.clearRect(0, 0, width, folded.length);
+    folded.forEach((row, line) => row.forEach((level, column) => {
+      context.fillStyle = colour(level);
+      context.fillRect(column, line, 1, 1);
+    }));
+  });
+  return (
+    <figure className="plot">
+      <canvas ref={canvas} width={width} height={Math.max(1, folded.length)} role="img" aria-label={name} data-rows={folded.length} />
+      <figcaption>{caption}</figcaption>
+    </figure>
+  );
+}
+
+function Origin({ own, simulated }: { own: AnalyzerTexts; simulated: unknown }) {
+  if (simulated === false) return <span data-testid="origin"><Mark shape="circle" sign="✓" text={own.received} /></span>;
+  return <span data-testid="origin"><Mark shape="triangle" sign="!" tone="attention" text={simulated === true ? own.simulated : own.unknownOrigin} /></span>;
+}
+
+function MaskVerdict({ own, mask, language }: { own: AnalyzerTexts; mask: AnalyzerMask; language: Language }) {
+  const write = writer(own);
+  return (
+    <>
+      <h2>{own.maskAlarm}</h2>
+      <p data-testid="mask-verdict" data-exceeded={String(mask.exceeded)}>
+        {mask.exceeded === true ? <Mark shape="octagon" sign="×" tone="alarm" text={own.maskExceeded} />
+          : mask.exceeded === false ? <Mark shape="circle" sign="✓" text={own.maskWithin} />
+            : <Mark shape="dashed" sign="?" tone="attention" text={own.maskUndecided} />}
+        {mask.measured_at !== null && <> <Origin own={own} simulated={mask.simulated} /></>}
+      </p>
+      <Facts name="mask-alarm" rows={[
+        [own.maskLimits, mask.limits === "critical_area" ? own.criticalArea : own.otherCases],
+        [own.margin, write(number(mask.worst_margin_db), "dB")], [own.atOffset, write(number(mask.worst_offset_hz), "Hz")],
+        [own.measuredAt, write(mask.measured_at === null ? null : new Date(mask.measured_at).toLocaleString(language))],
+      ]} />
+    </>
+  );
+}
+
+function Channel({ own, reading }: { own: AnalyzerTexts; reading: AnalyzerDocument }) {
+  const write = writer(own);
+  const channel = object(reading.channel);
+  const frequency = number(reading.frequency_hz);
+  const clipped = number(reading.clipped_fraction);
+  return (
+    <>
+      <h2>{own.channel}</h2>
+      <Facts name="channel" rows={[
+        [own.frequency, write(frequency === null ? null : frequency / 1e6, "MHz", 3)],
+        [own.power, write(number(channel.power_dbfs), "dBFS", 1)], [own.peak, write(number(channel.peak_dbfs), "dBFS", 1)],
+        [own.peakOffset, write(number(channel.peak_offset_hz), "Hz", 0)], [own.bandwidth, write(number(channel.occupied_bandwidth_hz), "Hz", 0)],
+        [own.floor, write(number(channel.floor_dbfs_per_bin), "dBFS", 1)],
+        [own.clipped, write(clipped === null ? null : clipped * 100, "%", 2)],
+        [own.overload, write(typeof reading.overload === "boolean" ? reading.overload : null)],
+      ]} />
+    </>
+  );
+}
+
+function Spectrum({ own, spectrum, waterfall }: { own: AnalyzerTexts; spectrum: AnalyzerDocument; waterfall: AnalyzerDocument }) {
+  const document = object(spectrum.spectrum);
+  const levels = numbers(document.levels);
+  const first = number(document.first_offset_hz);
+  const bin = number(document.bin_hz);
+  const rows = (Array.isArray(waterfall.rows) ? waterfall.rows : []).map((row) => numbers(object(row).levels)).filter((row) => row.length > 1);
+  const span = first === null || bin === null ? MISSING : `${(first / 1000).toFixed(0)}…${((first + bin * (levels.length - 1)) / 1000).toFixed(0)} kHz`;
+  return (
+    <>
+      <h2>{own.spectrum}</h2>
+      {levels.length > 1
+        ? <Line values={levels} floor={FLOOR} name={own.spectrum} caption={`${span} · ${FLOOR}…${CEILING} dBFS`} />
+        : <p className="hint">{own.spectrum}: {MISSING}</p>}
+      <h2>{own.waterfall}</h2>
+      {rows.length > 0 ? <Waterfall rows={rows} name={own.waterfall} caption={`${own.oldestFirst} · ${FLOOR}…${CEILING} dBFS`} /> : <p className="hint">{own.waterfall}: {MISSING}</p>}
+    </>
+  );
+}
+
+/** The words for why a report has no figures; an unknown reason is written as it came. */
+function why(own: AnalyzerTexts, status: string | null): string {
+  if (status === null) return MISSING;
+  return (own as Record<string, string>)[`status_${status}`] ?? status;
+}
+
+function Fm({ own, reading }: { own: AnalyzerTexts; reading: AnalyzerDocument }) {
+  const write = writer(own);
+  const fm = object(reading.fm);
+  const status = word(fm.status);
+  const composite = numbers(object(fm.mpx_spectrum).deviation_hz);
+  const bin = number(object(fm.mpx_spectrum).bin_hz);
+  const rds = object(fm.rds);
+  return (
+    <section data-testid="analyzer-fm">
+      <h2>{own.fm}</h2>
+      {status !== "ok" ? <p data-testid="fm-status">{why(own, status)}</p> : (
+        <>
+          <Facts name="analyzer-fm" rows={[
+            [own.carrierOffset, write(number(fm.carrier_offset_hz), "Hz", 0)], [own.deviation, write(number(fm.peak_deviation_hz), "Hz", 0)],
+            [own.overDeviation, write(typeof fm.over_deviation === "boolean" ? fm.over_deviation : null)],
+            [own.pilotDeviation, write(number(fm.pilot_deviation_hz), "Hz", 0)], [own.pilotFrequency, write(number(fm.pilot_frequency_hz), "Hz", 1)],
+            [own.stereoBand, write(number(fm.stereo_band_rms_hz), "Hz", 0)], [own.rdsBand, write(number(fm.rds_band_rms_hz), "Hz", 0)],
+            [own.mpxPower, write(number(fm.mpx_power_dbr), "dBr", 1)],
+            [own.fullWindow, write(typeof fm.bs412_window_complete === "boolean" ? fm.bs412_window_complete : null)],
+          ]} />
+          <h3>{own.composite}</h3>
+          {composite.length > 1 && bin !== null
+            ? <Line values={composite.map((hz) => (hz > 0 ? 20 * Math.log10(hz / FULL_DEVIATION_HZ) : COMPOSITE_FLOOR))} floor={COMPOSITE_FLOOR} name={own.composite}
+                caption={`0…${((bin * (composite.length - 1)) / 1000).toFixed(0)} kHz · ${COMPOSITE_FLOOR}…${CEILING} dB (0 dB = ${FULL_DEVIATION_HZ / 1000} kHz)`} />
+            : <p className="hint">{own.composite}: {MISSING}</p>}
+          <h3>RDS</h3>
+          <Facts name="analyzer-rds" rows={[
+            ["PI", write(word(rds.pi))], ["PS", write(word(rds.ps))], [own.radiotext, write(word(rds.radiotext))], ["PTY", write(number(rds.pty))],
+            ["TP", write(typeof rds.tp === "boolean" ? rds.tp : null)], ["TA", write(typeof rds.ta === "boolean" ? rds.ta : null)], [own.groups, write(number(rds.groups))],
+          ]} />
+        </>
+      )}
+    </section>
+  );
+}
+
+function Dab({ own, reading }: { own: AnalyzerTexts; reading: AnalyzerDocument }) {
+  const write = writer(own);
+  const dab = object(reading.dab);
+  const status = word(dab.status);
+  const sync = object(dab.sync);
+  const occupancy = object(dab.occupancy);
+  const masks = object(object(dab.mask).masks);
+  const multiplex = object(dab.multiplex);
+  const ensemble = object(multiplex.ensemble);
+  const capacity = object(multiplex.capacity);
+  const fic = object(multiplex.fic);
+  const services = Array.isArray(multiplex.services) ? multiplex.services.map(object) : [];
+  const used = number(capacity.used_cu);
+  const carriers = number(occupancy.active_carriers);
+  return (
+    <section data-testid="analyzer-dab">
+      <h2>{own.dab}</h2>
+      {status !== "ok" ? <p data-testid="dab-status">{why(own, status)}</p> : (
+        <>
+          <Facts name="analyzer-dab" rows={[
+            [own.mer, write(number(dab.mer_db), "dB", 1)], [own.frequencyError, write(number(sync.frequency_offset_hz), "Hz", 0)],
+            [own.frames, write(number(sync.frames_analysed))], [own.bandwidth, write(number(occupancy.occupied_bandwidth_hz), "Hz", 0)],
+            [own.carriers, carriers === null ? MISSING : `${carriers} / ${write(number(occupancy.carriers))}`],
+            [own.nullDepth, write(number(occupancy.null_depth_db), "dB", 1)],
+          ]} />
+          <h3>{own.masks}</h3>
+          <div className="scroll">
+            <table data-testid="analyzer-masks">
+              <thead><tr><th>{own.maskLimits}</th><th>{own.withinMask}</th><th>{own.margin}</th><th>{own.atOffset}</th></tr></thead>
+              <tbody>
+                {([["critical_area", own.criticalArea], ["other_cases", own.otherCases]] as const).map(([id, name]) => {
+                  const mask = object(masks[id]);
+                  return (
+                    <tr key={id} data-mask={id}>
+                      <td>{name}</td>
+                      <td>{write(typeof mask.passed === "boolean" ? mask.passed : null)}</td>
+                      <td>{write(number(mask.worst_margin_db), "dB")}</td>
+                      <td>{write(number(mask.worst_offset_hz), "Hz", 0)}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <h3>{own.multiplex}</h3>
+          <Facts name="analyzer-multiplex" rows={[
+            [own.ensemble, write(word(ensemble.label))], ["EId", write(word(ensemble.eid))], ["ECC", write(word(ensemble.ecc))],
+            [own.capacity, used === null ? MISSING : `${used} / ${write(number(capacity.total_cu))} CU`],
+            ["FIB", write(number(fic.fibs))], [own.crcErrors, write(number(fic.crc_errors))],
+          ]} />
+          {services.length > 0 && (
+            <div className="scroll">
+              <table data-testid="analyzer-services">
+                <thead><tr><th>SId</th><th>{own.name}</th><th>{own.codec}</th></tr></thead>
+                <tbody>
+                  {services.map((service, index) => (
+                    <tr key={index}><td>{write(word(service.sid))}</td><td>{write(word(service.label))}</td><td>{write(word(service.codec))}</td></tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </>
+      )}
+    </section>
+  );
+}
+
+export function Analyzer({ language, text, client }: { language: Language; text: Texts; client: Client }) {
+  const own = ANALYZER_TEXT[language];
+  const write = writer(own);
+  const { summary, parts, at, now, problem } = useAnalyzer(client);
+  const late = summary !== null && (problem !== null || now - at > STATE_STALE_MS);
+  const reading = summary?.reading ?? null;
+  const old = late || reading?.stale === true;
+  const age = number(reading?.age_s);
+  return (
+    <section className="analyzer" data-testid="analyzer">
+      <h1>{text.analyzer}</h1>
+      <p className="hint">{own.intro}</p>
+      {problem !== null && <p role="alert" className="problem">{own[problem]}</p>}
+      {late && <p role="alert" className="problem">{text.notFresh}</p>}
+      {summary === null && problem === null && <p>{own.loading}</p>}
+      {summary !== null && (
+        <>
+          <p data-testid="analyzer-link" data-link={summary.link}>
+            {own.link}: <Mark shape={summary.link === "ok" && !late ? "circle" : "dashed"} sign={summary.link === "ok" && !late ? "✓" : "…"}
+              tone={summary.link === "ok" || summary.link === "off" ? "plain" : "attention"} text={(own as Record<string, string>)[`link_${summary.link}`] ?? summary.link} />
+          </p>
+          {summary.enabled && <MaskVerdict own={own} mask={summary.mask} language={language} />}
+        </>
+      )}
+      {reading !== null && (
+        <div data-testid="analyzer-reading" data-old={old}>
+          <h2>{own.receiver}</h2>
+          <p className="row">
+            <Origin own={own} simulated={reading.simulated} />
+            {old && <Mark shape="dashed" sign="…" tone="attention" text={own.old} />}
+          </p>
+          <Facts name="receiver" rows={[
+            [own.state, (own as Record<string, string>)[`state_${String(reading.state)}`] ?? write(word(reading.state))],
+            [own.age, write(age, "s", 0)],
+          ]} />
+          {word(reading.error) !== null && <p role="alert" className="problem">{word(reading.error)}</p>}
+          <Channel own={own} reading={reading} />
+          {parts !== null && (
+            <>
+              <Spectrum own={own} spectrum={object(parts.spectrum.reading)} waterfall={object(parts.waterfall.reading)} />
+              <Fm own={own} reading={object(parts.fm.reading)} />
+              <Dab own={own} reading={object(parts.dab.reading)} />
+            </>
+          )}
+        </div>
+      )}
+    </section>
+  );
+}
