@@ -78,7 +78,7 @@ keep their shapes, signs, words and patterns in all of them.
 | Settings | Every setting of the server catalog and the alarm limits, with search; a change is all or nothing, confirmed when it is not live, and the last one can be undone. Under the days of history kept it says how many the disk of the equipment has room for. What the role may not change is locked, and so is what needs RF off while that is not confirmed |
 | Analyzer | What the RF analyzer received, as the server passes it on: state of the link, channel figures, live spectrum and waterfall (zoom and drag with mouse, fingers or keys, two markers and their difference, pause, max hold, average, band names, PNG and CSV export), FM and DAB figures and the DAB mask alarm. Levels are relative and uncalibrated, a synthetic signal is marked, and a missing value is a dash. A tuner card changes the frequency, the width seen and the gain of the receiver (engineer, administrator or the maintenance account; reception only). The address of the analyzer is set on the server |
 | Programme | Labels, texts, audio source and announcements in force, the next changes, the weekly grid and events; manual override (operator, engineer) and editing of the timetable (engineer). It never starts transmission |
-| RDS | What the encoder would take (PI, PS, radio text, traffic announcement), traffic announcements with a time limit (operator, engineer), settings with alternative frequencies, clock-time and other stations (engineer) and the settings text for the encoder. Nothing is sent to an encoder and nothing has been checked on a receiver |
+| RDS | What the encoder would take, traffic announcements with a time limit (operator, engineer), the settings in four profiles (see below), the data sources and the settings text for the encoder. Nothing is sent to an encoder and nothing has been checked on a receiver |
 | Nodes | The modules of the unit (simulated), which are enrolled and how each one is: online, not heard, fault, another unit at its place or two at one place. An administrator enrols the exact unit shown and removes it, each with a confirmation; the server needs the node routes. It never starts transmission. Below, the network input modules (simulated) with their type, serial number and fingerprint: authorized, new or not seen; a role with the `administer` permission authorizes the fingerprint shown or revokes it, each with a confirmation |
 | Alarms | Active alarms and the closed ones with when they closed and how long they were open, acknowledgement (also after closing), clearing of latched faults, optional browser notices, events since the session started. Below, the notice channels of the server (webhook, syslog, e-mail, Telegram): which are on and how they are doing; an administrator can queue a test notice |
 | Help | The help of every screen (sign-in, header and each area), with search, safety notes and the versions of Studio and server. Each screen also has a "Help for this screen" button. Areas not implemented yet say so |
@@ -110,3 +110,22 @@ In the Security area, "Switch on" asks for your password and shows a QR code and
 ## Alarm notices
 
 In the Alarms area, "Notify me in this browser" shows a notice for each new active error or critical alarm that nobody has acknowledged. It is off until asked for, the choice is kept in this browser, and the alarms already there when the page loads are not announced. It works only while the page is open and needs HTTPS or localhost. For a notice with no page open, use the signed webhook of SYNWAVE-SERVER.
+
+## RDS
+
+Each user chooses a profile at the top of the settings; the server remembers it. A profile only changes what the page shows: saving still needs the
+permission to configure, and going down a profile deletes nothing.
+
+| Profile | Adds |
+|---|---|
+| Basic | Name (PS), PI, programme type, radio text, traffic programme |
+| Intermediate | Alternative frequencies, clock time, music or speech, ways of showing the name (timed frames, scrolling, word by word, blocks), radio texts in turns, placeholders for time, date, day and frequency |
+| Advanced | Other stations (EON), group sequence, texts by time of day, saved presets, timetable, data sources (MQTT, web answer, stream title, watched file) |
+| Complete | Injection level |
+
+The receiver preview moves as each mode would and can be shown at another date and time. It is drawn from what is typed, not read from a receiver.
+The name is static from the factory. The broadcast standard IEC 62106 advises against scrolling it.
+
+Marked on screen as not sent yet, because the encoder gets a fixed name and radio text: the moving name modes and the turns of radio texts. Shown switched
+off: programme type name, long name, country and language codes, RadioText Plus, free groups, ODA, TMC and UECP. Data sources never switch a traffic
+announcement on. These settings need a SYNWAVE-SERVER of the same generation; with an older one Studio offers what that server knows.

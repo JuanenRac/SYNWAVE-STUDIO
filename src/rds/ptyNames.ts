@@ -1,0 +1,18 @@
+// =============================================================================
+// SYNWAVE - src/rds/ptyNames.ts
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
+// =============================================================================
+// The 32 programme types of RDS (IEC 62106, the European list) in the eight languages.
+import type { Language } from "../i18n";
+
+export const PTY_NAMES: Record<Language, readonly string[]> = {
+  en: ["None", "News", "Current affairs", "Information", "Sport", "Education", "Drama", "Culture", "Science", "Varied", "Pop music", "Rock music", "Easy listening", "Light classical", "Serious classical", "Other music", "Weather", "Finance", "Children's programmes", "Social affairs", "Religion", "Phone-in", "Travel", "Leisure", "Jazz music", "Country music", "National music", "Oldies music", "Folk music", "Documentary", "Alarm test", "Alarm"],
+  es: ["Ninguno", "Noticias", "Actualidad", "Información", "Deporte", "Educación", "Teatro", "Cultura", "Ciencia", "Variado", "Música pop", "Música rock", "Música ligera", "Clásica ligera", "Música clásica", "Otra música", "El tiempo", "Economía", "Infantil", "Sociedad", "Religión", "Llamadas de oyentes", "Viajes", "Ocio", "Jazz", "Música country", "Música nacional", "Éxitos de siempre", "Música folk", "Documental", "Prueba de alarma", "Alarma"],
+  de: ["Keine", "Nachrichten", "Zeitgeschehen", "Information", "Sport", "Bildung", "Hörspiel", "Kultur", "Wissenschaft", "Unterhaltung", "Popmusik", "Rockmusik", "Leichte Musik", "Leichte Klassik", "Ernste Klassik", "Andere Musik", "Wetter", "Wirtschaft", "Kinderprogramm", "Soziales", "Religion", "Anrufsendung", "Reise", "Freizeit", "Jazz", "Countrymusik", "Landesmusik", "Oldies", "Folklore", "Feature", "Alarmtest", "Alarm"],
+  fr: ["Aucun", "Informations", "Actualité", "Magazine", "Sport", "Éducation", "Fiction", "Culture", "Sciences", "Divertissement", "Musique pop", "Musique rock", "Musique légère", "Classique léger", "Classique", "Autre musique", "Météo", "Économie", "Jeunesse", "Société", "Religion", "Antenne ouverte", "Voyages", "Loisirs", "Jazz", "Musique country", "Musique nationale", "Grands succès", "Musique folk", "Documentaire", "Test d'alarme", "Alarme"],
+  it: ["Nessuno", "Notiziari", "Attualità", "Informazione", "Sport", "Istruzione", "Teatro", "Cultura", "Scienza", "Intrattenimento", "Musica pop", "Musica rock", "Musica leggera", "Classica leggera", "Musica classica", "Altra musica", "Meteo", "Economia", "Programmi per bambini", "Società", "Religione", "Telefonate", "Viaggi", "Tempo libero", "Jazz", "Musica country", "Musica nazionale", "Successi del passato", "Musica folk", "Documentario", "Prova di allarme", "Allarme"],
+  ja: ["指定なし", "ニュース", "時事", "情報", "スポーツ", "教育", "ドラマ", "文化", "科学", "バラエティ", "ポップス", "ロック", "イージーリスニング", "軽クラシック", "クラシック", "その他の音楽", "天気", "経済", "子ども向け", "社会", "宗教", "聴取者参加", "旅行", "レジャー", "ジャズ", "カントリー", "国民音楽", "懐かしの音楽", "フォーク", "ドキュメンタリー", "警報テスト", "緊急警報"],
+  zh: ["无", "新闻", "时事", "资讯", "体育", "教育", "广播剧", "文化", "科学", "综合", "流行音乐", "摇滚音乐", "轻音乐", "轻古典", "严肃古典", "其他音乐", "天气", "财经", "儿童节目", "社会", "宗教", "听众热线", "旅游", "休闲", "爵士乐", "乡村音乐", "民族音乐", "怀旧金曲", "民谣", "纪实", "警报测试", "紧急警报"],
+  pt: ["Nenhum", "Notícias", "Atualidade", "Informação", "Desporto", "Educação", "Teatro", "Cultura", "Ciência", "Variedades", "Música pop", "Música rock", "Música ligeira", "Clássica ligeira", "Música clássica", "Outra música", "Meteorologia", "Economia", "Programas infantis", "Sociedade", "Religião", "Participação de ouvintes", "Viagens", "Lazer", "Jazz", "Música country", "Música nacional", "Êxitos de sempre", "Música folk", "Documentário", "Teste de alarme", "Alarme"],
+};

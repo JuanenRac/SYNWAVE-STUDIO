@@ -13,7 +13,7 @@ import {
   type Account, type AuditCheck, type AuditEntry, type BackupDocument, type UserList,
   type LogLine, type ServerInfo, type SystemInfo,
   type ProgrammeFields, type ProgrammePreview, type ProgrammeView, type StoredTimetable, type Timetable,
-  type RdsSettings, type RdsView,
+  type RdsSettings, type RdsSource, type RdsSourcesView, type RdsSourceTest, type RdsView,
   type Capabilities, type LevelCeiling, type Destination, type NodeList, type InputModuleList, type QuantityCatalog, type HistorySeries, type HistoryExport,
   type FmSnapshot, type DabSnapshot, type DabChain, DabMultiplexView, type SettingsCatalog, type SettingsView,
   type AnalyzerAnswer, type AnalyzerDocument, type AnalyzerSummary, type NotificationsView, type SupervisorService,
@@ -529,6 +529,26 @@ export class Client {
 
   setRds(baseRevision: number, settings: RdsSettings) {
     return this.order<RdsView>("/api/v1/rds/settings", "rds.settings", "rds", { base_revision: baseRevision, settings });
+  }
+
+  preferences() {
+    return this.request<{ preferences: Record<string, string>; choices: Record<string, string[]> }>("GET", "/api/v1/preferences");
+  }
+
+  setPreferences(changes: Record<string, string>) {
+    return this.order<unknown>("/api/v1/preferences", "preferences.write", "preferences", { changes });
+  }
+
+  rdsSources() {
+    return this.request<RdsSourcesView>("GET", "/api/rds/sources");
+  }
+
+  setRdsSources(baseRevision: number, sources: RdsSource[]) {
+    return this.request<RdsSourcesView>("POST", "/api/rds/sources", { base_revision: baseRevision, sources });
+  }
+
+  testRdsSource(source: RdsSource) {
+    return this.request<RdsSourceTest>("POST", "/api/rds/sources/test", { source });
   }
 
   /** `station` is the PI of another station; null for the own one. */
