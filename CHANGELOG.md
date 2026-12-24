@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- RF analyzer: tuner card (frequency with steps and DAB blocks, width seen, gain) for the engineer and the administrator, reception only, in the eight languages; the picture is now asked for every 500 ms (it was 1000). Needs a server and an analyzer that offer tuning; tried with a stand-in server only.
+
 ### Multiplex editor and level meters (Broadcast, streaming stations)
 
 - The multiplex is made and changed from Studio: name, short name, EId and ECC; add, edit, remove and reorder stations; DAB+ or DAB (Layer II) and error protection; capacity used and free; start and stop of the output.
