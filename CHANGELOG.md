@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Streaming stations: the editor is split into services, sub-channels, outputs and functions, with a capacity bar by sub-channel, the channel mode (greyed out where the codec or the server does not take it), confirmations before changes that interrupt a running output, and a switch for every function (needs SYNWAVE-SERVER with these switches).
+- Multiplex file: the capacity is drawn by sub-channel, and "Network inputs and outputs" writes the `chain.conf` lines for ZeroMQ encoder inputs, further EDI destinations and live changes of the multiplex. All off until chosen; they cannot be applied from Studio.
+- DAB page: further EDI destinations, live multiplex changes, ZeroMQ encoder levels and the input state "switched off", when the chain reports them.
+- Settings and output level timetable: a level above the licensed limit is refused by the server, and Studio says the limit in the eight languages.
 - PA page: output level by time of day, in four profiles: two slots, weekly slots, date exceptions with a manual override, and a ramp; licensed limit and week view. Needs SYNWAVE-SERVER with it; simulated output only.
 - RDS: the settings are shown in four profiles that each user chooses (basic, intermediate, advanced, complete), with help by each field; a lower profile deletes nothing.
 - RDS: ways of showing the station name (timed frames, scrolling, word by word, blocks, alignment), radio texts in turns, and placeholders for time, date, day and frequency, with an animated receiver preview. What the server does not send yet says so.

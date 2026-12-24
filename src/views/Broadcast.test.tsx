@@ -145,6 +145,21 @@ describe("the DAB chain card", () => {
     expect(box.querySelector('[data-testid="chain"] [data-testid="simulated"]')).not.toBeNull();
   });
 
+  it("shows the destinations, the live changes and the encoder levels only when they are reported", async () => {
+    const [first] = chain.subchannels!;
+    await render("dab", [dab], "en", 200, { chain: {
+      ...chain, multiplex_updates: 2, multiplex_refused: null,
+      subchannels: [{ ...first!, input_state: "disabled", level_left: 32767, level_right: 3277 }],
+      destinations: [{ id: 3, kind: "tcp", enabled: true, packets: 40, errors: 1, connected: true, connections: 2, discarded: 0 }],
+    } });
+    const row = box.querySelector('[data-testid="chain-subchannels"] tbody tr')!.textContent!;
+    expect(row).toContain("Switched off");
+    expect(row).toContain("0 dBFS");
+    expect(row).toContain("-20 dBFS");
+    expect(box.querySelector('[data-testid="chain-destinations"] tbody tr')!.textContent).toBe("3TCPYes401Yes20");
+    expect(facts("chain")).toContain("2");
+  });
+
   it("writes no figure of statistics that are old", async () => {
     await render("dab", [dab], "es", 200, { chain: { ...chain, link: "stale", age_ms: 60_000 } });
     expect(facts("chain")).toEqual([CHAIN_TEXT.es.link_stale, "60.0 s", "—", "—", "—", "—", "—", "—", "—", "—"]);

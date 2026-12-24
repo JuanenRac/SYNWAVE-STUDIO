@@ -15,6 +15,9 @@ import { LANGUAGE_NAMES, TEXT, type Language } from "../i18n";
 import { frames } from "../stationsAudio";
 import { STATION_TEXT } from "../stationsText";
 import { EDITOR_TEXT, refusalWords } from "../multiplexEditorText";
+import { STATION_EDITOR_TEXT } from "../stationEditorText";
+import { CHANNEL_MODES, dbfsOfSample } from "../dabAudio";
+import { STATION_SWITCHES, type StationSwitches } from "../api/types";
 import { Stations } from "./Stations";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -214,6 +217,8 @@ describe("the multiplex editor", () => {
     await click("setup-delete");
     await click("setup-delete-cancel");
     await click("station-down");
+    expect(orders(sent)).toHaveLength(2);
+    await click("station-order-confirm");
     expect(orders(sent).map((one) => [one.path, one.body])).toEqual([
       ["/api/stations/output", { running: false }],
       ["/api/stations/setups", { action: "load", name: "Sunday" }],
@@ -227,6 +232,86 @@ describe("the multiplex editor", () => {
     expect(box.querySelector('[data-testid="interrupts"]')!.textContent).toContain("only the audio");
     await click("station-save");
     expect(orders(sent)[0]!.body).toMatchObject({ codec: "dab+", protection: 3 });
+  });
+
+  const field = <T extends HTMLElement>(name: string) => box.querySelector<T>(`[name="${name}"]`)!;
+  const choose = (name: string, value: string) => act(async () => {
+    const list = field<HTMLSelectElement>(name);
+    Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value")!.set!.call(list, value);
+    list.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+  const submit = () => act(async () => box.querySelector("form")!.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })));
+
+  it("greys out the channel modes where the service takes none, and sends none", async () => {
+    const sent = await show({ view: editable });
+    await click("station-edit");
+    expect(field<HTMLSelectElement>("channel_mode").disabled).toBe(true);
+    expect(field<HTMLInputElement>("external-encoder").disabled).toBe(true);
+    expect(box.textContent).toContain(STATION_EDITOR_TEXT.en.cmNone);
+    await submit();
+    expect(orders(sent)[0]!.body).not.toHaveProperty("channel_mode");
+  });
+
+  it("offers the modes the service takes for the coding, and asks before a change that restarts the multiplexer", async () => {
+    const offered = { ...editable, report: { ...editable.report!, channel_modes: { "dab+": ["stereo", "mono"], dab: ["stereo", "joint_stereo"] } } } as StationsView;
+    const sent = await show({ view: offered });
+    await click("station-edit");
+    const enabled = () => [...field<HTMLSelectElement>("channel_mode").options].filter((one) => !one.disabled).map((one) => one.value);
+    expect([...field<HTMLSelectElement>("channel_mode").options].map((one) => one.value)).toEqual([...CHANNEL_MODES["dab+"]]);
+    expect(enabled()).toEqual(["stereo", "mono"]);
+    await choose("channel_mode", "mono");
+    await submit();
+    expect(orders(sent)).toHaveLength(0);
+    await click("station-restart-confirm");
+    expect(orders(sent)[0]!.body).toMatchObject({ channel_mode: "mono", codec: "dab+" });
+  });
+
+  it("asks before renaming a running multiplex", async () => {
+    const sent = await show({ view: editable });
+    await click("ensemble-edit");
+    await act(async () => box.querySelector('[data-testid="ensemble-form"]')!.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })));
+    expect(orders(sent)).toHaveLength(0);
+    await click("ensemble-restart-confirm");
+    expect(orders(sent)[0]!.path).toBe("/api/stations/ensemble");
+  });
+
+  it("shows the sub-channels, and ETI and EDI only as far as they are known", async () => {
+    await show({ view: editable });
+    await click("section-subchannels");
+    expect(box.querySelectorAll('[data-testid="station-subchannels"] tbody tr')).toHaveLength(2);
+    await click("section-outputs");
+    const state = (key: string) => box.querySelector(`[data-output="${key}"]`)!;
+    expect([state("eti_file").getAttribute("data-state"), state("edi_udp").getAttribute("data-state")]).toEqual(["writing", "unknown"]);
+    expect(state("eti_file").textContent).toContain(STATION_EDITOR_TEXT.en.notReported);
+    await act(async () => root!.unmount());
+    root = null;
+    box.remove();
+    await show({ view: { ...editable, report: { ...editable.report!, output: false, outputs: { eti_file: "out.eti", edi_udp: "" } } } });
+    await click("section-outputs");
+    expect([state("eti_file").getAttribute("data-state"), state("edi_udp").getAttribute("data-state")]).toEqual(["stopped", "off"]);
+  });
+
+  it("hides what is switched off and sends a change of a switch", async () => {
+    const off = Object.fromEntries(STATION_SWITCHES.map((name) => [name, false])) as StationSwitches;
+    const sent = await show({ view: { ...editable, switches: off } });
+    for (const action of ["station-add", "station-edit", "station-remove", "station-listen", "station-monitor", "station-up", "multiplex-new", "ensemble-edit", "setups-open", "test-open"]) {
+      expect(find(action), action).toBeNull();
+    }
+    expect(box.querySelector('[data-testid="vu"]')).toBeNull();
+    expect(find("output-stop")).not.toBeNull();
+    expect(sent.some((one) => one.path === "/api/stations/levels")).toBe(false);
+    await click("section-switches");
+    await act(async () => box.querySelector<HTMLInputElement>('input[name="switch-edit"]')!.click());
+    expect(orders(sent).map((one) => [one.path, one.body])).toEqual([["/api/stations/switches", { edit: true }]]);
+  });
+
+  it("has every text of the sections in the eight languages, and reads a sample as dBFS", () => {
+    for (const language of Object.keys(LANGUAGE_NAMES) as Language[]) {
+      const texts = STATION_EDITOR_TEXT[language];
+      expect(Object.values(texts).every((value) => value !== ""), language).toBe(true);
+      expect(texts.over, language).toContain("{over}");
+    }
+    expect([dbfsOfSample(32767), dbfsOfSample(3277), dbfsOfSample(0), dbfsOfSample(null)]).toEqual([0, -20, -90, null]);
   });
 
   it("says why an order was refused, in the eight languages", () => {

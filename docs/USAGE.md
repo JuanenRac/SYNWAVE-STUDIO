@@ -36,6 +36,18 @@ With a server that has the streaming stations of SYNWAVE-MUX set up, the Broadca
 4. Watch the level meters; "Listen here" plays a station in the browser.
 5. Change, reorder, save the whole multiplex under a name, stop and start the output.
 
+The page is split into **Services**, **Sub-channels**, **Outputs** and **Functions**:
+
+- A capacity bar shows the 864 units by sub-channel. A multiplex that does not fit is refused, with the number of units too many.
+- The channel mode offers only what the codec and the server take (mono, stereo and parametric stereo in DAB+; mono, stereo, joint stereo and dual mono in DAB). Modes a server does not take yet are greyed out, with the reason.
+- Changing the ensemble or the order, or restarting while the output runs, is confirmed first.
+- **Functions** switches each part of the editor off (needs SYNWAVE-SERVER with these switches). Stopping is never blocked.
+- Sources are stream addresses. An external encoder (ZeroMQ) is set in the DAB chain, see below.
+
+In **Multiplex file**, "Network inputs and outputs" writes the `chain.conf` lines for ZeroMQ encoder inputs, up to 16 further EDI destinations and live changes
+of the multiplex. All are off until chosen. The server cannot write these settings, so "Apply from here" is shown disabled: copy the lines by hand. The DAB
+page shows what the chain reports of them.
+
 Streams are taken from internet addresses. A source of your own network or of the server computer has to be named in `private_networks` in the configuration of the station service, else the station stays silent with its alarm. With HE-AAC (SBR) ticked, nothing is asked of the encoder at 48 kbit/s or less.
 
 The output is ETI and EDI only: there is no radio output and nothing is transmitted. The pictures below come from the browser test of
@@ -134,4 +146,5 @@ announcement on. These settings need a SYNWAVE-SERVER of the same generation; wi
 
 On the PA page, when the server offers it. It only lowers the level set for the transmitter, never switches RF on and is off from the factory. Basic: a day
 and a night level. Intermediate: slots by weekday. Advanced: date exceptions, the level of the hours left and a manual override until a time. Complete: a
-ramp between levels. The licensed limit is set by whoever may change the level ceiling. The level is that of the simulated output.
+ramp between levels. The licensed limit is set by whoever may change the level ceiling; a level written by hand above it, in
+Settings or in the timetable, is refused and Studio says the limit. The level is that of the simulated output.

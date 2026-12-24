@@ -57,7 +57,7 @@ export function SettingsPanel({ language, text, client, me, generation, onChange
   const [asking, setAsking] = useState<Asking | null>(null);
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
-  const [notice, setNotice] = useState<{ message: string; errors: SettingError[] } | null>(null);
+  const [notice, setNotice] = useState<{ message: string; errors: SettingError[]; limit?: number | null } | null>(null);
 
   const readView = useCallback(async () => {
     const { data } = await client.settings();
@@ -141,7 +141,8 @@ export function SettingsPanel({ language, text, client, me, generation, onChange
         }, () => undefined);
       } else {
         const errors = Array.isArray(known.details.errors) ? (known.details.errors as SettingError[]) : [];
-        setNotice({ message: `${label(text, "err", known.code)} ${own.refused}`, errors });
+        const limit = known.details.reason === "above_licensed_limit" && typeof known.details.licensed_limit_db === "number" ? known.details.licensed_limit_db : null;
+        setNotice({ message: `${label(text, "err", known.code)} ${own.refused}`, errors, limit });
       }
     }
     setBusy(false);
@@ -246,7 +247,8 @@ export function SettingsPanel({ language, text, client, me, generation, onChange
             {notice.errors.length > 0 && (
               <ul>
                 {notice.errors.map((error) => (
-                  <li key={`${error.setting}-${error.code}`} data-error={error.setting}>{nameOf(error.setting)}: {error.setting === "system.history_days" && error.code === "INVALID_STATE" ? own.noRoom : word(own, `why_${error.code}`)} <code>{error.reason}</code></li>
+                  <li key={`${error.setting}-${error.code}`} data-error={error.setting}>{nameOf(error.setting)}: {error.setting === "system.history_days" && error.code === "INVALID_STATE" ? own.noRoom
+                    : typeof notice.limit === "number" && /^fm\.[1-8]\.level_db$/.test(error.setting) ? fill(own.aboveLimit, notice.limit) : word(own, `why_${error.code}`)} <code>{error.reason}</code></li>
                 ))}
               </ul>
             )}

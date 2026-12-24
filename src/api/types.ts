@@ -577,7 +577,15 @@ export interface DabChain {
   processes: { name: string; state: "running" | "waiting"; restarts: number; stalls: number; last_exit: number | null; uptime_s: number | null }[];
   subchannels: {
     id: number; source: "silence" | "external" | "file" | "none" | null; bitrate_kbps: number | null;
-    input_state: "ok" | "silence" | "stale" | "buffering" | "silent" | null; underruns: number | null; encoder_frames: number | null;
+    input_state: "ok" | "silence" | "stale" | "buffering" | "silent" | "disabled" | null; underruns: number | null; encoder_frames: number | null;
+    /** Highest sample of each channel, 0 to 32767, as a ZeroMQ encoder reports it. */
+    level_left?: number | null; level_right?: number | null;
+  }[];
+  multiplex_updates?: number | null;
+  multiplex_refused?: string | null;
+  destinations?: {
+    id: number; kind: "udp" | "tcp"; enabled: boolean; packets: number | null; errors: number | null;
+    connected: boolean | null; connections: number | null; discarded: number | null;
   }[];
 }
 
@@ -749,8 +757,26 @@ export interface NotificationsView {
   channels: NoticeChannel[];
 }
 
+export type ChannelMode = "stereo" | "mono" | "joint_stereo" | "dual_mono" | "parametric_stereo";
+
+/** The functions of the live multiplex editor that can be switched off. */
+export const STATION_SWITCHES = ["edit", "ensemble", "order", "setups", "output", "preview", "listen", "monitor", "levels"] as const;
+export type StationSwitch = (typeof STATION_SWITCHES)[number];
+export type StationSwitches = Record<StationSwitch, boolean>;
+
+/** Where a station service writes ETI and EDI; empty when an output is not set. */
+export interface StationOutputs {
+  eti_file?: string;
+  edi_file?: string;
+  eti_tcp_listen?: string;
+  edi_tcp_listen?: string;
+  edi_udp?: string;
+}
+
 /** What a person writes about a streaming station. */
 export interface StationFields {
+  /** Only with a station service that says which channel modes it takes. */
+  channel_mode?: ChannelMode;
   name: string;
   label: string;
   short_label: string;
@@ -829,6 +855,8 @@ export interface Station extends StationFields {
   /** Peak and RMS in dBFS; null without audio. */
   levels: Levels | null;
   capacity_units?: number;
+  /** The state of its input in the multiplexer; null without one. */
+  mux_input?: string | null;
   alarms: StationAlarm[];
 }
 
@@ -841,6 +869,9 @@ export interface StationAlarm {
 export interface StationsReport {
   /** True when a station can be asked for HE-AAC. */
   sbr_available?: boolean;
+  /** The channel modes a station may ask for, per coding; absent when the service takes none. */
+  channel_modes?: Partial<Record<"dab" | "dab+", ChannelMode[]>>;
+  outputs?: StationOutputs;
   on_air_rf: false;
   channel: string;
   encoder: string;
@@ -853,7 +884,7 @@ export interface StationsReport {
   preview?: StationPreview | null;
   capacity: { used: number; total: number };
   monitor: number | null;
-  chain: { state: string | null; frames: number | null };
+  chain: { state: string | null; frames: number | null; alarms?: number | null };
   alarms: StationAlarm[];
   events: { time: string; station: number; name: string; on_air: string }[];
   stations: Station[];
@@ -862,6 +893,8 @@ export interface StationsReport {
 export interface StationsView {
   enabled: boolean;
   report: StationsReport | null;
+  /** Absent from a server without switches. */
+  switches?: StationSwitches;
 }
 
 /** A slot of the output level timetable; `days` in the weekly grid, `date` in the exceptions. */

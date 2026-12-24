@@ -74,3 +74,17 @@ p.empty { padding: 1.6rem 1rem; border: 1px dashed var(--line); border-radius: 1
 .events { display: grid; gap: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); font-size: 0.84rem; }
 .stations .events li { margin: 0; padding: 0.3rem 0.2rem; border: 0; border-bottom: 1px solid color-mix(in srgb, var(--line) 40%, transparent); border-radius: 0; background: none; }
 .events time { display: inline-block; min-width: 6.5rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.capacity { display: grid; gap: 0.45rem; }
+.capacity[data-over="true"] .capacity-bar { border: 2px dashed var(--strong); }
+.capacity-legend { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin: 0; padding: 0; list-style: none; font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+.capacity-legend li { display: inline-flex; align-items: center; gap: 0.35rem; }
+.capacity-legend i { width: 0.7rem; height: 0.7rem; border-radius: 2px; background: var(--accent); }
+.capacity-legend li:nth-child(even) i { background: var(--muted); }
+.capacity-free { color: var(--muted); }
+
+/* ---- the sections of the editor ----------------------------------------------------------------------------------------- */
+.sections { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0 0 1rem; border-bottom: 2px solid var(--line); }
+.sections button { margin: 0 0 -2px; border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: transparent; }
+.sections button[aria-pressed="true"] { border-bottom-color: var(--accent); color: var(--strong); }
+.station-form .form-part { margin: 0 0 0.8rem; }
+.switch-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 0.45rem 1rem; }
