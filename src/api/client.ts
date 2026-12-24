@@ -17,7 +17,7 @@ import {
   type Capabilities, type LevelCeiling, type Destination, type NodeList, type InputModuleList, type QuantityCatalog, type HistorySeries, type HistoryExport,
   type FmSnapshot, type DabSnapshot, type DabChain, DabMultiplexView, type SettingsCatalog, type SettingsView,
   type AnalyzerAnswer, type AnalyzerSummary, type NotificationsView, type SupervisorService,
-  type StationFields, type StationsView,
+  type StationFields, type StationsView, type StationLevelsView, type Ensemble,
 } from "./types";
 
 export type FailureCode = ApiCode | "NETWORK";
@@ -271,6 +271,33 @@ export class Client {
   /** The DAB+ streaming stations of the server computer. None of these routes leads towards emission. */
   stations() {
     return this.request<StationsView>("GET", "/api/stations");
+  }
+
+  /** Only the levels, asked many times each second. */
+  stationLevels() {
+    return this.request<StationLevelsView>("GET", "/api/stations/levels");
+  }
+
+  setEnsemble(ensemble: Ensemble) {
+    return this.request<object>("POST", "/api/stations/ensemble", ensemble);
+  }
+
+  orderStations(ids: number[]) {
+    return this.request<object>("POST", "/api/stations/order", { ids });
+  }
+
+  /** Starts or stops the multiplexer and its encoders; software only. */
+  setStationsOutput(running: boolean) {
+    return this.request<object>("POST", "/api/stations/output", { running });
+  }
+
+  savedMultiplex(order: { action: "save" | "load" | "duplicate" | "delete" | "new"; name?: string; to?: string; overwrite?: boolean }) {
+    return this.request<object>("POST", "/api/stations/setups", order);
+  }
+
+  /** Measures a stream that is not in the multiplex; an empty object stops it. */
+  previewStream(what: { url?: string; station?: number }) {
+    return this.request<object>("POST", "/api/stations/preview", what);
   }
 
   addStation(fields: StationFields) {
