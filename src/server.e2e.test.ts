@@ -52,8 +52,8 @@ describe.skipIf(base === "")("against SYNWAVE-SERVER", () => {
 
   it("learns the user, role and permissions of each token", async () => {
     expect((await client("viewer").identify()).data).toEqual({ actor: "viewer", role: "viewer", permissions: ["read"] });
-    // A newer server also gives the operator the override of the programme.
-    expect((await client("operator").identify()).data.permissions.filter((item) => item !== "programme")).toEqual(["read", "acknowledge", "inhibit"]);
+    // A newer server also gives the operator the override of the programme and the arming and keying of the transmitter.
+    expect((await client("operator").identify()).data.permissions.filter((item) => !["programme", "arm", "transmit"].includes(item))).toEqual(["read", "acknowledge", "inhibit"]);
     expect((await client("service").identify()).data.permissions).toContain("clear_fault");
   });
 
