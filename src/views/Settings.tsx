@@ -206,6 +206,9 @@ export function SettingsPanel({ language, text, client, me, generation, onChange
                   <code>{key}</code> · {word(own, `apply_${spec.apply}`)} · {fill(own.factory, written(String(spec.default)) || "—")}
                   {!allowed && ` · ${own.locked}`}
                 </small>
+                {key === "system.history_days" && typeof view.history_space?.days_max === "number" && (
+                  <small className="hint" data-testid="history-space">{fill(own.historyRoom, view.history_space.days_max)}</small>
+                )}
               </div>
             );
           })}
@@ -243,7 +246,7 @@ export function SettingsPanel({ language, text, client, me, generation, onChange
             {notice.errors.length > 0 && (
               <ul>
                 {notice.errors.map((error) => (
-                  <li key={`${error.setting}-${error.code}`} data-error={error.setting}>{nameOf(error.setting)}: {word(own, `why_${error.code}`)} <code>{error.reason}</code></li>
+                  <li key={`${error.setting}-${error.code}`} data-error={error.setting}>{nameOf(error.setting)}: {error.setting === "system.history_days" && error.code === "INVALID_STATE" ? own.noRoom : word(own, `why_${error.code}`)} <code>{error.reason}</code></li>
                 ))}
               </ul>
             )}

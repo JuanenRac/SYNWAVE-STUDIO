@@ -584,6 +584,8 @@ export interface SettingsView {
   rf_off: boolean | null;
   can_rollback: boolean;
   values: Settings;
+  /** How much history the disk has room for; absent with an older server, null when it is not known. */
+  history_space?: { bytes_per_day: number; used_bytes: number; days_max: number } | null;
 }
 
 export interface SettingError {

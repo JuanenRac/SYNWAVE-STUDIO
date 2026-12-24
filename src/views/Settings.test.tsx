@@ -137,6 +137,22 @@ describe("the settings area", () => {
     expect(control("system.name").value).toBe("Something");
   });
 
+  it("says how many days of history the disk has room for, and why more were refused", async () => {
+    const server = new Server();
+    server.view = { ...server.view, values: { ...values, "system.history_days": 30 }, history_space: { bytes_per_day: 3_000_000, used_bytes: 2000, days_max: 40 } };
+    catalog.settings.push(spec("system.history_days", { default: 30 }));
+    try {
+      await render(server);
+      expect(box.querySelector('[data-testid="history-space"]')!.textContent).toBe("The disk has room for up to 40 days.");
+      server.refuse = { code: "INVALID_STATE", details: { errors: [{ setting: "system.history_days", code: "INVALID_STATE", reason: "the disk has room for at most 40 days" }] } };
+      write("system.history_days", "200");
+      await click("apply");
+      expect(box.querySelector('[data-error="system.history_days"]')!.textContent).toContain(SETTINGS_TEXT.en.noRoom);
+    } finally {
+      catalog.settings.pop();
+    }
+  });
+
   it("undoes the last change only after a confirmation", async () => {
     const server = new Server();
     await render(server);

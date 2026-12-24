@@ -4,6 +4,9 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Settings: under the days of history kept, Studio says how many the disk of the equipment has room for, and why a larger number was refused (needs SYNWAVE-SERVER with `history_space`).
+- RF analyzer: the maintenance account (role `service`) may also tune the receiver (reception only).
+
 - Streaming stations: the alarm of an address the station service refuses (outside the internet and not permitted) is said in words, in the eight languages.
 - Streaming stations: a station without a logo is no longer asked for one; a panel opened while the multiplex name is being saved stays open; on a phone the menu is one row that slides, and the help button stands beside the title.
 - Broadcast page: where the server has streaming stations, the live stations and the multiplex file of the editor are two parts, shown one at a time.
