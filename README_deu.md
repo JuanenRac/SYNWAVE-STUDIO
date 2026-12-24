@@ -45,7 +45,7 @@ GPL-3.0-or-later - see LICENSE
 | Technik | React 19, TypeScript, Vite |
 | Ziel | Webbrowser |
 | Lizenz | GPL-3.0-or-later |
-| Tests | 306 (`vitest`) |
+| Tests | 324 (`vitest`) |
 
 ## 📡 Worum es geht
 
@@ -67,7 +67,7 @@ Die Pakete einer Version sind mit Ed25519 signiert. Der öffentliche Schlüssel 
 
 ## 🔧 Was heute vorhanden ist
 
-Ein erstes Studio über dem API-Entwurf von SYNWAVE-SERVER, gegen dessen simuliertes Teilsystem erprobt: Anmeldung mit Token oder mit Benutzer und Passwort (optionaler Einmalcode), Benutzer und Rollen, Audit und Server-Sicherungen, angeboten wird nur, was die Rolle des Benutzers darf, Übersicht mit Qualität und Aktualität der Telemetrie, Alarme mit Quittierung und Löschen gespeicherter Fehler, Anforderung der HF-Stummschaltung, Ereignisse und die Konfigurationstransaktion mit ihren Schutzbedingungen, in acht Sprachen. Eine dauerhafte Kopfzeile bleibt im Blick, mit einem Statuspanel des Senders (Zustand, HF-Bedingung, eine Telemetriezusammenfassung, die vor veralteten Messwerten warnt, und die aktiven Alarme); die Anforderung der HF-Stummschaltung ist immer erreichbar. Ein Vertragstest prüft, dass jede Route, jeder Body und jeder Fehlercode des Clients im Vertrag von SYNWAVE-CORE und im TypeScript-Client von SYNWAVE-SDK steht. Es hat zwanzig Themes, helle, dunkle und kontrastreiche (das Haupt-Theme in Weiß, Silber, Rot und Schwarz des Logos), und kann der Systemeinstellung folgen; ein Theme ändert nur Farben. Das Statuspanel zeigt, ob die Stummschaltung angefordert, durch einen Messwert bestätigt oder nicht bestätigt ist. Für Administratoren bietet der Wartungsbereich Programm-Updates aus GitHub oder aus einem signierten Paket, die im Server standardmäßig abgeschaltet sind. Der Bereich Programm zeigt den Programmplan, was gerade gilt, die kommenden Änderungen und eine manuelle Übersteuerung. Die Statusleiste zeigt auch die Zeitreferenz und die Sperre „nur lokal“, Updates werden zweimal bestätigt und lassen sich planen, ein Administrator sieht Informationen, Protokoll und Diagnose des Servers, und es gibt einen Hilfebereich. Der Rest des Menüs ist noch leer. Keine Aktion führt zum Senden. Der Start ist in docs/USAGE.md beschrieben.
+Ein erstes Studio über dem API-Entwurf von SYNWAVE-SERVER, gegen dessen simuliertes Teilsystem erprobt: Anmeldung mit Token oder mit Benutzer und Passwort (optionaler Einmalcode), Benutzer und Rollen, Audit und Server-Sicherungen, angeboten wird nur, was die Rolle des Benutzers darf, Übersicht mit Qualität und Aktualität der Telemetrie, Alarme mit Quittierung und Löschen gespeicherter Fehler, Anforderung der HF-Stummschaltung, Ereignisse und die Konfigurationstransaktion mit ihren Schutzbedingungen, in acht Sprachen. Eine dauerhafte Kopfzeile bleibt im Blick, mit einem Statuspanel des Senders (Zustand, HF-Bedingung, eine Telemetriezusammenfassung, die vor veralteten Messwerten warnt, und die aktiven Alarme); die Anforderung der HF-Stummschaltung ist immer erreichbar. Ein Vertragstest prüft, dass jede Route, jeder Body und jeder Fehlercode des Clients im Vertrag von SYNWAVE-CORE und im TypeScript-Client von SYNWAVE-SDK steht. Es hat zwanzig Themes, helle, dunkle und kontrastreiche (das Haupt-Theme in Weiß, Silber, Rot und Schwarz des Logos), und kann der Systemeinstellung folgen; ein Theme ändert nur Farben. Das Statuspanel zeigt, ob die Stummschaltung angefordert, durch einen Messwert bestätigt oder nicht bestätigt ist. Für Administratoren bietet der Wartungsbereich Programm-Updates aus GitHub oder aus einem signierten Paket, die im Server standardmäßig abgeschaltet sind. Der Bereich Programm zeigt den Programmplan, was gerade gilt, die kommenden Änderungen und eine manuelle Übersteuerung. Die Statusleiste zeigt auch die Zeitreferenz und die Sperre „nur lokal“, Updates werden zweimal bestätigt und lassen sich planen, ein Administrator sieht Informationen, Protokoll und Diagnose des Servers, und es gibt einen Hilfebereich. Der Rest des Menüs ist noch leer. Keine Aktion führt zum Senden. Der Start ist in docs/USAGE.md beschrieben. Der Sendebereich bearbeitet einen DAB-Multiplex mit seiner Kapazität und speichert ihn in eine Datei, ohne ihn an das Gerät zu senden; die Bereiche PA und Stromversorgung zeigen die laufenden, vorerst simulierten Messwerte mit Anzeigen, Kurven und dem Verlauf des Servers.
 
 ## 📸 Bildschirmfotos
 
@@ -113,6 +113,24 @@ Aufgenommen aus dem laufenden Studio gegen SYNWAVE-SERVER mit seinem simulierten
   <img src="docs/screenshots/configuration-complete.png" alt="Abgeschlossene Konfigurationstransaktion" width="90%">
   <br>
   <sub>Abgeschlossene Konfigurationstransaktion</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/multiplex.png" alt="Editor des DAB-Multiplex: Subkanäle, Dienste und Kapazität" width="90%">
+  <br>
+  <sub>Editor des DAB-Multiplex: Subkanäle, Dienste und Kapazität</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/panel-pa.png" alt="Verstärkeransicht: Leistung, Stehwellenverhältnis, Temperaturen und Lüfter (simuliert)" width="90%">
+  <br>
+  <sub>Verstärkeransicht: Leistung, Stehwellenverhältnis, Temperaturen und Lüfter (simuliert)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/panel-power.png" alt="Versorgungsansicht: Spannungen, Ströme und Verbrauch (simuliert)" width="90%">
+  <br>
+  <sub>Versorgungsansicht: Spannungen, Ströme und Verbrauch (simuliert)</sub>
 </p>
 
 <p align="center">

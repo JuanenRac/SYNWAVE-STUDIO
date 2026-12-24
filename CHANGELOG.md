@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- README (eight languages): pictures of the multiplex editor and of the PA and power panels, what they do and the number of automated tests.
 ### Added
 
 - The PA and Power areas, in the eight languages: forward and reflected power, standing wave ratio, temperatures, fans, supply voltages, currents and consumption as cards with their quality, a meter against the provisional limits and a graph of the readings received since the page was opened. A reading that does not say it comes from hardware is marked as simulated, and a missing value is never shown as zero. They need a server with the catalog route. The dashboard table tells the instances of a quantity apart.

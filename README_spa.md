@@ -45,7 +45,7 @@ GPL-3.0-or-later - see LICENSE
 | Tecnología | React 19, TypeScript, Vite |
 | Destino | Navegador web |
 | Licencia | GPL-3.0-or-later |
-| Pruebas | 306 (`vitest`) |
+| Pruebas | 324 (`vitest`) |
 
 ## 📡 Qué es
 
@@ -67,7 +67,7 @@ Los paquetes de cada versión publicada van firmados con Ed25519. La clave públ
 
 ## 🔧 Qué hay hoy
 
-Un primer Studio sobre la API en borrador de SYNWAVE-SERVER, probado contra su subsistema simulado: acceso con token o con usuario y contraseña (código de un solo uso opcional), usuarios y roles, auditoría y copias de seguridad del servidor, ofreciendo solo lo que el rol del usuario puede hacer, panel con calidad y frescura de la telemetría, alarmas con reconocimiento y borrado de fallos enclavados, petición de silencio RF, eventos y la transacción de configuración con sus guardas, en ocho idiomas. Una cabecera permanente siempre a la vista con un panel de estado del transmisor (estado, condición de RF, resumen de la telemetría que avisa cuando las lecturas son antiguas y las alarmas activas), y la petición de silencio RF siempre al alcance. Una prueba de contrato comprueba que cada ruta, cuerpo y código de error que usa el cliente está en el contrato de SYNWAVE-CORE y en el cliente TypeScript de SYNWAVE-SDK. Tiene veinte temas, claros, oscuros y de alto contraste (el principal con el blanco, plata, rojo y negro del logotipo), y puede seguir el ajuste del sistema; un tema solo cambia colores. El panel de estado muestra si el silencio RF está pedido, confirmado por una lectura o sin confirmar. A un administrador, el área de Mantenimiento le ofrece actualizar los programas desde GitHub o desde un paquete firmado, vías que el servidor trae apagadas. El área Programación muestra la parrilla, lo que está en vigor, los próximos cambios y una anulación manual. El panel de estado muestra además la referencia de tiempo y el bloqueo de «solo local», las actualizaciones se confirman dos veces y se pueden programar, un administrador ve la información, el registro y el diagnóstico del servidor, y hay un área de ayuda. El resto del menú sigue vacío. Ninguna acción lleva a transmitir. Cómo ponerlo en marcha está en docs/USAGE.md.
+Un primer Studio sobre la API en borrador de SYNWAVE-SERVER, probado contra su subsistema simulado: acceso con token o con usuario y contraseña (código de un solo uso opcional), usuarios y roles, auditoría y copias de seguridad del servidor, ofreciendo solo lo que el rol del usuario puede hacer, panel con calidad y frescura de la telemetría, alarmas con reconocimiento y borrado de fallos enclavados, petición de silencio RF, eventos y la transacción de configuración con sus guardas, en ocho idiomas. Una cabecera permanente siempre a la vista con un panel de estado del transmisor (estado, condición de RF, resumen de la telemetría que avisa cuando las lecturas son antiguas y las alarmas activas), y la petición de silencio RF siempre al alcance. Una prueba de contrato comprueba que cada ruta, cuerpo y código de error que usa el cliente está en el contrato de SYNWAVE-CORE y en el cliente TypeScript de SYNWAVE-SDK. Tiene veinte temas, claros, oscuros y de alto contraste (el principal con el blanco, plata, rojo y negro del logotipo), y puede seguir el ajuste del sistema; un tema solo cambia colores. El panel de estado muestra si el silencio RF está pedido, confirmado por una lectura o sin confirmar. A un administrador, el área de Mantenimiento le ofrece actualizar los programas desde GitHub o desde un paquete firmado, vías que el servidor trae apagadas. El área Programación muestra la parrilla, lo que está en vigor, los próximos cambios y una anulación manual. El panel de estado muestra además la referencia de tiempo y el bloqueo de «solo local», las actualizaciones se confirman dos veces y se pueden programar, un administrador ve la información, el registro y el diagnóstico del servidor, y hay un área de ayuda. El resto del menú sigue vacío. Ninguna acción lleva a transmitir. Cómo ponerlo en marcha está en docs/USAGE.md. El área de emisión edita un múltiplex DAB con su capacidad y lo guarda en un fichero, sin enviarlo al equipo; las áreas de PA y alimentación muestran las lecturas en vivo, por ahora simuladas, con medidores, gráficas y el histórico del servidor.
 
 ## 📸 Capturas de pantalla
 
@@ -113,6 +113,24 @@ Tomadas del Studio en marcha contra SYNWAVE-SERVER con su subsistema simulado: t
   <img src="docs/screenshots/configuration-complete.png" alt="Transacción de configuración completada" width="90%">
   <br>
   <sub>Transacción de configuración completada</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/multiplex.png" alt="Editor del múltiplex DAB: subcanales, servicios y capacidad" width="90%">
+  <br>
+  <sub>Editor del múltiplex DAB: subcanales, servicios y capacidad</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/panel-pa.png" alt="Panel del amplificador: potencia, ROE, temperaturas y ventiladores (simulados)" width="90%">
+  <br>
+  <sub>Panel del amplificador: potencia, ROE, temperaturas y ventiladores (simulados)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/panel-power.png" alt="Panel de alimentación: tensiones, corrientes y consumos (simulados)" width="90%">
+  <br>
+  <sub>Panel de alimentación: tensiones, corrientes y consumos (simulados)</sub>
 </p>
 
 <p align="center">
