@@ -27,6 +27,8 @@ export const de: Texts = {
   mute_NO_REPORT: "Keine Bestätigung der Stummschaltung gemeldet", mute_UNKNOWN: "Unbekannt",
   referenceTitle: "Zeitreferenz", ref_GNSS: "GNSS", ref_EXTERNAL_10MHZ: "Externe 10 MHz", ref_EXTERNAL_1PPS: "Externes 1 PPS", ref_NONE: "Keine Referenz", ref_UNKNOWN: "Nicht lesbar",
   holdoverLeft: "Verbleibende Zeit ohne Referenz", holdoverFm: "FM", holdoverDab: "DAB",
+  holdoverRenew: "Frist erneuern (nur FM)", holdoverRenewConfirm: "Eine neue Frist ohne Referenz beginnen? Nur FM. Es wird nichts scharfgeschaltet und nichts gesendet.",
+  holdoverDabWaits: "DAB ist eingeschaltet: Es wartet auf die Referenz.", holdoverNoPeriod: "Es ist keine Frist ohne Referenz eingerichtet.",
   localOnlyTitle: "Sperre „nur lokal“", lock_SET: "Gesetzt", lock_OFF: "Nicht gesetzt", lock_UNREADABLE: "Nicht lesbar: gilt als gesetzt",
   muteRequest: "HF-Stummschaltung anfordern",
   muteConfirm: "Den Server bitten, die HF stummzuschalten? Das schaltet nur stumm und startet nie das Senden.",

@@ -380,6 +380,11 @@ export class Client {
     return this.order<Transmitter>("/api/v1/transmitter/stop", "transmitter.stop", "transmitter");
   }
 
+  /** The order of a person, once confirmed: a new period without the time reference, FM only. It arms and starts nothing. */
+  renewHoldover() {
+    return this.order<Transmitter>("/api/v1/clock/holdover/renew", "holdover.renew", "clock", { confirm: true });
+  }
+
   /** Closes a latched alarm; the server does it only when the cause is verified gone. */
   clearFault(alarmId: string) {
     return this.order<Alarm>("/api/v1/maintenance/clear-fault", "fault.clear", alarmId, { alarm_id: alarmId });

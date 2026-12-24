@@ -111,6 +111,10 @@ const CASES: Case[] = [
     name: "transmitter-stop", method: "POST", path: "/api/v1/transmitter/stop", template: "/api/v1/transmitter/stop",
     action: "transmitter.stop", target: "transmitter", studio: (c) => c.stopTransmitter(), sdk: (s) => s.stopTransmitter(),
   },
+  {
+    name: "holdover-renew", method: "POST", path: "/api/v1/clock/holdover/renew", template: "/api/v1/clock/holdover/renew",
+    action: "holdover.renew", target: "clock", parameters: ["confirm"], studio: (c) => c.renewHoldover(), sdk: (s) => s.renewHoldover(true),
+  },
   ...STEPS.map((step): Case => ({
     name: `transaction-${step}`, method: "POST", path: `/api/v1/config-transactions/t1/${step}`,
     template: `/api/v1/config-transactions/{id}/${step}`, action: `config.${step}`, target: "t1",

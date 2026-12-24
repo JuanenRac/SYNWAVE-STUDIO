@@ -26,6 +26,8 @@ export const es: Texts = {
   mute_NO_REPORT: "Sin informe de confirmación de silencio", mute_UNKNOWN: "Desconocido",
   referenceTitle: "Referencia de tiempo", ref_GNSS: "GNSS", ref_EXTERNAL_10MHZ: "10 MHz externa", ref_EXTERNAL_1PPS: "1 PPS externa", ref_NONE: "Sin referencia", ref_UNKNOWN: "No se puede leer",
   holdoverLeft: "Tiempo restante sin referencia", holdoverFm: "FM", holdoverDab: "DAB",
+  holdoverRenew: "Renovar el plazo (solo FM)", holdoverRenewConfirm: "¿Empezar un nuevo plazo sin referencia? Solo FM. No arma ni emite nada.",
+  holdoverDabWaits: "DAB está activado: tiene que esperar a la referencia.", holdoverNoPeriod: "No hay ningún plazo sin referencia configurado.",
   localOnlyTitle: "Bloqueo «solo local»", lock_SET: "Puesto", lock_OFF: "Quitado", lock_UNREADABLE: "No se puede leer: se da por puesto",
   muteRequest: "Pedir silencio RF", muteConfirm: "¿Pedir al servidor que silencie la RF? Solo silencia; nunca inicia la emisión.",
   muteSent: "Silencio pedido. Comprueba la condición RF.", clearFault: "Borrar fallo",

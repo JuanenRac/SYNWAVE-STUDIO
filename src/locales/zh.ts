@@ -23,6 +23,8 @@ export const zh: Texts = {
   mute_NO_REPORT: "未报告静音确认", mute_UNKNOWN: "未知",
   referenceTitle: "时间基准", ref_GNSS: "GNSS", ref_EXTERNAL_10MHZ: "外部 10 MHz", ref_EXTERNAL_1PPS: "外部 1 PPS", ref_NONE: "无基准", ref_UNKNOWN: "无法读取",
   holdoverLeft: "无基准时的剩余时间", holdoverFm: "FM", holdoverDab: "DAB",
+  holdoverRenew: "延长时限（仅限 FM）", holdoverRenewConfirm: "是否开始一个新的无基准时限？仅限 FM。不会解锁，也不会发射。",
+  holdoverDabWaits: "DAB 已启用：必须等待基准恢复。", holdoverNoPeriod: "未配置无基准时限。",
   localOnlyTitle: "“仅本地”锁定", lock_SET: "已设置", lock_OFF: "未设置", lock_UNREADABLE: "无法读取：视为已设置",
   muteRequest: "请求射频静音", muteConfirm: "要求服务器将射频静音吗？这只会静音，绝不会开始发射。",
   muteSent: "已请求静音。请检查射频状态。", clearFault: "清除故障",

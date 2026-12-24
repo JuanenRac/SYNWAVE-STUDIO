@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Status panel: without the time reference, whoever may arm can renew the time left, for FM only, after a confirmation, in the eight languages. The server refuses it while DAB is enabled; nothing is armed or transmitted. It needs a server with that route.
 - DAB area: a card for the DAB chain service of the server computer (ensemble, sub-channels, frames, restarts and the age of the data), in the eight languages, marked as simulated. Old or unreadable statistics show no figures. It appears only when the server is set to read them.
 - README and architecture page written again from the shared sources: the number of automated tests of the CI, and the analyzer and notice channels in the eight languages.
 - Test against the server: the operator permissions that a newer server adds for arming and transmitting are accepted.

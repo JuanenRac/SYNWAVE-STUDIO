@@ -27,6 +27,8 @@ export const fr: Texts = {
   mute_NO_REPORT: "Aucune confirmation de coupure signalée", mute_UNKNOWN: "Inconnu",
   referenceTitle: "Référence de temps", ref_GNSS: "GNSS", ref_EXTERNAL_10MHZ: "10 MHz externe", ref_EXTERNAL_1PPS: "1 PPS externe", ref_NONE: "Aucune référence", ref_UNKNOWN: "Illisible",
   holdoverLeft: "Temps restant sans référence", holdoverFm: "FM", holdoverDab: "DAB",
+  holdoverRenew: "Renouveler le délai (FM seule)", holdoverRenewConfirm: "Commencer un nouveau délai sans référence ? FM seule. Cela n'arme et n'émet rien.",
+  holdoverDabWaits: "Le DAB est activé : il attend la référence.", holdoverNoPeriod: "Aucun délai sans référence n'est configuré.",
   localOnlyTitle: "Verrou « local uniquement »", lock_SET: "Activé", lock_OFF: "Désactivé", lock_UNREADABLE: "Illisible : considéré comme activé",
   muteRequest: "Demander la coupure RF",
   muteConfirm: "Demander au serveur de couper la RF ? Cela ne fait que couper et ne lance jamais l'émission.",
