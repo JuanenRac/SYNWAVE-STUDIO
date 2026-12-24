@@ -3,52 +3,43 @@
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // GPL-3.0-or-later - see LICENSE
 // =============================================================================
-// RDS: what would be on air, the traffic announcements and the settings. The
-// server holds every rule; none of this reaches the transmitter.
+// RDS: what would be on air, the traffic announcements and the editor, which
+// shows as much as the user's profile asks for. The server holds every rule;
+// none of this reaches the transmitter.
 import { useCallback, useEffect, useState } from "react";
 import { ApiFailure, type Client } from "../api/client";
-import type { Identity, RdsSettings, RdsView } from "../api/types";
+import type { Identity, RdsView } from "../api/types";
 import { label, type Language, type Texts } from "../i18n";
 import { may } from "../model";
-import { RDS_TEXT, type RdsTexts } from "../rdsText";
+import { localText, PROFILES, shows, type Profile, type When } from "../rds/model";
+import { editorTexts } from "../rds/texts";
+import { RDS_TEXT } from "../rdsText";
+import { OtherStations, Sequence, Switches, Unavailable } from "./rds/Extras";
+import { fromForm, toForm, type Form } from "./rds/form";
+import { NameModes } from "./rds/NameModes";
+import { Preview } from "./rds/Preview";
+import { RadioText } from "./rds/RadioText";
+import { Sources } from "./rds/Sources";
+import { Station } from "./rds/Station";
+import { Presets, Timed, Timetable } from "./rds/Timetable";
+import "./rds/rds.css";
 
+export { frequencies } from "./rds/form";
 export const RDS_POLL_MS = 5000;
 
-/** The settings as they are typed: the frequencies are one text. */
-type Form = Omit<RdsSettings, "af" | "other_stations"> & { af: string; other_stations: (Omit<RdsSettings["other_stations"][number], "af"> & { af: string })[] };
-
-const toForm = (settings: RdsSettings): Form => ({
-  ...settings, af: settings.af.join(" "), other_stations: settings.other_stations.map((station) => ({ ...station, af: station.af.join(" ") })),
-});
-
-/** What is not a number is sent as it is, so that the server refuses it instead of losing it. */
-export const frequencies = (text: string): number[] =>
-  text.split(/[\s;]+/).filter(Boolean).map((item) => (/^\d+(\.\d+)?$/.test(item) ? Number(item) : (item as unknown as number)));
-
-const fromForm = (form: Form): RdsSettings => ({
-  ...form, af: frequencies(form.af), other_stations: form.other_stations.map((station) => ({ ...station, af: frequencies(station.af) })),
-});
-
-function Check({ name, text, checked, onChange }: { name: string; text: string; checked: boolean; onChange: (value: boolean) => void }) {
-  return <label className="check"><input type="checkbox" name={name} checked={checked} onChange={(event) => onChange(event.target.checked)} />{text}</label>;
-}
-
-function Field({ name, text, value, max, onChange }: { name: string; text: string; value: string; max?: number; onChange: (value: string) => void }) {
-  return <label>{text}<input name={name} maxLength={max} value={value} onChange={(event) => onChange(event.target.value)} /></label>;
-}
-
-function Type({ name, own, value, onChange }: { name: string; own: RdsTexts; value: number; onChange: (value: number) => void }) {
-  return <label>{own.pty}<input name={name} type="number" min={0} max={31} value={value} onChange={(event) => onChange(Number(event.target.value))} /></label>;
-}
+const ADVANCED_MISSING = ["u_ptyn", "u_long_ps", "u_ecc_lic", "u_rtplus"];
+const COMPLETE_MISSING = ["u_free_groups", "u_oda", "u_tmc", "u_uecp"];
 
 export function Rds({ text, language, client, me }: { text: Texts; language: Language; client: Client; me: Identity | null }) {
   const own = RDS_TEXT[language];
+  const t = editorTexts(language);
   const [view, setView] = useState<RdsView | null>(null);
   const [draft, setDraft] = useState<{ base: number; form: Form } | null>(null);
+  const [profile, setProfile] = useState<Profile>("basic");
   const [minutes, setMinutes] = useState("5");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [problems, setProblems] = useState<{ field: string }[]>([]);
+  const [problems, setProblems] = useState<{ field: string; problem?: string }[]>([]);
   const [saved, setSaved] = useState(false);
   const [old, setOld] = useState(false);
 
@@ -56,7 +47,7 @@ export function Rds({ text, language, client, me }: { text: Texts; language: Lan
     const known = thrown instanceof ApiFailure ? thrown : new ApiFailure("INTERNAL_FAULT");
     if (known.code === "NOT_FOUND") setOld(true);
     else {
-      setProblems(Array.isArray(known.details.problems) ? (known.details.problems as { field: string }[]) : []);
+      setProblems(Array.isArray(known.details.problems) ? (known.details.problems as { field: string; problem?: string }[]) : []);
       setError(label(text, "err", known.code));
     }
   }, [text]);
@@ -75,6 +66,19 @@ export function Rds({ text, language, client, me }: { text: Texts; language: Lan
     const poll = setInterval(() => void read(), RDS_POLL_MS);
     return () => clearInterval(poll);
   }, [read]);
+
+  // The profile of this user; a server that does not keep it leaves the choice for this visit.
+  useEffect(() => {
+    client.preferences().then((answer) => {
+      const kept = answer.data.preferences?.rds_profile as Profile | undefined;
+      if (kept && PROFILES.includes(kept)) setProfile(kept);
+    }).catch(() => {});
+  }, [client]);
+
+  const choose = (next: Profile) => {
+    setProfile(next);
+    client.setPreferences({ rds_profile: next }).catch(() => {});
+  };
 
   const order = async (run: () => Promise<unknown>, after?: () => void) => {
     setBusy(true);
@@ -102,19 +106,22 @@ export function Rds({ text, language, client, me }: { text: Texts; language: Lan
       return { ...from, form: { ...from.form, ...patch } };
     });
   };
-  const station = (index: number, patch: Partial<Form["other_stations"][number]> | null) => {
-    if (form === null) return;
-    const list = [...form.other_stations];
-    if (patch === null) list.splice(index, 1);
-    else list[index] = { ...list[index]!, ...patch };
-    edit({ other_stations: list });
-  };
   // The stations that carry traffic announcements, the own one first.
   const carriers = view === null ? [] : [
     ...(view.settings.tp ? [{ pi: null, name: own.own }] : []),
     ...view.settings.other_stations.filter((item) => item.tp).map((item) => ({ pi: item.pi, name: `${item.ps} (${item.pi})` })),
   ];
   const source = view?.effective.ta_source === "manual" ? ` (${own.byHand})` : view?.effective.ta_source === "programme" ? ` (${own.byProgramme})` : "";
+  // A server without the newer settings keeps the editor to what it knows.
+  const modern = form !== null && form.switches !== undefined;
+  const timeZone = view?.clock?.time_zone ?? "UTC";
+  const when: When = {
+    station: form?.station_name ?? "", language: form?.station_language ?? "en",
+    local: localText(timeZone, view?.clock ? Date.parse(view.clock.now) : Date.now()),
+    synced: view?.clock?.synchronised ?? true, frequency: form?.frequency_mhz || view?.frequency_mhz || null,
+  };
+  const on = (needed: Profile) => modern && shows(profile, needed);
+  const parts = form === null ? null : { form, edit, t, own, profile };
 
   return (
     <section data-testid="rds" className="programme">
@@ -158,53 +165,53 @@ export function Rds({ text, language, client, me }: { text: Texts; language: Lan
         </>
       )}
 
-      {may(me, "configure") && view && form && (
-        <form data-testid="rds-settings" onSubmit={(event) => {
-          event.preventDefault();
-          if (draft === null) return;
-          void order(() => client.setRds(draft.base, fromForm(draft.form)), () => { setDraft(null); setSaved(true); });
-        }}>
+      {view && form && parts && (
+        <>
           <h2>{own.edit}</h2>
-          {draft && <p role="status">{own.unsaved}</p>}
-          {draft && view.revision !== draft.base && <p className="problem">{own.changedElsewhere}</p>}
-          <Check name="enabled" text={own.enabled} checked={form.enabled} onChange={(enabled) => edit({ enabled })} />
-          <Field name="pi" text={own.pi} value={form.pi} max={4} onChange={(pi) => edit({ pi })} />
-          <Field name="ps" text={own.ps} value={form.ps} max={8} onChange={(ps) => edit({ ps })} />
-          <Field name="radiotext" text={own.radiotext} value={form.radiotext} max={64} onChange={(radiotext) => edit({ radiotext })} />
-          <Type name="pty" own={own} value={form.pty} onChange={(pty) => edit({ pty })} />
-          <Check name="tp" text={own.tp} checked={form.tp} onChange={(tp) => edit({ tp })} />
-          <Check name="music" text={own.music} checked={form.music} onChange={(music) => edit({ music })} />
-          <Check name="clock_time" text={own.clockTime} checked={form.clock_time} onChange={(clock_time) => edit({ clock_time })} />
-          <Check name="follow_programme" text={own.follow} checked={form.follow_programme} onChange={(follow_programme) => edit({ follow_programme })} />
-          <Field name="af" text={own.af} value={form.af} onChange={(af) => edit({ af })} />
-
-          <h3>{own.stations}</h3>
-          {form.other_stations.map((item, index) => (
-            <fieldset key={index} data-entry={index}>
-              <legend>{item.ps || item.pi || index + 1}</legend>
-              <Field name={`station-${index}-pi`} text={own.pi} value={item.pi} max={4} onChange={(pi) => station(index, { pi })} />
-              <Field name={`station-${index}-ps`} text={own.ps} value={item.ps} max={8} onChange={(ps) => station(index, { ps })} />
-              <Type name={`station-${index}-pty`} own={own} value={item.pty} onChange={(pty) => station(index, { pty })} />
-              <Check name={`station-${index}-tp`} text={own.tp} checked={item.tp} onChange={(tp) => station(index, { tp })} />
-              <Field name={`station-${index}-af`} text={own.af} value={item.af} onChange={(af) => station(index, { af })} />
-              <button type="button" data-action="remove" onClick={() => station(index, null)}>{own.remove}</button>
-            </fieldset>
-          ))}
-          <button type="button" data-action="add-station" disabled={form.other_stations.length >= 4}
-            onClick={() => edit({ other_stations: [...form.other_stations, { pi: "", ps: "", pty: 0, tp: false, af: "" }] })}>{own.addStation}</button>
-
-          <p>
-            <button type="submit" data-action="save" disabled={busy || draft === null}>{own.save}</button>
-            <button type="button" data-action="discard" disabled={draft === null} onClick={() => { setDraft(null); setProblems([]); setError(null); }}>{own.discard}</button>
-            {saved && <span role="status">{own.saved}</span>}
-          </p>
-          {problems.length > 0 && (
-            <div role="alert" className="problem" data-testid="problems">
-              <p>{own.problems}</p>
-              <ul>{problems.map((item) => <li key={item.field}>{item.field}: {own.badValue}</li>)}</ul>
+          <div className="rds-profiles" role="group" aria-label={t.profile}>
+            <strong>{t.profile}: </strong>
+            {PROFILES.map((key) => <button type="button" key={key} data-profile={key} aria-pressed={profile === key} onClick={() => choose(key)}>{t[key]}</button>)}
+            <p className="hint">{t.profileHelp}</p>
+          </div>
+          {!modern && <p className="hint">{t.updateServer}</p>}
+          <div className="rds-layout">
+            <div>
+              {may(me, "configure") && (
+                <form data-testid="rds-settings" onSubmit={(event) => {
+                  event.preventDefault();
+                  if (draft === null) return;
+                  void order(() => client.setRds(draft.base, fromForm(draft.form)), () => { setDraft(null); setSaved(true); });
+                }}>
+                  {draft && <p role="status">{own.unsaved}</p>}
+                  {draft && view.revision !== draft.base && <p className="problem">{own.changedElsewhere}</p>}
+                  <Station {...parts} language={language} />
+                  {on("intermediate") && <NameModes {...parts} when={when} />}
+                  {on("intermediate") && <RadioText {...parts} when={when} />}
+                  {(!modern || shows(profile, "advanced")) && <OtherStations {...parts} language={language} />}
+                  {on("advanced") && <Sequence {...parts} />}
+                  {on("advanced") && <Timed {...parts} language={language} />}
+                  {on("advanced") && <Presets {...parts} />}
+                  {on("advanced") && <Timetable {...parts} language={language} when={when} />}
+                  {on("intermediate") && <Switches {...parts} />}
+                  {on("advanced") && <Unavailable t={t} keys={shows(profile, "complete") ? [...ADVANCED_MISSING, ...COMPLETE_MISSING] : ADVANCED_MISSING} />}
+                  <p>
+                    <button type="submit" data-action="save" disabled={busy || draft === null}>{own.save}</button>
+                    <button type="button" data-action="discard" disabled={draft === null} onClick={() => { setDraft(null); setProblems([]); setError(null); }}>{own.discard}</button>
+                    {saved && <span role="status">{own.saved}</span>}
+                  </p>
+                  {problems.length > 0 && (
+                    <div role="alert" className="problem" data-testid="problems">
+                      <p>{own.problems}</p>
+                      <ul>{problems.map((item) => <li key={`${item.field} ${item.problem}`}>{item.field}: {own.badValue}</li>)}</ul>
+                    </div>
+                  )}
+                </form>
+              )}
+              {on("advanced") && <Sources client={client} text={text} t={t} mayChange={may(me, "configure")} />}
             </div>
-          )}
-        </form>
+            <Preview settings={fromForm(form)} when={when} t={t} language={language} timeZone={timeZone} />
+          </div>
+        </>
       )}
 
       {view && (

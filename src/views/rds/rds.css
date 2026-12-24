@@ -1,0 +1,17 @@
+/* SYNWAVE - src/views/rds/rds.css. Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later. */
+.rds-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem); gap: 1rem; align-items: start; }
+.rds-preview { position: sticky; top: 0.5rem; }
+@media (max-width: 62rem) { .rds-layout { grid-template-columns: minmax(0, 1fr); } .rds-preview { position: static; order: -1; } }
+.rds-panel { margin: 0 0 1rem; min-width: 0; }
+.rds-field { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; margin-bottom: 0.5rem; }
+.rds-field small { color: color-mix(in srgb, currentColor 70%, transparent); max-width: 60ch; }
+.rds-row { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: flex-end; padding: 0.5rem 0; border-bottom: 1px solid color-mix(in srgb, var(--line) 55%, transparent); }
+.rds-days { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.rds-part { display: inline-block; margin: 0 0.5rem 0.2rem 0; padding: 0.1rem 0.45rem; border: 1px solid color-mix(in srgb, var(--line) 70%, transparent); border-radius: 6px; }
+.rds-warning { border-left: 3px solid var(--accent); padding-left: 0.5rem; }
+.rds-unsent { border: 1px dashed var(--line); border-radius: 8px; padding: 0.4rem 0.7rem; }
+.rds-receiver { padding: 0.8rem 1rem; border: 2px solid var(--line); border-top: 4px solid var(--accent); border-radius: 14px; background: var(--surface); }
+.rds-marks { display: flex; flex-wrap: wrap; gap: 0.5rem; font-size: 0.75rem; letter-spacing: 0.06em; }
+.rds-name { font-family: ui-monospace, monospace; font-size: 2rem; white-space: pre; letter-spacing: 0.12em; color: var(--strong); margin: 0.2rem 0; }
+code.rds-name { font-size: 1.1rem; }
+.rds-text { min-height: 2.6rem; overflow-wrap: anywhere; }

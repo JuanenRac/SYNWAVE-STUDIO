@@ -129,8 +129,46 @@ export interface ProgrammeProblem {
   problem: string;
 }
 
-/** Who the token belongs to and what that role may do (GET /api/v1/me). */
-export interface RdsSettings {
+export interface RdsFrame { enabled?: boolean; text: string; seconds: number; repeats: number }
+export interface RdsMessage {
+  text: string; also: string[]; by: "time" | "count"; seconds: number; count: number; every: number; enabled: boolean; from: string; until: string;
+}
+export interface RdsTimed { enabled?: boolean; target: "ps" | "radiotext"; text: string; days: number[]; from: string; to: string; priority: number }
+export interface RdsSlot { enabled?: boolean; preset: string; from: string; to: string; priority: number }
+export interface RdsTimetable {
+  week: (RdsSlot & { days: number[] })[];
+  dates: (RdsSlot & { date: string })[];
+  default_preset: string;
+  override_preset: string;
+  override_until: string;
+  change_pi: boolean;
+}
+export type RdsSwitches = Record<"af" | "other_stations" | "ps_modes" | "rt_messages" | "placeholders" | "sequence" | "schedule" | "timetable" | "sources", boolean>;
+
+/** What a server from 0.0.8 adds to the RDS settings; an older one answers without them. */
+export interface RdsExtra {
+  ps_mode: "static" | "frames" | "scroll" | "words" | "blocks";
+  ps_align: "left" | "center" | "right";
+  ps_text: string;
+  ps_step: number;
+  ps_seconds: number;
+  ps_frames: RdsFrame[];
+  station_name: string;
+  station_language: string;
+  unknown_text: string;
+  frequency_mhz: number;
+  source_ids: string[];
+  switches: RdsSwitches;
+  timetable: RdsTimetable;
+  rt_messages: RdsMessage[];
+  rt_clear: boolean;
+  schedule: RdsTimed[];
+  sequence: string[];
+  rds_level: number;
+  presets: { name: string; settings: RdsPresetSettings }[];
+}
+
+export interface RdsSettings extends Partial<RdsExtra> {
   enabled: boolean;
   pi: string;
   ps: string;
@@ -143,16 +181,38 @@ export interface RdsSettings {
   follow_programme: boolean;
   other_stations: { pi: string; ps: string; pty: number; tp: boolean; af: number[] }[];
 }
+export type RdsPresetSettings = Omit<RdsSettings, "enabled" | "presets" | "timetable" | "switches">;
 
 export interface RdsView {
   revision: number;
   settings: RdsSettings;
-  effective: { ps: string; radiotext: string; ta: boolean; ta_source: "manual" | "programme" | "none"; altered: string[] };
+  effective: {
+    ps: string; radiotext: string; ta: boolean; ta_source: "manual" | "programme" | "none"; altered: string[];
+    scheduled?: ("ps" | "radiotext")[]; sourced?: ("ps" | "radiotext")[];
+  };
   announcements: { station: string | null; actor: string; until: string }[];
   encoder_settings: string;
   encoder_connected: boolean;
+  unsupported?: string[];
+  clock?: { now: string; time_zone: string; synchronised: boolean };
+  frequency_mhz?: number | null;
+  active?: { preset: string; reason: "override" | "date" | "week" | "default" };
 }
 
+export interface RdsSource {
+  id: string; name: string; type: "mqtt" | "http" | "stream" | "file"; enabled: boolean; url: string; topic: string; path: string; file: string;
+  username: string; password: string; insecure: boolean; ps_template: string; rt_template: string; priority: number; refresh_s: number;
+  max_age_s: number; fallback_ps: string; fallback_rt: string; blocked_words: string[]; replacements: { from: string; to: string }[]; title_case: boolean;
+}
+export interface RdsShown { raw: string; ps: string; radiotext: string }
+export interface RdsSourcesView {
+  revision: number;
+  types: string[];
+  sources: (Omit<RdsSource, "password"> & { has_password: boolean; status: "off" | "fresh" | "stale" | "waiting"; error: string | null; age_s: number | null; shown: RdsShown | null })[];
+}
+export interface RdsSourceTest { ok: boolean; error: string | null; shown: RdsShown | null }
+
+/** Who the token belongs to and what that role may do (GET /api/v1/me). */
 export interface Identity {
   actor: string;
   role: string;
