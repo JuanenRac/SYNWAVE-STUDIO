@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- README and architecture page written again from the shared sources: the number of automated tests of the CI, and the analyzer and notice channels in the eight languages.
 - Test against the server: the operator permissions that a newer server adds for arming and transmitting are accepted.
 - Emission screen in the RF area, in the eight languages: ask to arm (towards the dummy load unless chosen), read the summary and its time limit, confirm and activate; each order shows whether it was requested, confirmed by a reading, not confirmed or refused. A Stop button is always in the header. Arm and activation need their permission and a confirmation, are off unless the server switches them on and are simulated: nothing is transmitted.
 - Analyzer area, in the eight languages: link with the RF analyzer, channel figures, spectrum and waterfall, FM and DAB figures and the DAB mask alarm. Levels are relative and uncalibrated, a synthetic or unknown origin is marked, a missing value is a dash, and what stops arriving is shown as old. It needs a server with the analyzer routes.
