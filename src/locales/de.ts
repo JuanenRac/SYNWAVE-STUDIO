@@ -18,7 +18,7 @@ export const de: Texts = {
 
   connected: "Live", reconnecting: "Live-Kanal geschlossen; Abfrage alle 2 s", offline: "Keine Antwort vom Server",
   simulated: "Simuliertes Teilsystem: nichts hier ist echte Hardware.",
-  noTransmit: "Senden gesperrt. Keine Aktion hier startet das Senden.",
+  noTransmit: "Nur Simulation: Es wird nichts gesendet. Ohne Ihre Aktion und Bestätigung wird nichts scharfgeschaltet oder gesendet.",
   transmitterState: "Sender", rfCondition: "HF-Zustand", user: "Benutzer", roleNote: "Angeboten wird nur, was Ihre Rolle darf; der Server prüft jeden Befehl.",
   criticalAlarms: "Kritische Alarme",
   role_viewer: "Betrachter", role_operator: "Bediener", role_engineer: "Ingenieur", role_service: "Service",
@@ -268,4 +268,5 @@ simulatedReading: "Simuliert",
   acc_weak_passphrase: "Die Passphrase braucht mindestens 12 Zeichen.",
   acc_bad_backup: "Dies ist keine gültige Sicherung.",
   acc_wrong_passphrase: "Falsche Passphrase, oder die Datei wurde verändert.",
+  err_LOCAL_ONLY: "Abgelehnt: Das Gerät ist auf örtliche Bedienung gesperrt", err_FAULT_LATCHED: "Abgelehnt: Ein Fehler ist verriegelt", err_EXPIRED: "Abgelehnt: Die Scharfschaltung ist abgelaufen", err_UNSUPPORTED_CAPABILITY: "Abgelehnt: Der Server hat dies nicht eingeschaltet",
 };

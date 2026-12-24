@@ -16,7 +16,7 @@ export const zh: Texts = {
   signIn: "登录", signingIn: "正在登录…", signOut: "退出",
 
   connected: "实时", reconnecting: "实时通道已断开，每 2 秒查询一次", offline: "服务器没有响应",
-  simulated: "这是模拟子系统，并非真实硬件。", noTransmit: "发射已禁止。这里的任何操作都不会开始发射。",
+  simulated: "这是模拟子系统，并非真实硬件。", noTransmit: "仅为模拟：不会发射任何信号。没有您的操作和确认，不会待发也不会播出。",
   transmitterState: "发射机", rfCondition: "射频状态", user: "用户", roleNote: "只提供你的角色可以执行的操作；每条命令都由服务器检查。", criticalAlarms: "严重告警",
   role_viewer: "查看者", role_operator: "操作员", role_engineer: "工程师", role_service: "维修人员", role_administrator: "管理员", role_auditor: "审计员",
   muteState: "静音请求", mute_REQUESTED: "已请求，未确认", mute_CONFIRMED: "已由读数确认", mute_UNCONFIRMED: "未确认：射频可能未静音",
@@ -255,4 +255,5 @@ simulatedReading: "模拟",
   acc_weak_passphrase: "口令至少需要 12 个字符。",
   acc_bad_backup: "这不是有效的备份。",
   acc_wrong_passphrase: "口令错误，或文件已被修改。",
+  err_LOCAL_ONLY: "已拒绝：设备锁定为本地控制", err_FAULT_LATCHED: "已拒绝：存在锁存的故障", err_EXPIRED: "已拒绝：待发已过期", err_UNSUPPORTED_CAPABILITY: "已拒绝：服务器未启用此功能",
 };

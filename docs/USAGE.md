@@ -1,7 +1,7 @@
 # Using SYNWAVE-STUDIO
 
 **Draft.** Studio follows the draft API of SYNWAVE-SERVER and has been tried only against its simulated subsystem. Nothing has run on SYNWAVE hardware.
-No action in Studio leads to transmission.
+Arming and activation go only to a simulated supervisor, are off unless the server switches them on and need a confirmation; nothing is transmitted.
 
 ## Run it on one computer
 
@@ -50,7 +50,8 @@ keep their shapes, signs, words and patterns in all of them.
 
 | Area | Content |
 |---|---|
-| Header | Connection, transmitter state, RF condition, user and role, critical alarms, request to mute RF |
+| Header | Connection, transmitter state, RF condition, user and role, critical alarms, request to mute RF, Stop |
+| RF | Emission screen (simulated): arm towards the dummy load or the antenna, the arming summary with its time limit, activation; each order as requested, confirmed, not confirmed or refused. Needs the server with `SYNWAVE_ARM_ENABLED` and the permissions `arm` and `transmit` |
 | Dashboard | Transmitter status panel (state, RF condition, telemetry summary, time reference and time left without it, "local only" lock, active alarms with acknowledgement), subsystem health, configuration generation, transmit conditions not met, telemetry |
 | Profiles | Configuration transaction. Profiles themselves are not implemented |
 | FM | Per channel: frequency, input levels and peaks, processing, MPX spectrum, pilot, deviation and RDS data, as the server reports them. A missing value is a dash; simulated figures are marked. It only reads |

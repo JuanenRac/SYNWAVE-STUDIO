@@ -18,7 +18,7 @@ export const fr: Texts = {
 
   connected: "En direct", reconnecting: "Canal en direct fermé ; interrogation toutes les 2 s", offline: "Le serveur ne répond pas",
   simulated: "Sous-système simulé : rien ici n'est du matériel réel.",
-  noTransmit: "Émission inhibée. Aucune action ici ne lance l'émission.",
+  noTransmit: "Simulation uniquement : rien n'est émis. Rien n'est armé ni mis à l'antenne sans votre action et votre confirmation.",
   transmitterState: "Émetteur", rfCondition: "État RF", user: "Utilisateur", roleNote: "Seul ce que votre rôle permet est proposé ; le serveur vérifie chaque ordre.",
   criticalAlarms: "Alarmes critiques",
   role_viewer: "Observateur", role_operator: "Opérateur", role_engineer: "Ingénieur", role_service: "Maintenance technique",
@@ -270,4 +270,5 @@ simulatedReading: "Simulé",
   acc_weak_passphrase: "La phrase secrète doit avoir au moins 12 caractères.",
   acc_bad_backup: "Ce n’est pas une sauvegarde valide.",
   acc_wrong_passphrase: "Phrase secrète erronée, ou le fichier a été modifié.",
+  err_LOCAL_ONLY: "Refusé : l'équipement est verrouillé en commande locale", err_FAULT_LATCHED: "Refusé : un défaut est verrouillé", err_EXPIRED: "Refusé : l'armement a expiré", err_UNSUPPORTED_CAPABILITY: "Refusé : le serveur n'a pas activé cette fonction",
 };

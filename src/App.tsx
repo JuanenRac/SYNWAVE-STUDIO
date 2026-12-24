@@ -34,6 +34,8 @@ import { Backup } from "./views/Backup";
 import { Security } from "./views/Security";
 import { Mark, MuteMark, RfMark, SeverityMark } from "./views/Marks";
 import { RfMute } from "./views/RfMute";
+import { Emission } from "./views/Emission";
+import { StopButton } from "./views/StopButton";
 import { Updates } from "./views/Updates";
 import { ThemePicker } from "./views/ThemePicker";
 
@@ -107,6 +109,7 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected }: 
           <span data-testid="mute-state" data-mute={mute}>{text.muteState}: <MuteMark state={mute} text={label(text, "mute", mute)} /></span>
         )}
         {critical > 0 && <SeverityMark severity="CRITICAL" text={`${text.criticalAlarms}: ${critical}`} />}
+        {may(state.me, "inhibit") && <StopButton language={language} text={text} client={client} onChanged={changed} />}
         {may(state.me, "inhibit") && <RfMute text={text} client={client} onChanged={changed} />}
         {state.me && <span className="spacer" data-testid="user">{text.user}: {state.me.actor} ({label(text, "role", state.me.role)})</span>}
         {picker}
@@ -136,6 +139,7 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected }: 
           <Equipment key={area} language={language} text={text} client={client} state={state} now={now} trend={trend} title={text[area]}
             groups={area === "pa" ? PA_GROUPS : POWER_GROUPS} />
         )}
+        {area === "rf" && <Emission language={language} text={text} client={client} state={state} now={now} onChanged={changed} />}
         {area === "fm" && <Fm language={language} text={text} client={client} />}
         {area === "dab" && <Dab language={language} text={text} client={client} />}
         {/* Stays mounted once opened, so that leaving the area does not lose changes not yet applied. */}
@@ -170,7 +174,7 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected }: 
         )}
         {area === "security" && <Security text={text} client={client} me={state.me} />}
         {area === "help" && <Help language={language} text={text} client={client} />}
-        {area !== "dashboard" && area !== "broadcast" && area !== "fm" && area !== "analyzer" && area !== "dab" && area !== "settings" && area !== "programme" && area !== "rds" && area !== "alarms" && area !== "nodes" && area !== "pa" && area !== "power" && area !== "profiles" && area !== "maintenance" && area !== "security" && area !== "help" && (
+        {area !== "dashboard" && area !== "broadcast" && area !== "fm" && area !== "analyzer" && area !== "rf" && area !== "dab" && area !== "settings" && area !== "programme" && area !== "rds" && area !== "alarms" && area !== "nodes" && area !== "pa" && area !== "power" && area !== "profiles" && area !== "maintenance" && area !== "security" && area !== "help" && (
           <>
             <h1>{text[area]}</h1>
             <p>{text.pending}</p>

@@ -203,7 +203,7 @@ try {
   await area("analyzer");
   await page.locator('[data-testid="analyzer-link"]').waitFor();
   await shot("panel-analyzer");
-  await area("rf");
+  await area("validation");
   await shot("area-pending");
 
   await page.setViewportSize({ width: 390, height: 844 });

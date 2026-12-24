@@ -18,7 +18,7 @@ export const ja: Texts = {
 
   connected: "ライブ", reconnecting: "ライブ接続が切れています。2 秒ごとに問い合わせます", offline: "サーバーから応答がありません",
   simulated: "シミュレーションしたサブシステムです。実際のハードウェアではありません。",
-  noTransmit: "送信は禁止されています。ここでの操作で送信が始まることはありません。",
+  noTransmit: "シミュレーションのみで、何も送信されません。操作と確認がなければ、アームもオンエアも行われません。",
   transmitterState: "送信機", rfCondition: "RF の状態", user: "ユーザー", roleNote: "ロールで実行できる操作だけを表示します。命令はすべてサーバーが確認します。",
   criticalAlarms: "重大アラーム",
   role_viewer: "閲覧者", role_operator: "オペレーター", role_engineer: "エンジニア", role_service: "保守担当", role_administrator: "管理者", role_auditor: "監査担当",
@@ -260,4 +260,5 @@ simulatedReading: "シミュレーション",
   acc_weak_passphrase: "パスフレーズは12文字以上にしてください。",
   acc_bad_backup: "有効なバックアップではありません。",
   acc_wrong_passphrase: "パスフレーズが違うか、ファイルが変更されています。",
+  err_LOCAL_ONLY: "拒否：装置はローカル操作にロックされています", err_FAULT_LATCHED: "拒否：保持された故障があります", err_EXPIRED: "拒否：アームの有効時間が切れました", err_UNSUPPORTED_CAPABILITY: "拒否：サーバーでこの機能が有効になっていません",
 };

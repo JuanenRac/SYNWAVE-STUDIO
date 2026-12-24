@@ -8,7 +8,7 @@
 // OpenAPI contract of SYNWAVE-CORE and, when a checkout of SYNWAVE-SDK is next to this
 // one (or SYNWAVE_SDK_DIR points at it), against the TypeScript client of the SDK too.
 // It fails when the two clients differ in route, method, query, command body or the way
-// an error is read. Nothing here leads to transmission: only mute and parameters.
+// an error is read. Everything is simulated: nothing is transmitted.
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -96,6 +96,21 @@ const CASES: Case[] = [
     action: "settings.rollback", target: "settings", parameters: ["base_generation", "confirm"],
     studio: (c) => c.rollbackSettings(3, true), sdk: (s) => s.rollbackSettings({ baseGeneration: 3, confirm: true }),
   },
+  { name: "capabilities", method: "GET", path: "/api/v1/capabilities", template: "/api/v1/capabilities", studio: (c) => c.capabilities(), sdk: (s) => s.capabilities() },
+  {
+    name: "arm-request", method: "POST", path: "/api/v1/transmitter/arm-request", template: "/api/v1/transmitter/arm-request",
+    action: "transmitter.arm", target: "transmitter", parameters: ["boot_id", "config_generation", "destination"],
+    studio: (c) => c.requestArm(3, "boot-1", "LOAD"), sdk: (s) => s.armRequest("LOAD", { configGeneration: 3, bootId: "boot-1" }),
+  },
+  {
+    name: "activate-request", method: "POST", path: "/api/v1/transmitter/activate-request", template: "/api/v1/transmitter/activate-request",
+    action: "transmitter.activate", target: "transmitter", parameters: ["arm_id", "summary_digest"],
+    studio: (c) => c.requestActivate("a-1", "sha256:00"), sdk: (s) => s.activateRequest("a-1", "sha256:00"),
+  },
+  {
+    name: "transmitter-stop", method: "POST", path: "/api/v1/transmitter/stop", template: "/api/v1/transmitter/stop",
+    action: "transmitter.stop", target: "transmitter", studio: (c) => c.stopTransmitter(), sdk: (s) => s.stopTransmitter(),
+  },
   ...STEPS.map((step): Case => ({
     name: `transaction-${step}`, method: "POST", path: `/api/v1/config-transactions/t1/${step}`,
     template: `/api/v1/config-transactions/{id}/${step}`, action: `config.${step}`, target: "t1",
@@ -108,7 +123,7 @@ const CASES: Case[] = [
 const ERROR_STATUS: Record<string, number> = {
   INVALID_SCHEMA: 400, PAYLOAD_TOO_LARGE: 413, UNAUTHENTICATED: 401, PERMISSION_DENIED: 403, NOT_FOUND: 404, STALE_REVISION: 409,
   STALE_COMMAND: 409, ID_CONFLICT: 409, INVALID_STATE: 409, INCOMPATIBLE_HARDWARE: 422, INTERLOCK_OPEN: 423, RESOURCE_EXHAUSTED: 429,
-  RATE_LIMITED: 429, BUSY: 503, INTERNAL_FAULT: 500,
+  RATE_LIMITED: 429, BUSY: 503, INTERNAL_FAULT: 500, LOCAL_ONLY: 423, FAULT_LATCHED: 423, EXPIRED: 409, UNSUPPORTED_CAPABILITY: 422,
 };
 
 interface Seen {
@@ -201,8 +216,9 @@ describe("Studio client against the contract", () => {
     }
   });
 
-  it("has no route that arms or starts a transmission", () => {
-    for (const item of CASES) expect(`${item.action ?? ""} ${item.template}`).not.toMatch(/\barm|transmit|tx\.|start/i);
+  it("has no route towards emission but the two simulated orders and stop", () => {
+    const towards = CASES.filter((item) => /\barm|transmit|tx\.|start/i.test(`${item.action ?? ""} ${item.template}`));
+    expect(towards.map((item) => item.name)).toEqual(["arm-request", "activate-request", "transmitter-stop"]);
   });
 
   it("reads each error code of the contract with its own code and details", async () => {

@@ -18,7 +18,7 @@ export const it: Texts = {
 
   connected: "In diretta", reconnecting: "Canale in diretta chiuso; interrogazione ogni 2 s", offline: "Il server non risponde",
   simulated: "Sottosistema simulato: nulla qui è hardware reale.",
-  noTransmit: "Trasmissione inibita. Nessuna azione qui avvia la trasmissione.",
+  noTransmit: "Solo simulazione: non viene trasmesso nulla. Nulla viene armato o mandato in onda senza la sua azione e conferma.",
   transmitterState: "Trasmettitore", rfCondition: "Condizione RF", user: "Utente", roleNote: "È offerto solo ciò che il tuo ruolo può fare; il server controlla ogni ordine.",
   criticalAlarms: "Allarmi critici",
   role_viewer: "Osservatore", role_operator: "Operatore", role_engineer: "Ingegnere", role_service: "Assistenza tecnica",
@@ -269,4 +269,5 @@ simulatedReading: "Simulato",
   acc_weak_passphrase: "La frase segreta richiede almeno 12 caratteri.",
   acc_bad_backup: "Non è una copia valida.",
   acc_wrong_passphrase: "Frase segreta errata, o il file è stato modificato.",
+  err_LOCAL_ONLY: "Rifiutato: l'apparato è bloccato in comando locale", err_FAULT_LATCHED: "Rifiutato: c'è un guasto memorizzato", err_EXPIRED: "Rifiutato: l'armamento è scaduto", err_UNSUPPORTED_CAPABILITY: "Rifiutato: il server non ha attivato questa funzione",
 };

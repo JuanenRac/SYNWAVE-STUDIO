@@ -59,10 +59,11 @@ export type CommitGuard = (typeof COMMIT_GUARDS)[number];
 export const API_CODES = [
   "INVALID_SCHEMA", "PAYLOAD_TOO_LARGE", "UNAUTHENTICATED", "PERMISSION_DENIED", "NOT_FOUND", "STALE_REVISION", "STALE_COMMAND", "ID_CONFLICT",
   "INVALID_STATE", "INCOMPATIBLE_HARDWARE", "INTERLOCK_OPEN", "RESOURCE_EXHAUSTED", "RATE_LIMITED", "BUSY", "INTERNAL_FAULT",
+  "LOCAL_ONLY", "FAULT_LATCHED", "EXPIRED", "UNSUPPORTED_CAPABILITY",
 ] as const;
 export type ApiCode = (typeof API_CODES)[number];
 
-export const ACTIONS = ["read", "acknowledge", "configure", "inhibit", "clear_fault", "audit", "simulate", "programme", "administer"] as const;
+export const ACTIONS = ["read", "acknowledge", "configure", "inhibit", "clear_fault", "audit", "simulate", "programme", "administer", "arm", "transmit"] as const;
 export type Action = (typeof ACTIONS)[number];
 
 export const ANNOUNCEMENTS = [
@@ -174,6 +175,36 @@ export interface Reading {
   sequence?: number;
 }
 
+export const DESTINATIONS = ["LOAD", "ANTENNA"] as const;
+export type Destination = (typeof DESTINATIONS)[number];
+
+export const TX_STATUSES = ["REQUESTED", "CONFIRMED", "UNCONFIRMED", "REFUSED"] as const;
+export type TxStatus = (typeof TX_STATUSES)[number];
+
+/** The last order to arm or to activate and what became of it. */
+export interface TxRequest {
+  kind: "arm" | "activate";
+  status: TxStatus;
+  requested_at: string;
+  deadline: string;
+  /** Why the supervisor refused it. */
+  detail?: string;
+}
+
+/** An arming in force: what has to be read before activating, and its digest to confirm with. */
+export interface ArmView {
+  arm_id: string;
+  expires_at: string;
+  summary_digest: string;
+  summary: { mode: string; destination: Destination; config_generation: number; boot_id: string; warnings: string[]; simulated: boolean };
+}
+
+/** GET /api/v1/capabilities, the part that the emission screen needs. */
+export interface Capabilities {
+  simulated: boolean;
+  arm?: boolean;
+}
+
 export interface Transmitter {
   state: TransmitterState;
   rf_condition: RfCondition;
@@ -183,6 +214,10 @@ export interface Transmitter {
   /** A server that does not keep them sends neither. */
   reference?: ReferenceView;
   local_only?: { locked: boolean; readable: boolean };
+  /** Where the unit is, as the supervisor or the server knows it. */
+  canonical_state?: string;
+  tx_request?: TxRequest;
+  arm?: ArmView;
 }
 
 export interface SystemView {
@@ -345,6 +380,8 @@ export interface Answer<T> {
   data: T;
   boot_id: string;
   config_generation: number;
+  /** Time of the server when it answered. */
+  at?: string;
 }
 
 /** GET /api/info */
