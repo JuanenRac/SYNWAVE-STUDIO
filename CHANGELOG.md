@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Dashboard: the readings that matter (amplifier power, VSWR and temperature, supply voltages and consumption, carrier frequency and FM deviation, DAB capacity and lost ETI frames and EDI packets) as tiles at a glance, in the eight languages, each with its simulated or old mark; the whole telemetry table scrolls in its own window on a wide screen.
 - New layout: a side menu grouped by areas (station, signal, RF and power, connections, system) with an icon for each, a top bar with the state at a glance, stop and RF mute set apart, and cards, tables, forms and error states with one shared look in every theme. No control or permission changes.
 - Broadcast area: the multiplex of the editor can be applied to the DAB chain service of the server computer and taken back, by a role that may configure, after a confirmation, with what became of the order; eight languages, help included. It needs a server with those routes set up for it. Simulation only. A browser test runs it against the server and the multiplexer of SYNWAVE-MUX.
 - Emission area: the ceiling of the output level is shown and changed after a confirmation, only as the role may (needs `level_ceiling`), in the eight languages, with its help; a refused arming for lack of a ceiling says so. Simulation only.

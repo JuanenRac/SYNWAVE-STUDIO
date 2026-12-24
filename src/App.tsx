@@ -137,7 +137,7 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected }: 
       <Sidebar brand={<Brand />} language={language} text={text} areas={areas} area={area} onChoose={choose} />
       <main>
         {area !== "help" && <ScreenHelp key={`help-${area}`} language={language} topic={area} />}
-        {area === "dashboard" && <Dashboard text={text} client={client} state={state} now={now} onChanged={changed} />}
+        {area === "dashboard" && <Dashboard language={language} text={text} client={client} state={state} now={now} onChanged={changed} />}
         {area === "alarms" && (
           <>
             <Alarms {...views} notices={notices} />
