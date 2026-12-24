@@ -33,7 +33,10 @@ describe.skipIf(base === "")("against SYNWAVE-SERVER", () => {
     expect(system).toMatchObject({ simulated: true, health: "ONLINE", transmitter: { state: "STOPPED", rf_condition: "MUTED", transmit: "inhibited" } });
     const readings = (await client("viewer").telemetry()).data.readings;
     expect(readings.length).toBeGreaterThan(0);
-    expect(readings.every((reading) => reading.quality === "VALID" && typeof reading.age_ms === "number")).toBe(true);
+    // A quantity the simulated plant has no figure for is reported without a value, never as zero.
+    expect(readings.every((reading) => (reading.quality === "VALID" ? typeof reading.value === "number" : reading.value === null))).toBe(true);
+    expect(readings.every((reading) => typeof reading.age_ms === "number")).toBe(true);
+    expect(readings.some((reading) => reading.quality === "VALID")).toBe(true);
   });
 
   it("learns the user, role and permissions of each token", async () => {

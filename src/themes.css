@@ -104,3 +104,13 @@ span.confirm button { margin: 0; }
 .programme .week ul { list-style: none; padding: 0; }
 .programme td { overflow-wrap: anywhere; white-space: normal; }
 .programme pre { overflow-x: auto; max-width: 100%; border: 1px solid var(--line); border-radius: 4px; padding: 0.5rem; }
+/* The multiplex editor: its fields flow in columns; wide tables scroll on their own. */
+.multiplex .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0.6rem 1rem; margin-bottom: 0.6rem; }
+.multiplex label { display: flex; flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+.multiplex label.check { flex-direction: row; align-items: center; gap: 0.4rem; margin-right: 0.8rem; }
+.multiplex input, .multiplex select { margin: 0; max-width: 100%; }
+.multiplex td input { width: 6rem; }
+.multiplex fieldset { border: 1px solid var(--line); border-radius: 4px; margin: 0 0 0.8rem; min-width: 0; }
+.multiplex .checks { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.multiplex meter { width: min(20rem, 100%); vertical-align: middle; }
+.scroll { overflow-x: auto; max-width: 100%; }
