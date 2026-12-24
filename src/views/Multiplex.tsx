@@ -260,7 +260,7 @@ export function Multiplex({ language, client, me = null }: { language: Language;
           {found.map((problem, n) => <li key={n} data-code={problem.code}>{place(own, problem)}: {own[`p_${problem.code}`]}</li>)}
         </ul>
       )}
-      <ChainNetworkPanel language={language} subchannels={doc.subchannels.map((item) => item.id)} />
+      <ChainNetworkPanel language={language} subchannels={doc.subchannels.map((item) => item.id)} client={client} me={me} />
       {client && <ApplyMultiplex language={language} text={TEXT[language]} client={client} me={me} conf={found.length === 0 ? toMuxConfig(doc) : null} />}
     </section>
   );

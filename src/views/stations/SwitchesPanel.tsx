@@ -15,7 +15,7 @@ export function SwitchesPanel({ parts, switches, allowed, busy, onChange }: {
     <div className="mux-panel" data-testid="switches">
       <p className="hint">{parts.switchesIntro}</p>
       <div className="switch-list">
-        {STATION_SWITCHES.map((name) => (
+        {STATION_SWITCHES.filter((name) => switches[name] !== undefined).map((name) => (
           <label className="check" key={name}>
             <input type="checkbox" name={`switch-${name}`} checked={switches[name]} disabled={!allowed || busy} onChange={(event) => onChange(name, event.target.checked)} />
             {parts[`sw_${name}`]}

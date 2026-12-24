@@ -3,36 +3,52 @@
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // GPL-3.0-or-later - see LICENSE
 // =============================================================================
-// The network settings of the DAB chain, written here and copied into chain.conf
-// by a person. Applying them from here is shown as not possible, because the
-// chain service takes only the multiplex from the server.
-import { useEffect, useState } from "react";
-import { chainLines, FEC_MAX, freeDestination, networkProblems, savedNetwork, saveNetwork, type ChainNetwork, type Destination, type ZmqInput } from "../chainNetwork";
-import type { Language } from "../i18n";
+// The network settings of the DAB chain: applied through the server, with the
+// permission and after a confirmation, or copied into chain.conf by a person.
+// The server and the chain service say whether applying is possible.
+import { useCallback, useEffect, useState } from "react";
+import { ApiFailure, type Client } from "../api/client";
+import type { DabMultiplexView, Identity } from "../api/types";
+import { APPLY_TEXT } from "../applyText";
+import { chainLines, emptyNetwork, networkProblems, savedNetwork, saveNetwork, type ChainNetwork } from "../chainNetwork";
+import { TEXT, type Language } from "../i18n";
+import { may } from "../model";
 import { NETWORK_TEXT } from "../networkText";
+import { NetworkFields, NetworkProblems } from "./NetworkFields";
 
-const fill = (template: string, value: number) => template.replace("{0}", String(value));
+const POLL_MS = 2000;
 
-export function ChainNetworkPanel({ language, subchannels }: { language: Language; subchannels: number[] }) {
+export function ChainNetworkPanel({ language, subchannels, client, me = null }: { language: Language; subchannels: number[]; client?: Client | null; me?: Identity | null }) {
   const own = NETWORK_TEXT[language];
+  const said = APPLY_TEXT[language];
   const [open, setOpen] = useState(false);
   const [network, setNetwork] = useState<ChainNetwork>(savedNetwork);
   useEffect(() => saveNetwork(network), [network]);
   const found = networkProblems(network, subchannels);
 
-  const flag = (key: "zmq_enabled" | "watch_multiplex", words: string) => (
-    <label className="check"><input type="checkbox" name={key} checked={network[key]} onChange={(event) => setNetwork({ ...network, [key]: event.target.checked })} /> {words}</label>
-  );
-  const input = (subchannel: number, change: ZmqInput | null) => setNetwork((old) => ({
-    ...old, inputs: [...old.inputs.filter((one) => one.subchannel !== subchannel), ...(change === null ? [] : [change])].sort((a, b) => a.subchannel - b.subchannel),
-  }));
-  const destination = (id: number, change: Partial<Destination>) => setNetwork((old) => ({
-    ...old, destinations: old.destinations.map((item) => (item.id === id ? { ...item, ...change } : item)),
-  }));
-  const add = () => setNetwork((old) => {
-    const id = freeDestination(old.destinations);
-    return id === null ? old : { ...old, destinations: [...old.destinations, { id, kind: "udp", address: "127.0.0.1", port: 12000 + id, pft: false, fec: null, enabled: false }] };
-  });
+  const [view, setView] = useState<DabMultiplexView | null>(null);
+  const [inUse, setInUse] = useState<ChainNetwork | null>(null);
+  const [asked, setAsked] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [refused, setRefused] = useState<string | null>(null);
+  const read = useCallback(async () => {
+    if (!client) return;
+    try {
+      setView((await client.dabMultiplex()).data);
+      setInUse((await client.dab()).data.chain?.network ?? null);
+    } catch {
+      // What cannot be read is not kept as if it still held.
+      setView(null);
+      setInUse(null);
+    }
+  }, [client]);
+  useEffect(() => {
+    if (!open) return;
+    void read();
+    const timer = setInterval(() => void read(), POLL_MS);
+    return () => clearInterval(timer);
+  }, [open, read]);
+
   const download = () => {
     const url = URL.createObjectURL(new Blob([chainLines(network)], { type: "text/plain" }));
     const link = document.createElement("a");
@@ -41,8 +57,22 @@ export function ChainNetworkPanel({ language, subchannels }: { language: Languag
     link.click();
     URL.revokeObjectURL(url);
   };
-  // Sub-channels that left the multiplex stay listed while they have an input, so that it can be taken out.
-  const listed = [...new Set([...subchannels, ...network.inputs.map((one) => one.subchannel)])].sort((a, b) => a - b);
+  const apply = async () => {
+    if (!client) return;
+    setAsked(false);
+    setBusy(true);
+    setRefused(null);
+    try {
+      setView(await client.applyDabNetwork(network));
+    } catch (failure) {
+      setRefused(failure instanceof ApiFailure ? failure.message : String(failure));
+      await read();
+    } finally {
+      setBusy(false);
+    }
+  };
+  const allowed = may(me, "configure");
+  const why = !view?.enabled ? own.notSetUp : !allowed ? said.noRole : !view.takes_network ? own.notTaken : null;
 
   return (
     <section className="chain-network" data-testid="chain-network">
@@ -50,66 +80,25 @@ export function ChainNetworkPanel({ language, subchannels }: { language: Languag
       {open && (
         <div className="mux-panel">
           <p className="hint">{own.intro}</p>
-          <fieldset>
-            <legend>{own.inputs}</legend>
-            {flag("zmq_enabled", own.zmq)}
-            <p className="hint">{own.zmqNote}</p>
-            {listed.map((id) => {
-              const chosen = network.inputs.find((one) => one.subchannel === id);
-              return (
-                <div className="row" key={id} data-input={id}>
-                  <label className="check"><input type="checkbox" name={`zmq-${id}`} checked={chosen !== undefined}
-                    onChange={(event) => input(id, event.target.checked ? { subchannel: id, address: "127.0.0.1", port: 9200 + id } : null)} /> {fill(own.useZmq, id)}</label>
-                  {chosen && (
-                    <>
-                      <label>{own.address}<input name={`zmq-address-${id}`} maxLength={15} value={chosen.address} onChange={(event) => input(id, { ...chosen, address: event.target.value })} /></label>
-                      <label>{own.port}<input name={`zmq-port-${id}`} type="number" min={1} max={65535} value={chosen.port} onChange={(event) => input(id, { ...chosen, port: Number(event.target.value) })} /></label>
-                    </>
-                  )}
-                </div>
-              );
-            })}
-          </fieldset>
-          <fieldset>
-            <legend>{own.destinations}</legend>
-            {network.destinations.map((item) => (
-              <div className="row" key={item.id} data-destination={item.id}>
-                <strong>{fill(own.destination, item.id)}</strong>
-                <label>{own.kind}
-                  <select name={`kind-${item.id}`} value={item.kind} onChange={(event) => destination(item.id, { kind: event.target.value === "tcp" ? "tcp" : "udp" })}>
-                    <option value="udp">UDP</option>
-                    <option value="tcp">TCP</option>
-                  </select>
-                </label>
-                <label>{own.address}<input name={`address-${item.id}`} maxLength={15} value={item.address} onChange={(event) => destination(item.id, { address: event.target.value })} /></label>
-                <label>{own.port}<input name={`port-${item.id}`} type="number" min={1} max={65535} value={item.port} onChange={(event) => destination(item.id, { port: Number(event.target.value) })} /></label>
-                <label className="check"><input type="checkbox" name={`pft-${item.id}`} disabled={item.kind === "tcp"} checked={item.kind === "udp" && item.pft}
-                  onChange={(event) => destination(item.id, { pft: event.target.checked, ...(event.target.checked ? {} : { fec: null }) })} /> {own.pft}</label>
-                <label>{own.fec}
-                  <select name={`fec-${item.id}`} disabled={item.kind === "tcp" || !item.pft} value={item.fec ?? ""} onChange={(event) => destination(item.id, { fec: event.target.value === "" ? null : Number(event.target.value) })}>
-                    <option value="">{own.none}</option>
-                    {Array.from({ length: FEC_MAX + 1 }, (_, fec) => <option key={fec} value={fec}>{fec}</option>)}
-                  </select>
-                </label>
-                <label className="check"><input type="checkbox" name={`enabled-${item.id}`} checked={item.enabled} onChange={(event) => destination(item.id, { enabled: event.target.checked })} /> {own.enabled}</label>
-                <button type="button" data-action="remove-destination" onClick={() => setNetwork((old) => ({ ...old, destinations: old.destinations.filter((one) => one.id !== item.id) }))}>{own.remove}</button>
-              </div>
-            ))}
-            <button type="button" data-action="add-destination" disabled={freeDestination(network.destinations) === null} onClick={add}>{own.add}</button>
-          </fieldset>
-          {flag("watch_multiplex", own.watch)}
-          {found.length > 0 && (
-            <ul className="problem" data-testid="network-problems">
-              {found.map((problem, n) => <li key={n} data-code={problem.code}>{fill(own[`w_${problem.where}`], problem.id)}: {own[`p_${problem.code}`]}</li>)}
-            </ul>
-          )}
+          <NetworkFields own={own} network={network} onChange={setNetwork} inputs={subchannels} />
+          <NetworkProblems own={own} found={found} />
           <h4>{own.lines}</h4>
           <pre data-testid="chain-lines">{chainLines(network)}</pre>
           <div className="row">
             <button type="button" data-action="download-network" disabled={found.length > 0} onClick={download}>{own.download}</button>
-            <button type="button" data-action="apply-network" disabled aria-describedby="network-apply-why">{own.apply}</button>
+            <button type="button" data-action="network-in-use" disabled={inUse === null} onClick={() => setNetwork({ ...emptyNetwork(), ...inUse })}>{own.takeInUse}</button>
+            <button type="button" data-action="apply-network" disabled={busy || asked || why !== null || found.length > 0 || view?.can_apply !== true} aria-describedby="network-apply-why" onClick={() => setAsked(true)}>{own.apply}</button>
           </div>
-          <p className="hint" id="network-apply-why">{own.applyWhy}</p>
+          {asked && (
+            <span className="confirm" role="alertdialog" aria-label={own.apply}>
+              <span>{own.applyConfirm}</span>
+              <button type="button" data-action="network-confirm" disabled={busy} onClick={() => void apply()}>{TEXT[language].confirm}</button>
+              <button type="button" data-action="network-cancel" onClick={() => setAsked(false)}>{TEXT[language].cancel}</button>
+            </span>
+          )}
+          <p className="hint" id="network-apply-why">{why}</p>
+          {why === null && view && <p data-testid="network-state" data-state={view.state ?? "unknown"} role="status">{said.state}: {said[`s_${view.state ?? "unknown"}`]}{view.detail === null ? "" : ` · ${view.detail}`}</p>}
+          {refused !== null && <p role="alert" className="problem">{said.failed}: {refused}</p>}
         </div>
       )}
     </section>

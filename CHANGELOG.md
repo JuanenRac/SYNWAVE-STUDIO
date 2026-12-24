@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Network settings (ZeroMQ, live changes, further EDI destinations) are applied from Studio, both for the DAB chain (Multiplex file) and for the live stations (Outputs, switch `network`); a station can take its audio from an external encoder. New alarms and refusals in the eight languages, corrected HE-AAC and channel mode texts, and a change of only the channel mode no longer warns of a multiplexer restart. Needs SYNWAVE-SERVER with these routes.
 - Streaming stations: the editor is split into services, sub-channels, outputs and functions, with a capacity bar by sub-channel, the channel mode (greyed out where the codec or the server does not take it), confirmations before changes that interrupt a running output, and a switch for every function (needs SYNWAVE-SERVER with these switches).
 - Multiplex file: the capacity is drawn by sub-channel, and "Network inputs and outputs" writes the `chain.conf` lines for ZeroMQ encoder inputs, further EDI destinations and live changes of the multiplex. All off until chosen; they cannot be applied from Studio.
 - DAB page: further EDI destinations, live multiplex changes, ZeroMQ encoder levels and the input state "switched off", when the chain reports them.

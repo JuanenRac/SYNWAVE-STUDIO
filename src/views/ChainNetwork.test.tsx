@@ -5,10 +5,13 @@
 // GPL-3.0-or-later - see LICENSE
 // =============================================================================
 // The network settings of the DAB chain: everything off at first, the lines it
-// writes for chain.conf, what it refuses and that nothing is applied from here.
+// writes for chain.conf, what it refuses and when it can be applied.
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import type { Client } from "../api/client";
+import type { Identity } from "../api/types";
+import { APPLY_TEXT } from "../applyText";
 import { chainLines, emptyNetwork, networkProblems, savedNetwork } from "../chainNetwork";
 import { LANGUAGE_NAMES, type Language } from "../i18n";
 import { NETWORK_TEXT } from "../networkText";
@@ -40,7 +43,7 @@ describe("the network settings of the DAB chain", () => {
     click('[data-action="network-open"]');
     expect(lines()).toEqual(["mux.zmq_enabled = off", "mux.watch_multiplex = off"]);
     expect(one<HTMLButtonElement>('[data-action="apply-network"]').disabled).toBe(true);
-    expect(box.textContent).toContain(NETWORK_TEXT.en.applyWhy);
+    expect(box.textContent).toContain(NETWORK_TEXT.en.notSetUp);
   });
 
   it("writes the lines of an input and of a destination, which starts switched off", () => {
@@ -65,6 +68,34 @@ describe("the network settings of the DAB chain", () => {
     for (let i = 0; i < 16; i += 1) click('[data-action="add-destination"]');
     expect(box.querySelectorAll("[data-destination]")).toHaveLength(16);
     expect(one<HTMLButtonElement>('[data-action="add-destination"]').disabled).toBe(true);
+  });
+
+  it("applies through the server after a confirmation, only where the chain takes it", async () => {
+    const view = { enabled: true, origin: "SIMULATED" as const, link: "ok" as const, state: "idle" as const, action: null, request_id: null, detail: null, revision: null, can_apply: true, can_revert: false };
+    const show = async (takes: boolean, permissions: string[] = ["read", "configure"]) => {
+      const client = {
+        dabMultiplex: vi.fn(async () => ({ data: { ...view, takes_network: takes } })),
+        dab: vi.fn(async () => ({ data: { channels: [], chain: { network: { ...emptyNetwork(), watch_multiplex: true } } } })),
+        applyDabNetwork: vi.fn(async () => ({ ...view, state: "pending" as const, can_apply: false, takes_network: true })),
+      };
+      const me = { actor: "maria", role: "engineer", permissions } as Identity;
+      await act(async () => root.render(<ChainNetworkPanel key={`${takes}-${permissions.length}`} language="en" subchannels={[1]} client={client as unknown as Client} me={me} />));
+      await act(async () => one<HTMLButtonElement>('[data-action="network-open"]').click());
+      return client;
+    };
+    await show(false);
+    expect(box.textContent).toContain(NETWORK_TEXT.en.notTaken);
+    expect(one<HTMLButtonElement>('[data-action="apply-network"]').disabled).toBe(true);
+    await show(true, ["read"]);
+    expect(one<HTMLButtonElement>('[data-action="apply-network"]').disabled).toBe(true);
+    const client = await show(true);
+    click('[data-action="network-in-use"]');
+    expect(lines()).toContain("mux.watch_multiplex = on");
+    click('[data-action="apply-network"]');
+    expect(client.applyDabNetwork).not.toHaveBeenCalled();
+    await act(async () => one<HTMLButtonElement>('[data-action="network-confirm"]').click());
+    expect(client.applyDabNetwork).toHaveBeenCalledExactlyOnceWith({ ...emptyNetwork(), watch_multiplex: true });
+    expect(box.textContent).toContain(APPLY_TEXT.en.s_pending);
   });
 
   it("is written in the eight languages without an empty text", () => {

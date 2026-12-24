@@ -21,6 +21,7 @@ import { CapacityBar } from "./CapacityBar";
 import { Ask } from "./stations/Ask";
 import { EnsembleForm } from "./stations/EnsembleForm";
 import { Logo } from "./stations/Logo";
+import { NetworkPanel } from "./stations/NetworkPanel";
 import { OutputsPanel } from "./stations/OutputsPanel";
 import { SavedPanel } from "./stations/SavedPanel";
 import { EMPTY, fieldsOf, StationForm } from "./stations/StationForm";
@@ -197,7 +198,7 @@ export function Stations({ language, text, client, me, onAvailable }: {
   };
   const used = report?.capacity.used ?? 0;
   const form = (station: Station | null) => report && (
-    <StationForm own={own} more={more} parts={parts} modes={report.channel_modes ?? null} language={language} text={text} start={station ? fieldsOf(station) : EMPTY} adding={station === null} busy={busy}
+    <StationForm own={own} more={more} parts={parts} modes={report.channel_modes ?? null} externals={report.external_inputs ?? null} zmqOff={report.network?.zmq_enabled === false} language={language} text={text} start={station ? fieldsOf(station) : EMPTY} adding={station === null} busy={busy}
       sbr={report.sbr_available === true} editor={editor} used={used} output={output} problem={problem}
       counted={station && station.enabled ? unitsOf(station.bitrate_kbps, station.protection ?? 3, station.codec) : 0}
       onSave={(fields, picture) => void save(fields, picture)} onCancel={() => open(null)}
@@ -285,6 +286,10 @@ export function Stations({ language, text, client, me, onAvailable }: {
           </div>
           {section === "subchannels" && <SubchannelTable language={language} parts={parts} stations={report.stations} />}
           {section === "outputs" && <OutputsPanel parts={parts} report={report} />}
+          {section === "outputs" && report.network && (
+            <NetworkPanel language={language} parts={parts} text={text} inUse={report.network} switchedOn={switches.network !== false} allowed={allowed} busy={busy}
+              onApply={(network) => void send(() => client.setStationsNetwork(network))} />
+          )}
           {section === "switches" && view.switches && <SwitchesPanel parts={parts} switches={switches} allowed={allowed} busy={busy}
             onChange={(name, on) => void send(() => client.setStationSwitches({ [name]: on }))} />}
           {/* Stays mounted, so that a form being written is not lost by looking at another section. */}
@@ -315,15 +320,15 @@ export function Stations({ language, text, client, me, onAvailable }: {
                 {switches.levels && <VuMeter levels={levelsOf(station)} own={more} left={own.left} right={own.right} />}
                 <span className="station-now">{own.title_now}: {station.title || "—"}</span>
                 <span className="station-now">{own.onReceiver}: {station.label_on_air || "—"}</span>
-                <span className="hint">{station.label} · {station.sid} · {codecName(station.codec)}{station.channel_mode === undefined ? "" : ` · ${parts[`cm_${station.channel_mode}`]}`} · {station.bitrate_kbps} kbit/s{station.sbr === true ? " · HE-AAC" : ""}{editor ? ` · ${levelName(station.protection ?? 3, station.codec ?? "dab+")} · ${unitsOf(station.bitrate_kbps, station.protection ?? 3, station.codec)} CU` : ""}</span>
+                <span className="hint">{station.label} · {station.sid} · {codecName(station.codec)}{station.channel_mode === undefined ? "" : ` · ${parts[`cm_${station.channel_mode}`]}`} · {station.bitrate_kbps} kbit/s{station.sbr === true ? " · HE-AAC" : ""}{station.external_encoder ? ` · ${station.external_encoder}` : ""}{editor ? ` · ${levelName(station.protection ?? 3, station.codec ?? "dab+")} · ${unitsOf(station.bitrate_kbps, station.protection ?? 3, station.codec)} CU` : ""}</span>
                 <div className="row">
                   {switches.listen && (
-                    <button type="button" data-action="station-listen" aria-pressed={listening === station.id} disabled={station.on_air === "off"} onClick={() => listen(station.id)}>
+                    <button type="button" data-action="station-listen" aria-pressed={listening === station.id} disabled={station.on_air === "off" || station.on_air === "external"} onClick={() => listen(station.id)}>
                       {listening === station.id ? own.stopListen : own.listen}
                     </button>
                   )}
                   {allowed && (switches.monitor || report.monitor === station.id) && (
-                    <button type="button" data-action="station-monitor" aria-pressed={report.monitor === station.id} disabled={busy || station.on_air === "off"}
+                    <button type="button" data-action="station-monitor" aria-pressed={report.monitor === station.id} disabled={busy || station.on_air === "off" || station.on_air === "external"}
                       onClick={() => void send(() => client.monitorStation(report.monitor === station.id ? null : station.id))}>
                       {report.monitor === station.id ? own.stopMonitor : own.monitor}
                     </button>
