@@ -15,7 +15,7 @@ import {
   type ProgrammeFields, type ProgrammePreview, type ProgrammeView, type StoredTimetable, type Timetable,
   type RdsSettings, type RdsView,
   type Capabilities, type Destination, type NodeList, type InputModuleList, type QuantityCatalog, type HistorySeries, type HistoryExport,
-  type FmSnapshot, type DabSnapshot, type SettingsCatalog, type SettingsView,
+  type FmSnapshot, type DabSnapshot, type DabChain, type SettingsCatalog, type SettingsView,
   type AnalyzerAnswer, type AnalyzerSummary, type NotificationsView,
 } from "./types";
 
@@ -129,7 +129,7 @@ export class Client {
   }
 
   dab() {
-    return this.request<{ channels: DabSnapshot[] }>("GET", "/api/v1/telemetry/dab");
+    return this.request<{ channels: DabSnapshot[]; chain?: DabChain }>("GET", "/api/v1/telemetry/dab");
   }
 
   /** The link with the RF analyzer, its channel figures and the verdict of the DAB mask. Levels are relative and uncalibrated. */

@@ -7,9 +7,10 @@
 // capacity, ETI frames, EDI packets and error counters. It only reads.
 import { useCallback } from "react";
 import type { Client } from "../api/client";
-import type { DabSnapshot } from "../api/types";
+import type { DabChain, DabSnapshot } from "../api/types";
 import { BROADCAST_TEXT, type BroadcastTexts } from "../broadcastText";
 import type { Language, Texts } from "../i18n";
+import { DabChainCard } from "./DabChain";
 import { Facts, MISSING, Problem, SnapshotHead, writer } from "./snapshotParts";
 import { hasFigures, shownQuality, useSnapshots } from "./useSnapshots";
 
@@ -90,7 +91,7 @@ function Ensemble({ own, text, snapshot, old }: { own: BroadcastTexts; text: Tex
 
 export function Dab({ language, text, client }: { language: Language; text: Texts; client: Client }) {
   const own = BROADCAST_TEXT[language];
-  const { channels, old, problem } = useSnapshots<DabSnapshot>(useCallback(() => client.dab(), [client]));
+  const { channels, chain, old, problem } = useSnapshots<DabSnapshot, DabChain>(useCallback(() => client.dab(), [client]));
   return (
     <section className="broadcast" data-testid="dab">
       <h1>{text.dab}</h1>
@@ -98,6 +99,7 @@ export function Dab({ language, text, client }: { language: Language; text: Text
       <Problem own={own} problem={problem} old={old} text={text} />
       {channels === null && problem === null && <p>{own.loading}</p>}
       {channels?.length === 0 && <p>{own.none}</p>}
+      {typeof chain === "object" && chain !== null && <DabChainCard language={language} text={text} chain={chain} old={old} />}
       <div className="channels">{channels?.map((snapshot) => <Ensemble key={snapshot.channel} own={own} text={text} snapshot={snapshot} old={old} />)}</div>
     </section>
   );

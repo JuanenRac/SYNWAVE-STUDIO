@@ -12,15 +12,17 @@ import { STATE_STALE_MS } from "../model";
 
 export const SNAPSHOT_POLL_MS = 2000;
 
-export interface Snapshots<T> {
+export interface Snapshots<T, C = unknown> {
   channels: T[] | null;
+  /** What the DAB answer may carry beside the channels, from the same answer. */
+  chain: C | undefined;
   /** The answers stopped arriving: what is shown is old. */
   old: boolean;
   problem: "tooOld" | "failed" | null;
 }
 
-export function useSnapshots<T>(read: () => Promise<{ data: { channels: T[] } }>): Snapshots<T> {
-  const [state, setState] = useState<{ channels: T[] | null; at: number; now: number; problem: Snapshots<T>["problem"] }>(
+export function useSnapshots<T, C = unknown>(read: () => Promise<{ data: { channels: T[]; chain?: C } }>): Snapshots<T, C> {
+  const [state, setState] = useState<{ channels: T[] | null; chain?: C; at: number; now: number; problem: Snapshots<T>["problem"] }>(
     { channels: null, at: 0, now: 0, problem: null });
   useEffect(() => {
     let shown = true;
@@ -32,7 +34,7 @@ export function useSnapshots<T>(read: () => Promise<{ data: { channels: T[] } }>
       try {
         const { data } = await read();
         if (!Array.isArray(data.channels)) throw new ApiFailure("INTERNAL_FAULT");
-        if (shown) setState({ channels: data.channels, at: Date.now(), now: Date.now(), problem: null });
+        if (shown) setState({ channels: data.channels, chain: data.chain, at: Date.now(), now: Date.now(), problem: null });
       } catch (failure) {
         const problem = failure instanceof ApiFailure && failure.code === "NOT_FOUND" ? "tooOld" : "failed";
         if (shown) setState((old) => ({ ...old, problem }));
@@ -46,7 +48,7 @@ export function useSnapshots<T>(read: () => Promise<{ data: { channels: T[] } }>
       clearInterval(timer);
     };
   }, [read]);
-  return { channels: state.channels, old: state.channels !== null && (state.problem !== null || state.now - state.at > STATE_STALE_MS), problem: state.problem };
+  return { channels: state.channels, chain: state.chain, old: state.channels !== null && (state.problem !== null || state.now - state.at > STATE_STALE_MS), problem: state.problem };
 }
 
 /** The quality to show: a good snapshot that stopped arriving is old. */
