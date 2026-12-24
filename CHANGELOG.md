@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- The list of permissions knows `level_ceiling`, the one that raises the ceiling of the output level; Studio has no control for it yet.
 - Power panel: with a server linked to the supervisor it also shows the service USB, the front LEDs, the fan test, whether the fan hours are saved and the notices, marked as simulated and as unknown when not said; the loads switched off are written in words. Eight languages.
 - Status panel: without the time reference, whoever may arm can renew the time left, for FM only, after a confirmation, in the eight languages. The server refuses it while DAB is enabled; nothing is armed or transmitted. It needs a server with that route.
 - DAB area: a card for the DAB chain service of the server computer (ensemble, sub-channels, frames, restarts and the age of the data), in the eight languages, marked as simulated. Old or unreadable statistics show no figures. It appears only when the server is set to read them.
