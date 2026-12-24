@@ -403,7 +403,7 @@ export function Analyzer({ language, text, client, me = null }: { language: Lang
           ]} />
           {word(reading.error) !== null && <p role="alert" className="problem">{word(reading.error)}</p>}
           {typeof reading.tuning === "object" && reading.tuning !== null && (
-            <AnalyzerTuner language={language} client={client} tuning={object(reading.tuning)} allowed={may(me, "configure") || may(me, "administer")} />
+            <AnalyzerTuner language={language} client={client} tuning={object(reading.tuning)} allowed={may(me, "configure") || may(me, "administer") || me?.role === "service"} />
           )}
           {parts !== null && <LiveSpectrum language={language} spectrum={object(parts.spectrum.reading)} waterfall={object(parts.waterfall.reading)} />}
           <Channel own={own} reading={reading} />

@@ -209,6 +209,12 @@ describe("the tuner of the RF analyzer", () => {
     expect(box.querySelector(".tuner")!.textContent).toContain(TUNING_TEXT.en.refused);
   });
 
+  it("is open to the maintenance account, which may not configure", async () => {
+    await render((client) => <Analyzer language="en" text={TEXT.en} client={client} me={{ actor: "a", role: "service", permissions: ["read"] }} />, tunable());
+    expect(field("tuner-frequency").disabled).toBe(false);
+    expect(box.querySelector(".tuner")!.textContent).not.toContain(TUNING_TEXT.en.notAllowed);
+  });
+
   it("is locked for a role that only reads and for a recording", async () => {
     await render(tuner(["read"]), tunable());
     expect(field("tuner-frequency").disabled).toBe(true);

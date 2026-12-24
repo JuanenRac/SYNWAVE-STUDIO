@@ -30,7 +30,7 @@ const en = {
   a_DEAD_AIR: "The stream sends only silence", a_ENCODER: "The encoder is not running", a_MUX_INPUT: "The multiplexer receives no audio of this station",
   a_CHAIN: "The multiplexer is not running",
   sbr: "HE-AAC (SBR)",
-  sbrHelp: "Off (as shipped) leaves the choice to the encoder, by bit rate: HE-AAC v2 (SBR with parametric stereo) up to 48 kbit/s, HE-AAC from 56 to 80, AAC LC from 88. On changes nothing from 56 to 80, uses SBR instead of AAC LC from 88, and up to 48 removes parametric stereo, which may sound worse. Only checked with software decoders, not with a DAB+ receiver.",
+  sbrHelp: "Off (as shipped) leaves the choice to the encoder, by bit rate: HE-AAC v2 (SBR with parametric stereo) up to 48 kbit/s, HE-AAC from 56 to 80, AAC LC from 88. On only acts above 48 kbit/s: it changes nothing from 56 to 80 and uses SBR instead of AAC LC from 88; at 48 or less the encoder is told nothing and keeps HE-AAC v2. Only checked with software decoders, not with a DAB+ receiver.",
   sbrMissing: "The station service of this server does not offer this choice yet.",
   events: "Source changes",
 };
@@ -60,7 +60,7 @@ const es: StationTexts = {
   a_DEAD_AIR: "El streaming solo envía silencio", a_ENCODER: "El codificador no está funcionando", a_MUX_INPUT: "El multiplexor no recibe audio de esta emisora",
   a_CHAIN: "El multiplexor no está funcionando",
   sbr: "HE-AAC (SBR)",
-  sbrHelp: "Apagada (de fábrica), el codificador elige según la tasa binaria: HE-AAC v2 (SBR con estéreo paramétrico) hasta 48 kbit/s, HE-AAC de 56 a 80 y AAC LC desde 88. Marcada no cambia nada de 56 a 80, usa SBR en vez de AAC LC desde 88 y hasta 48 quita el estéreo paramétrico, por lo que puede sonar peor. Solo comprobado con decodificadores por software, no con un receptor DAB+.",
+  sbrHelp: "Apagada (de fábrica), el codificador elige según la tasa binaria: HE-AAC v2 (SBR con estéreo paramétrico) hasta 48 kbit/s, HE-AAC de 56 a 80 y AAC LC desde 88. Marcada solo actúa por encima de 48 kbit/s: no cambia nada de 56 a 80 y usa SBR en vez de AAC LC desde 88; a 48 o menos no se le dice nada al codificador, que mantiene HE-AAC v2. Solo comprobado con decodificadores por software, no con un receptor DAB+.",
   sbrMissing: "El servicio de emisoras de este servidor todavía no ofrece esta opción.",
   events: "Cambios de fuente",
 };
@@ -88,7 +88,7 @@ const de: StationTexts = {
   a_DEAD_AIR: "Der Stream sendet nur Stille", a_ENCODER: "Der Encoder läuft nicht", a_MUX_INPUT: "Der Multiplexer erhält keinen Ton dieses Senders",
   a_CHAIN: "Der Multiplexer läuft nicht",
   sbr: "HE-AAC (SBR)",
-  sbrHelp: "Aus (ab Werk) wählt der Encoder nach der Bitrate: HE-AAC v2 (SBR mit parametrischem Stereo) bis 48 kbit/s, HE-AAC von 56 bis 80, AAC LC ab 88. Ein ändert von 56 bis 80 nichts, nutzt ab 88 SBR statt AAC LC und entfernt bis 48 das parametrische Stereo, was schlechter klingen kann. Nur mit Software-Decodern geprüft, nicht mit einem DAB+-Empfänger.",
+  sbrHelp: "Aus (ab Werk) wählt der Encoder nach der Bitrate: HE-AAC v2 (SBR mit parametrischem Stereo) bis 48 kbit/s, HE-AAC von 56 bis 80, AAC LC ab 88. Ein wirkt nur über 48 kbit/s: Von 56 bis 80 ändert es nichts, ab 88 nutzt es SBR statt AAC LC; bis 48 wird dem Encoder nichts gesagt und er behält HE-AAC v2. Nur mit Software-Decodern geprüft, nicht mit einem DAB+-Empfänger.",
   sbrMissing: "Der Senderdienst dieses Servers bietet diese Wahl noch nicht an.",
   events: "Quellenwechsel",
 };
@@ -116,7 +116,7 @@ const fr: StationTexts = {
   a_DEAD_AIR: "Le flux n'envoie que du silence", a_ENCODER: "Le codeur ne fonctionne pas", a_MUX_INPUT: "Le multiplexeur ne reçoit pas le son de cette station",
   a_CHAIN: "Le multiplexeur ne fonctionne pas",
   sbr: "HE-AAC (SBR)",
-  sbrHelp: "Décochée (d'origine), l'encodeur choisit selon le débit : HE-AAC v2 (SBR avec stéréo paramétrique) jusqu'à 48 kbit/s, HE-AAC de 56 à 80, AAC LC à partir de 88. Cochée, elle ne change rien de 56 à 80, utilise le SBR au lieu de l'AAC LC à partir de 88 et, jusqu'à 48, supprime la stéréo paramétrique, ce qui peut sonner moins bien. Vérifié uniquement avec des décodeurs logiciels, pas avec un récepteur DAB+.",
+  sbrHelp: "Décochée (d'origine), l'encodeur choisit selon le débit : HE-AAC v2 (SBR avec stéréo paramétrique) jusqu'à 48 kbit/s, HE-AAC de 56 à 80, AAC LC à partir de 88. Cochée, elle n'agit qu'au-dessus de 48 kbit/s : rien ne change de 56 à 80 et le SBR remplace l'AAC LC à partir de 88 ; à 48 ou moins, rien n'est dit à l'encodeur, qui garde le HE-AAC v2. Vérifié uniquement avec des décodeurs logiciels, pas avec un récepteur DAB+.",
   sbrMissing: "Le service des stations de ce serveur ne propose pas encore ce choix.",
   events: "Changements de source",
 };
@@ -144,7 +144,7 @@ const it: StationTexts = {
   a_DEAD_AIR: "Il flusso invia solo silenzio", a_ENCODER: "Il codificatore non funziona", a_MUX_INPUT: "Il multiplatore non riceve l'audio di questa stazione",
   a_CHAIN: "Il multiplatore non funziona",
   sbr: "HE-AAC (SBR)",
-  sbrHelp: "Spenta (di fabbrica), il codificatore sceglie in base al bit rate: HE-AAC v2 (SBR con stereo parametrico) fino a 48 kbit/s, HE-AAC da 56 a 80, AAC LC da 88. Accesa non cambia nulla da 56 a 80, usa l'SBR invece dell'AAC LC da 88 e fino a 48 toglie lo stereo parametrico, quindi può suonare peggio. Verificato solo con decodificatori software, non con un ricevitore DAB+.",
+  sbrHelp: "Spenta (di fabbrica), il codificatore sceglie in base al bit rate: HE-AAC v2 (SBR con stereo parametrico) fino a 48 kbit/s, HE-AAC da 56 a 80, AAC LC da 88. Accesa agisce solo sopra 48 kbit/s: non cambia nulla da 56 a 80 e usa l'SBR invece dell'AAC LC da 88; a 48 o meno al codificatore non si dice nulla e resta HE-AAC v2. Verificato solo con decodificatori software, non con un ricevitore DAB+.",
   sbrMissing: "Il servizio delle stazioni di questo server non offre ancora questa scelta.",
   events: "Cambi di fonte",
 };
@@ -172,7 +172,7 @@ const ja: StationTexts = {
   a_DEAD_AIR: "ストリームは無音しか送っていません", a_ENCODER: "エンコーダーが動いていません", a_MUX_INPUT: "マルチプレクサーにこの局の音声が届いていません",
   a_CHAIN: "マルチプレクサーが動いていません",
   sbr: "HE-AAC (SBR)",
-  sbrHelp: "オフ（初期状態）では、エンコーダーがビットレートに応じて選びます。48 kbit/s 以下は HE-AAC v2（SBR とパラメトリックステレオ）、56～80 は HE-AAC、88 以上は AAC LC です。オンにしても 56～80 は変わらず、88 以上は AAC LC の代わりに SBR を使い、48 以下はパラメトリックステレオがなくなるため音質が下がることがあります。ソフトウェアのデコーダーでのみ確認しており、DAB+ 受信機では確認していません。",
+  sbrHelp: "オフ（初期状態）では、エンコーダーがビットレートに応じて選びます。48 kbit/s 以下は HE-AAC v2（SBR とパラメトリックステレオ）、56～80 は HE-AAC、88 以上は AAC LC です。オンが効くのは 48 kbit/s を超える場合だけです。56～80 は変わらず、88 以上は AAC LC の代わりに SBR を使います。48 以下はエンコーダーに何も指示せず、HE-AAC v2 のままです。ソフトウェアのデコーダーでのみ確認しており、DAB+ 受信機では確認していません。",
   sbrMissing: "このサーバーの局サービスは、まだこの選択に対応していません。",
   events: "音源の切り替え",
 };
@@ -200,7 +200,7 @@ const zh: StationTexts = {
   a_DEAD_AIR: "流只发送静音", a_ENCODER: "编码器未运行", a_MUX_INPUT: "复用器没有收到此电台的音频",
   a_CHAIN: "复用器未运行",
   sbr: "HE-AAC (SBR)",
-  sbrHelp: "关闭（出厂状态）时由编码器按比特率选择：48 kbit/s 及以下为 HE-AAC v2（SBR 加参数立体声），56 到 80 为 HE-AAC，88 及以上为 AAC LC。开启后，56 到 80 没有变化；88 及以上改用 SBR 而不是 AAC LC；48 及以下会去掉参数立体声，音质可能变差。仅用软件解码器验证过，未用 DAB+ 接收机验证。",
+  sbrHelp: "关闭（出厂状态）时由编码器按比特率选择：48 kbit/s 及以下为 HE-AAC v2（SBR 加参数立体声），56 到 80 为 HE-AAC，88 及以上为 AAC LC。开启后仅在高于 48 kbit/s 时起作用：56 到 80 没有变化，88 及以上改用 SBR 而不是 AAC LC；48 及以下不向编码器传递任何指令，保持 HE-AAC v2。仅用软件解码器验证过，未用 DAB+ 接收机验证。",
   sbrMissing: "此服务器的电台服务尚未提供此选项。",
   events: "来源切换",
 };
@@ -228,7 +228,7 @@ const pt: StationTexts = {
   a_DEAD_AIR: "O streaming só envia silêncio", a_ENCODER: "O codificador não está a funcionar", a_MUX_INPUT: "O multiplexador não recebe o áudio desta estação",
   a_CHAIN: "O multiplexador não está a funcionar",
   sbr: "HE-AAC (SBR)",
-  sbrHelp: "Desligada (de fábrica), o codificador escolhe conforme o débito binário: HE-AAC v2 (SBR com estéreo paramétrico) até 48 kbit/s, HE-AAC de 56 a 80, AAC LC a partir de 88. Ligada não muda nada de 56 a 80, usa SBR em vez de AAC LC a partir de 88 e até 48 retira o estéreo paramétrico, pelo que pode soar pior. Só verificado com descodificadores por software, não com um recetor DAB+.",
+  sbrHelp: "Desligada (de fábrica), o codificador escolhe conforme o débito binário: HE-AAC v2 (SBR com estéreo paramétrico) até 48 kbit/s, HE-AAC de 56 a 80, AAC LC a partir de 88. Ligada só atua acima de 48 kbit/s: não muda nada de 56 a 80 e usa SBR em vez de AAC LC a partir de 88; a 48 ou menos nada é dito ao codificador, que mantém HE-AAC v2. Só verificado com descodificadores por software, não com um recetor DAB+.",
   sbrMissing: "O serviço de estações deste servidor ainda não oferece esta opção.",
   events: "Mudanças de fonte",
 };
