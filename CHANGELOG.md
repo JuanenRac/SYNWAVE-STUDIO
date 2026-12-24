@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.0.5] - Level ceiling, DAB chain card and built-in help
+
 - README (eight languages): the screenshots taken again with the new layout; inside cards, a unit or a checksum is no longer written in capitals.
 - Dashboard: the readings that matter (amplifier power, VSWR and temperature, supply voltages and consumption, carrier frequency and FM deviation, DAB capacity and lost ETI frames and EDI packets) as tiles at a glance, in the eight languages, each with its simulated or old mark; the whole telemetry table scrolls in its own window on a wide screen.
 - New layout: a side menu grouped by areas (station, signal, RF and power, connections, system) with an icon for each, a top bar with the state at a glance, stop and RF mute set apart, and cards, tables, forms and error states with one shared look in every theme. No control or permission changes.
