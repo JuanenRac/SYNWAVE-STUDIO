@@ -56,3 +56,18 @@
 .source-badge { display: inline-block; padding: 0.05rem 0.6rem; border: 1px solid var(--line); border-radius: 999px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; }
 .source-badge[data-source="main"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .station-now { font-size: 0.86rem; overflow-wrap: anywhere; }
+
+/* ---- the broadcast page: two parts, one at a time ---------------------------------------------------------------------- */
+.tabs { display: flex; flex-wrap: wrap; gap: 0.2rem; margin-bottom: 1.1rem; border-bottom: 1px solid var(--line); }
+.tabs button { margin: 0 0 -1px; border: 0; border-bottom: 3px solid transparent; border-radius: 8px 8px 0 0; background: transparent; color: var(--muted); padding: 0.55rem 1rem; }
+.tabs button[aria-pressed="true"] { border-bottom-color: var(--accent); color: var(--strong); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.multiplex progress { accent-color: var(--accent); }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+p.empty { padding: 1.6rem 1rem; border: 1px dashed var(--line); border-radius: 14px; color: var(--muted); text-align: center; }
+.station-card[data-editing] { grid-column: 1 / -1; border-color: var(--accent); }
+.station-form fieldset { margin: 0.4rem 0 0.8rem; }
+.logo-field { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.6rem; margin: 0.7rem 0; }
+.logo-field label { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.82rem; }
+.logo-field input, .logo-field button { margin: 0; }
+.stations .row { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.stations .row button { margin: 0; }

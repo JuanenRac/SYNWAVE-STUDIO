@@ -46,6 +46,18 @@ const fieldsOf = (station: Station) =>
     ...Object.fromEntries((Object.keys(EMPTY) as (keyof StationFields)[]).map((key) => [key, station[key] ?? EMPTY[key]])), sbr: station.sbr === true,
   }) as unknown as StationFields;
 
+/** The time of day of an event, as the browser of the person writes it. */
+function clock(time: string, language: Language): string {
+  const at = new Date(time);
+  return Number.isNaN(at.getTime()) ? time : at.toLocaleTimeString(language);
+}
+
+/** The state of the multiplexer in words; one this Studio does not know is shown as it comes. */
+function chainWords(more: EditorTexts, state: string | null): string {
+  if (state === null) return more.cs_none;
+  return (more as Record<string, string>)[`cs_${state}`] ?? state;
+}
+
 function languageName(code: string, shown: Language): string {
   try {
     return new Intl.DisplayNames([shown], { type: "language" }).of(code) ?? code;
@@ -54,11 +66,20 @@ function languageName(code: string, shown: Language): string {
   }
 }
 
-function StationForm({ own, more, language, text, start, adding, busy, sbr, editor, used, counted, output, onSave, onCancel }: {
+function StationForm({ own, more, language, text, start, adding, busy, sbr, editor, used, counted, output, problem, onSave, onCancel, onLogo, onLogoRemove }: {
   own: StationTexts; more: EditorTexts; language: Language; text: Texts; start: StationFields; adding: boolean; busy: boolean; sbr: boolean;
-  editor: boolean; used: number; counted: number; output: boolean; onSave: (fields: StationFields) => void; onCancel: () => void;
+  editor: boolean; used: number; counted: number; output: boolean; problem: string | null;
+  onSave: (fields: StationFields, picture: File | null) => void; onCancel: () => void;
+  onLogo?: (picture: File) => void; onLogoRemove?: () => void;
 }) {
   const [fields, setFields] = useState(start);
+  // A new station has no number yet: its picture waits here until it is added.
+  const [picture, setPicture] = useState<File | null>(null);
+  const box = useRef<HTMLFormElement>(null);
+  useEffect(() => {
+    box.current?.querySelector<HTMLInputElement>('input[name="name"]')?.focus({ preventScroll: true });
+    box.current?.scrollIntoView?.({ block: "nearest" });
+  }, []);
   const input = (key: "name" | "label" | "short_label" | "url" | "backup_url" | "fallback_file" | "text" | "sid", title: string, max: number, type = "text") => (
     <label>{title}
       <input name={key} type={type} maxLength={max} value={fields[key]} required={key === "name"}
@@ -76,11 +97,11 @@ function StationForm({ own, more, language, text, start, adding, busy, sbr, edit
   const total = used - counted + (fields.enabled ? units : 0);
   const restarts = adding || MUX_FIELDS.some((key) => (fields[key] ?? "") !== (start[key] ?? ""));
   return (
-    <form data-testid="station-form" onSubmit={(event: FormEvent) => {
+    <form ref={box} className="station-form" data-testid="station-form" onSubmit={(event: FormEvent) => {
       event.preventDefault();
       // A service without a choice refuses the field, so it is only sent where it is offered.
       const { sbr: chosen, codec: coding, protection: level, ...rest } = fields;
-      onSave({ ...rest, ...(sbr ? { sbr: codec === "dab+" && chosen === true } : {}), ...(editor ? { codec: coding ?? "dab+", protection: level ?? 3 } : {}) });
+      onSave({ ...rest, ...(sbr ? { sbr: codec === "dab+" && chosen === true } : {}), ...(editor ? { codec: coding ?? "dab+", protection: level ?? 3 } : {}) }, picture);
     }}>
       <fieldset>
         <legend>{fields.name || own.add}</legend>
@@ -134,6 +155,16 @@ function StationForm({ own, more, language, text, start, adding, busy, sbr, edit
         </div>
         <p className="hint" id="station-sbr-help">{own.sbrHelp}{sbr ? "" : ` ${own.sbrMissing}`}</p>
         <p className="hint">{own.defaults}</p>
+        <div className="logo-field">
+          <label>{own.uploadLogo}
+            <input name="logo" type="file" accept="image/png,image/jpeg,image/gif,image/webp" disabled={busy} onChange={(event) => {
+              const chosen = event.target.files?.[0] ?? null;
+              if (onLogo) { if (chosen) onLogo(chosen); } else setPicture(chosen);
+            }} />
+          </label>
+          {onLogoRemove && <button type="button" data-action="station-logo-remove" disabled={busy} onClick={onLogoRemove}>{own.removeLogo}</button>}
+        </div>
+        {problem !== null && <p role="alert" className="problem">{own.failed}: {problem}</p>}
         {editor && <p data-testid="capacity-preview" className={total > CAPACITY ? "problem" : "hint"}>{fill(more.willUse, { units, total })}{total > CAPACITY ? ` ${more.tooFull}` : ""}</p>}
         {editor && output && <p className="interrupt" data-testid="interrupts">{restarts ? more.restartsMux : more.restartsStation}</p>}
         <div className="row">
@@ -270,7 +301,11 @@ function Logo({ client, station, own }: { client: Client; station: Station; own:
   return <img src={source} alt={`${own.logo}: ${station.name}`} width={80} height={60} style={{ objectFit: "contain" }} />;
 }
 
-export function Stations({ language, text, client, me }: { language: Language; text: Texts; client: Client; me: Identity | null }) {
+export function Stations({ language, text, client, me, onAvailable }: {
+  language: Language; text: Texts; client: Client; me: Identity | null;
+  /** Told when the server turns out to have streaming stations set up, or not to. */
+  onAvailable?: (available: boolean) => void;
+}) {
   const own = STATION_TEXT[language];
   const more = EDITOR_TEXT[language];
   // undefined: not asked yet; null: the server has no such route.
@@ -311,6 +346,9 @@ export function Stations({ language, text, client, me }: { language: Language; t
       player.current?.abort();
     };
   }, [read]);
+
+  const available = view?.enabled === true && view.report !== null;
+  useEffect(() => onAvailable?.(available), [available, onAvailable]);
 
   // The meters are fed apart and much faster than the rest, one request at a time.
   const metering = view?.enabled === true && view.report?.output !== undefined;
@@ -357,9 +395,23 @@ export function Stations({ language, text, client, me }: { language: Language; t
     }
   };
 
-  const save = async (fields: StationFields) => {
+  const sendLogo = (id: number, picture: Blob) => send(() => client.uploadStationLogo(id, picture)).then(() => setPictures((count) => count + 1));
+
+  const save = async (fields: StationFields, picture: File | null) => {
     const target = editing;
-    if (await send(() => (target === "new" || target === null ? client.addStation(fields) : client.changeStation(target, fields)))) setEditing(null);
+    if (target !== "new" && target !== null) {
+      if (await send(() => client.changeStation(target, fields))) setEditing(null);
+      return;
+    }
+    let added: number | undefined;
+    if (!await send(async () => { added = ((await client.addStation(fields)).data as { id?: number }).id; })) return;
+    setEditing(null);
+    if (picture && added !== undefined) await sendLogo(added, picture);
+  };
+
+  const open = (target: number | "new" | null) => {
+    setProblem(null);
+    setEditing(target);
   };
 
   const listen = (id: number) => {
@@ -394,9 +446,13 @@ export function Stations({ language, text, client, me }: { language: Language; t
   const used = report?.capacity.used ?? 0;
   const form = (station: Station | null) => report && (
     <StationForm own={own} more={more} language={language} text={text} start={station ? fieldsOf(station) : EMPTY} adding={station === null} busy={busy}
-      sbr={report.sbr_available === true} editor={editor} used={used} output={output}
+      sbr={report.sbr_available === true} editor={editor} used={used} output={output} problem={problem}
       counted={station && station.enabled ? unitsOf(station.bitrate_kbps, station.protection ?? 3, station.codec) : 0}
-      onSave={(fields) => void save(fields)} onCancel={() => setEditing(null)} />
+      onSave={(fields, picture) => void save(fields, picture)} onCancel={() => open(null)}
+      {...(station === null ? {} : {
+        onLogo: (picture: File) => void sendLogo(station.id, picture),
+        onLogoRemove: () => void send(() => client.removeStationLogo(station.id)).then(() => setPictures((count) => count + 1)),
+      })} />
   );
 
   return (
@@ -414,7 +470,9 @@ export function Stations({ language, text, client, me }: { language: Language; t
             </div>
             <div className="mux-chips">
               {editor && <span data-testid="output-state" data-tone={output ? "live" : "warn"}>{output ? more.outputOn : more.outputOff}</span>}
-              <span>{own.chain}: {report.chain.state ?? "—"} · {own.frames}: {report.chain.frames ?? "—"}</span>
+              <span data-testid="chain-state" data-state={report.chain.state ?? "none"} data-tone={report.chain.state === "degraded" ? "warn" : undefined}>
+                {own.chain}: {chainWords(more, report.chain.state)}{report.chain.frames === null ? "" : ` · ${own.frames}: ${report.chain.frames}`}
+              </span>
               <span>{own.encoder}: {report.encoder}</span>
               {report.setup && (
                 <span data-testid="saved-state" data-tone={report.setup.name === null || report.setup.modified ? "warn" : undefined}>
@@ -453,7 +511,7 @@ export function Stations({ language, text, client, me }: { language: Language; t
               })}
             </ul>
           )}
-          {problem !== null && <p role="alert" className="problem">{own.failed}: {problem}</p>}
+          {problem !== null && editing === null && <p role="alert" className="problem">{own.failed}: {problem}</p>}
           {allowed && panel === "ensemble" && (
             <EnsembleForm more={more} text={text} busy={busy} output={output}
               start={{ label: report.ensemble.label, short_label: report.ensemble.short_label ?? "", id: report.ensemble.id, ecc: report.ensemble.ecc ?? "" }}
@@ -462,13 +520,13 @@ export function Stations({ language, text, client, me }: { language: Language; t
           {allowed && panel === "saved" && <SavedPanel more={more} text={text} client={client} report={report} busy={busy} send={send} />}
           {allowed && panel === "test" && <TestPanel own={own} more={more} client={client} preview={preview} busy={busy} send={send} listening={listening === 0} listen={() => listen(0)} />}
           {!allowed ? <p className="hint">{own.noRole}</p> : editing === null && (
-            <button type="button" data-action="station-add" onClick={() => setEditing("new")}>{own.add}</button>
+            <button type="button" className="primary" data-action="station-add" onClick={() => open("new")}>+ {own.add}</button>
           )}
           {editing === "new" && form(null)}
-          {report.stations.length === 0 && <p>{own.none}</p>}
+          {report.stations.length === 0 && editing === null && <p className="empty">{own.none}</p>}
           <div className="station-cards">
             {report.stations.map((station, at) => (
-              <article key={station.id} className="station-card" data-station={station.id} data-source={station.on_air}>
+              <article key={station.id} className="station-card" data-station={station.id} data-source={station.on_air} data-editing={editing === station.id || undefined}>
                 <div className="station-top">
                   <span className="station-art"><Logo key={pictures} client={client} station={station} own={own} /></span>
                   <div>
@@ -498,7 +556,7 @@ export function Stations({ language, text, client, me }: { language: Language; t
                   )}
                   {allowed && removing !== station.id && (
                     <>
-                      <button type="button" data-action="station-edit" onClick={() => setEditing(station.id)}>{own.edit}</button>
+                      <button type="button" data-action="station-edit" onClick={() => open(station.id)}>{own.edit}</button>
                       <button type="button" data-action="station-remove" onClick={() => setRemoving(station.id)}>{own.remove}</button>
                     </>
                   )}
@@ -507,19 +565,7 @@ export function Stations({ language, text, client, me }: { language: Language; t
                   <Ask words={output && editor ? `${own.removeConfirm} ${more.restartsMux}` : own.removeConfirm} action="station-remove" busy={busy} text={text}
                     onNo={() => setRemoving(null)} onYes={() => { setRemoving(null); void send(() => client.removeStation(station.id)); }} />
                 )}
-                {editing === station.id && (
-                  <>
-                    <label>{own.uploadLogo}
-                      <input name="logo" type="file" accept="image/png,image/jpeg,image/gif,image/webp" disabled={busy} onChange={(event) => {
-                        const picture = event.target.files?.[0];
-                        if (picture) void send(() => client.uploadStationLogo(station.id, picture)).then(() => setPictures((count) => count + 1));
-                      }} />
-                    </label>
-                    <button type="button" data-action="station-logo-remove" disabled={busy}
-                      onClick={() => void send(() => client.removeStationLogo(station.id)).then(() => setPictures((count) => count + 1))}>{own.removeLogo}</button>
-                    {form(station)}
-                  </>
-                )}
+                {editing === station.id && form(station)}
               </article>
             ))}
           </div>
@@ -528,7 +574,7 @@ export function Stations({ language, text, client, me }: { language: Language; t
               <h3>{own.events}</h3>
               <ul className="events">
                 {[...report.events].reverse().map((item, index) => (
-                  <li key={`${item.time}-${item.station}-${index}`}><time>{item.time}</time> {item.name}: {source(item.on_air)}</li>
+                  <li key={`${item.time}-${item.station}-${index}`}><time dateTime={item.time}>{clock(item.time, language)}</time> {item.name}: {source(item.on_air)}</li>
                 ))}
               </ul>
             </>

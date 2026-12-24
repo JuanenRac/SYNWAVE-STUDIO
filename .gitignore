@@ -18,3 +18,4 @@ sdkconfig.old
 managed_components/
 .env
 test-results/
+shots/
