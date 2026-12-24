@@ -160,7 +160,7 @@ export function Stations({ language, text, client, me }: { language: Language; t
 
   if (view === null || view === undefined) return null;
   const report = view.report;
-  const allowed = may(me, "configure");
+  const allowed = may(me, "configure") || may(me, "administer");
 
   const send = async (order: () => Promise<unknown>) => {
     setBusy(true);
