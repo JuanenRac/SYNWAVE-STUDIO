@@ -25,7 +25,9 @@ const EMPTY: StationFields = {
   bitrate_kbps: 96, loudness: true, enabled: true, logo_from_stream: true,
 };
 const fieldsOf = (station: Station) =>
-  Object.fromEntries((Object.keys(EMPTY) as (keyof StationFields)[]).map((key) => [key, station[key]])) as unknown as StationFields;
+  ({
+    ...Object.fromEntries((Object.keys(EMPTY) as (keyof StationFields)[]).map((key) => [key, station[key]])), sbr: station.sbr === true,
+  }) as unknown as StationFields;
 
 function languageName(code: string, shown: Language): string {
   try {
@@ -47,8 +49,8 @@ function Level({ name, peak, rms, none }: { name: string; peak: number | null; r
   );
 }
 
-function StationForm({ own, language, text, start, busy, onSave, onCancel }: {
-  own: StationTexts; language: Language; text: Texts; start: StationFields; busy: boolean;
+function StationForm({ own, language, text, start, busy, sbr, onSave, onCancel }: {
+  own: StationTexts; language: Language; text: Texts; start: StationFields; busy: boolean; sbr: boolean;
   onSave: (fields: StationFields) => void; onCancel: () => void;
 }) {
   const [fields, setFields] = useState(start);
@@ -63,7 +65,12 @@ function StationForm({ own, language, text, start, busy, onSave, onCancel }: {
   );
   const listed = LANGUAGES.some(([code]) => code === fields.language);
   return (
-    <form data-testid="station-form" onSubmit={(event: FormEvent) => { event.preventDefault(); onSave(fields); }}>
+    <form data-testid="station-form" onSubmit={(event: FormEvent) => {
+      event.preventDefault();
+      // A service without the choice refuses the field, so it is only sent where it is offered.
+      const { sbr: chosen, ...rest } = fields;
+      onSave(sbr ? { ...rest, sbr: chosen === true } : rest);
+    }}>
       <fieldset>
         <legend>{fields.name || own.add}</legend>
         {input("name", own.name, 64)}
@@ -91,6 +98,9 @@ function StationForm({ own, language, text, start, busy, onSave, onCancel }: {
         {check("loudness", own.loudness)}
         {check("enabled", own.enabled)}
         {check("logo_from_stream", own.streamLogo)}
+        <label><input name="sbr" type="checkbox" checked={sbr && fields.sbr === true} disabled={!sbr} aria-describedby="station-sbr-help"
+          onChange={(event) => setFields({ ...fields, sbr: event.target.checked })} /> {own.sbr}</label>
+        <p className="hint" id="station-sbr-help">{own.sbrHelp}{sbr ? "" : ` ${own.sbrMissing}`}</p>
         <p className="hint">{own.defaults}</p>
         <div className="row">
           <button type="submit" data-action="station-save" disabled={busy}>{own.save}</button>
@@ -226,7 +236,7 @@ export function Stations({ language, text, client, me }: { language: Language; t
           {!allowed ? <p className="hint">{own.noRole}</p> : editing === null && (
             <button type="button" data-action="station-add" onClick={() => setEditing("new")}>{own.add}</button>
           )}
-          {editing === "new" && <StationForm own={own} language={language} text={text} start={EMPTY} busy={busy} onSave={(fields) => void save(fields)} onCancel={() => setEditing(null)} />}
+          {editing === "new" && <StationForm own={own} language={language} text={text} start={EMPTY} busy={busy} sbr={report.sbr_available === true} onSave={(fields) => void save(fields)} onCancel={() => setEditing(null)} />}
           {report.stations.length === 0 && <p>{own.none}</p>}
           <div className="status-cards">
             {report.stations.map((station) => (
@@ -238,7 +248,7 @@ export function Stations({ language, text, client, me }: { language: Language; t
                 <Level name={own.right} none={own.noLevel} peak={station.levels?.peak_r ?? null} rms={station.levels?.rms_r ?? null} />
                 <span>{own.title_now}: {station.title || "—"}</span>
                 <span>{own.onReceiver}: {station.label_on_air || "—"}</span>
-                <span className="hint">{station.label} · {station.sid} · {station.bitrate_kbps} kbit/s</span>
+                <span className="hint">{station.label} · {station.sid} · {station.bitrate_kbps} kbit/s{station.sbr === true ? " · HE-AAC" : ""}</span>
                 <div className="row">
                   <button type="button" data-action="station-listen" aria-pressed={listening === station.id} disabled={station.on_air === "off"} onClick={() => listen(station.id)}>
                     {listening === station.id ? own.stopListen : own.listen}
@@ -272,7 +282,7 @@ export function Stations({ language, text, client, me }: { language: Language; t
                     </label>
                     <button type="button" data-action="station-logo-remove" disabled={busy}
                       onClick={() => void send(() => client.removeStationLogo(station.id)).then(() => setPictures((count) => count + 1))}>{own.removeLogo}</button>
-                    <StationForm own={own} language={language} text={text} start={fieldsOf(station)} busy={busy} onSave={(fields) => void save(fields)} onCancel={() => setEditing(null)} />
+                    <StationForm own={own} language={language} text={text} start={fieldsOf(station)} busy={busy} sbr={report.sbr_available === true} onSave={(fields) => void save(fields)} onCancel={() => setEditing(null)} />
                   </>
                 )}
               </article>

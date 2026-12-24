@@ -111,6 +111,39 @@ describe("the streaming stations", () => {
     expect(orders(sent)[3]!.body).toMatchObject({ name: "New One", url: "", loudness: true });
   });
 
+  const tick = () => box.querySelector<HTMLInputElement>('input[name="sbr"]')!;
+  const submit = () => act(async () => box.querySelector("form")!.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })));
+
+  it("keep HE-AAC greyed out and unsent where the service does not offer it", async () => {
+    const sent = await show();
+    await click("station-add");
+    expect([tick().disabled, tick().checked]).toEqual([true, false]);
+    expect(box.textContent).toContain(STATION_TEXT.en.sbrMissing);
+    await submit();
+    expect(orders(sent)[0]!.body).not.toHaveProperty("sbr");
+  });
+
+  it("offer HE-AAC off as shipped, on adding and on editing, in the eight languages", async () => {
+    const offered = { ...view, report: { ...view.report!, sbr_available: true } };
+    const added = await show({ view: offered });
+    await click("station-add");
+    expect([tick().disabled, tick().checked]).toEqual([false, false]);
+    await submit();
+    expect(orders(added)[0]!.body).toMatchObject({ sbr: false });
+    await click("station-edit");
+    await act(async () => tick().click());
+    await submit();
+    expect(orders(added)[1]!.body).toMatchObject({ name: "Test One", sbr: true });
+    for (const language of Object.keys(LANGUAGE_NAMES) as Language[]) {
+      await act(async () => root!.unmount());
+      root = null;
+      box.remove();
+      await show({ language, view: offered });
+      await click("station-add");
+      expect(box.textContent, language).toContain(STATION_TEXT[language].sbrHelp);
+    }
+  });
+
   it("say when the server is not set up, and show nothing on a server without the routes", async () => {
     await show({ view: { enabled: false, report: null } });
     expect(box.textContent).toContain(STATION_TEXT.en.off);
