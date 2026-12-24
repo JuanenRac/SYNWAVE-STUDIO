@@ -18,6 +18,7 @@ All notable changes to this project are documented here.
 - RF analyzer panel: the list of signals found (frequency, width, level, estimated signal to noise ratio, band and DAB block), max hold and average over the spectrum, the signal to noise ratio of the channel and of DAB, the DAB constellation and impulse response. Eight languages, help included. An analyzer or a server that does not give them leaves them out. Tried on synthetic data only.
 - Streaming stations: the administrator, as well as the engineer, is offered to add, change and remove them (needs a server that allows it).
 - Broadcast area: DAB+ streaming stations of the server computer. They are added, changed and removed (stream and backup address or fallback file, names, programme type, language, identifier, bit rate, loudness), with their logo, live level meters, the source in use, the stream title and the alarms; each one can be heard in the browser or on the audio output of the server computer. Eight languages, help included. It needs a server with those routes set up for it. There is no radio output and nothing is transmitted; not tried on hardware.
+- README (eight languages) and architecture page: the live spectrum and waterfall of the RF analyzer, with a picture taken with a simulated signal, and the number of automated tests.
 
 ## [0.0.5] - Level ceiling, DAB chain card and built-in help
 
