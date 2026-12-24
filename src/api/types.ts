@@ -63,7 +63,7 @@ export const API_CODES = [
 ] as const;
 export type ApiCode = (typeof API_CODES)[number];
 
-export const ACTIONS = ["read", "acknowledge", "configure", "inhibit", "clear_fault", "audit", "simulate", "programme", "administer", "arm", "transmit"] as const;
+export const ACTIONS = ["read", "acknowledge", "configure", "inhibit", "clear_fault", "audit", "simulate", "programme", "administer", "arm", "transmit", "level_ceiling"] as const;
 export type Action = (typeof ACTIONS)[number];
 
 export const ANNOUNCEMENTS = [
