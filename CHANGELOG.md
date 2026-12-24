@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Broadcast area: DAB+ streaming stations of the server computer. They are added, changed and removed (stream and backup address or fallback file, names, programme type, language, identifier, bit rate, loudness), with their logo, live level meters, the source in use, the stream title and the alarms; each one can be heard in the browser or on the audio output of the server computer. Eight languages, help included. It needs a server with those routes set up for it. There is no radio output and nothing is transmitted; not tried on hardware.
+
 ## [0.0.5] - Level ceiling, DAB chain card and built-in help
 
 - README (eight languages): the screenshots taken again with the new layout; inside cards, a unit or a checksum is no longer written in capitals.

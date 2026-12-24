@@ -21,6 +21,7 @@ import { Help, ScreenHelp } from "./views/Help";
 import { SystemPanel } from "./views/SystemPanel";
 import { Login, type Credentials } from "./views/Login";
 import { Multiplex } from "./views/Multiplex";
+import { Stations } from "./views/Stations";
 import { InputModules } from "./views/InputModules";
 import { Nodes } from "./views/Nodes";
 import { Equipment } from "./views/Equipment";
@@ -163,6 +164,7 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected }: 
         {area === "broadcast" && (
           <>
             <h1>{text.broadcast}</h1>
+            <Stations language={language} text={text} client={client} me={state.me} />
             <Multiplex language={language} client={client} me={state.me} />
           </>
         )}

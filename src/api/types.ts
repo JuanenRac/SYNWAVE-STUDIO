@@ -686,3 +686,57 @@ export interface NotificationsView {
   escalate_minutes: number;
   channels: NoticeChannel[];
 }
+
+/** What a person writes about a streaming station. */
+export interface StationFields {
+  name: string;
+  label: string;
+  short_label: string;
+  url: string;
+  backup_url: string;
+  fallback_file: string;
+  text: string;
+  genre: number;
+  language: number;
+  sid: string;
+  bitrate_kbps: number;
+  loudness: boolean;
+  enabled: boolean;
+  logo_from_stream: boolean;
+}
+
+export interface Station extends StationFields {
+  id: number;
+  /** Where the logo comes from; empty without one. */
+  logo: string;
+  on_air: "main" | "backup" | "file" | "silence" | "off";
+  title: string;
+  label_on_air: string;
+  /** Peak and RMS in dBFS; null without audio. */
+  levels: Record<"peak_l" | "peak_r" | "rms_l" | "rms_r", number | null> | null;
+  alarms: StationAlarm[];
+}
+
+export interface StationAlarm {
+  code: string;
+  severity: string;
+  station?: number | null;
+}
+
+export interface StationsReport {
+  on_air_rf: false;
+  channel: string;
+  encoder: string;
+  ensemble: { id: string; label: string };
+  capacity: { used: number; total: number };
+  monitor: number | null;
+  chain: { state: string | null; frames: number | null };
+  alarms: StationAlarm[];
+  events: { time: string; station: number; name: string; on_air: string }[];
+  stations: Station[];
+}
+
+export interface StationsView {
+  enabled: boolean;
+  report: StationsReport | null;
+}
