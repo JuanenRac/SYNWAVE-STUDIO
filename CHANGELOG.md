@@ -6,7 +6,7 @@ All notable changes to this project are documented here.
 
 ### Added
 
-- A DAB multiplex editor in the Broadcast area, in the eight languages: ensemble, sub-channels with their EEP-A protection and bit rate, services with labels, announcements and components, the capacity used of 864 units and every problem found. The draft stays in the browser; it opens and saves the JSON document of the multiplex configuration and the `multiplex.conf` of SYNWAVE-MUX. Nothing is sent to the equipment.
+- A DAB multiplex editor in the Broadcast area, in the eight languages: ensemble, sub-channels with their protection (EEP set A or B, or UEP) and bit rate, DAB+ and DAB audio held to the protection each one allows, services with labels, announcements and components, the capacity used of 864 units and every problem found. The draft stays in the browser; it opens and saves the JSON document of the multiplex configuration and the `multiplex.conf` of SYNWAVE-MUX. Nothing is sent to the equipment.
 
 - README (eight languages): the quick facts give the number of automated tests. The list of repositories includes SYNWAVE-IOS.
 

@@ -4,14 +4,37 @@
 // GPL-3.0-or-later - see LICENSE
 // =============================================================================
 // The configuration of a DAB multiplex, without React: the document of the schema
-// multiplex-config of SYNWAVE-CORE, its capacity (EEP profile A, 864 CU), the
+// multiplex-config of SYNWAVE-CORE, its capacity (864 CU, with equal protection of
+// set A or B or unequal protection, ETSI EN 300 401), the
 // rules of synwave_core.multiplex and of SYNWAVE-MUX, and the two file forms.
 // SYNWAVE-MUX makes the last check, with the room in the FIC.
 
 export const CAPACITY_CU = 864;
 /** Capacity units for each 8 kbit/s at the protection levels 1-A to 4-A. */
 export const CU_PER_8_KBPS: Record<number, number> = { 1: 12, 2: 8, 3: 6, 4: 4 };
-export const LEVELS = [1, 2, 3, 4] as const;
+/** Capacity units for each 32 kbit/s at the protection levels 1-B to 4-B. */
+export const CU_PER_32_KBPS: Record<number, number> = { 1: 27, 2: 21, 3: 18, 4: 15 };
+/** Unequal protection (table 8): for each bit rate, the capacity units at the levels 1 to 5; null where there is no profile. */
+export const UEP_CU: Record<number, readonly (number | null)[]> = {
+  32: [35, 29, 24, 21, 16],
+  48: [52, 42, 35, 29, 24],
+  56: [null, 52, 42, 35, 29],
+  64: [70, 58, 48, 42, 32],
+  80: [84, 70, 58, 52, 40],
+  96: [104, 84, 70, 58, 48],
+  112: [null, 104, 84, 70, 58],
+  128: [140, 116, 96, 84, 64],
+  160: [168, 140, 116, 104, 80],
+  192: [208, 168, 140, 116, 96],
+  224: [232, 208, 168, 140, 116],
+  256: [280, 232, 192, 168, 128],
+  320: [null, 280, null, 208, 160],
+  384: [416, null, 280, null, 192],
+};
+/** Equal protection of set A (the one meant when none is written) or set B, or unequal protection. */
+export const PROTECTIONS = ["eep-a", "eep-b", "uep"] as const;
+export type Protection = (typeof PROTECTIONS)[number];
+export const levelsOf = (protection: Protection) => (protection === "uep" ? [1, 2, 3, 4, 5] : [1, 2, 3, 4]);
 export const ANNOUNCEMENT_TYPES = [
   "alarm", "traffic", "transport", "warning", "news", "weather", "event", "special", "programme", "sport", "finance",
 ] as const;
@@ -32,6 +55,7 @@ export interface MuxEnsemble {
 export interface MuxSubchannel {
   id: number;
   bitrate_kbps: number;
+  protection?: Protection;
   level: number;
 }
 export interface MuxService {
@@ -57,15 +81,17 @@ export function emptyMultiplex(): MultiplexDocument {
   return { schema_version: "1.0", ensemble: { id: "4FFF", label: "", short_label: "" }, subchannels: [], services: [] };
 }
 
-/** Size in capacity units, or null when EEP-A has none for that bit rate and level. */
-export function sizeCu(bitrate: number, level: number): number | null {
-  const step = CU_PER_8_KBPS[level];
-  if (step === undefined || !Number.isInteger(bitrate) || bitrate % 8 !== 0 || bitrate < 8 || bitrate > 1728) return null;
-  return (bitrate / 8) * step;
+/** Size in capacity units, or null when the standard has no profile for that bit rate and level. */
+export function sizeCu(bitrate: number, level: number, protection: Protection = "eep-a"): number | null {
+  if (protection === "uep") return UEP_CU[bitrate]?.[level - 1] ?? null;
+  const [unit, top, table] = protection === "eep-a" ? [8, 1728, CU_PER_8_KBPS] : [32, 1824, CU_PER_32_KBPS];
+  const step = table[level];
+  if (step === undefined || !Number.isInteger(bitrate) || bitrate % unit !== 0 || bitrate < unit || bitrate > top) return null;
+  return (bitrate / unit) * step;
 }
 
 export function usedCu(document: MultiplexDocument): number {
-  return document.subchannels.reduce((sum, item) => sum + (sizeCu(item.bitrate_kbps, item.level) ?? 0), 0);
+  return document.subchannels.reduce((sum, item) => sum + (sizeCu(item.bitrate_kbps, item.level, item.protection) ?? 0), 0);
 }
 
 /** The largest bit rate that still fits in `free` capacity units at a level; 0 when none does. */
@@ -77,6 +103,7 @@ export function largestBitrate(free: number, level: number): number {
 export type ProblemCode =
   | "id_hex" | "id_zero" | "label" | "label_chars" | "short_label"
   | "no_subchannel" | "no_service" | "subchannel_id" | "subchannel_repeated" | "subchannel_size" | "capacity"
+  | "dabplus_uep" | "dab_needs_uep"
   | "sid_repeated" | "no_component" | "components_many" | "missing_subchannel" | "announcements" | "cluster"
   | "range" | "many_subchannels" | "many_services";
 
@@ -134,7 +161,7 @@ export function problems(document: MultiplexDocument): Problem[] {
     if (!within(item.id, 0, 63)) found.push({ code: "subchannel_id", where: "sub", index });
     else if (ids.has(item.id)) found.push({ code: "subchannel_repeated", where: "sub", index });
     ids.add(item.id);
-    if (sizeCu(item.bitrate_kbps, item.level) === null) found.push({ code: "subchannel_size", where: "sub", index });
+    if (sizeCu(item.bitrate_kbps, item.level, item.protection) === null) found.push({ code: "subchannel_size", where: "sub", index });
   });
   if (usedCu(document) > CAPACITY_CU) found.push({ code: "capacity", where: "multiplex" });
   if (services.length === 0) found.push({ code: "no_service", where: "multiplex" });
@@ -149,6 +176,15 @@ export function problems(document: MultiplexDocument): Problem[] {
     if (item.components.length === 0) found.push({ code: "no_component", ...at });
     if (item.components.length > 12) found.push({ code: "components_many", ...at });
     if (item.components.some((part) => !ids.has(part.subchannel))) found.push({ code: "missing_subchannel", ...at });
+    // DAB+ uses equal protection; DAB audio uses unequal protection at the bit rates of table 8.
+    for (const part of item.components) {
+      for (const channel of subchannels) {
+        if (channel.id !== part.subchannel) continue;
+        const unequal = channel.protection === "uep";
+        if (part.type === "dab+" && unequal) found.push({ code: "dabplus_uep", ...at });
+        if (part.type === "dab" && !unequal && UEP_CU[channel.bitrate_kbps] !== undefined) found.push({ code: "dab_needs_uep", ...at });
+      }
+    }
     if (!within(item.language, 0, 255) || !within(item.programme_type, 0, 31)) found.push({ code: "range", ...at });
     const clusters = item.clusters ?? [];
     if (((item.announcements?.length ?? 0) > 0) !== clusters.length > 0) found.push({ code: "announcements", ...at });
@@ -179,7 +215,7 @@ export function toMuxConfig(document: MultiplexDocument): string {
     ...(ensemble.alarm === undefined ? [] : [`alarm = ${onOff(ensemble.alarm)}`]),
   ]];
   for (const item of document.subchannels) {
-    sections.push([`[subchannel ${item.id}]`, `bitrate_kbps = ${item.bitrate_kbps}`, `level = ${item.level}`]);
+    sections.push([`[subchannel ${item.id}]`, `bitrate_kbps = ${item.bitrate_kbps}`, ...line("protection", item.protection), `level = ${item.level}`]);
   }
   for (const item of document.services) {
     sections.push([
@@ -214,8 +250,8 @@ export function isDocument(value: unknown): value is MultiplexDocument {
   if (![ensemble.id, ensemble.label, ensemble.short_label].every(isText) || !maybe(ensemble.ecc, isText)) return false;
   if (!maybe(ensemble.lto_half_hours, isWhole) || !maybe(ensemble.international_table, isWhole)) return false;
   if (!maybe(ensemble.date_time, isBool) || !maybe(ensemble.alarm, isBool)) return false;
-  return listOf(value.subchannels, (item) => isRecord(item) && onlyKeys(item, ["id", "bitrate_kbps", "level"])
-    && [item.id, item.bitrate_kbps, item.level].every(isWhole))
+  return listOf(value.subchannels, (item) => isRecord(item) && onlyKeys(item, ["id", "bitrate_kbps", "protection", "level"])
+    && [item.id, item.bitrate_kbps, item.level].every(isWhole) && maybe(item.protection, (one) => PROTECTIONS.includes(one as Protection)))
     && listOf(value.services, (item) => isRecord(item)
       && onlyKeys(item, ["sid", "label", "short_label", "language", "programme_type", "clusters", "announcements", "slideshow", "components"])
       && [item.sid, item.label, item.short_label].every(isText)
@@ -283,6 +319,7 @@ export function fromMuxConfig(text: string): MultiplexDocument | null {
     // The count of reconfigurations belongs to the running multiplexer, not to this document.
     else if (kind === "ensemble" && key === "reconfiguration_count") ok = false;
     else if (kind === "subchannel" && (key === "bitrate_kbps" || key === "level")) ok = whole(10);
+    else if (kind === "subchannel" && key === "protection") ok = PROTECTIONS.includes(value as Protection) && (target[key] = value, true);
     else if (kind === "service" && key === "language") ok = whole(16);
     else if (kind === "service" && key === "programme_type") ok = whole(10);
     else if (kind === "service" && key === "slideshow") ok = flag !== null && (target[key] = flag, true);

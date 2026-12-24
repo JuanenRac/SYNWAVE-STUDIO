@@ -8,9 +8,9 @@
 import { useEffect, useState } from "react";
 import type { Language } from "../i18n";
 import {
-  ANNOUNCEMENT_TYPES, CAPACITY_CU, COMPONENT_TYPES, emptyMultiplex, largestBitrate, LEVELS, problems, readMultiplex, saveDraft,
+  ANNOUNCEMENT_TYPES, CAPACITY_CU, COMPONENT_TYPES, emptyMultiplex, largestBitrate, levelsOf, PROTECTIONS, problems, readMultiplex, saveDraft,
   savedDraft, sizeCu, toMuxConfig, usedCu,
-  type AnnouncementType, type ComponentType, type MultiplexDocument, type MuxEnsemble, type MuxService, type MuxSubchannel, type Problem,
+  type AnnouncementType, type ComponentType, type Protection, type MultiplexDocument, type MuxEnsemble, type MuxService, type MuxSubchannel, type Problem,
 } from "../multiplex";
 import { MULTIPLEX_TEXT, type MultiplexTexts } from "../multiplexText";
 
@@ -99,6 +99,12 @@ export function Multiplex({ language }: { language: Language }) {
   const required = (key: "id" | "label" | "short_label", value: string) => setDoc((old) => ({ ...old, ensemble: { ...old.ensemble, [key]: value } }));
   const subchannel = (index: number, change: Partial<MuxSubchannel>) =>
     setDoc((old) => ({ ...old, subchannels: old.subchannels.map((item, at) => (at === index ? { ...item, ...change } : item)) }));
+  // Set A is what is meant when nothing is written; only unequal protection has a level 5.
+  const setProtection = (index: number, kind: Protection) => setDoc((old) => ({
+    ...old, subchannels: old.subchannels.map((item, at) => (at === index
+      ? { ...optional(item, "protection", kind === "eep-a" ? undefined : kind), level: kind === "uep" ? item.level : Math.min(item.level, 4) }
+      : item)),
+  }));
   const service = (index: number, change: (item: MuxService) => MuxService) =>
     setDoc((old) => ({ ...old, services: old.services.map((item, at) => (at === index ? change(item) : item)) }));
   const wholeOr = (value: string) => (value === "" || !Number.isInteger(Number(value)) ? undefined : Number(value));
@@ -143,7 +149,7 @@ export function Multiplex({ language }: { language: Language }) {
         {fill(own.used, used, CAPACITY_CU, Math.max(0, free))}
       </p>
       {free < 0 && <p role="alert" className="problem">{fill(own.over, -free)}</p>}
-      <p className="hint" data-testid="fits">{fill(own.fits, "3-A", largestBitrate(Math.max(0, free), 3))}</p>
+      <p className="hint" data-testid="fits">{fill(own.fits, "EEP-A 3", largestBitrate(Math.max(0, free), 3))}</p>
 
       <h3>{own.ensemble}</h3>
       <div className="fields">
@@ -167,11 +173,15 @@ export function Multiplex({ language }: { language: Language }) {
                 <td><input name="subchannel-id" type="number" min={0} max={63} value={item.id} aria-label={own.subId} onChange={(event) => subchannel(index, { id: wholeOr(event.target.value) ?? 0 })} /></td>
                 <td><input name="bitrate" type="number" min={8} max={1728} step={8} value={item.bitrate_kbps} aria-label={own.bitrate} onChange={(event) => subchannel(index, { bitrate_kbps: wholeOr(event.target.value) ?? 0 })} /></td>
                 <td>
-                  <select name="level" value={item.level} aria-label={own.protection} onChange={(event) => subchannel(index, { level: Number(event.target.value) })}>
-                    {LEVELS.map((level) => <option key={level} value={level}>{level}-A</option>)}
+                  <select name="protection" value={item.protection ?? "eep-a"} aria-label={own.protection}
+                    onChange={(event) => setProtection(index, event.target.value as Protection)}>
+                    {PROTECTIONS.map((kind) => <option key={kind} value={kind}>{kind.toUpperCase()}</option>)}
+                  </select>{" "}
+                  <select name="level" value={item.level} aria-label={own.level} onChange={(event) => subchannel(index, { level: Number(event.target.value) })}>
+                    {levelsOf(item.protection ?? "eep-a").map((level) => <option key={level} value={level}>{level}</option>)}
                   </select>
                 </td>
-                <td data-testid="size">{sizeCu(item.bitrate_kbps, item.level) ?? "—"}</td>
+                <td data-testid="size">{sizeCu(item.bitrate_kbps, item.level, item.protection) ?? "—"}</td>
                 <td><button type="button" data-action="remove-sub" onClick={() => setDoc((old) => ({ ...old, subchannels: old.subchannels.filter((_, at) => at !== index) }))}>{own.remove}</button></td>
               </tr>
             ))}
