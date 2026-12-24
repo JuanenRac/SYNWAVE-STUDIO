@@ -5,6 +5,8 @@
 // =============================================================================
 // The shapes of the SYNWAVE-SERVER API (draft, docs/API.md of the server).
 
+import type { ChainNetwork } from "../chainNetwork";
+
 export const QUALITIES = ["VALID", "STALE", "INVALID", "UNAVAILABLE", "SENSOR_FAULT", "OUT_OF_RANGE", "SATURATED"] as const;
 export type Quality = (typeof QUALITIES)[number];
 
@@ -560,6 +562,8 @@ export interface DabMultiplexView {
   revision: string | null;
   can_apply: boolean;
   can_revert: boolean;
+  /** The chain service takes network settings with an apply; absent from an older server. */
+  takes_network?: boolean;
 }
 
 export interface DabChain {
@@ -583,6 +587,8 @@ export interface DabChain {
   }[];
   multiplex_updates?: number | null;
   multiplex_refused?: string | null;
+  /** The network settings in use; null or absent from a service that does not write them. */
+  network?: ChainNetwork | null;
   destinations?: {
     id: number; kind: "udp" | "tcp"; enabled: boolean; packets: number | null; errors: number | null;
     connected: boolean | null; connections: number | null; discarded: number | null;
@@ -760,7 +766,7 @@ export interface NotificationsView {
 export type ChannelMode = "stereo" | "mono" | "joint_stereo" | "dual_mono" | "parametric_stereo";
 
 /** The functions of the live multiplex editor that can be switched off. */
-export const STATION_SWITCHES = ["edit", "ensemble", "order", "setups", "output", "preview", "listen", "monitor", "levels"] as const;
+export const STATION_SWITCHES = ["edit", "ensemble", "order", "setups", "output", "preview", "listen", "monitor", "levels", "network"] as const;
 export type StationSwitch = (typeof STATION_SWITCHES)[number];
 export type StationSwitches = Record<StationSwitch, boolean>;
 
@@ -775,6 +781,8 @@ export interface StationOutputs {
 
 /** What a person writes about a streaming station. */
 export interface StationFields {
+  /** "" (off) or "zmq|tcp|udp:ADDRESS:PORT", where the multiplexer listens for an encoder of the user; only with a service that takes it. */
+  external_encoder?: string;
   /** Only with a station service that says which channel modes it takes. */
   channel_mode?: ChannelMode;
   name: string;
@@ -849,7 +857,7 @@ export interface Station extends StationFields {
   id: number;
   /** Where the logo comes from; empty without one. */
   logo: string;
-  on_air: "main" | "backup" | "file" | "silence" | "off";
+  on_air: "main" | "backup" | "file" | "silence" | "external" | "off";
   title: string;
   label_on_air: string;
   /** Peak and RMS in dBFS; null without audio. */
@@ -872,6 +880,10 @@ export interface StationsReport {
   /** The channel modes a station may ask for, per coding; absent when the service takes none. */
   channel_modes?: Partial<Record<"dab" | "dab+", ChannelMode[]>>;
   outputs?: StationOutputs;
+  /** How an external encoder can reach the multiplexer; absent when the service takes none. */
+  external_inputs?: ("zmq" | "tcp" | "udp")[];
+  /** ZeroMQ, live changes and further EDI destinations of the multiplex of the stations. */
+  network?: ChainNetwork;
   on_air_rf: false;
   channel: string;
   encoder: string;

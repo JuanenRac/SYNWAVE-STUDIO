@@ -5,8 +5,8 @@
 // =============================================================================
 // The network settings of the DAB chain service, without React: ZeroMQ encoder
 // inputs, further EDI destinations and live changes of the multiplex, as the
-// lines of chain.conf of SYNWAVE-MUX. The server cannot write that file, so the
-// lines are copied there by a person. Everything is off as shipped.
+// object the server takes and as the lines of chain.conf of SYNWAVE-MUX for who
+// copies them by hand. Everything is off as shipped.
 export const DESTINATIONS_MAX = 16;
 export const FEC_MAX = 5;
 

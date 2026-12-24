@@ -261,9 +261,41 @@ describe("the multiplex editor", () => {
     expect(enabled()).toEqual(["stereo", "mono"]);
     await choose("channel_mode", "mono");
     await submit();
-    expect(orders(sent)).toHaveLength(0);
-    await click("station-restart-confirm");
+    // The channel mode restarts only the station, so nothing is asked.
     expect(orders(sent)[0]!.body).toMatchObject({ channel_mode: "mono", codec: "dab+" });
+    await click("station-edit");
+    await choose("bitrate_kbps", "64");
+    await submit();
+    expect(orders(sent)).toHaveLength(1);
+    await click("station-restart-confirm");
+    expect(orders(sent)[1]!.body).toMatchObject({ bitrate_kbps: 64 });
+  });
+
+  it("takes an external encoder where the service does, and applies the network settings after a confirmation", async () => {
+    const network = { zmq_enabled: false, watch_multiplex: false, inputs: [], destinations: [] };
+    const offered = { ...editable, report: { ...editable.report!, output: false, external_inputs: ["zmq", "tcp", "udp"], network } } as StationsView;
+    const sent = await show({ view: offered });
+    await click("station-edit");
+    await act(async () => field<HTMLInputElement>("external-encoder").click());
+    expect(box.textContent).toContain(STATION_TEXT.en.a_ZMQ_OFF);
+    await choose("external-kind", "udp");
+    await submit();
+    expect(orders(sent)[0]!.body).toMatchObject({ external_encoder: "udp:127.0.0.1:9201" });
+    await click("section-outputs");
+    await act(async () => box.querySelector<HTMLInputElement>('input[name="zmq_enabled"]')!.click());
+    await click("station-network-apply");
+    expect(orders(sent)).toHaveLength(1);
+    await click("station-network-confirm");
+    expect([orders(sent)[1]!.path, orders(sent)[1]!.body]).toEqual(["/api/stations/network", { zmq_enabled: true, watch_multiplex: false, destinations: [] }]);
+  });
+
+  it("says the refusals and alarms of the new fields in the eight languages", () => {
+    for (const language of Object.keys(LANGUAGE_NAMES) as Language[]) {
+      for (const code of ["channel_mode", "external_encoder", "port_taken", "use_station", "external_audio"]) {
+        expect(refusalWords(EDITOR_TEXT[language], { code, params: { port: 9201 } }), `${language} ${code}`).not.toBe(refusalWords(EDITOR_TEXT[language], { code: "nothing" }));
+      }
+      for (const key of ["o_external", "a_ZMQ_OFF", "a_PORT_TAKEN"] as const) expect(STATION_TEXT[language][key], `${language} ${key}`).toBeTruthy();
+    }
   });
 
   it("asks before renaming a running multiplex", async () => {

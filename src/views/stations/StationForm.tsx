@@ -17,17 +17,21 @@ import { Ask } from "./Ask";
 /** ETSI codes of the languages offered; the names come from the browser. */
 const LANGUAGES: readonly [number, string][] = [[10, "es"], [3, "ca"], [13, "eu"], [19, "gl"], [9, "en"], [15, "fr"], [8, "de"], [21, "it"], [33, "pt"]];
 /** What a change of these restarts the multiplexer; the rest only restarts the audio of the station. */
-const MUX_FIELDS = ["label", "short_label", "genre", "language", "sid", "bitrate_kbps", "codec", "protection", "enabled", "name", "channel_mode"] as const;
+const MUX_FIELDS = ["label", "short_label", "genre", "language", "sid", "bitrate_kbps", "codec", "protection", "enabled", "name", "external_encoder"] as const;
 
 export const EMPTY: StationFields = {
   name: "", label: "", short_label: "", url: "", backup_url: "", fallback_file: "", text: "", genre: 0, language: 10, sid: "",
-  bitrate_kbps: 96, loudness: true, enabled: true, logo_from_stream: true, codec: "dab+", protection: 3,
+  bitrate_kbps: 96, loudness: true, enabled: true, logo_from_stream: true, codec: "dab+", protection: 3, external_encoder: "",
 };
 export const fieldsOf = (station: Station) =>
   ({
     ...Object.fromEntries((Object.keys(EMPTY) as (keyof StationFields)[]).map((key) => [key, station[key] ?? EMPTY[key]])), sbr: station.sbr === true,
     ...(station.channel_mode === undefined ? {} : { channel_mode: station.channel_mode }),
   }) as unknown as StationFields;
+
+/** Where an external encoder of a new station is listened for until a person writes another place. */
+const EXTERNAL_START = "zmq:127.0.0.1:9201";
+const EXTERNAL_NAMES = { zmq: "ZeroMQ", tcp: "TCP (EDI)", udp: "UDP (EDI)" } as const;
 
 function languageName(code: string, shown: Language): string {
   try {
@@ -37,8 +41,12 @@ function languageName(code: string, shown: Language): string {
   }
 }
 
-export function StationForm({ own, more, parts, modes, language, text, start, adding, busy, sbr, editor, used, counted, output, problem, onSave, onCancel, onLogo, onLogoRemove }: {
+export function StationForm({ own, more, parts, externals, zmqOff, modes, language, text, start, adding, busy, sbr, editor, used, counted, output, problem, onSave, onCancel, onLogo, onLogoRemove }: {
   own: StationTexts; more: EditorTexts; parts: StationEditorTexts;
+  /** How an external encoder can reach the multiplexer; null when the service takes none. */
+  externals: StationsReport["external_inputs"] | null;
+  /** ZeroMQ inputs are not allowed in the network settings. */
+  zmqOff: boolean;
   /** The channel modes the station service takes, per coding; null when it takes none. */
   modes: StationsReport["channel_modes"] | null; language: Language; text: Texts; start: StationFields; adding: boolean; busy: boolean; sbr: boolean;
   editor: boolean; used: number; counted: number; output: boolean; problem: string | null;
@@ -73,12 +81,17 @@ export function StationForm({ own, more, parts, modes, language, text, start, ad
   const offered = modes === null || modes === undefined ? null : (modes[codec] ?? []);
   const mode = fields.channel_mode ?? "stereo";
   const takes = (one: ChannelMode) => (offered === null ? one === "stereo" : offered.includes(one));
+  const external = fields.external_encoder ?? "";
+  const [kind = "zmq", address = "", port = ""] = external.split(":");
+  const listenAt = (next: { kind?: string; address?: string; port?: string }) =>
+    setFields({ ...fields, external_encoder: `${next.kind ?? kind}:${(next.address ?? address).replace(/:/g, "")}:${next.port ?? port}` });
   const save = () => {
     // A service without a choice refuses the field, so it is only sent where it is offered.
-    const { sbr: chosen, codec: coding, protection: level, channel_mode: channels, ...rest } = fields;
+    const { sbr: chosen, codec: coding, protection: level, channel_mode: channels, external_encoder: encoder, ...rest } = fields;
     onSave({
       ...rest, ...(sbr ? { sbr: codec === "dab+" && chosen === true } : {}), ...(editor ? { codec: coding ?? "dab+", protection: level ?? 3 } : {}),
       ...(offered !== null && offered.length > 0 ? { channel_mode: channels ?? "stereo" } : {}),
+      ...(externals ? { external_encoder: encoder ?? "" } : {}),
     }, picture);
   };
   return (
@@ -116,9 +129,22 @@ export function StationForm({ own, more, parts, modes, language, text, start, ad
             {input("backup_url", own.backup, 500, "url")}
             {input("fallback_file", own.file, 128)}
             {check("loudness", own.loudness)}
-            <label className="check"><input name="external-encoder" type="checkbox" checked={false} disabled aria-describedby="station-external-help" readOnly /> {parts.external}</label>
+            <label className="check"><input name="external-encoder" type="checkbox" checked={Boolean(externals) && external !== ""} disabled={!externals} aria-describedby="station-external-help"
+              onChange={(event) => setFields({ ...fields, external_encoder: event.target.checked ? EXTERNAL_START : "" })} /> {parts.external}</label>
+            {externals && external !== "" && (
+              <>
+                <label>{parts.externalKind}
+                  <select name="external-kind" value={kind} onChange={(event) => listenAt({ kind: event.target.value })}>
+                    {externals.map((one) => <option key={one} value={one}>{EXTERNAL_NAMES[one]}</option>)}
+                  </select>
+                </label>
+                <label>{parts.externalAddress}<input name="external-address" maxLength={15} required value={address} onChange={(event) => listenAt({ address: event.target.value })} /></label>
+                <label>{parts.externalPort}<input name="external-port" type="number" min={1} max={65535} required value={port} onChange={(event) => listenAt({ port: event.target.value })} /></label>
+              </>
+            )}
           </div>
-          <p className="hint" id="station-external-help">{parts.externalWhy}</p>
+          <p className="hint" id="station-external-help">{externals ? parts.externalHelp : parts.externalWhy}</p>
+          {externals && external !== "" && kind === "zmq" && zmqOff && <p className="problem" data-testid="zmq-off">{own.a_ZMQ_OFF}</p>}
         </fieldset>
         <fieldset className="form-part" data-part="coding">
           <legend>{parts.codingGroup}</legend>

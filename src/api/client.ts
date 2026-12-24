@@ -6,6 +6,7 @@
 // Reads and orders of the server. The token travels only in the Authorization
 // header, never in an address. Only requestArm and requestActivate lead towards
 // emission, both simulated, and each is sent once for one action of a person.
+import type { ChainNetwork } from "../chainNetwork";
 import {
   API_CODES, type Alarm, type Answer, type ApiCode, type Identity, type Reading, type ServerEvent, type Settings, type SystemView,
   type Transaction, type Transmitter,
@@ -140,6 +141,11 @@ export class Client {
   /** The order of a person, once confirmed: the text of multiplex.conf for the DAB chain service. */
   applyDabMultiplex(multiplex: string) {
     return this.order<DabMultiplexView>("/api/v1/dab/multiplex", "multiplex.apply", "multiplex", { multiplex, confirm: true });
+  }
+
+  /** The order of a person, once confirmed: the network settings of the DAB chain service, whole; the multiplex in use stays. */
+  applyDabNetwork(network: ChainNetwork) {
+    return this.order<DabMultiplexView>("/api/v1/dab/multiplex", "multiplex.apply", "multiplex", { network, confirm: true });
   }
 
   /** The order of a person, once confirmed: the configuration that ran before the last one kept. */
@@ -293,6 +299,11 @@ export class Client {
 
   orderStations(ids: number[]) {
     return this.request<object>("POST", "/api/stations/order", { ids });
+  }
+
+  /** ZeroMQ, live changes and EDI destinations of the multiplex of the stations; the inputs are set on each station. */
+  setStationsNetwork({ zmq_enabled, watch_multiplex, destinations }: ChainNetwork) {
+    return this.request<object>("POST", "/api/stations/network", { zmq_enabled, watch_multiplex, destinations });
   }
 
   /** Starts or stops the multiplexer and its encoders; software only. */
