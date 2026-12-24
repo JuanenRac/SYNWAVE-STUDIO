@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- RF analyzer: the DAB and FM spectra drawn against their masks, the transmitters identified (TII) with level and delay, and a card with the limits that raise alarms (switch and value of each), the switches of the analysis and the SIMULATED faults of the synthetic signal; eight languages, help included. Needs a server and an analyzer that offer them; tried with stand-ins and the simulation only.
+
 - README (eight languages) and architecture page: what the repository does today and the current number of automated tests.
 - CI: a push starts the workflow only on `main`, so a pull request is checked once; the test against the server is run on a development machine.
 - Network settings (ZeroMQ, live changes, further EDI destinations) are applied from Studio, both for the DAB chain (Multiplex file) and for the live stations (Outputs, switch `network`); a station can take its audio from an external encoder. New alarms and refusals in the eight languages, corrected HE-AAC and channel mode texts, and a change of only the channel mode no longer warns of a multiplexer restart. Needs SYNWAVE-SERVER with these routes.
