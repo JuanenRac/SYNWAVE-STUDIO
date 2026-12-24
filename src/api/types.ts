@@ -716,6 +716,18 @@ export interface QuantityCatalog {
   quantities: QuantitySpec[];
 }
 
+/** One limit of the measurements of the analyzer, as the server keeps and judges it. */
+export interface AnalyzerCheck {
+  id: string;
+  code: string;
+  unit: string | null;
+  settings: Record<string, boolean | number | string | string[]>;
+  state: "off" | "unknown" | "ok" | "exceeded";
+  value: number | string | string[] | null;
+  simulated: boolean | null;
+  measured_at: string | null;
+}
+
 /** The link of the server with the RF analyzer. */
 export type AnalyzerLink = "off" | "waiting" | "ok" | "unreachable" | "refused" | "invalid";
 

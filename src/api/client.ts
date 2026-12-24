@@ -17,7 +17,7 @@ import {
   type RdsSettings, type RdsSource, type PowerTimetable, PowerView, RdsSourcesView, type RdsSourceTest, type RdsView,
   type Capabilities, type LevelCeiling, type Destination, type NodeList, type InputModuleList, type QuantityCatalog, type HistorySeries, type HistoryExport,
   type FmSnapshot, type DabSnapshot, type DabChain, DabMultiplexView, type SettingsCatalog, type SettingsView,
-  type AnalyzerAnswer, type AnalyzerDocument, type AnalyzerSummary, type NotificationsView, type SupervisorService,
+  type AnalyzerAnswer, type AnalyzerCheck, type AnalyzerDocument, type AnalyzerSummary, type NotificationsView, type SupervisorService,
   type StationFields, type StationSwitches, type StationsView, type StationLevelsView, type Ensemble,
 } from "./types";
 
@@ -161,6 +161,20 @@ export class Client {
   /** Where the receiver of the analyzer listens: frequency_hz, sample_rate_hz, gain_db. Reception only. */
   tuneAnalyzer(changes: Record<string, number>) {
     return this.request<{ tuning: AnalyzerDocument }>("POST", "/api/analyzer/tuning", changes);
+  }
+
+  /** The limits of the measurements that raise alarms, with what each one says now. */
+  analyzerAlarms() {
+    return this.request<{ checks: AnalyzerCheck[] }>("GET", "/api/analyzer/alarms");
+  }
+
+  setAnalyzerAlarms(checks: Record<string, Record<string, unknown>>) {
+    return this.request<{ checks: AnalyzerCheck[] }>("POST", "/api/analyzer/alarms", { checks });
+  }
+
+  /** Parts of the report of the analyzer, or a SIMULATED fault of its synthetic signal. */
+  analyzerOptions(changes: { features?: Record<string, boolean>; simulation_fault?: string }) {
+    return this.request<{ options: AnalyzerDocument }>("POST", "/api/analyzer/options", changes);
   }
 
   analyzerSpectrum() {

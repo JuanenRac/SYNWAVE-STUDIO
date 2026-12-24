@@ -172,3 +172,22 @@ main > .screen-help > button { float: right; margin: 0 0 0.6rem 1rem; }
   .sidebar .nav-title { display: none; }
   .sidebar nav button { flex: none; white-space: nowrap; }
 }
+
+/* RF analyzer: the mask graphs (a limit is dashed, not only coloured) and the card of the limits. */
+.maskplot { margin: 0.4rem 0 1rem; padding: 0.6rem 0.8rem; background: var(--surface); border: 1px solid color-mix(in srgb, var(--line) 55%, transparent); border-radius: 12px; }
+.maskplot svg { display: block; width: 100%; height: auto; }
+.maskplot .grid line { stroke: color-mix(in srgb, var(--line) 45%, transparent); stroke-width: 1; }
+.maskplot text { fill: currentColor; font-size: 11px; opacity: 0.8; }
+.maskplot polyline { fill: none; stroke-width: 1.6; stroke-linejoin: round; }
+.maskplot .area { fill: color-mix(in srgb, var(--strong) 12%, transparent); }
+.maskplot polyline.trace { stroke: var(--strong); }
+.maskplot polyline.limit-0 { stroke: var(--alarm); stroke-dasharray: 8 4; }
+.maskplot polyline.limit-1 { stroke: var(--alarm); stroke-dasharray: 2 4; }
+.maskplot figcaption { display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; }
+.maskplot .key::before { content: ""; display: inline-block; width: 1.6rem; margin-right: 0.4rem; vertical-align: middle; border-top: 3px solid var(--strong); }
+.maskplot .key.limit-0::before { border-top: 3px dashed var(--alarm); }
+.maskplot .key.limit-1::before { border-top: 3px dotted var(--alarm); }
+.analyzer-limits td { vertical-align: top; }
+.analyzer-limits .limit-field { display: inline-flex; flex-direction: column; margin: 0 0.6rem 0.3rem 0; font-size: 0.85rem; }
+.analyzer-limits fieldset label { display: inline-block; margin-right: 1rem; }
+.simulation-fault { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-right: 0.8rem; }

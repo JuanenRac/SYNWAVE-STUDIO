@@ -5,15 +5,18 @@
 // =============================================================================
 // What the RF analyzer received, as the server passes it on: the link, the live
 // spectrum and waterfall (LiveSpectrum), the channel, the signals found,
-// the FM and DAB figures, the DAB constellation and impulse response and the DAB
-// mask. Levels are relative and uncalibrated. The one thing it changes is where
+// the FM and DAB figures and mask graphs, the DAB constellation, impulse response
+// and transmitters, and the limits that raise alarms (AnalyzerLimits). Levels are relative and uncalibrated. The one thing it changes is where
 // the receiver listens (AnalyzerTuner): reception only.
 import { useEffect, useState } from "react";
+import { ANALYZER_LIMITS_TEXT, type AnalyzerLimitsTexts } from "../analyzerLimitsText";
 import { ANALYZER_TEXT, type AnalyzerTexts } from "../analyzerText";
 import { ApiFailure, type Client } from "../api/client";
 import type { AnalyzerAnswer, AnalyzerDocument, AnalyzerMask, AnalyzerSummary, Identity } from "../api/types";
 import type { Language, Texts } from "../i18n";
 import { may, STATE_STALE_MS } from "../model";
+import { AnalyzerLimits } from "./AnalyzerLimits";
+import { dabLimits, fmLimits, MaskPlot, traceOf, Transmitters } from "./AnalyzerPlots";
 import { AnalyzerTuner } from "./AnalyzerTuner";
 import { LiveSpectrum } from "./LiveSpectrum";
 import { Mark } from "./Marks";
@@ -242,13 +245,14 @@ function why(own: AnalyzerTexts, status: string | null): string {
   return (own as Record<string, string>)[`status_${status}`] ?? status;
 }
 
-function Fm({ own, reading }: { own: AnalyzerTexts; reading: AnalyzerDocument }) {
+function Fm({ own, limits, reading }: { own: AnalyzerTexts; limits: AnalyzerLimitsTexts; reading: AnalyzerDocument }) {
   const write = writer(own);
   const fm = object(reading.fm);
   const status = word(fm.status);
   const composite = numbers(object(fm.mpx_spectrum).deviation_hz);
   const bin = number(object(fm.mpx_spectrum).bin_hz);
   const rds = object(fm.rds);
+  const trace = traceOf(fm.mask);
   return (
     <section data-testid="analyzer-fm">
       <h2>{own.fm}</h2>
@@ -262,6 +266,12 @@ function Fm({ own, reading }: { own: AnalyzerTexts; reading: AnalyzerDocument })
             [own.mpxPower, write(number(fm.mpx_power_dbr), "dBr", 1)],
             [own.fullWindow, write(typeof fm.bs412_window_complete === "boolean" ? fm.bs412_window_complete : null)],
           ]} />
+          {trace !== null && (
+            <>
+              <h3>{limits.fmGraph}</h3>
+              <MaskPlot trace={trace} limits={fmLimits(fm.mask, "47 CFR 73.317")} name={limits.fmGraph} measured={limits.measured} />
+            </>
+          )}
           <h3>{own.composite}</h3>
           {composite.length > 1 && bin !== null
             ? <Line values={composite.map((hz) => (hz > 0 ? 20 * Math.log10(hz / FULL_DEVIATION_HZ) : COMPOSITE_FLOOR))} floor={COMPOSITE_FLOOR} name={own.composite}
@@ -278,7 +288,7 @@ function Fm({ own, reading }: { own: AnalyzerTexts; reading: AnalyzerDocument })
   );
 }
 
-function Dab({ own, reading }: { own: AnalyzerTexts; reading: AnalyzerDocument }) {
+function Dab({ own, limits, reading }: { own: AnalyzerTexts; limits: AnalyzerLimitsTexts; reading: AnalyzerDocument }) {
   const write = writer(own);
   const dab = object(reading.dab);
   const status = word(dab.status);
@@ -299,6 +309,7 @@ function Dab({ own, reading }: { own: AnalyzerTexts; reading: AnalyzerDocument }
   const echoes = numbers(impulse.level_db);
   const step = number(impulse.step_us);
   const start = number(impulse.first_us);
+  const trace = traceOf(dab.mask);
   return (
     <section data-testid="analyzer-dab">
       <h2>{own.dab}</h2>
@@ -321,6 +332,13 @@ function Dab({ own, reading }: { own: AnalyzerTexts; reading: AnalyzerDocument }
               <h3>{own.impulse}</h3>
               <Line values={echoes} floor={IMPULSE_FLOOR} name={own.impulse}
                 caption={`${start.toFixed(0)}…${(start + step * (echoes.length - 1)).toFixed(0)} µs · ${IMPULSE_FLOOR}…${CEILING} dB (0 dB = ${own.strongest})`} />
+            </>
+          )}
+          <Transmitters own={limits} tii={dab.tii} />
+          {trace !== null && (
+            <>
+              <h3>{limits.dabGraph}</h3>
+              <MaskPlot trace={trace} limits={dabLimits(dab.mask, { critical_area: own.criticalArea, other_cases: own.otherCases })} name={limits.dabGraph} measured={limits.measured} />
             </>
           )}
           <h3>{own.masks}</h3>
@@ -368,6 +386,7 @@ function Dab({ own, reading }: { own: AnalyzerTexts; reading: AnalyzerDocument }
 
 export function Analyzer({ language, text, client, me = null }: { language: Language; text: Texts; client: Client; me?: Identity | null }) {
   const own = ANALYZER_TEXT[language];
+  const limits = ANALYZER_LIMITS_TEXT[language];
   const write = writer(own);
   const { summary, parts, at, now, problem } = useAnalyzer(client);
   const late = summary !== null && (problem !== null || now - at > STATE_STALE_MS);
@@ -388,6 +407,10 @@ export function Analyzer({ language, text, client, me = null }: { language: Lang
               tone={summary.link === "ok" || summary.link === "off" ? "plain" : "attention"} text={(own as Record<string, string>)[`link_${summary.link}`] ?? summary.link} />
           </p>
           {summary.enabled && <MaskVerdict own={own} mask={summary.mask} language={language} />}
+          {summary.enabled && (
+            <AnalyzerLimits own={limits} client={client} options={object(summary.reading).options}
+              allowed={may(me, "configure") || may(me, "administer") || me?.role === "service"} />
+          )}
         </>
       )}
       {reading !== null && (
@@ -410,8 +433,8 @@ export function Analyzer({ language, text, client, me = null }: { language: Lang
           <Signals own={own} signals={reading.signals} />
           {parts !== null && (
             <>
-              <Fm own={own} reading={object(parts.fm.reading)} />
-              <Dab own={own} reading={object(parts.dab.reading)} />
+              <Fm own={own} limits={limits} reading={object(parts.fm.reading)} />
+              <Dab own={own} limits={limits} reading={object(parts.dab.reading)} />
             </>
           )}
         </div>
