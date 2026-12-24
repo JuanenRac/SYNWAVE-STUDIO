@@ -8,6 +8,7 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- The project manifest and the texts of the README files (eight languages) describe what the repository does today in place of calling it a skeleton.
 - README screenshots taken again from the running Studio with the current areas and dashboard. The screenshot script scrolls to the top before a full-page picture.
 
 ## [0.0.4] - Inputs, contents and node pages
