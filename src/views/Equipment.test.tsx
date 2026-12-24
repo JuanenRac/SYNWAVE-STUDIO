@@ -18,6 +18,8 @@ import { PANEL_TEXT } from "../panelText";
 import { addSamples, HISTORY_POINTS, levelOf, niceCeiling, readingKey, scaleOf, type Trend } from "../quantities";
 import type { StudioState } from "../useStudio";
 import { Equipment } from "./Equipment";
+import { ServiceLoads } from "./ServiceLoads";
+import { SERVICE_TEXT } from "../serviceText";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -144,3 +146,34 @@ describe("the history of a panel", () => {
     expect(box.querySelector(".history")!.textContent).toContain(TEXT.en.simulatedReading);
   });
 });
+
+describe("the service loads of the supervisor", () => {
+  const show = async (data: object, offline = false) => {
+    const transport = (async () => new Response(JSON.stringify({ status: "ok", data }))) as typeof fetch;
+    box = document.createElement("div");
+    document.body.append(box);
+    root = createRoot(box);
+    await act(async () => root.render(
+      <ServiceLoads language="es" text={TEXT.es} client={new Client({ token: "t" }, "http://server.test", transport)} offline={offline} />,
+    ));
+  };
+  const supervisor = { origin: "SIMULATED", service_usb: false, front_leds: null, fan_test: "passed", fans_saved: true, alarms: ["PWR_LOAD_SHED"] };
+  const value = (key: string) => card(key).querySelector("strong")!.textContent;
+
+  it("says what is off, what is unknown and that it is simulated", async () => {
+    await show({ readings: [], supervisor });
+    expect([value("usb"), value("leds"), value("test")]).toEqual([SERVICE_TEXT.es.off, SERVICE_TEXT.es.unknown, SERVICE_TEXT.es.passed]);
+    expect(value("notices")).toBe(SERVICE_TEXT.es.PWR_LOAD_SHED);
+    expect(box.textContent).toContain(TEXT.es.simulatedReading);
+  });
+
+  it("shows nothing for a server without a supervisor, and unknown without a link", async () => {
+    await show({ readings: [] });
+    expect(box.textContent).toBe("");
+    act(() => root.unmount());
+    box.remove();
+    await show({ readings: [], supervisor }, true);
+    expect([value("usb"), value("test"), value("notices")]).toEqual(Array(3).fill(SERVICE_TEXT.es.unknown));
+  });
+});
+
