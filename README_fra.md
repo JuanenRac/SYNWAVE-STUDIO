@@ -122,6 +122,24 @@ Prises sur le Studio en fonctionnement face à SYNWAVE-SERVER et son sous-systè
 </p>
 
 <p align="center">
+  <img src="docs/screenshots/panel-fm.png" alt="Panneau FM : niveaux, spectre MPX, pilote et RDS (simulé)" width="90%">
+  <br>
+  <sub>Panneau FM : niveaux, spectre MPX, pilote et RDS (simulé)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/panel-dab.png" alt="Panneau DAB : ensemble, services, capacité, ETI et EDI (simulé)" width="90%">
+  <br>
+  <sub>Panneau DAB : ensemble, services, capacité, ETI et EDI (simulé)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/settings.png" alt="Réglages générés à partir du catalogue du serveur, avec recherche" width="90%">
+  <br>
+  <sub>Réglages générés à partir du catalogue du serveur, avec recherche</sub>
+</p>
+
+<p align="center">
   <img src="docs/screenshots/panel-pa.png" alt="Panneau de l&#x27;amplificateur : puissance, ROS, températures et ventilateurs (simulés)" width="90%">
   <br>
   <sub>Panneau de l'amplificateur : puissance, ROS, températures et ventilateurs (simulés)</sub>

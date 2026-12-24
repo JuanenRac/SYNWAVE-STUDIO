@@ -122,6 +122,24 @@ Taken from the running Studio against SYNWAVE-SERVER with its simulated subsyste
 </p>
 
 <p align="center">
+  <img src="docs/screenshots/panel-fm.png" alt="FM panel: levels, MPX spectrum, pilot and RDS (simulated)" width="90%">
+  <br>
+  <sub>FM panel: levels, MPX spectrum, pilot and RDS (simulated)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/panel-dab.png" alt="DAB panel: ensemble, services, capacity, ETI and EDI (simulated)" width="90%">
+  <br>
+  <sub>DAB panel: ensemble, services, capacity, ETI and EDI (simulated)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/settings.png" alt="Settings generated from the server catalog, with search" width="90%">
+  <br>
+  <sub>Settings generated from the server catalog, with search</sub>
+</p>
+
+<p align="center">
   <img src="docs/screenshots/panel-pa.png" alt="Power amplifier panel: power, standing wave ratio, temperatures and fans (simulated)" width="90%">
   <br>
   <sub>Power amplifier panel: power, standing wave ratio, temperatures and fans (simulated)</sub>

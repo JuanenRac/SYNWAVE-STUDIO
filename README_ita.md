@@ -122,6 +122,24 @@ Prese dallo Studio in esecuzione contro SYNWAVE-SERVER con il suo sottosistema s
 </p>
 
 <p align="center">
+  <img src="docs/screenshots/panel-fm.png" alt="Pannello FM: livelli, spettro MPX, pilota e RDS (simulato)" width="90%">
+  <br>
+  <sub>Pannello FM: livelli, spettro MPX, pilota e RDS (simulato)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/panel-dab.png" alt="Pannello DAB: ensemble, servizi, capacità, ETI ed EDI (simulato)" width="90%">
+  <br>
+  <sub>Pannello DAB: ensemble, servizi, capacità, ETI ed EDI (simulato)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/settings.png" alt="Impostazioni generate dal catalogo del server, con ricerca" width="90%">
+  <br>
+  <sub>Impostazioni generate dal catalogo del server, con ricerca</sub>
+</p>
+
+<p align="center">
   <img src="docs/screenshots/panel-pa.png" alt="Pannello dell&#x27;amplificatore: potenza, ROS, temperature e ventole (simulati)" width="90%">
   <br>
   <sub>Pannello dell'amplificatore: potenza, ROS, temperature e ventole (simulati)</sub>

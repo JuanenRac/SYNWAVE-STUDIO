@@ -122,6 +122,24 @@ Tomadas del Studio en marcha contra SYNWAVE-SERVER con su subsistema simulado: t
 </p>
 
 <p align="center">
+  <img src="docs/screenshots/panel-fm.png" alt="Panel FM: niveles, espectro MPX, piloto y RDS (simulado)" width="90%">
+  <br>
+  <sub>Panel FM: niveles, espectro MPX, piloto y RDS (simulado)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/panel-dab.png" alt="Panel DAB: conjunto, servicios, capacidad, ETI y EDI (simulado)" width="90%">
+  <br>
+  <sub>Panel DAB: conjunto, servicios, capacidad, ETI y EDI (simulado)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/settings.png" alt="Ajustes generados desde el catálogo del servidor, con búsqueda" width="90%">
+  <br>
+  <sub>Ajustes generados desde el catálogo del servidor, con búsqueda</sub>
+</p>
+
+<p align="center">
   <img src="docs/screenshots/panel-pa.png" alt="Panel del amplificador: potencia, ROE, temperaturas y ventiladores (simulados)" width="90%">
   <br>
   <sub>Panel del amplificador: potencia, ROE, temperaturas y ventiladores (simulados)</sub>

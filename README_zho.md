@@ -122,6 +122,24 @@ SYNWAVE 是一个数字 FM（87-108 MHz）与 DAB（174-230 MHz）发射机/激�
 </p>
 
 <p align="center">
+  <img src="docs/screenshots/panel-fm.png" alt="FM 页面：电平、MPX 频谱、导频和 RDS（模拟）" width="90%">
+  <br>
+  <sub>FM 页面：电平、MPX 频谱、导频和 RDS（模拟）</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/panel-dab.png" alt="DAB 页面：复用组、业务、容量、ETI 和 EDI（模拟）" width="90%">
+  <br>
+  <sub>DAB 页面：复用组、业务、容量、ETI 和 EDI（模拟）</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/settings.png" alt="由服务器目录生成的设置页面，支持搜索" width="90%">
+  <br>
+  <sub>由服务器目录生成的设置页面，支持搜索</sub>
+</p>
+
+<p align="center">
   <img src="docs/screenshots/panel-pa.png" alt="功率放大器面板：功率、驻波比、温度和风扇（模拟）" width="90%">
   <br>
   <sub>功率放大器面板：功率、驻波比、温度和风扇（模拟）</sub>

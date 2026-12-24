@@ -122,6 +122,24 @@ SYNWAVE-SERVER の草案 API を使う最初の Studio で、シミュレーシ�
 </p>
 
 <p align="center">
+  <img src="docs/screenshots/panel-fm.png" alt="FM画面：レベル、MPXスペクトル、パイロット、RDS（シミュレーション）" width="90%">
+  <br>
+  <sub>FM画面：レベル、MPXスペクトル、パイロット、RDS（シミュレーション）</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/panel-dab.png" alt="DAB画面：アンサンブル、サービス、容量、ETI、EDI（シミュレーション）" width="90%">
+  <br>
+  <sub>DAB画面：アンサンブル、サービス、容量、ETI、EDI（シミュレーション）</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/settings.png" alt="サーバーの一覧から作られる設定画面（検索つき）" width="90%">
+  <br>
+  <sub>サーバーの一覧から作られる設定画面（検索つき）</sub>
+</p>
+
+<p align="center">
   <img src="docs/screenshots/panel-pa.png" alt="パワーアンプの画面：電力、定在波比、温度、ファン（シミュレーション）" width="90%">
   <br>
   <sub>パワーアンプの画面：電力、定在波比、温度、ファン（シミュレーション）</sub>

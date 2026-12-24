@@ -122,6 +122,24 @@ Aufgenommen aus dem laufenden Studio gegen SYNWAVE-SERVER mit seinem simulierten
 </p>
 
 <p align="center">
+  <img src="docs/screenshots/panel-fm.png" alt="UKW-Ansicht: Pegel, MPX-Spektrum, Pilotton und RDS (simuliert)" width="90%">
+  <br>
+  <sub>UKW-Ansicht: Pegel, MPX-Spektrum, Pilotton und RDS (simuliert)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/panel-dab.png" alt="DAB-Ansicht: Ensemble, Programme, Kapazität, ETI und EDI (simuliert)" width="90%">
+  <br>
+  <sub>DAB-Ansicht: Ensemble, Programme, Kapazität, ETI und EDI (simuliert)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/settings.png" alt="Einstellungen aus dem Katalog des Servers, mit Suche" width="90%">
+  <br>
+  <sub>Einstellungen aus dem Katalog des Servers, mit Suche</sub>
+</p>
+
+<p align="center">
   <img src="docs/screenshots/panel-pa.png" alt="Verstärkeransicht: Leistung, Stehwellenverhältnis, Temperaturen und Lüfter (simuliert)" width="90%">
   <br>
   <sub>Verstärkeransicht: Leistung, Stehwellenverhältnis, Temperaturen und Lüfter (simuliert)</sub>
