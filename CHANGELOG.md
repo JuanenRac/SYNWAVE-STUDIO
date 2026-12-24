@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Streaming stations: the help of the HE-AAC box and the general help follow the station service, which no longer asks for SBR at 48 kbit/s or less and only takes streams of your own network when they are named in `private_networks`.
 - Settings: under the days of history kept, Studio says how many the disk of the equipment has room for, and why a larger number was refused (needs SYNWAVE-SERVER with `history_space`).
 - RF analyzer: the maintenance account (role `service`) may also tune the receiver (reception only).
 

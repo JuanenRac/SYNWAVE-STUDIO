@@ -36,6 +36,8 @@ With a server that has the streaming stations of SYNWAVE-MUX set up, the Broadca
 4. Watch the level meters; "Listen here" plays a station in the browser.
 5. Change, reorder, save the whole multiplex under a name, stop and start the output.
 
+Streams are taken from internet addresses. A source of your own network or of the server computer has to be named in `private_networks` in the configuration of the station service, else the station stays silent with its alarm. With HE-AAC (SBR) ticked, nothing is asked of the encoder at 48 kbit/s or less.
+
 The output is ETI and EDI only: there is no radio output and nothing is transmitted. The pictures below come from the browser test of
 GitHub Actions, with ten synthetic streams and made-up station names.
 
