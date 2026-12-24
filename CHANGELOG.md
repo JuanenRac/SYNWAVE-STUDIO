@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- PA page: output level by time of day, in four profiles: two slots, weekly slots, date exceptions with a manual override, and a ramp; licensed limit and week view. Needs SYNWAVE-SERVER with it; simulated output only.
 - RDS: the settings are shown in four profiles that each user chooses (basic, intermediate, advanced, complete), with help by each field; a lower profile deletes nothing.
 - RDS: ways of showing the station name (timed frames, scrolling, word by word, blocks, alignment), radio texts in turns, and placeholders for time, date, day and frequency, with an animated receiver preview. What the server does not send yet says so.
 - RDS: saved presets, a weekly timetable with date exceptions and a manual override, texts by time of day, and data sources (MQTT, web answer, stream title, watched file) with a test button. All can be switched off. Needs SYNWAVE-SERVER with these settings; not tried against any receiver.

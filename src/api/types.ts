@@ -863,3 +863,38 @@ export interface StationsView {
   enabled: boolean;
   report: StationsReport | null;
 }
+
+/** A slot of the output level timetable; `days` in the weekly grid, `date` in the exceptions. */
+export interface PowerSlot {
+  enabled: boolean;
+  level_db: number;
+  from: string;
+  to: string;
+  priority: number;
+  days?: number[];
+  date?: string;
+}
+
+export interface PowerTimetable {
+  enabled: boolean;
+  week: PowerSlot[];
+  dates: PowerSlot[];
+  default_level_db: number | null;
+  override_level_db: number | null;
+  override_until: string;
+  ramp_seconds: number;
+}
+
+export interface PowerView {
+  revision: number;
+  timetable: PowerTimetable;
+  max_level_db: number | null;
+  configured_level_db: number;
+  level_db: number;
+  target_level_db: number | null;
+  reason: string;
+  ramping: boolean;
+  on_air: boolean;
+  clock: { now: string; local: string; time_zone: string; synchronised: boolean };
+  simulated: boolean;
+}

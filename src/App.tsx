@@ -29,6 +29,7 @@ import { Fm } from "./views/Fm";
 import { SettingsPanel } from "./views/Settings";
 import { useTrend } from "./useTrend";
 import { Programme } from "./views/Programme";
+import { PowerTimetable } from "./views/power/PowerTimetable";
 import { Rds } from "./views/Rds";
 import { Backup } from "./views/Backup";
 import { Security } from "./views/Security";
@@ -149,6 +150,7 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected }: 
           <Equipment key={area} language={language} text={text} client={client} state={state} now={now} trend={trend} title={text[area]}
             groups={area === "pa" ? PA_GROUPS : POWER_GROUPS} />
         )}
+        {area === "pa" && <PowerTimetable language={language} text={text} client={client} me={state.me} />}
         {area === "rf" && <Emission language={language} text={text} client={client} state={state} now={now} onChanged={changed} />}
         {area === "fm" && <Fm language={language} text={text} client={client} />}
         {area === "dab" && <Dab language={language} text={text} client={client} />}
