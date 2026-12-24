@@ -45,7 +45,7 @@ GPL-3.0-or-later - see LICENSE
 | Technik | React 19, TypeScript, Vite |
 | Ziel | Webbrowser |
 | Lizenz | GPL-3.0-or-later |
-| Tests | 386 (`vitest`) |
+| Tests | 395 (`vitest`) |
 
 ## 📡 Worum es geht
 

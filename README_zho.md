@@ -45,7 +45,7 @@ GPL-3.0-or-later - see LICENSE
 | 技术栈 | React 19, TypeScript, Vite |
 | 目标环境 | 网页浏览器 |
 | 许可证 | GPL-3.0-or-later |
-| 测试 | 386 (`vitest`) |
+| 测试 | 395 (`vitest`) |
 
 ## 📡 项目简介
 
