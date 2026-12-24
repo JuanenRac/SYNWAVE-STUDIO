@@ -22,6 +22,9 @@ import { Multiplex } from "./views/Multiplex";
 import { InputModules } from "./views/InputModules";
 import { Nodes } from "./views/Nodes";
 import { Equipment } from "./views/Equipment";
+import { Dab } from "./views/Dab";
+import { Fm } from "./views/Fm";
+import { SettingsPanel } from "./views/Settings";
 import { useTrend } from "./useTrend";
 import { Programme } from "./views/Programme";
 import { Rds } from "./views/Rds";
@@ -71,6 +74,7 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected }: 
   // Once opened, the programme stays mounted, so that leaving the area does not lose a timetable being edited.
   const [programmeOpened, setProgrammeOpened] = useState(false);
   const [rdsOpened, setRdsOpened] = useState(false);
+  const [settingsOpened, setSettingsOpened] = useState(false);
   const { state, now, refresh } = useStudio(client, onRejected, socket);
   const fresh = isFresh(state.systemAt, now) && !state.offline;
   const transmitter = fresh ? state.system?.transmitter : undefined;
@@ -112,7 +116,7 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected }: 
       </p>
       <nav>
         {areas.map((id) => (
-          <button key={id} type="button" data-area={id} aria-current={id === area ? "page" : undefined} onClick={() => { setArea(id); if (id === "programme") setProgrammeOpened(true); if (id === "rds") setRdsOpened(true); }}>
+          <button key={id} type="button" data-area={id} aria-current={id === area ? "page" : undefined} onClick={() => { setArea(id); if (id === "programme") setProgrammeOpened(true); if (id === "rds") setRdsOpened(true); if (id === "settings") setSettingsOpened(true); }}>
             {text[id]}
           </button>
         ))}
@@ -124,6 +128,10 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected }: 
           <Equipment key={area} language={language} text={text} client={client} state={state} now={now} trend={trend} title={text[area]}
             groups={area === "pa" ? PA_GROUPS : POWER_GROUPS} />
         )}
+        {area === "fm" && <Fm language={language} text={text} client={client} />}
+        {area === "dab" && <Dab language={language} text={text} client={client} />}
+        {/* Stays mounted once opened, so that leaving the area does not lose changes not yet applied. */}
+        {settingsOpened && <div hidden={area !== "settings"}><SettingsPanel language={language} text={text} client={client} me={state.me} generation={state.system?.config_generation} onChanged={changed} /></div>}
         {area === "nodes" && (
           <>
             <Nodes text={text} language={language} client={client} me={state.me} />
@@ -154,7 +162,7 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected }: 
         )}
         {area === "security" && <Security text={text} client={client} me={state.me} />}
         {area === "help" && <Help language={language} text={text} client={client} />}
-        {area !== "dashboard" && area !== "broadcast" && area !== "programme" && area !== "rds" && area !== "alarms" && area !== "nodes" && area !== "pa" && area !== "power" && area !== "profiles" && area !== "maintenance" && area !== "security" && area !== "help" && (
+        {area !== "dashboard" && area !== "broadcast" && area !== "fm" && area !== "dab" && area !== "settings" && area !== "programme" && area !== "rds" && area !== "alarms" && area !== "nodes" && area !== "pa" && area !== "power" && area !== "profiles" && area !== "maintenance" && area !== "security" && area !== "help" && (
           <>
             <h1>{text[area]}</h1>
             <p>{text.pending}</p>

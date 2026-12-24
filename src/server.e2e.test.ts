@@ -161,4 +161,21 @@ describe.skipIf(base === "")("against SYNWAVE-SERVER", () => {
     expect(missed.snapshot_required).toBe(false);
     expect(missed.events.some((event) => event.event_type === "FAULT_CLEARED")).toBe(true);
   });
+
+  it("reads the FM and DAB snapshots, writes a setting and goes back, without touching the transmitter", async () => {
+    const engineer = client("engineer");
+    const fm = (await client("viewer").fm()).data.channels;
+    expect(fm[0]).toMatchObject({ origin: "SIMULATED", channel: 1 });
+    expect((await client("viewer").dab()).data.channels[0]).toMatchObject({ origin: "SIMULATED", capacity: { total_cu: 864 } });
+    const catalog = (await client("viewer").settingsCatalog()).data;
+    expect(catalog.settings.map((spec) => spec.id)).toContain("system.name");
+    const before = (await engineer.settings()).data;
+    await expect(client("viewer").writeSettings(before.generation, { "system.name": "Studio" })).rejects.toMatchObject({ code: "PERMISSION_DENIED" });
+    await expect(engineer.writeSettings(before.generation, { "fm.1.preemphasis_us": 75 })).rejects.toMatchObject({ details: { reason: "confirmation_required" } });
+    const written = await engineer.writeSettings(before.generation, { "system.name": "Studio" });
+    expect(written.values["system.name"]).toBe("Studio");
+    await expect(engineer.writeSettings(before.generation, { "system.name": "Late" })).rejects.toMatchObject({ code: "STALE_REVISION" });
+    expect((await engineer.rollbackSettings(written.generation, true)).values["system.name"]).toBe(before.values["system.name"]);
+    expect((await engineer.system()).data.transmitter).toMatchObject({ transmit: "inhibited" });
+  });
 });

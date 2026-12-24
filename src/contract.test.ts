@@ -65,6 +65,23 @@ const CASES: Case[] = [
     action: "config.create", target: "config", parameters: ["base_generation", "settings", "txn_id"],
     studio: (c) => c.createTransaction("t1", 3, SETTINGS), sdk: (s) => s.createConfigTransaction(SETTINGS, { txnId: "t1", baseGeneration: 3 }),
   },
+  { name: "fm", method: "GET", path: "/api/v1/telemetry/fm", template: "/api/v1/telemetry/fm", studio: (c) => c.fm(), sdk: (s) => s.fmTelemetry() },
+  { name: "dab", method: "GET", path: "/api/v1/telemetry/dab", template: "/api/v1/telemetry/dab", studio: (c) => c.dab(), sdk: (s) => s.dabTelemetry() },
+  { name: "settings", method: "GET", path: "/api/v1/settings", template: "/api/v1/settings", studio: (c) => c.settings(), sdk: (s) => s.settings() },
+  {
+    name: "settings-catalog", method: "GET", path: "/api/v1/settings/catalog", template: "/api/v1/settings/catalog",
+    studio: (c) => c.settingsCatalog(), sdk: (s) => s.settingsCatalog(),
+  },
+  {
+    name: "settings-write", method: "POST", path: "/api/v1/settings", template: "/api/v1/settings", action: "settings.write", target: "settings",
+    parameters: ["base_generation", "changes", "confirm"],
+    studio: (c) => c.writeSettings(3, SETTINGS, true), sdk: (s) => s.writeSettings(SETTINGS, { baseGeneration: 3, confirm: true }),
+  },
+  {
+    name: "settings-rollback", method: "POST", path: "/api/v1/settings/rollback", template: "/api/v1/settings/rollback",
+    action: "settings.rollback", target: "settings", parameters: ["base_generation", "confirm"],
+    studio: (c) => c.rollbackSettings(3, true), sdk: (s) => s.rollbackSettings({ baseGeneration: 3, confirm: true }),
+  },
   ...STEPS.map((step): Case => ({
     name: `transaction-${step}`, method: "POST", path: `/api/v1/config-transactions/t1/${step}`,
     template: `/api/v1/config-transactions/{id}/${step}`, action: `config.${step}`, target: "t1",

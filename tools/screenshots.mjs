@@ -186,6 +186,19 @@ try {
     await shot(`panel-${panel}`);
   }
 
+  // The FM and DAB signal of the simulated equipment, and the settings of the catalog.
+  for (const panel of ["fm", "dab"]) {
+    await area(panel);
+    await page.locator(".broadcast .channel").first().waitFor();
+    await shot(`panel-${panel}`);
+  }
+  await area("settings");
+  await page.locator(".settings [data-setting]").first().waitFor();
+  // The top of the page only: with every setting it is several screens long.
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForTimeout(400);
+  await page.screenshot({ path: join(output, "settings.png") });
+
   await area("analyzer");
   await shot("area-pending");
 
