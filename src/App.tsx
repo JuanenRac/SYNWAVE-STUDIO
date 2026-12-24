@@ -21,6 +21,8 @@ import { Login, type Credentials } from "./views/Login";
 import { Multiplex } from "./views/Multiplex";
 import { InputModules } from "./views/InputModules";
 import { Nodes } from "./views/Nodes";
+import { Equipment } from "./views/Equipment";
+import { useTrend } from "./useTrend";
 import { Programme } from "./views/Programme";
 import { Rds } from "./views/Rds";
 import { Backup } from "./views/Backup";
@@ -47,6 +49,10 @@ function LanguagePicker({ text, language, onChange }: { text: Texts; language: L
   );
 }
 
+/** The groups of the catalog of quantities that each of the two areas shows. */
+const PA_GROUPS = ["pa", "thermal", "fans"] as const;
+const POWER_GROUPS = ["supply", "psu"] as const;
+
 const Brand = () => <strong>SYN<span>WAVE</span> Studio</strong>;
 
 /** The signed-in page: the permanent header, the menu of the areas and the area chosen. */
@@ -71,6 +77,7 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected }: 
   const condition = transmitter?.rf_condition ?? "UNKNOWN";
   const mute = muteState(transmitter);
   const critical = state.alarms.filter((alarm) => alarm.active && alarm.severity === "CRITICAL").length;
+  const trend = useTrend(state.readings, state.readingsAt);
   const changed = useCallback(() => void refresh(), [refresh]);
   const notices = useNotices(state.alarms, state.systemAt !== null, language);
   const views = { text, language, client, state, now, onChanged: changed };
@@ -113,6 +120,10 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected }: 
       <main>
         {area === "dashboard" && <Dashboard text={text} client={client} state={state} now={now} onChanged={changed} />}
         {area === "alarms" && <Alarms {...views} notices={notices} />}
+        {(area === "pa" || area === "power") && (
+          <Equipment key={area} language={language} text={text} client={client} state={state} now={now} trend={trend} title={text[area]}
+            groups={area === "pa" ? PA_GROUPS : POWER_GROUPS} />
+        )}
         {area === "nodes" && (
           <>
             <Nodes text={text} language={language} client={client} me={state.me} />
@@ -143,7 +154,7 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected }: 
         )}
         {area === "security" && <Security text={text} client={client} me={state.me} />}
         {area === "help" && <Help language={language} text={text} client={client} />}
-        {area !== "dashboard" && area !== "broadcast" && area !== "programme" && area !== "rds" && area !== "alarms" && area !== "nodes" && area !== "profiles" && area !== "maintenance" && area !== "security" && area !== "help" && (
+        {area !== "dashboard" && area !== "broadcast" && area !== "programme" && area !== "rds" && area !== "alarms" && area !== "nodes" && area !== "pa" && area !== "power" && area !== "profiles" && area !== "maintenance" && area !== "security" && area !== "help" && (
           <>
             <h1>{text[area]}</h1>
             <p>{text.pending}</p>

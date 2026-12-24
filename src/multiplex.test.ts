@@ -10,7 +10,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
-  CAPACITY_CU, emptyMultiplex, fromMuxConfig, isDocument, largestBitrate, problems, readMultiplex, sizeCu, toMuxConfig, usedCu,
+  CAPACITY_CU, emptyMultiplex, fromMuxConfig, isDocument, largestBitrate, problems, readMultiplex, sizeCu, toMuxConfig, UEP_CU, usedCu,
   type MultiplexDocument,
 } from "./multiplex";
 
@@ -113,5 +113,21 @@ describe("the shared cases of SYNWAVE-CORE", () => {
     const cases = JSON.parse(readFileSync(shared, "utf8")) as { valid: unknown[]; invalid: { why: string; document: unknown }[] };
     for (const document of cases.valid) expect(isDocument(document) && problems(document).length === 0).toBe(true);
     for (const { why, document } of cases.invalid) expect(isDocument(document) && problems(document).length === 0, why).toBe(false);
+  });
+});
+
+const rules = resolve(core, "schemas", "catalog", "multiplex-cases.json");
+
+describe("the multiplex cases of SYNWAVE-CORE", () => {
+  (existsSync(rules) ? it : it.skip)("accept, refuse and count as they say, with the same table of unequal protection", () => {
+    const shared = JSON.parse(readFileSync(rules, "utf8")) as {
+      uep_cu: Record<string, (number | null)[]>;
+      cases: { name: string; config: unknown; accepted: boolean; used_cu?: number }[];
+    };
+    expect(Object.fromEntries(Object.entries(UEP_CU).map(([bitrate, sizes]) => [bitrate, [...sizes]]))).toEqual(shared.uep_cu);
+    for (const item of shared.cases) {
+      expect(isDocument(item.config) && problems(item.config).length === 0, item.name).toBe(item.accepted);
+      if (item.accepted) expect(usedCu(item.config as MultiplexDocument), item.name).toBe(item.used_cu);
+    }
   });
 });
