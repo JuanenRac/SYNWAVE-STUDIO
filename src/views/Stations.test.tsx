@@ -82,6 +82,11 @@ describe("the streaming stations", () => {
     for (const action of ["station-add", "station-edit", "station-remove", "station-monitor"]) expect(find(action), action).toBeNull();
   });
 
+  it("let the administrator change them too", async () => {
+    await show({ permissions: ["read", "administer"] });
+    for (const action of ["station-add", "station-edit", "station-remove"]) expect(find(action), action).not.toBeNull();
+  });
+
   it("add, change, remove after a confirmation and play on the server computer", async () => {
     const sent = await show();
     await click("station-remove");
