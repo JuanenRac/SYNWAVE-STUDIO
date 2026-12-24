@@ -221,6 +221,7 @@ test("a multiplex of ten streaming stations is made, changed, played, listened t
   // Changes: one station as DAB (Layer II), another name, the order.
   await page.locator('[data-station="1"] [data-action="station-edit"]').click();
   await page.getByTestId("station-form").locator('select[name="codec"]').selectOption("dab");
+  await page.getByTestId("station-form").locator('select[name="bitrate_kbps"]').selectOption("128");
   await shot(page, "06-edit-form");
   await action(page, "station-save").click();
   await expect(page.getByTestId("station-form")).toHaveCount(0, { timeout: 20_000 });

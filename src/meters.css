@@ -71,3 +71,6 @@ p.empty { padding: 1.6rem 1rem; border: 1px dashed var(--line); border-radius: 1
 .logo-field input, .logo-field button { margin: 0; }
 .stations .row { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .stations .row button { margin: 0; }
+.events { display: grid; gap: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); font-size: 0.84rem; }
+.stations .events li { margin: 0; padding: 0.3rem 0.2rem; border: 0; border-bottom: 1px solid color-mix(in srgb, var(--line) 40%, transparent); border-radius: 0; background: none; }
+.events time { display: inline-block; min-width: 6.5rem; color: var(--muted); font-variant-numeric: tabular-nums; }

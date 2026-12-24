@@ -24,7 +24,7 @@ function Channel({ name, peak, rms, hold, clip, clipWord, none }: {
   const shown = peak === null ? "—" : `${peak.toFixed(0)} dBFS`;
   return (
     <div className="vu-channel">
-      <span className="vu-side">{name}</span>
+      <span className="vu-side" title={name}>{Array.from(name)[0]}</span>
       <div className="vu-track" role="meter" aria-label={name} aria-valuemin={FLOOR_DB} aria-valuemax={0}
         aria-valuenow={Math.round(Math.max(FLOOR_DB, peak ?? FLOOR_DB))} aria-valuetext={peak === null ? none : shown}>
         <div className="vu-cover" style={{ width: `${100 - meterPosition(peak)}%` }} />

@@ -19,6 +19,8 @@ import { VuMeter } from "./VuMeter";
 
 const POLL_MS = 500;
 const LEVELS_MS = 100;
+/** The newest source changes; the service keeps the others. */
+const EVENTS_SHOWN = 6;
 /** ETSI codes of the languages offered; the names come from the browser. */
 const LANGUAGES: readonly [number, string][] = [[10, "es"], [3, "ca"], [13, "eu"], [19, "gl"], [9, "en"], [15, "fr"], [8, "de"], [21, "it"], [33, "pt"]];
 const BITRATES = Array.from({ length: 21 }, (_, index) => 32 + index * 8);
@@ -573,7 +575,7 @@ export function Stations({ language, text, client, me, onAvailable }: {
             <>
               <h3>{own.events}</h3>
               <ul className="events">
-                {[...report.events].reverse().map((item, index) => (
+                {report.events.slice(-EVENTS_SHOWN).reverse().map((item, index) => (
                   <li key={`${item.time}-${item.station}-${index}`}><time dateTime={item.time}>{clock(item.time, language)}</time> {item.name}: {source(item.on_air)}</li>
                 ))}
               </ul>
