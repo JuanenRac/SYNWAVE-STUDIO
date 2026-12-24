@@ -39,6 +39,7 @@ import { Emission } from "./views/Emission";
 import { StopButton } from "./views/StopButton";
 import { Updates } from "./views/Updates";
 import { ThemePicker } from "./views/ThemePicker";
+import { Sidebar } from "./views/Sidebar";
 
 interface Connections {
   base?: string;
@@ -90,43 +91,51 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected }: 
   const changed = useCallback(() => void refresh(), [refresh]);
   const notices = useNotices(state.alarms, state.systemAt !== null, language);
   const views = { text, language, client, state, now, onChanged: changed };
+  const choose = (id: Area) => {
+    setArea(id);
+    if (id === "programme") setProgrammeOpened(true);
+    if (id === "rds") setRdsOpened(true);
+    if (id === "settings") setSettingsOpened(true);
+  };
 
   return (
     <div className="shell">
       <header>
-        <Brand />
-        {!closed && (
-          <>
-            <span role="status" data-testid="connection">
-              {state.offline ? <Mark shape="octagon" sign="×" tone="alarm" text={text.offline} />
-                : state.live ? <Mark shape="circle" sign="✓" text={text.connected} />
-                  : <Mark shape="dashed" sign="…" tone="attention" text={text.reconnecting} />}
-            </span>
-            <span data-testid="transmitter">{text.transmitterState}: {transmitter ? label(text, "tx", transmitter.state) : "—"}</span>
-            <span data-testid="rf">{text.rfCondition}: <RfMark condition={condition} text={label(text, "rf", condition)} /></span>
-          </>
+        <div className="top-status">
+          {!closed && (
+            <>
+              <span className="chip" role="status" data-testid="connection">
+                {state.offline ? <Mark shape="octagon" sign="×" tone="alarm" text={text.offline} />
+                  : state.live ? <Mark shape="circle" sign="✓" text={text.connected} />
+                    : <Mark shape="dashed" sign="…" tone="attention" text={text.reconnecting} />}
+              </span>
+              <span className="chip" data-testid="transmitter">{text.transmitterState}: {transmitter ? label(text, "tx", transmitter.state) : "—"}</span>
+              <span className="chip" data-testid="rf" data-condition={condition}>{text.rfCondition}: <RfMark condition={condition} text={label(text, "rf", condition)} /></span>
+            </>
+          )}
+          {mute !== "NO_REPORT" && mute !== "UNKNOWN" && (
+            <span className="chip" data-testid="mute-state" data-mute={mute}>{text.muteState}: <MuteMark state={mute} text={label(text, "mute", mute)} /></span>
+          )}
+          {critical > 0 && <span className="chip chip-alarm"><SeverityMark severity="CRITICAL" text={`${text.criticalAlarms}: ${critical}`} /></span>}
+        </div>
+        {/* The requests that only take RF away, apart from everything else. */}
+        {may(state.me, "inhibit") && (
+          <div className="danger-zone">
+            <StopButton language={language} text={text} client={client} onChanged={changed} />
+            <RfMute text={text} client={client} onChanged={changed} />
+          </div>
         )}
-        {mute !== "NO_REPORT" && mute !== "UNKNOWN" && (
-          <span data-testid="mute-state" data-mute={mute}>{text.muteState}: <MuteMark state={mute} text={label(text, "mute", mute)} /></span>
-        )}
-        {critical > 0 && <SeverityMark severity="CRITICAL" text={`${text.criticalAlarms}: ${critical}`} />}
-        {may(state.me, "inhibit") && <StopButton language={language} text={text} client={client} onChanged={changed} />}
-        {may(state.me, "inhibit") && <RfMute text={text} client={client} onChanged={changed} />}
-        {state.me && <span className="spacer" data-testid="user">{text.user}: {state.me.actor} ({label(text, "role", state.me.role)})</span>}
-        {picker}
-        <button type="button" data-testid="sign-out" onClick={onSignOut}>{text.signOut}</button>
+        <div className="top-tools">
+          {state.me && <span className="user" data-testid="user">{text.user}: {state.me.actor} ({label(text, "role", state.me.role)})</span>}
+          {picker}
+          <button type="button" data-testid="sign-out" onClick={onSignOut}>{text.signOut}</button>
+        </div>
       </header>
       <p className="banner">
         {state.system?.simulated && <Mark shape="triangle" sign="!" tone="attention" text={text.simulated} />}
         <span>{text.noTransmit}</span>
       </p>
-      <nav>
-        {areas.map((id) => (
-          <button key={id} type="button" data-area={id} aria-current={id === area ? "page" : undefined} onClick={() => { setArea(id); if (id === "programme") setProgrammeOpened(true); if (id === "rds") setRdsOpened(true); if (id === "settings") setSettingsOpened(true); }}>
-            {text[id]}
-          </button>
-        ))}
-      </nav>
+      <Sidebar brand={<Brand />} language={language} text={text} areas={areas} area={area} onChoose={choose} />
       <main>
         {area !== "help" && <ScreenHelp key={`help-${area}`} language={language} topic={area} />}
         {area === "dashboard" && <Dashboard text={text} client={client} state={state} now={now} onChanged={changed} />}
