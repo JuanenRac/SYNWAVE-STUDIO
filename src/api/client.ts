@@ -17,6 +17,7 @@ import {
   type Capabilities, type LevelCeiling, type Destination, type NodeList, type InputModuleList, type QuantityCatalog, type HistorySeries, type HistoryExport,
   type FmSnapshot, type DabSnapshot, type DabChain, DabMultiplexView, type SettingsCatalog, type SettingsView,
   type AnalyzerAnswer, type AnalyzerSummary, type NotificationsView, type SupervisorService,
+  type StationFields, type StationsView,
 } from "./types";
 
 export type FailureCode = ApiCode | "NETWORK";
@@ -265,6 +266,59 @@ export class Client {
 
   removeNode(id: string) {
     return this.request<NodeList>("POST", `/api/nodes/${encodeURIComponent(id)}/delete`, { confirm: true });
+  }
+
+  /** The DAB+ streaming stations of the server computer. None of these routes leads towards emission. */
+  stations() {
+    return this.request<StationsView>("GET", "/api/stations");
+  }
+
+  addStation(fields: StationFields) {
+    return this.request<object>("POST", "/api/stations", fields);
+  }
+
+  changeStation(id: number, fields: StationFields) {
+    return this.request<object>("POST", `/api/stations/${id}`, fields);
+  }
+
+  removeStation(id: number) {
+    return this.request<object>("POST", `/api/stations/${id}/delete`, {});
+  }
+
+  /** The station heard on the audio output of the server computer, or none. */
+  monitorStation(id: number | null) {
+    return this.request<object>("POST", "/api/stations/monitor", { station: id });
+  }
+
+  uploadStationLogo(id: number, picture: Blob) {
+    return this.request<object>("POST", `/api/stations/${id}/logo`, undefined, { data: picture, headers: { "Content-Type": "application/octet-stream" } });
+  }
+
+  removeStationLogo(id: number) {
+    return this.request<object>("POST", `/api/stations/${id}/logo/delete`, {});
+  }
+
+  /** An answer that is not an envelope: a picture or a stream. */
+  private async raw(path: string, signal: AbortSignal): Promise<Response> {
+    let response: Response;
+    try {
+      response = await this.transport(this.base + path, { headers: { Authorization: `Bearer ${this.session.token}` }, cache: "no-store", signal });
+    } catch {
+      throw new ApiFailure("NETWORK");
+    }
+    if (!response.ok) throw new ApiFailure("NOT_FOUND");
+    return response;
+  }
+
+  async stationLogo(id: number): Promise<Blob> {
+    return (await this.raw(`/api/stations/${id}/logo`, AbortSignal.timeout(10_000))).blob();
+  }
+
+  /** The audio of a station, until `signal` stops it. */
+  async stationAudio(id: number, signal: AbortSignal): Promise<ReadableStream<Uint8Array>> {
+    const { body } = await this.raw(`/api/stations/${id}/listen`, signal);
+    if (!body) throw new ApiFailure("NETWORK");
+    return body;
   }
 
   inputModules() {
