@@ -26,6 +26,8 @@ export const ja: Texts = {
   mute_NO_REPORT: "ミュート確認の報告なし", mute_UNKNOWN: "不明",
   referenceTitle: "時刻基準", ref_GNSS: "GNSS", ref_EXTERNAL_10MHZ: "外部 10 MHz", ref_EXTERNAL_1PPS: "外部 1 PPS", ref_NONE: "基準なし", ref_UNKNOWN: "読み取れません",
   holdoverLeft: "基準なしでの残り時間", holdoverFm: "FM", holdoverDab: "DAB",
+  holdoverRenew: "猶予を更新（FM のみ）", holdoverRenewConfirm: "基準なしの新しい猶予を始めますか。FM のみです。アームも送信もしません。",
+  holdoverDabWaits: "DAB が有効です。基準の復帰を待つ必要があります。", holdoverNoPeriod: "基準なしの猶予が設定されていません。",
   localOnlyTitle: "「ローカルのみ」ロック", lock_SET: "設定中", lock_OFF: "解除", lock_UNREADABLE: "読み取れないため設定中とみなします",
   muteRequest: "RF ミュートを要求", muteConfirm: "サーバーに RF のミュートを要求しますか。ミュートするだけで、送信が始まることはありません。",
   muteSent: "ミュートを要求しました。RF の状態を確認してください。", clearFault: "故障を解除",

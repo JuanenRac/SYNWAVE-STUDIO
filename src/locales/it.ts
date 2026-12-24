@@ -27,6 +27,8 @@ export const it: Texts = {
   mute_NO_REPORT: "Nessuna conferma del silenziamento segnalata", mute_UNKNOWN: "Sconosciuto",
   referenceTitle: "Riferimento di tempo", ref_GNSS: "GNSS", ref_EXTERNAL_10MHZ: "10 MHz esterno", ref_EXTERNAL_1PPS: "1 PPS esterno", ref_NONE: "Nessun riferimento", ref_UNKNOWN: "Non leggibile",
   holdoverLeft: "Tempo rimasto senza riferimento", holdoverFm: "FM", holdoverDab: "DAB",
+  holdoverRenew: "Rinnova il tempo (solo FM)", holdoverRenewConfirm: "Iniziare un nuovo periodo senza riferimento? Solo FM. Non arma e non trasmette nulla.",
+  holdoverDabWaits: "Il DAB è attivo: deve attendere il riferimento.", holdoverNoPeriod: "Non è configurato alcun periodo senza riferimento.",
   localOnlyTitle: "Blocco «solo locale»", lock_SET: "Attivo", lock_OFF: "Non attivo", lock_UNREADABLE: "Non leggibile: considerato attivo",
   muteRequest: "Richiedi silenziamento RF",
   muteConfirm: "Chiedere al server di silenziare la RF? Silenzia soltanto; non avvia mai la trasmissione.",

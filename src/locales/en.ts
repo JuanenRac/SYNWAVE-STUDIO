@@ -22,6 +22,8 @@ export const en = {
   mute_NO_REPORT: "No mute confirmation reported", mute_UNKNOWN: "Unknown",
   referenceTitle: "Time reference", ref_GNSS: "GNSS", ref_EXTERNAL_10MHZ: "External 10 MHz", ref_EXTERNAL_1PPS: "External 1 PPS", ref_NONE: "No reference", ref_UNKNOWN: "Cannot be read",
   holdoverLeft: "Time left without a reference", holdoverFm: "FM", holdoverDab: "DAB",
+  holdoverRenew: "Renew the time (FM only)", holdoverRenewConfirm: "Start a new period without a reference? FM only. It arms and transmits nothing.",
+  holdoverDabWaits: "DAB is enabled: it waits for the reference.", holdoverNoPeriod: "No time without a reference is configured.",
   localOnlyTitle: "Local only lock", lock_SET: "Set", lock_OFF: "Not set", lock_UNREADABLE: "Cannot be read: taken as set",
   muteRequest: "Request RF mute", muteConfirm: "Ask the server to mute RF? This only mutes; it never starts transmission.",
   muteSent: "Mute requested. Check the RF condition.", clearFault: "Clear fault",

@@ -5,8 +5,9 @@
 // =============================================================================
 // The transmitter at a glance: its state, what RF does, what blocks it, the
 // active alarms (acknowledgeable) and whether the telemetry can still be
-// believed. It only reads and acknowledges; the request to mute RF lives in the
-// permanent header, so it is within reach from every area.
+// believed. It reads, acknowledges and, without the time reference, renews the time
+// left for FM after a confirmation; the request to mute RF lives in the permanent
+// header, so it is within reach from every area.
 import { useState } from "react";
 import { ApiFailure, type Client, type FailureCode } from "../api/client";
 import { label, type Texts } from "../i18n";
@@ -33,6 +34,8 @@ export function StatusPanel({ text, client, state, now, onChanged }: {
 }) {
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<FailureCode | null>(null);
+  const [renewing, setRenewing] = useState(false);
+  const [refused, setRefused] = useState<string | null>(null);
   const fresh = isFresh(state.systemAt, now) && !state.offline;
   const transmitter = fresh ? state.system?.transmitter : undefined;
   const condition = transmitter?.rf_condition ?? "UNKNOWN";
@@ -52,6 +55,23 @@ export function StatusPanel({ text, client, state, now, onChanged }: {
       await client.acknowledge(id);
     } catch (failure) {
       setError(failure instanceof ApiFailure ? failure.code : "INTERNAL_FAULT");
+    }
+    setBusy(null);
+    onChanged();
+  };
+
+  const renew = async () => {
+    setRenewing(false);
+    setBusy("holdover");
+    setError(null);
+    setRefused(null);
+    try {
+      await client.renewHoldover();
+    } catch (failure) {
+      const reason = failure instanceof ApiFailure ? failure.details.reason : undefined;
+      if (reason === "dab_needs_reference") setRefused(text.holdoverDabWaits);
+      else if (reason === "period_not_configured") setRefused(text.holdoverNoPeriod);
+      else setError(failure instanceof ApiFailure ? failure.code : "INTERNAL_FAULT");
     }
     setBusy(null);
     onChanged();
@@ -82,6 +102,15 @@ export function StatusPanel({ text, client, state, now, onChanged }: {
             {reference.lost_at !== null && reference.remaining_s.fm !== null && reference.remaining_s.dab !== null && (
               <span>{text.holdoverLeft}: {text.holdoverFm} {clockText(reference.remaining_s.fm)} · {text.holdoverDab} {clockText(reference.remaining_s.dab)}</span>
             )}
+            {reference.lost_at !== null && may(state.me, "arm") && (renewing ? (
+              <span className="confirm" role="alertdialog" aria-label={text.holdoverRenewConfirm}>
+                <span>{text.holdoverRenewConfirm}</span>
+                <button type="button" data-action="holdover-confirm" disabled={busy !== null} onClick={() => void renew()}>{text.confirm}</button>
+                <button type="button" data-action="holdover-cancel" onClick={() => setRenewing(false)}>{text.cancel}</button>
+              </span>
+            ) : (
+              <button type="button" data-action="holdover-renew" disabled={busy !== null} onClick={() => setRenewing(true)}>{text.holdoverRenew}</button>
+            ))}
           </div>
         )}
         {lockState && (
@@ -104,6 +133,7 @@ export function StatusPanel({ text, client, state, now, onChanged }: {
         </div>
       </div>
       {error && <p role="alert" className="problem">{label(text, "err", error)}</p>}
+      {refused && <p role="alert" className="problem">{refused}</p>}
       <h3>{text.activeAlarms}</h3>
       {active.length === 0 ? <p data-testid="panel-no-alarms">{text.noAlarms}</p> : (
         <ul className="panel-alarms">
