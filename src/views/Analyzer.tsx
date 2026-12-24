@@ -3,22 +3,23 @@
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // GPL-3.0-or-later - see LICENSE
 // =============================================================================
-// What the RF analyzer received, as the server passes it on: the link, the channel,
-// the signals found, the spectrum (with max hold and average) and its waterfall,
+// What the RF analyzer received, as the server passes it on: the link, the live
+// spectrum and waterfall (LiveSpectrum), the channel, the signals found,
 // the FM and DAB figures, the DAB constellation and impulse response and the DAB
 // mask. Levels are relative and uncalibrated. It only reads.
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { ANALYZER_TEXT, type AnalyzerTexts } from "../analyzerText";
 import { ApiFailure, type Client } from "../api/client";
 import type { AnalyzerAnswer, AnalyzerDocument, AnalyzerMask, AnalyzerSummary } from "../api/types";
 import type { Language, Texts } from "../i18n";
 import { STATE_STALE_MS } from "../model";
+import { LiveSpectrum } from "./LiveSpectrum";
 import { Mark } from "./Marks";
 import { Facts, MISSING } from "./snapshotParts";
-import { SNAPSHOT_POLL_MS } from "./useSnapshots";
 
-/** The levels drawn, in dB relative to full scale: what is below or above stays at the edge. */
-const FLOOR = -120;
+/** How often the server is asked: the spectrum is shown as soon as the server has a new one. */
+export const LIVE_POLL_MS = 1000;
+/** The top of the decibel figures: what is above or below the floor of a plot stays at the edge. */
 const CEILING = 0;
 /** The composite is drawn in dB against this deviation, down to the floor below. */
 const FULL_DEVIATION_HZ = 75_000;
@@ -27,7 +28,7 @@ const COMPOSITE_FLOOR = -80;
 const IMPULSE_FLOOR = -60;
 /** The constellation is scaled to a mean size of one: points further out than this stay at the edge. */
 const CONSTELLATION_EDGE = 1.6;
-/** Most points of a line or columns of the waterfall; more bins are folded, keeping the strongest. */
+/** Most points of a line; more bins are folded, keeping the strongest. */
 const POINTS = 600;
 
 interface Parts {
@@ -87,7 +88,7 @@ function useAnalyzer(client: Client): Seen {
       busy = false;
     };
     void ask();
-    const timer = setInterval(() => void ask(), SNAPSHOT_POLL_MS);
+    const timer = setInterval(() => void ask(), LIVE_POLL_MS);
     return () => {
       shown = false;
       clearInterval(timer);
@@ -117,38 +118,17 @@ export function fold(values: number[], points = POINTS): number[] {
   });
 }
 
-/** A further line of the same plot: told apart by its dashes and its name, not by colour alone. */
-interface Trace {
-  id: "max" | "average";
-  name: string;
-  values: number[];
-}
-
-function Line({ values, floor, name, caption, own, traces = [] }: { values: number[]; floor: number; name: string; caption: string; own?: string; traces?: Trace[] }) {
+function Line({ values, floor, name, caption }: { values: number[]; floor: number; name: string; caption: string }) {
   const y = (level: number) => ((CEILING - Math.min(CEILING, Math.max(floor, level))) / (CEILING - floor)) * 40;
-  const points = (series: number[]) => {
-    const drawn = fold(series);
-    return drawn.map((level, index) => `${((index / Math.max(1, drawn.length - 1)) * 100).toFixed(2)},${y(level).toFixed(2)}`).join(" ");
-  };
+  const drawn = fold(values);
+  const points = drawn.map((level, index) => `${((index / Math.max(1, drawn.length - 1)) * 100).toFixed(2)},${y(level).toFixed(2)}`).join(" ");
   return (
     <figure className="plot">
       <svg viewBox="0 0 100 40" preserveAspectRatio="none" role="img" aria-label={name}>
         <title>{name}</title>
-        {traces.map((trace) => <polyline key={trace.id} data-trace={trace.id} points={points(trace.values)} />)}
-        <polyline data-trace="latest" points={points(values)} />
+        <polyline points={points} />
       </svg>
-      <figcaption>
-        {traces.length > 0 && (
-          <span className="legend">
-            {[{ id: "latest", name: own ?? name }, ...traces].map((trace) => (
-              <span key={trace.id} data-legend={trace.id}>
-                <svg viewBox="0 0 24 4" aria-hidden="true"><line data-trace={trace.id} x1="0" y1="2" x2="24" y2="2" /></svg> {trace.name}
-              </span>
-            ))}
-          </span>
-        )}
-        {caption}
-      </figcaption>
+      <figcaption>{caption}</figcaption>
     </figure>
   );
 }
@@ -164,33 +144,6 @@ function Constellation({ i, q, name, caption }: { i: number[]; q: number[]; name
         <line x1="0" y1={-CONSTELLATION_EDGE} x2="0" y2={CONSTELLATION_EDGE} />
         {i.map((value, index) => <circle key={index} cx={at(value)} cy={at(-q[index]!)} r="0.025" />)}
       </svg>
-      <figcaption>{caption}</figcaption>
-    </figure>
-  );
-}
-
-/** From dark through red to white as the level rises, so that strength is also lightness. */
-export function colour(level: number): string {
-  const share = (Math.min(CEILING, Math.max(FLOOR, level)) - FLOOR) / (CEILING - FLOOR);
-  return `hsl(${Math.round(260 + share * 130) % 360} 85% ${Math.round(6 + share * 88)}%)`;
-}
-
-function Waterfall({ rows, name, caption }: { rows: number[][]; name: string; caption: string }) {
-  const canvas = useRef<HTMLCanvasElement>(null);
-  const folded = rows.map((row) => fold(row));
-  const width = Math.max(1, ...folded.map((row) => row.length));
-  useEffect(() => {
-    const context = canvas.current?.getContext("2d");
-    if (!context) return;
-    context.clearRect(0, 0, width, folded.length);
-    folded.forEach((row, line) => row.forEach((level, column) => {
-      context.fillStyle = colour(level);
-      context.fillRect(column, line, 1, 1);
-    }));
-  });
-  return (
-    <figure className="plot">
-      <canvas ref={canvas} width={width} height={Math.max(1, folded.length)} role="img" aria-label={name} data-rows={folded.length} />
       <figcaption>{caption}</figcaption>
     </figure>
   );
@@ -278,30 +231,6 @@ function Signals({ own, signals }: { own: AnalyzerTexts; signals: unknown }) {
         </div>
       )}
     </section>
-  );
-}
-
-function Spectrum({ own, spectrum, waterfall }: { own: AnalyzerTexts; spectrum: AnalyzerDocument; waterfall: AnalyzerDocument }) {
-  const document = object(spectrum.spectrum);
-  const levels = numbers(document.levels);
-  const first = number(document.first_offset_hz);
-  const bin = number(document.bin_hz);
-  const rows = (Array.isArray(waterfall.rows) ? waterfall.rows : []).map((row) => numbers(object(row).levels)).filter((row) => row.length > 1);
-  const span = first === null || bin === null ? MISSING : `${(first / 1000).toFixed(0)}…${((first + bin * (levels.length - 1)) / 1000).toFixed(0)} kHz`;
-  const traces = ([["max", own.maxHold, document.max_hold], ["average", own.average, document.average]] as const)
-    .map(([id, name, values]) => ({ id, name, values: numbers(values) }))
-    .filter((trace) => trace.values.length === levels.length);
-  const blocks = number(document.trace_blocks);
-  return (
-    <>
-      <h2>{own.spectrum}</h2>
-      {levels.length > 1
-        ? <Line values={levels} floor={FLOOR} name={own.spectrum} own={own.latest} traces={traces}
-            caption={`${span} · ${FLOOR}…${CEILING} dBFS${traces.length > 0 && blocks !== null ? ` · ${own.accumulated}: ${blocks}` : ""}`} />
-        : <p className="hint">{own.spectrum}: {MISSING}</p>}
-      <h2>{own.waterfall}</h2>
-      {rows.length > 0 ? <Waterfall rows={rows} name={own.waterfall} caption={`${own.oldestFirst} · ${FLOOR}…${CEILING} dBFS`} /> : <p className="hint">{own.waterfall}: {MISSING}</p>}
-    </>
   );
 }
 
@@ -471,11 +400,11 @@ export function Analyzer({ language, text, client }: { language: Language; text:
             [own.age, write(age, "s", 0)],
           ]} />
           {word(reading.error) !== null && <p role="alert" className="problem">{word(reading.error)}</p>}
+          {parts !== null && <LiveSpectrum language={language} spectrum={object(parts.spectrum.reading)} waterfall={object(parts.waterfall.reading)} />}
           <Channel own={own} reading={reading} />
           <Signals own={own} signals={reading.signals} />
           {parts !== null && (
             <>
-              <Spectrum own={own} spectrum={object(parts.spectrum.reading)} waterfall={object(parts.waterfall.reading)} />
               <Fm own={own} reading={object(parts.fm.reading)} />
               <Dab own={own} reading={object(parts.dab.reading)} />
             </>

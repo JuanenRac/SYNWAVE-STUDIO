@@ -14,7 +14,9 @@ import { Client } from "../api/client";
 import type { Action } from "../api/types";
 import { CHANNEL_TEXT } from "../channelText";
 import { LANGUAGE_NAMES, TEXT, type Language } from "../i18n";
-import { Analyzer, colour, fold } from "./Analyzer";
+import { colour } from "../spectrumMath";
+import { SPECTRUM_TEXT } from "../spectrumText";
+import { Analyzer, fold } from "./Analyzer";
 import { NoticeChannels } from "./NoticeChannels";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -46,7 +48,9 @@ let root: Root;
 let drawn: number;
 beforeEach(() => {
   drawn = 0;
-  vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue({ clearRect: () => undefined, fillRect: () => { drawn += 1; } } as unknown as CanvasRenderingContext2D);
+  const context: Record<string, unknown> = { fillRect: () => { drawn += 1; }, measureText: () => ({ width: 10 }) };
+  for (const name of ["setTransform", "setLineDash", "beginPath", "moveTo", "lineTo", "stroke", "strokeRect", "fillText", "save", "restore"]) context[name] = () => undefined;
+  vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(context as unknown as CanvasRenderingContext2D);
 });
 afterEach(() => {
   act(() => root.unmount());
@@ -86,25 +90,22 @@ describe("the panel of the RF analyzer", () => {
     expect(facts("channel").slice(0, 2)).toEqual(["227.360 MHz", "-12.3 dBFS"]);
     expect(facts("channel")[5]).toBe("—");
     expect(box.querySelector('[data-testid="mask-verdict"]')!.textContent).toContain(ANALYZER_TEXT.en.maskExceeded);
-    expect(box.querySelectorAll(".plot polyline")).toHaveLength(1);
+    expect(box.querySelectorAll(".plot polyline")).toHaveLength(0);
+    expect(box.querySelector('[data-testid="live-origin"]')!.textContent).toContain(SPECTRUM_TEXT.en.simulated);
     expect(box.querySelector("canvas")!.getAttribute("data-rows")).toBe("2");
-    expect(drawn).toBeGreaterThanOrEqual(6);
+    expect(drawn).toBeGreaterThan(100);
     expect(box.querySelector('[data-testid="fm-status"]')!.textContent).toBe(ANALYZER_TEXT.en.status_not_an_fm_frequency);
     expect(facts("analyzer-dab")[0]).toBe("—");
     expect(facts("analyzer-multiplex")).toEqual(["Test", "4FFF", "—", "—", "30", "0"]);
     expect(box.querySelector('[data-mask="other_cases"]')!.textContent).toBe(`${ANALYZER_TEXT.en.otherCases}———`);
   });
 
-  it("draws max hold, average, the constellation and the echoes, and lists the signals", async () => {
+  it("draws the constellation and the echoes, and lists the signals", async () => {
     const data = answers();
-    (data["/api/v1/analyzer/spectrum"] as { reading: { spectrum: object } }).reading.spectrum = {
-      first_offset_hz: -1000, bin_hz: 1000, levels: [-80, -20, -90], max_hold: [-70, -10, -80], average: [-85, -25, -95], trace_blocks: 4 };
     Object.assign((data["/api/v1/analyzer/dab"] as { reading: { dab: object } }).reading.dab, {
       snr_db: 28.5, constellation: { i: [0.7, -0.7, 9], q: [0.7, -0.7, -9] }, impulse_response: { step_us: 0.5, first_us: -64, level_db: [-60, 0, -40] } });
     await render(analyzer(), data);
-    expect([...box.querySelectorAll(".plot polyline")].map((line) => line.getAttribute("data-trace"))).toEqual(["max", "average", "latest", "latest"]);
-    expect(box.querySelectorAll("[data-legend]")).toHaveLength(3);
-    expect(box.textContent).toContain(`${ANALYZER_TEXT.en.accumulated}: 4`);
+    expect(box.querySelectorAll(".plot polyline")).toHaveLength(1);
     expect(facts("channel")[6]).toBe("31.3 dB");
     expect(facts("analyzer-dab")[1]).toBe("28.5 dB");
     expect(box.querySelectorAll(".constellation circle")).toHaveLength(3);
@@ -119,7 +120,7 @@ describe("the panel of the RF analyzer", () => {
     const data = answers();
     const { asked, fail } = await render(analyzer(), data);
     expect(asked).toHaveLength(5);
-    await act(async () => { await vi.advanceTimersByTimeAsync(2000); });
+    await act(async () => { await vi.advanceTimersByTimeAsync(1000); });
     expect(asked).toHaveLength(6);
     fail(500);
     await act(async () => { await vi.advanceTimersByTimeAsync(8000); });

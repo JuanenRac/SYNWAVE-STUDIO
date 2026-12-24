@@ -152,18 +152,19 @@ span.confirm button { margin: 0; }
 .settings .apply-bar { position: sticky; bottom: 0; background: var(--bg); border-top: 2px solid var(--accent); padding: 0.5rem 0; max-height: 45vh; overflow-y: auto; }
 .analyzer { overflow-wrap: anywhere; }
 .analyzer .plot { margin: 0 0 0.8rem; }
-.analyzer .plot svg, .analyzer .plot canvas { display: block; width: 100%; height: 14rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); }
-.analyzer .plot canvas { image-rendering: pixelated; }
+.analyzer .plot svg { display: block; width: 100%; height: 14rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); }
 .analyzer .plot polyline { fill: none; stroke: var(--accent); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 .analyzer .plot figcaption { color: var(--muted); font-size: 0.8rem; }
-.analyzer .plot polyline[data-trace="max"], .analyzer .legend line[data-trace="max"] { stroke: var(--strong); stroke-width: 1; stroke-dasharray: 6 3; }
-.analyzer .plot polyline[data-trace="average"], .analyzer .legend line[data-trace="average"] { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 2 2; }
-.analyzer .legend { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; }
-.analyzer .legend svg { display: inline-block; width: 1.5rem; height: 0.25rem; border: 0; background: none; vertical-align: middle; }
-.analyzer .legend line { stroke: var(--accent); stroke-width: 2; }
 .analyzer .constellation svg { width: auto; max-width: 100%; aspect-ratio: 1; }
 .analyzer .constellation line { stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; }
 .analyzer .constellation circle { fill: var(--accent); }
+.live-spectrum canvas { display: block; width: 100%; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); cursor: crosshair; touch-action: pan-y; }
+.live-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.8rem; margin-bottom: 0.5rem; }
+.live-bar button { margin: 0; }
+.live-legend { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; margin: 0.3rem 0; font-size: 0.85rem; color: var(--muted); }
+.live-legend [data-legend="latest"] { color: var(--accent); }
+.live-legend [data-legend="max"] { color: var(--strong); }
+.live-legend [data-testid="live-cursor"] { margin-left: auto; font-variant-numeric: tabular-nums; }
 .analyzer [data-old="true"] { border: 2px dashed var(--muted); border-radius: 6px; padding: 0 0.7rem; }
 .analyzer table, .channels-table { font-size: 0.9rem; margin-bottom: 0.8rem; }
 .channels-table button { margin: 0; }

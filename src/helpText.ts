@@ -77,6 +77,7 @@ const en: HelpTexts = {
     analyzer: [
       "What the RF analyzer received, as the server passes it on: link, DAB mask alarm, channel figures, spectrum and waterfall, and FM and DAB figures. It also lists the signals found and draws max hold, average and, for DAB, the constellation and the echoes.",
       "Levels are relative to the full scale of the receiver and uncalibrated: they are not transmitted power. A synthetic or unknown origin is marked, a missing value is a dash and old data is marked. The analyzer is configured on the server.",
+      "Live spectrum: the newest block and the waterfall follow the analyzer. Zoom (buttons, wheel or two fingers) and drag; click to set two markers and read their difference; pause; max hold and average restarted when you ask; FM band and DAB block names; export to PNG or CSV. It does not change the tuning of the analyzer.",
     ],
     pa: [
       "Power amplifier readings (forward and reflected power, standing wave ratio, temperatures and fans) as cards with their quality, a meter against the limits and a graph of what arrived since the page was opened.",
@@ -170,6 +171,7 @@ const es: HelpTexts = {
     analyzer: [
       "Lo que recibió el analizador de RF, tal como lo pasa el servidor: enlace, alarma de máscara DAB, cifras del canal, espectro y cascada, y cifras de FM y DAB. También lista las señales encontradas y dibuja el máximo retenido, la media y, para DAB, la constelación y los ecos.",
       "Los niveles son relativos al fondo de escala del receptor y sin calibrar: no son potencia emitida. Un origen sintético o desconocido se marca, un valor que falta es un guion y los datos antiguos se marcan. El analizador se configura en el servidor.",
+      "Espectro en directo: el último bloque y la cascada siguen al analizador. Acerque (botones, rueda o dos dedos) y arrastre; pulse para poner dos marcadores y leer su diferencia; pausa; máximo y media que se reinician cuando usted lo pide; nombres de la banda FM y de los bloques DAB; exportación a PNG o CSV. No cambia la sintonía del analizador.",
     ],
     pa: [
       "Lecturas del amplificador de potencia (potencia directa y reflejada, relación de onda estacionaria, temperaturas y ventiladores) en fichas con su calidad, un medidor frente a los límites y una gráfica de lo recibido desde que se abrió la página.",
@@ -263,6 +265,7 @@ const de: HelpTexts = {
     analyzer: [
       "Was der HF-Analysator empfangen hat, wie der Server es weitergibt: Verbindung, DAB-Maskenalarm, Kanalwerte, Spektrum und Wasserfall sowie FM- und DAB-Werte. Er listet auch die gefundenen Signale auf und zeichnet Maximalwert, Mittelwert und bei DAB Konstellation und Echos.",
       "Pegel sind auf den Vollausschlag des Empfängers bezogen und unkalibriert: Sie sind keine Sendeleistung. Synthetische oder unbekannte Herkunft ist markiert, ein fehlender Wert ist ein Strich, alte Daten sind markiert. Der Analysator wird auf dem Server konfiguriert.",
+      "Live-Spektrum: Der neueste Block und der Wasserfall folgen dem Analysator. Vergrößern (Tasten, Mausrad oder zwei Finger) und ziehen; Klicken setzt zwei Marker und zeigt ihre Differenz; Anhalten; Maximal- und Mittelwert beginnen auf Wunsch neu; Namen des UKW-Bands und der DAB-Blöcke; Export als PNG oder CSV. Die Abstimmung des Analysators wird nicht geändert.",
     ],
     pa: [
       "Messwerte der Endstufe (Vorlauf- und Rücklaufleistung, Stehwellenverhältnis, Temperaturen und Lüfter) als Karten mit Qualität, einem Zeiger gegen die Grenzwerte und einer Kurve der seit dem Öffnen empfangenen Werte.",
@@ -356,6 +359,7 @@ const fr: HelpTexts = {
     analyzer: [
       "Ce que l'analyseur RF a reçu, tel que le serveur le transmet : liaison, alarme de gabarit DAB, valeurs du canal, spectre et cascade, et valeurs FM et DAB. Il liste aussi les signaux trouvés et trace le maintien du maximum, la moyenne et, pour le DAB, la constellation et les échos.",
       "Les niveaux sont relatifs à la pleine échelle du récepteur et non étalonnés : ce n'est pas la puissance émise. Une origine synthétique ou inconnue est marquée, une valeur absente est un tiret et les données anciennes sont marquées. L'analyseur se configure sur le serveur.",
+      "Spectre en direct : le dernier bloc et la cascade suivent l'analyseur. Zoomez (boutons, molette ou deux doigts) et faites glisser ; cliquez pour placer deux marqueurs et lire leur écart ; pause ; maximum et moyenne relancés à la demande ; noms de la bande FM et des blocs DAB ; export en PNG ou CSV. L'accord de l'analyseur n'est pas modifié.",
     ],
     pa: [
       "Les mesures de l'amplificateur de puissance (puissance directe et réfléchie, rapport d'ondes stationnaires, températures et ventilateurs) en fiches avec leur qualité, un indicateur face aux limites et une courbe des valeurs reçues depuis l'ouverture de la page.",
@@ -449,6 +453,7 @@ const it: HelpTexts = {
     analyzer: [
       "Quanto ricevuto dall'analizzatore RF, come lo passa il server: collegamento, allarme di maschera DAB, cifre del canale, spettro e cascata, e cifre FM e DAB. Elenca anche i segnali trovati e disegna la tenuta del massimo, la media e, per il DAB, la costellazione e gli echi.",
       "I livelli sono relativi al fondo scala del ricevitore e non calibrati: non sono potenza trasmessa. Un'origine sintetica o sconosciuta è segnata, un valore mancante è un trattino e i dati vecchi sono segnati. L'analizzatore si configura sul server.",
+      "Spettro in diretta: l'ultimo blocco e la cascata seguono l'analizzatore. Ingrandisca (pulsanti, rotellina o due dita) e trascini; un clic mette due marcatori e ne mostra la differenza; pausa; massimo e media riavviati a richiesta; nomi della banda FM e dei blocchi DAB; esportazione in PNG o CSV. La sintonia dell'analizzatore non cambia.",
     ],
     pa: [
       "Letture dell'amplificatore di potenza (potenza diretta e riflessa, rapporto d'onda stazionaria, temperature e ventole) in schede con la loro qualità, un indicatore rispetto ai limiti e un grafico di quanto arrivato dall'apertura della pagina.",
@@ -542,6 +547,7 @@ const ja: HelpTexts = {
     analyzer: [
       "RF アナライザーが受信した内容をサーバーが中継して表示します。接続、DAB マスク警報、チャンネルの値、スペクトルとウォーターフォール、FM と DAB の値です。検出した信号の一覧、最大値ホールド、平均、DAB のコンスタレーションとエコーも表示します。",
       "レベルは受信機のフルスケールに対する相対値で未校正です。送信電力ではありません。合成または出所不明のデータには印が付き、値がない場合は「—」、古いデータには印が付きます。アナライザーはサーバー側で設定します。",
+      "ライブスペクトラム：最新ブロックとウォーターフォールがアナライザーに追従します。拡大（ボタン、ホイール、二本指）とドラッグ、クリックで二つのマーカーを置いて差を読み取り、一時停止、指示に応じてやり直せる最大値と平均、FM バンドと DAB ブロックの名前、PNG または CSV への書き出しができます。アナライザーの同調は変更しません。",
     ],
     pa: [
       "電力増幅器の測定値（進行波と反射波の電力、定在波比、温度、ファン）を、品質、限界値に対するメーター、ページを開いてからのグラフとともにカードで表示します。",
@@ -635,6 +641,7 @@ const zh: HelpTexts = {
     analyzer: [
       "由服务器转发的射频分析仪接收结果：连接、DAB 模板告警、信道数值、频谱和瀑布图以及 FM 与 DAB 数值。还会列出发现的信号，并绘制最大值保持、平均值，以及 DAB 的星座图和回波。",
       "电平相对于接收机满量程且未经校准：不是发射功率。合成或来源不明的数据带标记，缺失的值显示为“—”，过期数据带标记。分析仪在服务器上配置。",
+      "实时频谱：最新数据块和瀑布图跟随分析仪。可缩放（按钮、滚轮或双指）和拖动；点击设置两个标记并读取它们的差值；暂停；按需重新开始最大值和平均值；显示 FM 频段和 DAB 频块名称；导出 PNG 或 CSV。不会改变分析仪的调谐。",
     ],
     pa: [
       "功率放大器读数（正向与反射功率、驻波比、温度和风扇）以卡片显示，含质量、相对限值的指示条，以及打开页面以来的曲线。",
@@ -728,6 +735,7 @@ const pt: HelpTexts = {
     analyzer: [
       "O que o analisador de RF recebeu, tal como o servidor o passa: ligação, alarme de máscara DAB, valores do canal, espetro e cascata, e valores de FM e DAB. Também lista os sinais encontrados e desenha o máximo retido, a média e, para DAB, a constelação e os ecos.",
       "Os níveis são relativos ao fundo de escala do recetor e não calibrados: não são potência emitida. Uma origem sintética ou desconhecida é assinalada, um valor em falta é um traço e os dados antigos são assinalados. O analisador configura-se no servidor.",
+      "Espetro em direto: o último bloco e a cascata acompanham o analisador. Aproxime (botões, roda do rato ou dois dedos) e arraste; clique para colocar dois marcadores e ler a diferença; pausa; máximo e média reiniciados a pedido; nomes da banda FM e dos blocos DAB; exportação para PNG ou CSV. A sintonia do analisador não é alterada.",
     ],
     pa: [
       "Leituras do amplificador de potência (potência direta e refletida, relação de onda estacionária, temperaturas e ventoinhas) em fichas com a sua qualidade, um medidor face aos limites e um gráfico do que chegou desde que a página foi aberta.",
