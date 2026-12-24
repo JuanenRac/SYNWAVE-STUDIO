@@ -27,7 +27,8 @@ function answers() {
   return {
     "/api/v1/analyzer": { ...wrap({
       ...head, frequency_hz: 227_360_000, clipped_fraction: 0, overload: false,
-      channel: { power_dbfs: -12.34, peak_dbfs: -20, peak_offset_hz: 0, occupied_bandwidth_hz: 1_536_000, floor_dbfs_per_bin: null },
+      channel: { power_dbfs: -12.34, peak_dbfs: -20, peak_offset_hz: 0, occupied_bandwidth_hz: 1_536_000, floor_dbfs_per_bin: null, snr_estimate_db: 31.26 },
+      signals: [{ frequency_hz: 227_360_000, width_hz: 1_536_000, power_dbfs: -12.3, snr_estimate_db: null, band: "dab_band_iii", dab_block: "12C", partial: true }],
     }), mask },
     "/api/v1/analyzer/spectrum": wrap({ ...head, spectrum: { first_offset_hz: -1000, bin_hz: 1000, levels: [-80, -20, -200] } }),
     "/api/v1/analyzer/waterfall": wrap({ ...head, rows: [{ levels: [-80, -20, -60] }, { levels: [-70, -30, -50] }] }),
@@ -92,6 +93,25 @@ describe("the panel of the RF analyzer", () => {
     expect(facts("analyzer-dab")[0]).toBe("—");
     expect(facts("analyzer-multiplex")).toEqual(["Test", "4FFF", "—", "—", "30", "0"]);
     expect(box.querySelector('[data-mask="other_cases"]')!.textContent).toBe(`${ANALYZER_TEXT.en.otherCases}———`);
+  });
+
+  it("draws max hold, average, the constellation and the echoes, and lists the signals", async () => {
+    const data = answers();
+    (data["/api/v1/analyzer/spectrum"] as { reading: { spectrum: object } }).reading.spectrum = {
+      first_offset_hz: -1000, bin_hz: 1000, levels: [-80, -20, -90], max_hold: [-70, -10, -80], average: [-85, -25, -95], trace_blocks: 4 };
+    Object.assign((data["/api/v1/analyzer/dab"] as { reading: { dab: object } }).reading.dab, {
+      snr_db: 28.5, constellation: { i: [0.7, -0.7, 9], q: [0.7, -0.7, -9] }, impulse_response: { step_us: 0.5, first_us: -64, level_db: [-60, 0, -40] } });
+    await render(analyzer(), data);
+    expect([...box.querySelectorAll(".plot polyline")].map((line) => line.getAttribute("data-trace"))).toEqual(["max", "average", "latest", "latest"]);
+    expect(box.querySelectorAll("[data-legend]")).toHaveLength(3);
+    expect(box.textContent).toContain(`${ANALYZER_TEXT.en.accumulated}: 4`);
+    expect(facts("channel")[6]).toBe("31.3 dB");
+    expect(facts("analyzer-dab")[1]).toBe("28.5 dB");
+    expect(box.querySelectorAll(".constellation circle")).toHaveLength(3);
+    expect(box.querySelectorAll(".constellation circle")[2]!.getAttribute("cx")).toBe("1.600");
+    expect(box.textContent).toContain("-64…-63 µs");
+    const row = [...box.querySelectorAll('[data-testid="analyzer-signals"] td')].map((cell) => cell.textContent);
+    expect(row).toEqual(["227.360 MHz", `1536 kHz (${ANALYZER_TEXT.en.partial})`, "-12.3 dBFS", "—", `${ANALYZER_TEXT.en.band_dab_band_iii} · 12C`]);
   });
 
   it("asks the large documents again only for a new measurement, and shows what stops arriving as old", async () => {

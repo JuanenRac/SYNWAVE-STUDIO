@@ -75,7 +75,7 @@ const en: HelpTexts = {
       "Ceiling of the output level: the card shows the one in force and changes it after a confirmation, only with the RF off and disarmed. Changing it needs the permission level_ceiling (administrator by default), and arming needs one to be set unless the server is told otherwise. With the supervisor link it is the one the simulated supervisor holds. Simulated: no level is measured or limited.",
     ],
     analyzer: [
-      "What the RF analyzer received, as the server passes it on: link, DAB mask alarm, channel figures, spectrum and waterfall, and FM and DAB figures.",
+      "What the RF analyzer received, as the server passes it on: link, DAB mask alarm, channel figures, spectrum and waterfall, and FM and DAB figures. It also lists the signals found and draws max hold, average and, for DAB, the constellation and the echoes.",
       "Levels are relative to the full scale of the receiver and uncalibrated: they are not transmitted power. A synthetic or unknown origin is marked, a missing value is a dash and old data is marked. The analyzer is configured on the server.",
     ],
     pa: [
@@ -168,7 +168,7 @@ const es: HelpTexts = {
       "Tope del nivel de salida: la ficha muestra el que está en vigor y lo cambia tras una confirmación, solo con la RF apagada y desarmado. Cambiarlo requiere el permiso level_ceiling (administrador por defecto), y para armar hace falta que haya uno, salvo que el servidor se configure de otro modo. Con el enlace al supervisor es el que guarda el supervisor simulado. Simulado: no se mide ni se limita ningún nivel.",
     ],
     analyzer: [
-      "Lo que recibió el analizador de RF, tal como lo pasa el servidor: enlace, alarma de máscara DAB, cifras del canal, espectro y cascada, y cifras de FM y DAB.",
+      "Lo que recibió el analizador de RF, tal como lo pasa el servidor: enlace, alarma de máscara DAB, cifras del canal, espectro y cascada, y cifras de FM y DAB. También lista las señales encontradas y dibuja el máximo retenido, la media y, para DAB, la constelación y los ecos.",
       "Los niveles son relativos al fondo de escala del receptor y sin calibrar: no son potencia emitida. Un origen sintético o desconocido se marca, un valor que falta es un guion y los datos antiguos se marcan. El analizador se configura en el servidor.",
     ],
     pa: [
@@ -261,7 +261,7 @@ const de: HelpTexts = {
       "Obergrenze des Ausgangspegels: Die Karte zeigt die gültige und ändert sie nach einer Bestätigung, nur bei ausgeschalteter HF und entschärft. Ändern braucht die Berechtigung level_ceiling (standardmäßig Administrator), und zum Scharfschalten muss eine gesetzt sein, sofern der Server nicht anders eingestellt ist. Mit Verbindung zum Supervisor gilt die des simulierten Supervisors. Simuliert: Es wird kein Pegel gemessen oder begrenzt.",
     ],
     analyzer: [
-      "Was der HF-Analysator empfangen hat, wie der Server es weitergibt: Verbindung, DAB-Maskenalarm, Kanalwerte, Spektrum und Wasserfall sowie FM- und DAB-Werte.",
+      "Was der HF-Analysator empfangen hat, wie der Server es weitergibt: Verbindung, DAB-Maskenalarm, Kanalwerte, Spektrum und Wasserfall sowie FM- und DAB-Werte. Er listet auch die gefundenen Signale auf und zeichnet Maximalwert, Mittelwert und bei DAB Konstellation und Echos.",
       "Pegel sind auf den Vollausschlag des Empfängers bezogen und unkalibriert: Sie sind keine Sendeleistung. Synthetische oder unbekannte Herkunft ist markiert, ein fehlender Wert ist ein Strich, alte Daten sind markiert. Der Analysator wird auf dem Server konfiguriert.",
     ],
     pa: [
@@ -354,7 +354,7 @@ const fr: HelpTexts = {
       "Plafond du niveau de sortie : la carte montre celui en vigueur et le change après une confirmation, seulement avec la RF coupée et désarmé. Le changer demande la permission level_ceiling (administrateur par défaut), et l'armement en demande un, sauf si le serveur est réglé autrement. Avec la liaison au superviseur, c'est celui du superviseur simulé. Simulé : aucun niveau n'est mesuré ni limité.",
     ],
     analyzer: [
-      "Ce que l'analyseur RF a reçu, tel que le serveur le transmet : liaison, alarme de gabarit DAB, valeurs du canal, spectre et cascade, et valeurs FM et DAB.",
+      "Ce que l'analyseur RF a reçu, tel que le serveur le transmet : liaison, alarme de gabarit DAB, valeurs du canal, spectre et cascade, et valeurs FM et DAB. Il liste aussi les signaux trouvés et trace le maintien du maximum, la moyenne et, pour le DAB, la constellation et les échos.",
       "Les niveaux sont relatifs à la pleine échelle du récepteur et non étalonnés : ce n'est pas la puissance émise. Une origine synthétique ou inconnue est marquée, une valeur absente est un tiret et les données anciennes sont marquées. L'analyseur se configure sur le serveur.",
     ],
     pa: [
@@ -447,7 +447,7 @@ const it: HelpTexts = {
       "Limite massimo del livello di uscita: la scheda mostra quello in vigore e lo cambia dopo una conferma, solo con la RF spenta e disarmato. Cambiarlo richiede il permesso level_ceiling (amministratore in origine), e per armare ne serve uno, salvo diversa impostazione del server. Con il collegamento al supervisore è quello del supervisore simulato. Simulato: nessun livello viene misurato o limitato.",
     ],
     analyzer: [
-      "Quanto ricevuto dall'analizzatore RF, come lo passa il server: collegamento, allarme di maschera DAB, cifre del canale, spettro e cascata, e cifre FM e DAB.",
+      "Quanto ricevuto dall'analizzatore RF, come lo passa il server: collegamento, allarme di maschera DAB, cifre del canale, spettro e cascata, e cifre FM e DAB. Elenca anche i segnali trovati e disegna la tenuta del massimo, la media e, per il DAB, la costellazione e gli echi.",
       "I livelli sono relativi al fondo scala del ricevitore e non calibrati: non sono potenza trasmessa. Un'origine sintetica o sconosciuta è segnata, un valore mancante è un trattino e i dati vecchi sono segnati. L'analizzatore si configura sul server.",
     ],
     pa: [
@@ -540,7 +540,7 @@ const ja: HelpTexts = {
       "出力レベルの上限：有効な上限を表示し、確認の後に変更します（RF オフかつ非アーム時のみ）。変更には level_ceiling 権限（初期状態は管理者）が必要です。サーバーで無効にしない限り、アームには上限の設定が必要です。スーパーバイザー接続時は、模擬スーパーバイザーが保持する値です。模擬のため、レベルの測定も制限もしません。",
     ],
     analyzer: [
-      "RF アナライザーが受信した内容をサーバーが中継して表示します。接続、DAB マスク警報、チャンネルの値、スペクトルとウォーターフォール、FM と DAB の値です。",
+      "RF アナライザーが受信した内容をサーバーが中継して表示します。接続、DAB マスク警報、チャンネルの値、スペクトルとウォーターフォール、FM と DAB の値です。検出した信号の一覧、最大値ホールド、平均、DAB のコンスタレーションとエコーも表示します。",
       "レベルは受信機のフルスケールに対する相対値で未校正です。送信電力ではありません。合成または出所不明のデータには印が付き、値がない場合は「—」、古いデータには印が付きます。アナライザーはサーバー側で設定します。",
     ],
     pa: [
@@ -633,7 +633,7 @@ const zh: HelpTexts = {
       "输出电平上限：卡片显示当前上限，并在确认后更改，仅限射频关闭且未待发时。更改需要 level_ceiling 权限（默认为管理员）；除非服务器另行设置，待发前必须已设置上限。连接监控器时，以模拟监控器保存的值为准。模拟：不测量也不限制任何电平。",
     ],
     analyzer: [
-      "由服务器转发的射频分析仪接收结果：连接、DAB 模板告警、信道数值、频谱和瀑布图以及 FM 与 DAB 数值。",
+      "由服务器转发的射频分析仪接收结果：连接、DAB 模板告警、信道数值、频谱和瀑布图以及 FM 与 DAB 数值。还会列出发现的信号，并绘制最大值保持、平均值，以及 DAB 的星座图和回波。",
       "电平相对于接收机满量程且未经校准：不是发射功率。合成或来源不明的数据带标记，缺失的值显示为“—”，过期数据带标记。分析仪在服务器上配置。",
     ],
     pa: [
@@ -726,7 +726,7 @@ const pt: HelpTexts = {
       "Limite máximo do nível de saída: o cartão mostra o que está em vigor e altera-o após uma confirmação, só com a RF desligada e desarmado. Alterá-lo requer a permissão level_ceiling (administrador por predefinição), e para armar é preciso que haja um, salvo se o servidor for configurado de outra forma. Com a ligação ao supervisor é o que o supervisor simulado guarda. Simulado: nenhum nível é medido nem limitado.",
     ],
     analyzer: [
-      "O que o analisador de RF recebeu, tal como o servidor o passa: ligação, alarme de máscara DAB, valores do canal, espetro e cascata, e valores de FM e DAB.",
+      "O que o analisador de RF recebeu, tal como o servidor o passa: ligação, alarme de máscara DAB, valores do canal, espetro e cascata, e valores de FM e DAB. Também lista os sinais encontrados e desenha o máximo retido, a média e, para DAB, a constelação e os ecos.",
       "Os níveis são relativos ao fundo de escala do recetor e não calibrados: não são potência emitida. Uma origem sintética ou desconhecida é assinalada, um valor em falta é um traço e os dados antigos são assinalados. O analisador configura-se no servidor.",
     ],
     pa: [
