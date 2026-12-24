@@ -15,6 +15,7 @@ import {
   type RdsSettings, type RdsView,
   type NodeList, type InputModuleList, type QuantityCatalog, type HistorySeries, type HistoryExport,
   type FmSnapshot, type DabSnapshot, type SettingsCatalog, type SettingsView,
+  type AnalyzerAnswer, type AnalyzerSummary, type NotificationsView,
 } from "./types";
 
 export type FailureCode = ApiCode | "NETWORK";
@@ -127,6 +128,36 @@ export class Client {
 
   dab() {
     return this.request<{ channels: DabSnapshot[] }>("GET", "/api/v1/telemetry/dab");
+  }
+
+  /** The link with the RF analyzer, its channel figures and the verdict of the DAB mask. Levels are relative and uncalibrated. */
+  analyzer() {
+    return this.request<AnalyzerSummary>("GET", "/api/v1/analyzer");
+  }
+
+  analyzerSpectrum() {
+    return this.request<AnalyzerAnswer>("GET", "/api/v1/analyzer/spectrum");
+  }
+
+  analyzerWaterfall() {
+    return this.request<AnalyzerAnswer>("GET", "/api/v1/analyzer/waterfall");
+  }
+
+  analyzerFm() {
+    return this.request<AnalyzerAnswer>("GET", "/api/v1/analyzer/fm");
+  }
+
+  analyzerDab() {
+    return this.request<AnalyzerAnswer>("GET", "/api/v1/analyzer/dab");
+  }
+
+  /** The channels that tell of alarms. They are set on the unit, never from here. */
+  notifications() {
+    return this.request<NotificationsView>("GET", "/api/v1/notifications");
+  }
+
+  testNotification(channel: string) {
+    return this.order<{ channel: string; queued: boolean }>("/api/v1/notifications/test", "notifications.test", channel, { channel });
   }
 
   settingsCatalog() {

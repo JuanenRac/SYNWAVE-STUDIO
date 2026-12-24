@@ -13,6 +13,8 @@ import { forget, keep, remembered } from "./session";
 import { useTheme } from "./theme";
 import { useStudio } from "./useStudio";
 import { Alarms } from "./views/Alarms";
+import { Analyzer } from "./views/Analyzer";
+import { NoticeChannels } from "./views/NoticeChannels";
 import { Configuration } from "./views/Configuration";
 import { Dashboard } from "./views/Dashboard";
 import { Help } from "./views/Help";
@@ -123,7 +125,13 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected }: 
       </nav>
       <main>
         {area === "dashboard" && <Dashboard text={text} client={client} state={state} now={now} onChanged={changed} />}
-        {area === "alarms" && <Alarms {...views} notices={notices} />}
+        {area === "alarms" && (
+          <>
+            <Alarms {...views} notices={notices} />
+            <NoticeChannels language={language} text={text} client={client} me={state.me} />
+          </>
+        )}
+        {area === "analyzer" && <Analyzer language={language} text={text} client={client} />}
         {(area === "pa" || area === "power") && (
           <Equipment key={area} language={language} text={text} client={client} state={state} now={now} trend={trend} title={text[area]}
             groups={area === "pa" ? PA_GROUPS : POWER_GROUPS} />
@@ -162,7 +170,7 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected }: 
         )}
         {area === "security" && <Security text={text} client={client} me={state.me} />}
         {area === "help" && <Help language={language} text={text} client={client} />}
-        {area !== "dashboard" && area !== "broadcast" && area !== "fm" && area !== "dab" && area !== "settings" && area !== "programme" && area !== "rds" && area !== "alarms" && area !== "nodes" && area !== "pa" && area !== "power" && area !== "profiles" && area !== "maintenance" && area !== "security" && area !== "help" && (
+        {area !== "dashboard" && area !== "broadcast" && area !== "fm" && area !== "analyzer" && area !== "dab" && area !== "settings" && area !== "programme" && area !== "rds" && area !== "alarms" && area !== "nodes" && area !== "pa" && area !== "power" && area !== "profiles" && area !== "maintenance" && area !== "security" && area !== "help" && (
           <>
             <h1>{text[area]}</h1>
             <p>{text.pending}</p>

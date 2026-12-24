@@ -179,3 +179,18 @@ describe.skipIf(base === "")("against SYNWAVE-SERVER", () => {
     expect((await engineer.system()).data.transmitter).toMatchObject({ transmit: "inhibited" });
   });
 });
+
+describe.skipIf(base === "")("the analyzer and the notice channels of SYNWAVE-SERVER", () => {
+  it("say that nothing is configured, without any figure", async () => {
+    const viewer = client("viewer");
+    const summary = (await viewer.analyzer()).data;
+    expect(summary).toMatchObject({ enabled: false, link: "off", reading: null, mask: { exceeded: null, worst_margin_db: null } });
+    for (const part of [viewer.analyzerSpectrum(), viewer.analyzerWaterfall(), viewer.analyzerFm(), viewer.analyzerDab()]) {
+      expect((await part).data).toMatchObject({ link: "off", reading: null });
+    }
+    const channels = (await viewer.notifications()).data.channels;
+    expect(channels.map((channel) => channel.id)).toEqual(["webhook", "syslog", "email", "telegram"]);
+    expect(channels.every((channel) => !channel.enabled)).toBe(true);
+    await expect(viewer.testNotification("webhook")).rejects.toMatchObject({ code: "PERMISSION_DENIED" });
+  });
+});

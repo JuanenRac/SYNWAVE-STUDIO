@@ -199,7 +199,11 @@ try {
   await page.waitForTimeout(400);
   await page.screenshot({ path: join(output, "settings.png") });
 
+  // No analyzer and no notice channel are configured for this run: the panels say so.
   await area("analyzer");
+  await page.locator('[data-testid="analyzer-link"]').waitFor();
+  await shot("panel-analyzer");
+  await area("rf");
   await shot("area-pending");
 
   await page.setViewportSize({ width: 390, height: 844 });

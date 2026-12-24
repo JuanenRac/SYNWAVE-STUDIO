@@ -550,3 +550,50 @@ export interface QuantityCatalog {
   groups: Record<string, Record<string, string>>;
   quantities: QuantitySpec[];
 }
+
+/** The link of the server with the RF analyzer. */
+export type AnalyzerLink = "off" | "waiting" | "ok" | "unreachable" | "refused" | "invalid";
+
+/** A document of the analyzer as the server passes it on: only its shape as an object is taken for granted. */
+export type AnalyzerDocument = Record<string, unknown>;
+
+export interface AnalyzerAnswer {
+  enabled: boolean;
+  link: AnalyzerLink;
+  link_age_ms: number | null;
+  /** null unless the link is ok. */
+  reading: AnalyzerDocument | null;
+}
+
+export interface AnalyzerMask {
+  limits: "critical_area" | "other_cases";
+  /** null: no measurement has decided it. */
+  exceeded: boolean | null;
+  worst_margin_db: number | null;
+  worst_offset_hz: number | null;
+  simulated: boolean | null;
+  measured_at: string | null;
+}
+
+export interface AnalyzerSummary extends AnalyzerAnswer {
+  mask: AnalyzerMask;
+}
+
+export type NoticeChannelId = "webhook" | "syslog" | "email" | "telegram";
+
+export interface NoticeChannel {
+  id: NoticeChannelId;
+  enabled: boolean;
+  waiting: number;
+  sent: number;
+  dropped: number;
+  failing: boolean;
+  last_sent_at: string | null;
+  last_error: string | null;
+}
+
+export interface NotificationsView {
+  min_severity: Severity;
+  escalate_minutes: number;
+  channels: NoticeChannel[];
+}
