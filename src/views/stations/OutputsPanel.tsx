@@ -6,9 +6,13 @@
 // ETI and EDI of the live multiplex: whether the multiplexer is writing them and
 // where to, as far as the station service says. Nothing is filled in: what it
 // does not report is said to be not reported.
+import { useState } from "react";
 import type { StationOutputs, StationsReport } from "../../api/types";
+import type { Language, Texts } from "../../i18n";
+import { LEVELLING_TEXT } from "../../levellingText";
 import type { StationEditorTexts } from "../../stationEditorText";
 import { MISSING } from "../snapshotParts";
+import { Ask } from "./Ask";
 
 const ROWS: readonly (readonly [keyof StationOutputs, "etiFile" | "ediFile" | "etiTcp" | "ediTcp" | "ediUdp"])[] = [
   ["eti_file", "etiFile"], ["edi_file", "ediFile"], ["eti_tcp_listen", "etiTcp"], ["edi_tcp_listen", "ediTcp"], ["edi_udp", "ediUdp"],
@@ -21,7 +25,14 @@ export function outputState(report: StationsReport): "writing" | "stopped" | "un
   return running && (report.chain.frames ?? 0) > 0 ? "writing" : "unknown";
 }
 
-export function OutputsPanel({ parts, report }: { parts: StationEditorTexts; report: StationsReport }) {
+export function OutputsPanel({ language, text, parts, report, restartWords, allowed, switchedOn, busy, onFiles }: {
+  language: Language; text: Texts; parts: StationEditorTexts; report: StationsReport;
+  /** Asked before the change while the output runs. */
+  restartWords: string; allowed: boolean; switchedOn: boolean; busy: boolean; onFiles: (files: { eti?: boolean; edi?: boolean }) => void;
+}) {
+  const own = LEVELLING_TEXT[language];
+  const [asking, setAsking] = useState<{ eti?: boolean; edi?: boolean } | null>(null);
+  const change = (files: { eti?: boolean; edi?: boolean }) => (report.output === false ? onFiles(files) : setAsking(files));
   const state = outputState(report);
   const outputs = report.outputs ?? null;
   return (
@@ -44,6 +55,21 @@ export function OutputsPanel({ parts, report }: { parts: StationEditorTexts; rep
           </tbody>
         </table>
       </div>
+      {report.files && (
+        <fieldset data-testid="station-files">
+          <legend>{own.files}</legend>
+          {(["eti", "edi"] as const).map((name) => (
+            <label key={name} className="check">
+              <input type="checkbox" name={`${name}-file`} checked={report.files![name]}
+                // Turning a file off is never refused.
+                disabled={!allowed || busy || asking !== null || (!switchedOn && !report.files![name])}
+                onChange={(event) => change({ [name]: event.target.checked })} /> {own[`${name}File`]}
+            </label>
+          ))}
+          <p className="hint">{own.filesHint}</p>
+          {asking && <Ask words={restartWords} action="station-files" busy={busy} text={text} onNo={() => setAsking(null)} onYes={() => { const files = asking; setAsking(null); onFiles(files); }} />}
+        </fieldset>
+      )}
       <p className="hint">{parts.frames}: {report.chain.frames ?? MISSING} · {parts.alarms}: {report.chain.alarms ?? MISSING}</p>
     </div>
   );

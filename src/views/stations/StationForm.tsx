@@ -6,8 +6,9 @@
 // One service of the live multiplex: what it is, where its audio comes from,
 // how it is coded and its picture.
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import type { ChannelMode, PsyModel, Station, StationFields, StationsReport } from "../../api/types";
+import type { ChannelMode, Leveller, PsyModel, Station, StationFields, StationsReport } from "../../api/types";
 import { ENCODER_TEXT } from "../../encoderText";
+import { LEVELLING_TEXT } from "../../levellingText";
 import { BITRATES, CAPACITY, CHANNEL_MODES, levelName, MP2_BITRATES, unitsOf } from "../../dabAudio";
 import type { Language, Texts } from "../../i18n";
 import { fill, type EditorTexts } from "../../multiplexEditorText";
@@ -31,6 +32,7 @@ export const fieldsOf = (station: Station) =>
     ...(station.channel_mode === undefined ? {} : { channel_mode: station.channel_mode }),
     ...(station.encoder === undefined ? {} : { encoder: station.encoder }),
     ...(station.psy_model === undefined ? {} : { psy_model: station.psy_model }),
+    ...(station.leveller === undefined ? {} : { leveller: station.leveller }),
   }) as unknown as StationFields;
 
 /** Where an external encoder of a new station is listened for until a person writes another place. */
@@ -41,7 +43,7 @@ export const hlsOverHttps = (url: string) => overHttps(url) && /\.m3u8($|[?#])/i
 
 const EXTERNAL_NAMES = { zmq: "ZeroMQ", tcp: "TCP (EDI)", udp: "UDP (EDI)" } as const;
 
-export function StationForm({ own, more, parts, externals, zmqOff, modes, language, text, start, adding, busy, sbr, tls, addressOnly, offer, editor, used, counted, output, problem, onSave, onCancel, onLogo, onLogoRemove }: {
+export function StationForm({ own, more, parts, externals, zmqOff, modes, language, text, start, adding, busy, sbr, tls, addressOnly, offer, levellers, languages, editor, used, counted, output, problem, onSave, onCancel, onLogo, onLogoRemove }: {
   own: StationTexts; more: EditorTexts; parts: StationEditorTexts;
   /** How an external encoder can reach the multiplexer; null when the service takes none. */
   externals: StationsReport["external_inputs"] | null;
@@ -55,6 +57,9 @@ export function StationForm({ own, more, parts, externals, zmqOff, modes, langua
   addressOnly: boolean;
   /** The encoders of the station service. */
   offer: EncoderOffer;
+  /** The levellers that can run; null when the service takes no choice. */
+  levellers: StationsReport["levellers"] | null;
+  languages: StationsReport["languages"];
   editor: boolean; used: number; counted: number; output: boolean; problem: string | null;
   onSave: (fields: StationFields, picture: File | null) => void; onCancel: () => void;
   onLogo?: (picture: File) => void; onLogoRemove?: () => void;
@@ -106,13 +111,14 @@ export function StationForm({ own, more, parts, externals, zmqOff, modes, langua
     setFields({ ...fields, external_encoder: `${next.kind ?? kind}:${(next.address ?? address).replace(/:/g, "")}:${next.port ?? port}` });
   const save = () => {
     // A service without a choice refuses the field, so it is only sent where it is offered.
-    const { sbr: chosen, codec: coding, protection: level, channel_mode: channels, external_encoder: encoder, tls_verify: verify, encoder: coder, psy_model: model, ...rest } = fields;
+    const { sbr: chosen, codec: coding, protection: level, channel_mode: channels, external_encoder: encoder, tls_verify: verify, encoder: coder, psy_model: model, leveller: level_by, ...rest } = fields;
     onSave({
       ...rest, ...(sbr ? { sbr: codec === "dab+" && chosen === true } : {}), ...(editor ? { codec: coding ?? "dab+", protection: level ?? 3 } : {}),
       ...(offered !== null && offered.length > 0 ? { channel_mode: channels ?? "stereo" } : {}),
       ...(externals ? { external_encoder: encoder ?? "" } : {}),
       ...(offer.installed ? { encoder: coder ?? "" } : {}),
       ...(hasPsy ? { psy_model: model ?? "" } : {}),
+      ...(levellers ? { leveller: level_by ?? "" } : {}),
       ...(tls ? { tls_verify: verify !== false } : {}),
     }, picture);
   };
@@ -135,7 +141,7 @@ export function StationForm({ own, more, parts, externals, zmqOff, modes, langua
             <label>{own.genre}
               <input name="genre" type="number" min={0} max={31} value={fields.genre} onChange={(event) => setFields({ ...fields, genre: Number(event.target.value) })} />
             </label>
-            <LanguageCodeSelect label={own.language} name="language" screen={language} value={fields.language}
+            <LanguageCodeSelect label={own.language} name="language" screen={language} value={fields.language} offered={languages}
               onChange={(value) => setFields({ ...fields, language: value ?? 0 })} />
             {check("enabled", own.enabled)}
           </div>
@@ -150,6 +156,17 @@ export function StationForm({ own, more, parts, externals, zmqOff, modes, langua
             )}
             {input("fallback_file", own.file, 128)}
             {check("loudness", own.loudness)}
+            {levellers && (
+              <label>{LEVELLING_TEXT[language].leveller}
+                <select name="leveller" value={fields.leveller ?? ""} disabled={!fields.loudness}
+                  onChange={(event) => setFields({ ...fields, leveller: event.target.value as Leveller | "" })}>
+                  <option value="">{LEVELLING_TEXT[language].general}</option>
+                  {(["synwave", "loudnorm"] as const).map((one) => (
+                    <option key={one} value={one} disabled={levellers[one] === false}>{LEVELLING_TEXT[language][one]}{levellers[one] === false ? ` (${LEVELLING_TEXT[language].missing})` : ""}</option>
+                  ))}
+                </select>
+              </label>
+            )}
             <label className="check"><input name="external-encoder" type="checkbox" checked={Boolean(externals) && external !== ""} disabled={!externals} aria-describedby="station-external-help"
               onChange={(event) => setFields({ ...fields, external_encoder: event.target.checked ? EXTERNAL_START : "" })} /> {parts.external}</label>
             {externals && external !== "" && (

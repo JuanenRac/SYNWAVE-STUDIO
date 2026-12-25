@@ -988,6 +988,8 @@ export interface EncoderCapability {
 
 /** What a person writes about a streaming station. */
 export interface StationFields {
+  /** "" is the general leveller; only with a service that has the choice. */
+  leveller?: Leveller | "";
   /** "" is the default of the encoder; only with a service whose encoders list the option. */
   psy_model?: PsyModel | "";
   /** "" (the general one), "synwave" or "odr"; only with a station service that publishes its encoders. */
@@ -1068,6 +1070,9 @@ export interface SavedMultiplex {
   used_cu: number;
 }
 
+/** The loudness levellers of the station service. */
+export type Leveller = "synwave" | "loudnorm";
+
 export interface Station extends StationFields {
   id: number;
   tls?: CertificateCheck;
@@ -1084,6 +1089,8 @@ export interface Station extends StationFields {
   alarms: StationAlarm[];
   /** What codes it now; only with a service that publishes its encoders. */
   encoder_in_use?: string;
+  /** What levels it now; empty when nothing does. */
+  leveller_in_use?: string;
 }
 
 export interface StationAlarm {
@@ -1093,6 +1100,14 @@ export interface StationAlarm {
 }
 
 export interface StationsReport {
+  /** The general leveller of the stations that name none; absent with a service without the choice. */
+  leveller?: Leveller;
+  levellers?: Partial<Record<Leveller, boolean>>;
+  loudness_target?: { lufs: number; true_peak_dbtp: number };
+  /** Whether ETI and EDI are written to files. */
+  files?: { eti: boolean; edi: boolean };
+  /** Every language code of ETSI TS 101 756 the service knows. */
+  languages?: { code: number; tag: string; name: string }[];
   /** Which encoders a station can ask for are installed; absent with a service without the choice. */
   encoders?: Partial<Record<StationEncoder, boolean>>;
   /** What each of those encoders can do. */

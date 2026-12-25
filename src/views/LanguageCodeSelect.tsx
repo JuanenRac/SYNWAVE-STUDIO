@@ -5,23 +5,24 @@
 // =============================================================================
 // The language of a service: every code of ETSI TS 101 756, with a search box.
 import { useState } from "react";
-import { hexCode, LANGUAGE_WORDS, languageChoices, languageCodeName } from "../dabLanguages";
+import { hexCode, LANGUAGE_WORDS, languageChoices, languageCodeName, type OfferedLanguages } from "../dabLanguages";
 import type { Language } from "../i18n";
 
-export function LanguageCodeSelect({ label, name, value, screen, optional, onChange }: {
+export function LanguageCodeSelect({ label, name, value, screen, optional, offered, onChange }: {
   label: string;
   name: string;
   value: number | undefined;
   screen: Language;
   /** The service may be left without a language. */
   optional?: boolean;
+  offered?: OfferedLanguages | undefined;
   onChange: (value: number | undefined) => void;
 }) {
   const [search, setSearch] = useState("");
-  const all = languageChoices(screen);
-  const found = search.trim() === "" ? all : languageChoices(screen, search);
+  const all = languageChoices(screen, "", offered);
+  const found = search.trim() === "" ? all : languageChoices(screen, search, offered);
   // The chosen language stays in the list, whatever is searched.
-  const chosen = value === undefined || found.some((item) => item.code === value) ? [] : [{ code: value, name: languageCodeName(value, screen) }];
+  const chosen = value === undefined || found.some((item) => item.code === value) ? [] : [{ code: value, name: languageCodeName(value, screen, offered) }];
   return (
     <div className="language-code">
       <label>{label}

@@ -20,7 +20,7 @@ import {
   type AnalyzerAnswer, type AnalyzerCheck, type AnalyzerDocument, type AnalyzerSummary, type NotificationsView, type SupervisorService,
   type ChosenSource, type ServerSettingValue, type ServerSettingsView,
   type BackupCheck, type BackupRestored,
-  type MuxLinks, type PairingCode, type PairingView, type Preflight, type ReceptionView, type StationFields, type StationSwitches, type StationsView, type StationLevelsView, type Ensemble,
+  type MuxLinks, type PairingCode, type PairingView, type Preflight, type ReceptionView, type Leveller, type StationFields, type StationSwitches, type StationsView, type StationLevelsView, type Ensemble,
 } from "./types";
 
 export type FailureCode = ApiCode | "NETWORK";
@@ -408,6 +408,15 @@ export class Client {
   }
 
   /** Starts or stops the multiplexer and its encoders; software only. */
+  setStationsLeveller(leveller: Leveller | "") {
+    return this.request<object>("POST", "/api/stations/leveller", { leveller });
+  }
+
+  /** What is not named stays as it was. */
+  setStationsFiles(files: { eti?: boolean; edi?: boolean }) {
+    return this.request<object>("POST", "/api/stations/files", files);
+  }
+
   setStationsOutput(running: boolean) {
     return this.request<object>("POST", "/api/stations/output", { running });
   }

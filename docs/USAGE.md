@@ -44,6 +44,7 @@ The page is split into **Services**, **Sub-channels**, **Outputs** and **Functio
 - **Functions** switches each part of the editor off (needs SYNWAVE-SERVER with these switches). Stopping is never blocked.
 - The encoder of each station is chosen in its coding part, where the station service publishes which encoders it has: the general one, SYNWAVE-ENCODER or ODR-AudioEnc (one that is not installed cannot be chosen). Only the channel modes and bit rates that encoder publishes can be chosen, the psychoacoustic model only with SYNWAVE-ENCODER, and a table says what each can do. With an external encoder or without any, the channel mode and HE-AAC are greyed out.
 - A station takes a stream address, a fallback file or your own encoder (ZeroMQ, TCP or UDP with an IPv4 address and port); such a station has no meters or audio here.
+- Where the station service offers it, the general loudness leveller (SYNWAVE or FFmpeg loudnorm) is chosen above the stations, a station can name its own, and each card says which one is levelling it. In **Outputs**, writing ETI and EDI to files is switched on or off (off as shipped, confirmed while the output runs).
 - **Outputs** also sets and applies ZeroMQ, live changes and further EDI destinations of the multiplex of the stations (switch `network`).
 
 In **Multiplex file**, "Network inputs and outputs" writes the `chain.conf` lines for ZeroMQ encoder inputs, up to 16 further EDI destinations and live changes

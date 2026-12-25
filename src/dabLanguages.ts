@@ -44,12 +44,17 @@ export const LANGUAGE_WORDS: Record<ScreenLanguage, { search: string; unknown: s
 
 export const hexCode = (code: number): string => code.toString(16).toUpperCase().padStart(2, "0");
 
+/** The codes a station service says it knows; its names are used for what the screen cannot name itself. */
+export type OfferedLanguages = readonly { code: number; tag: string; name: string }[];
+const tableOf = (offered?: OfferedLanguages): typeof LANGUAGE_CODES =>
+  offered?.length ? offered.map(({ code, tag, name }) => [code, tag, name] as const) : LANGUAGE_CODES;
+
 /** The name of a code in a screen language; the English name when the browser has none. */
-export function languageCodeName(code: number, screen: ScreenLanguage): string {
+export function languageCodeName(code: number, screen: ScreenLanguage, offered?: OfferedLanguages): string {
   const words = LANGUAGE_WORDS[screen];
   if (code === 0x00) return words.unknown;
   if (code === 0x40) return words.background;
-  const found = LANGUAGE_CODES.find(([known]) => known === code);
+  const found = tableOf(offered).find(([known]) => known === code);
   if (!found) return words.reserved;
   const [, iso, english] = found;
   if (iso === "") return english;
@@ -67,11 +72,11 @@ const plain = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").toL
  * Every code with its name, unknown first and then by name, that fits what is searched: a part of the name in the screen
  * language or in English, or the start of the code or of the ISO 639 code.
  */
-export function languageChoices(screen: ScreenLanguage, search = ""): { code: number; name: string }[] {
+export function languageChoices(screen: ScreenLanguage, search = "", offered?: OfferedLanguages): { code: number; name: string }[] {
   const wanted = plain(search.trim());
   const collator = new Intl.Collator(screen);
-  return LANGUAGE_CODES
-    .map(([code, iso, english]) => ({ code, iso, english, name: languageCodeName(code, screen) }))
+  return tableOf(offered)
+    .map(([code, iso, english]) => ({ code, iso, english, name: languageCodeName(code, screen, offered) }))
     .filter((item) => wanted === "" || plain(item.name).includes(wanted) || plain(item.english).includes(wanted)
       || hexCode(item.code).toLowerCase().startsWith(wanted) || item.iso.toLowerCase().startsWith(wanted))
     .sort((a, b) => (a.code === 0 ? -1 : b.code === 0 ? 1 : collator.compare(a.name, b.name)))

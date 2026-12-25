@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Live stations: choose the general loudness leveller and the one of each station, see which one levels each, and switch writing ETI and EDI to files on or off; the language list is the one of the station service.
 - Every password, passphrase and token field has an eye that shows what is typed and hides it again; a test stops a secret field without one.
 - The language of a service (live stations and multiplex file) is chosen among all the codes of ETSI TS 101 756, with a search by name or code. The languages of the screen stay eight.
 - Server restart from Studio waits until the server answers again and asks to sign in again, and says why a restart was refused (switched off, not possible, or too soon after a start).
