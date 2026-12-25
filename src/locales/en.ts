@@ -7,7 +7,7 @@ export const en = {
   outputs: "All outputs",
   dashboard: "Dashboard", broadcast: "Broadcast", programme: "Programme", rds: "RDS", nodes: "Nodes", profiles: "Profiles", validation: "Validation", rf: "RF", analyzer: "Analyzer",
   pa: "Power amplifier", sync: "Synchronisation", power: "Power supply", network: "Network", alarms: "Alarms", maintenance: "Maintenance", help: "Help",
-  security: "Security", pending: "Not implemented yet", language: "Language",
+  security: "Security", language: "Language",
 
   loginTitle: "Sign in", loginIntro: "Use a token from the security file of the server.", token: "Token",
   serverTooOld: "This server cannot say who the token belongs to. Update SYNWAVE-SERVER.",

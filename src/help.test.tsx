@@ -106,8 +106,6 @@ describe("the help in Studio", () => {
       expect(host.querySelector("article[data-topic]"), area).toBeNull();
       await click('[data-action="screen-help"]');
       expect(find("article[data-topic]").dataset.topic, area).toBe(area);
-      // A screen that is empty says so in its help.
-      expect(host.textContent!.includes(TEXT.en.pending), area).toBe(HELP_TEXT.en.topics[area][0]!.includes("not implemented yet"));
     }
     await click('[data-area="help"]');
     expect(host.querySelectorAll<HTMLElement>("article[data-topic]")).toHaveLength(HELP_TOPICS.length);

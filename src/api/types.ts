@@ -487,6 +487,50 @@ export interface ServerSettingsView {
   restart_pending: boolean;
 }
 
+/** GET /api/v1/preflight */
+export interface Preflight {
+  checks: { id: string; group: "transmitter" | "server"; result: RuleResult }[];
+  ready: boolean;
+  can_arm: boolean;
+  simulated: boolean;
+}
+
+/** GET and POST /api/pairing/settings */
+export interface PairingView {
+  pairing: boolean;
+  discovery: boolean;
+  kept: boolean;
+  cert_fingerprint: string | null;
+  discovery_port: number;
+  public_port: number;
+}
+
+export interface PairingCode {
+  code: string;
+  expires_at: string;
+  origin: string;
+  cert_fingerprint: string;
+}
+
+/** What GET /api/mux-status tells about the links of the computer. */
+export interface MuxLinks {
+  stations: { link: string; total: number; with_sound: number };
+  chains: { channel: number; edi_destinations: { id: string | number; kind: string; packets: number | null }[] }[];
+  outputs: { name: string; bytes: number | null; bytes_per_s: number | null }[];
+  host: { cpus: number; load_1m: number; memory_free_bytes: number; memory_total_bytes: number };
+}
+
+/** GET /api/reception */
+export interface ReceptionView {
+  link: string;
+  reading: {
+    control: boolean;
+    ensemble: { label: string | null };
+    switches: { multicast: boolean; announce: boolean; read_labels: boolean };
+    services: unknown[];
+  } | null;
+}
+
 /** GET /api/admin/system */
 export interface SystemInfo {
   version: string;

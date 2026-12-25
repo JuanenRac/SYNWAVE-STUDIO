@@ -9,7 +9,7 @@ export const ja: Texts = {
   outputs: "全出力",
   dashboard: "ダッシュボード", broadcast: "放送", programme: "番組表", rds: "RDS", nodes: "ノード", profiles: "プロファイル", validation: "検証", rf: "RF", analyzer: "アナライザー",
   pa: "電力増幅器", sync: "同期", power: "電源", network: "ネットワーク", alarms: "アラーム", maintenance: "保守", help: "ヘルプ",
-  security: "セキュリティ", pending: "まだ実装されていません", language: "言語",
+  security: "セキュリティ", language: "言語",
 
   loginTitle: "サインイン", loginIntro: "サーバーのセキュリティファイルにあるトークンを使います。",
   serverTooOld: "このサーバーはトークンの持ち主を答えられません。SYNWAVE-SERVER を更新してください。",

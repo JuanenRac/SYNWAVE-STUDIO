@@ -21,7 +21,6 @@ export interface HelpTexts {
   topics: Record<HelpTopic, string[]>;
 }
 
-const pendingEn = "This screen is not implemented yet: it shows nothing and does nothing.";
 const en: HelpTexts = {
   search: "Search the help",
   noMatch: "No help matches the search.",
@@ -75,7 +74,7 @@ const en: HelpTexts = {
       "A configuration change in steps: create, stage, validate, prepare and commit, or abort. Committing asks for confirmation, shows what blocks it and expires after a while.",
       "It changes parameters only; it never arms or transmits. Named profiles are not implemented yet.",
     ],
-    validation: [pendingEn],
+    validation: ["The check before putting the unit to work: each condition of the transmitter and of the server with its result. It only reads; it arms nothing."],
     rf: [
       "Emission, which is simulated: nothing is transmitted. Ask to arm (towards the dummy load unless you choose the antenna), read the arming summary and its time limit, then confirm the activation.",
       "Every order is shown as requested, confirmed by a reading, not confirmed or refused. It needs a role that may arm or transmit and a server with arming switched on, which is off by default. Stop is in the header.",
@@ -91,12 +90,12 @@ const en: HelpTexts = {
       "Power amplifier readings (forward and reflected power, standing wave ratio, temperatures and fans) as cards with their quality, a meter against the limits and a graph of what arrived since the page was opened.",
       "The history kept by the server can be drawn and exported as CSV (1 hour to 7 days). The limits are provisional and protect nothing: the hardware protection is independent. Readings not coming from hardware are marked as simulated.",
     ],
-    sync: [pendingEn],
+    sync: ["The time reference, how long the unit may work without it and the alarms about it. Renewing that time is confirmed and needs permission."],
     power: [
       "Supply voltages, currents and consumption as cards with their quality, meters and graphs, with the history and CSV export of the server.",
       "With a server linked to the supervisor it also shows the service USB, front LEDs, fan test, fan hours and notices; what the supervisor does not say is shown as unknown. Readings not coming from hardware are marked as simulated.",
     ],
-    network: [pendingEn],
+    network: ["Discovery and pairing of phones by QR (administrator), the station service, EDI destinations, output files, MQTT and the EDI reception with its switches."],
     nodes: [
       "The modules of the unit: which answer, which are enrolled and how each one is. An administrator enrols the exact unit shown, or removes it, each time with a confirmation.",
       "Below, the network input modules: authorizing one (with a role that may administer) lets its streams be used; revoking stops it. Neither starts transmission.",
@@ -128,7 +127,6 @@ const en: HelpTexts = {
   },
 };
 
-const pendingEs = "Esta pantalla aún no está implementada: no muestra ni hace nada.";
 const es: HelpTexts = {
   search: "Buscar en la ayuda",
   noMatch: "Ninguna ayuda coincide con la búsqueda.",
@@ -182,7 +180,7 @@ const es: HelpTexts = {
       "Un cambio de configuración por pasos: crear, cargar, validar, preparar y aplicar, o cancelar. Aplicar pide confirmación, muestra lo que lo bloquea y caduca al cabo de un tiempo.",
       "Solo cambia parámetros; nunca arma ni emite. Los perfiles con nombre aún no están implementados.",
     ],
-    validation: [pendingEs],
+    validation: ["La comprobación antes de poner el equipo a trabajar: cada condición del transmisor y del servidor con su resultado. Solo lee; no arma nada."],
     rf: [
       "Emisión, que es simulada: no se transmite nada. Pida el armado (hacia la carga artificial salvo que elija la antena), lea el resumen del armado y su plazo, y confirme la activación.",
       "Cada orden se muestra como solicitada, confirmada por una lectura, sin confirmar o rechazada. Requiere un perfil que pueda armar o emitir y un servidor con el armado activado, apagado por defecto. Parar está en la cabecera.",
@@ -198,12 +196,12 @@ const es: HelpTexts = {
       "Lecturas del amplificador de potencia (potencia directa y reflejada, relación de onda estacionaria, temperaturas y ventiladores) en fichas con su calidad, un medidor frente a los límites y una gráfica de lo recibido desde que se abrió la página.",
       "El histórico del servidor se puede dibujar y exportar en CSV (de 1 hora a 7 días). Los límites son provisionales y no protegen nada: la protección de hardware es independiente. Las lecturas que no vienen del hardware se marcan como simuladas.",
     ],
-    sync: [pendingEs],
+    sync: ["La referencia de tiempo, cuánto puede trabajar el equipo sin ella y sus alarmas. Renovar ese tiempo se confirma y necesita permiso."],
     power: [
       "Tensiones de alimentación, corrientes y consumos en fichas con su calidad, medidores y gráficas, con el histórico y la exportación CSV del servidor.",
       "Con un servidor conectado al supervisor muestra además el USB de servicio, los LED frontales, la prueba de ventiladores, sus horas y los avisos; lo que el supervisor no dice se muestra como desconocido. Las lecturas que no vienen del hardware se marcan como simuladas.",
     ],
-    network: [pendingEs],
+    network: ["Visibilidad en la red y emparejado de móviles con QR (administrador), servicio de emisoras, destinos EDI, ficheros de salida, MQTT y la recepción EDI con sus interruptores."],
     nodes: [
       "Los módulos del equipo: cuáles responden, cuáles están dados de alta y cómo está cada uno. Un administrador da de alta exactamente la unidad mostrada, o la da de baja, siempre con confirmación.",
       "Debajo, los módulos de entrada de red: autorizar uno (con un perfil que puede administrar) permite usar sus flujos; revocarlo lo detiene. Ninguna de las dos cosas inicia la emisión.",
@@ -235,7 +233,6 @@ const es: HelpTexts = {
   },
 };
 
-const pendingDe = "Diese Ansicht ist noch nicht umgesetzt: Sie zeigt nichts und tut nichts.";
 const de: HelpTexts = {
   search: "Hilfe durchsuchen",
   noMatch: "Kein Hilfetext passt zur Suche.",
@@ -289,7 +286,7 @@ const de: HelpTexts = {
       "Eine Konfigurationsänderung in Schritten: anlegen, laden, prüfen, vorbereiten und übernehmen oder abbrechen. Das Übernehmen fragt nach, zeigt, was es blockiert, und läuft nach einer Weile ab.",
       "Sie ändert nur Parameter und schaltet nie scharf und sendet nie. Benannte Profile sind noch nicht umgesetzt.",
     ],
-    validation: [pendingDe],
+    validation: ["Die Prüfung vor dem Betrieb: jede Bedingung von Sender und Server mit Ergebnis. Nur lesend; nichts wird scharfgeschaltet."],
     rf: [
       "Aussendung, die nur simuliert ist: Es wird nichts gesendet. Scharfschalten anfordern (auf die künstliche Antenne, sofern Sie nicht die Antenne wählen), Zusammenfassung und Frist lesen und die Aktivierung bestätigen.",
       "Jeder Befehl wird als angefordert, durch eine Messung bestätigt, nicht bestätigt oder abgelehnt angezeigt. Nötig sind eine Rolle, die scharfschalten oder senden darf, und ein Server mit eingeschaltetem Scharfschalten (standardmäßig aus). „Stopp“ steht in der Kopfzeile.",
@@ -305,12 +302,12 @@ const de: HelpTexts = {
       "Messwerte der Endstufe (Vorlauf- und Rücklaufleistung, Stehwellenverhältnis, Temperaturen und Lüfter) als Karten mit Qualität, einem Zeiger gegen die Grenzwerte und einer Kurve der seit dem Öffnen empfangenen Werte.",
       "Der Verlauf des Servers lässt sich zeichnen und als CSV exportieren (1 Stunde bis 7 Tage). Die Grenzwerte sind vorläufig und schützen nichts: Der Hardwareschutz ist unabhängig. Nicht von Hardware stammende Messwerte sind als simuliert markiert.",
     ],
-    sync: [pendingDe],
+    sync: ["Die Zeitreferenz, wie lange das Gerät ohne sie arbeiten darf und die Alarme dazu. Das Erneuern wird bestätigt und braucht Berechtigung."],
     power: [
       "Versorgungsspannungen, Ströme und Verbrauch als Karten mit Qualität, Zeigern und Kurven, mit Verlauf und CSV-Export des Servers.",
       "Mit einem an die Überwachung angeschlossenen Server werden zusätzlich Service-USB, Front-LEDs, Lüftertest, Lüfterstunden und Hinweise angezeigt; was die Überwachung nicht meldet, gilt als unbekannt. Nicht von Hardware stammende Messwerte sind als simuliert markiert.",
     ],
-    network: [pendingDe],
+    network: ["Auffindbarkeit und Kopplung von Handys per QR (Administrator), Senderdienst, EDI-Ziele, Ausgabedateien, MQTT und der EDI-Empfang mit seinen Schaltern."],
     nodes: [
       "Die Module des Geräts: welche antworten, welche angemeldet sind und wie es jedem geht. Ein Administrator meldet genau das angezeigte Gerät an oder entfernt es, jeweils mit Bestätigung.",
       "Darunter die Netzwerk-Eingangsmodule: Das Zulassen (mit einer Rolle, die verwalten darf) erlaubt die Nutzung ihrer Datenströme, das Widerrufen beendet sie. Beides startet keine Aussendung.",
@@ -342,7 +339,6 @@ const de: HelpTexts = {
   },
 };
 
-const pendingFr = "Cet écran n'est pas encore réalisé : il n'affiche rien et ne fait rien.";
 const fr: HelpTexts = {
   search: "Rechercher dans l'aide",
   noMatch: "Aucune aide ne correspond à la recherche.",
@@ -396,7 +392,7 @@ const fr: HelpTexts = {
       "Un changement de configuration par étapes : créer, charger, valider, préparer et appliquer, ou abandonner. L'application demande confirmation, montre ce qui la bloque et expire au bout d'un moment.",
       "Il ne change que des paramètres ; il n'arme ni n'émet jamais. Les profils nommés ne sont pas encore réalisés.",
     ],
-    validation: [pendingFr],
+    validation: ["Le contrôle avant la mise en service : chaque condition de l'émetteur et du serveur avec son résultat. Lecture seule ; rien n'est armé."],
     rf: [
       "Émission, qui est simulée : rien n'est émis. Demandez l'armement (vers la charge fictive sauf si vous choisissez l'antenne), lisez le résumé et son délai, puis confirmez l'activation.",
       "Chaque ordre est montré comme demandé, confirmé par une mesure, non confirmé ou refusé. Il faut un rôle qui peut armer ou émettre et un serveur dont l'armement est activé (désactivé par défaut). « Arrêter » est dans l'en-tête.",
@@ -412,12 +408,12 @@ const fr: HelpTexts = {
       "Les mesures de l'amplificateur de puissance (puissance directe et réfléchie, rapport d'ondes stationnaires, températures et ventilateurs) en fiches avec leur qualité, un indicateur face aux limites et une courbe des valeurs reçues depuis l'ouverture de la page.",
       "L'historique conservé par le serveur peut être tracé et exporté en CSV (de 1 heure à 7 jours). Les limites sont provisoires et ne protègent rien : la protection matérielle est indépendante. Les mesures qui ne viennent pas du matériel sont marquées comme simulées.",
     ],
-    sync: [pendingFr],
+    sync: ["La référence de temps, la durée de fonctionnement permise sans elle et ses alarmes. Renouveler cette durée se confirme et demande un droit."],
     power: [
       "Les tensions d'alimentation, courants et consommations en fiches avec leur qualité, indicateurs et courbes, avec l'historique et l'export CSV du serveur.",
       "Avec un serveur relié au superviseur s'affichent aussi l'USB de service, les voyants de façade, le test des ventilateurs, leurs heures et les avis ; ce que le superviseur ne dit pas est montré comme inconnu. Les mesures qui ne viennent pas du matériel sont marquées comme simulées.",
     ],
-    network: [pendingFr],
+    network: ["Découverte et appairage des téléphones par QR (administrateur), service des stations, destinations EDI, fichiers de sortie, MQTT et la réception EDI avec ses réglages."],
     nodes: [
       "Les modules de l'appareil : lesquels répondent, lesquels sont inscrits et comment va chacun. Un administrateur inscrit exactement l'unité montrée, ou la retire, avec confirmation à chaque fois.",
       "En dessous, les modules d'entrée réseau : en autoriser un (avec un rôle qui peut administrer) permet d'utiliser ses flux ; le révoquer l'arrête. Aucune des deux actions ne démarre l'émission.",
@@ -449,7 +445,6 @@ const fr: HelpTexts = {
   },
 };
 
-const pendingIt = "Questa schermata non è ancora realizzata: non mostra né fa nulla.";
 const it: HelpTexts = {
   search: "Cerca nella guida",
   noMatch: "Nessuna guida corrisponde alla ricerca.",
@@ -503,7 +498,7 @@ const it: HelpTexts = {
       "Una modifica della configurazione per passi: creare, caricare, convalidare, preparare e applicare, oppure annullare. L'applicazione chiede conferma, mostra cosa la blocca e scade dopo un po'.",
       "Cambia solo parametri; non arma né trasmette mai. I profili con nome non sono ancora realizzati.",
     ],
-    validation: [pendingIt],
+    validation: ["Il controllo prima di mettere al lavoro l'apparato: ogni condizione del trasmettitore e del server con l'esito. Solo lettura; non arma nulla."],
     rf: [
       "Emissione, che è simulata: non viene trasmesso nulla. Richiedere l'armamento (verso il carico fittizio se non si sceglie l'antenna), leggere il riepilogo e la sua scadenza, poi confermare l'attivazione.",
       "Ogni ordine è mostrato come richiesto, confermato da una lettura, non confermato o rifiutato. Serve un ruolo che possa armare o trasmettere e un server con l'armamento attivato (spento in origine). «Ferma» è nell'intestazione.",
@@ -519,12 +514,12 @@ const it: HelpTexts = {
       "Letture dell'amplificatore di potenza (potenza diretta e riflessa, rapporto d'onda stazionaria, temperature e ventole) in schede con la loro qualità, un indicatore rispetto ai limiti e un grafico di quanto arrivato dall'apertura della pagina.",
       "Lo storico del server si può disegnare ed esportare in CSV (da 1 ora a 7 giorni). I limiti sono provvisori e non proteggono nulla: la protezione hardware è indipendente. Le letture che non vengono dall'hardware sono segnate come simulate.",
     ],
-    sync: [pendingIt],
+    sync: ["Il riferimento di tempo, quanto l'apparato può lavorare senza e i relativi allarmi. Il rinnovo si conferma e richiede il permesso."],
     power: [
       "Tensioni di alimentazione, correnti e consumi in schede con la loro qualità, indicatori e grafici, con lo storico e l'esportazione CSV del server.",
       "Con un server collegato al supervisore mostra anche l'USB di servizio, i LED frontali, la prova delle ventole, le loro ore e gli avvisi; ciò che il supervisore non dice è mostrato come sconosciuto. Le letture che non vengono dall'hardware sono segnate come simulate.",
     ],
-    network: [pendingIt],
+    network: ["Visibilità e abbinamento dei telefoni con QR (amministratore), servizio stazioni, destinazioni EDI, file di uscita, MQTT e la ricezione EDI con i suoi interruttori."],
     nodes: [
       "I moduli dell'apparato: quali rispondono, quali sono registrati e come sta ciascuno. Un amministratore registra esattamente l'unità mostrata, o la rimuove, sempre con conferma.",
       "Sotto, i moduli di ingresso di rete: autorizzarne uno (con un ruolo che può amministrare) consente di usarne i flussi; revocarlo li ferma. Nessuna delle due azioni avvia la trasmissione.",
@@ -556,7 +551,6 @@ const it: HelpTexts = {
   },
 };
 
-const pendingJa = "この画面はまだ実装されていません。何も表示せず、何も行いません。";
 const ja: HelpTexts = {
   search: "ヘルプを検索",
   noMatch: "検索に一致するヘルプはありません。",
@@ -610,7 +604,7 @@ const ja: HelpTexts = {
       "段階を踏んだ設定変更です。作成、読込、検証、準備、適用、または中止します。適用は確認を求め、妨げている条件を表示し、一定時間で期限切れになります。",
       "変わるのはパラメーターだけで、アームも送信もしません。名前付きプロファイルはまだ実装されていません。",
     ],
-    validation: [pendingJa],
+    validation: ["運用前の確認です。送信機とサーバーの各条件と結果を表示します。読み取りのみで、アームはしません。"],
     rf: [
       "送出は模擬で、何も送信されません。アームを要求し（アンテナを選ばなければ擬似負荷向け）、アームの要約と期限を読んで、起動を確認します。",
       "各命令は、要求中、測定で確認、未確認、拒否のいずれかで表示されます。アームや送信ができる役割と、アームを有効にしたサーバー（初期状態は無効）が必要です。停止はヘッダーにあります。",
@@ -626,12 +620,12 @@ const ja: HelpTexts = {
       "電力増幅器の測定値（進行波と反射波の電力、定在波比、温度、ファン）を、品質、限界値に対するメーター、ページを開いてからのグラフとともにカードで表示します。",
       "サーバーが保持する履歴をグラフ表示し、CSV で書き出せます（1 時間から 7 日）。限界値は暫定で何も保護しません。ハードウェア保護は独立しています。ハードウェアに由来しない測定値には模擬の印が付きます。",
     ],
-    sync: [pendingJa],
+    sync: ["時刻基準、基準なしで動作できる残り時間、関連するアラームを表示します。延長には確認と権限が必要です。"],
     power: [
       "電源電圧、電流、消費を、品質、メーター、グラフとともにカードで表示し、サーバーの履歴と CSV 書き出しも使えます。",
       "監視装置に接続したサーバーでは、保守用 USB、前面 LED、ファン試験、ファンの稼働時間、通知も表示します。監視装置が伝えないものは不明になります。ハードウェアに由来しない測定値には模擬の印が付きます。",
     ],
-    network: [pendingJa],
+    network: ["ネットワーク検出と QR による携帯電話のペアリング（管理者）、局サービス、EDI 送信先、出力ファイル、MQTT、EDI 受信とそのスイッチ。"],
     nodes: [
       "機器のモジュールです。どれが応答し、どれが登録済みで、それぞれの状態がどうかを示します。管理者は表示されているその機体を、確認のうえで登録または削除します。",
       "下にはネットワーク入力モジュールがあります。管理できる役割が認可するとそのストリームを使えるようになり、取り消すと使われなくなります。どちらも送信は始まりません。",
@@ -663,7 +657,6 @@ const ja: HelpTexts = {
   },
 };
 
-const pendingZh = "此页面尚未实现：不显示任何内容，也不执行任何操作。";
 const zh: HelpTexts = {
   search: "搜索帮助",
   noMatch: "没有与搜索匹配的帮助。",
@@ -717,7 +710,7 @@ const zh: HelpTexts = {
       "分步骤的配置变更：创建、载入、验证、准备、提交，或中止。提交需确认，会显示阻止原因，并在一段时间后过期。",
       "只更改参数，从不武装或发射。命名配置文件尚未实现。",
     ],
-    validation: [pendingZh],
+    validation: ["投入工作前的检查：发射机和服务器的每个条件及其结果。只读，不会布防。"],
     rf: [
       "发射为模拟：不会发射任何内容。请求武装（除非选择天线，否则指向假负载），阅读武装摘要和时限，然后确认启动。",
       "每条命令显示为已请求、已由读数确认、未确认或被拒绝。需要可武装或可发射的角色，以及启用了武装功能的服务器（默认关闭）。“停止”在页眉中。",
@@ -733,12 +726,12 @@ const zh: HelpTexts = {
       "功率放大器读数（正向与反射功率、驻波比、温度和风扇）以卡片显示，含质量、相对限值的指示条，以及打开页面以来的曲线。",
       "服务器保存的历史可绘图并导出为 CSV（1 小时至 7 天）。限值为暂定值，不提供任何保护：硬件保护是独立的。非硬件来源的读数标记为模拟。",
     ],
-    sync: [pendingZh],
+    sync: ["时间基准、无基准时可继续工作的时间以及相关告警。续期需要确认和权限。"],
     power: [
       "供电电压、电流和功耗以卡片显示，含质量、指示条和曲线，以及服务器的历史和 CSV 导出。",
       "服务器连接到监控器时，还显示维护 USB、前面板指示灯、风扇测试、风扇运行时间和提示；监控器未说明的内容显示为未知。非硬件来源的读数标记为模拟。",
     ],
-    network: [pendingZh],
+    network: ["网络发现与二维码手机配对（管理员）、电台服务、EDI 目的地、输出文件、MQTT，以及带开关的 EDI 接收。"],
     nodes: [
       "设备的模块：哪些有应答、哪些已登记以及各自状态。管理员对显示的确切单元进行登记或移除，每次都需确认。",
       "下方为网络输入模块：由可管理的角色授权后才能使用其数据流；撤销即停止使用。两者都不会启动发射。",
@@ -770,7 +763,6 @@ const zh: HelpTexts = {
   },
 };
 
-const pendingPt = "Este ecrã ainda não está implementado: não mostra nem faz nada.";
 const pt: HelpTexts = {
   search: "Pesquisar na ajuda",
   noMatch: "Nenhuma ajuda corresponde à pesquisa.",
@@ -824,7 +816,7 @@ const pt: HelpTexts = {
       "Uma alteração de configuração por passos: criar, carregar, validar, preparar e aplicar, ou anular. Aplicar pede confirmação, mostra o que o impede e expira ao fim de algum tempo.",
       "Apenas muda parâmetros; nunca arma nem emite. Os perfis com nome ainda não estão implementados.",
     ],
-    validation: [pendingPt],
+    validation: ["A verificação antes de pôr o equipamento a trabalhar: cada condição do emissor e do servidor com o seu resultado. Só lê; não arma nada."],
     rf: [
       "Emissão, que é simulada: nada é emitido. Peça o armamento (para a carga fictícia, salvo se escolher a antena), leia o resumo e o seu prazo e confirme a ativação.",
       "Cada ordem é mostrada como pedida, confirmada por uma leitura, por confirmar ou recusada. Precisa de um perfil que possa armar ou emitir e de um servidor com o armamento ligado (desligado de origem). «Parar» está no cabeçalho.",
@@ -840,12 +832,12 @@ const pt: HelpTexts = {
       "Leituras do amplificador de potência (potência direta e refletida, relação de onda estacionária, temperaturas e ventoinhas) em fichas com a sua qualidade, um medidor face aos limites e um gráfico do que chegou desde que a página foi aberta.",
       "O histórico guardado pelo servidor pode ser desenhado e exportado em CSV (de 1 hora a 7 dias). Os limites são provisórios e não protegem nada: a proteção de hardware é independente. As leituras que não vêm do hardware são assinaladas como simuladas.",
     ],
-    sync: [pendingPt],
+    sync: ["A referência de tempo, quanto o equipamento pode trabalhar sem ela e os seus alarmes. Renovar esse tempo é confirmado e precisa de permissão."],
     power: [
       "Tensões de alimentação, correntes e consumos em fichas com a sua qualidade, medidores e gráficos, com o histórico e a exportação CSV do servidor.",
       "Com um servidor ligado ao supervisor mostra também o USB de serviço, os LED frontais, o teste das ventoinhas, as suas horas e os avisos; o que o supervisor não diz é mostrado como desconhecido. As leituras que não vêm do hardware são assinaladas como simuladas.",
     ],
-    network: [pendingPt],
+    network: ["Visibilidade na rede e emparelhamento de telemóveis por QR (administrador), serviço de estações, destinos EDI, ficheiros de saída, MQTT e a receção EDI com os seus interruptores."],
     nodes: [
       "Os módulos do equipamento: quais respondem, quais estão registados e como está cada um. Um administrador regista exatamente a unidade mostrada, ou remove-a, sempre com confirmação.",
       "Por baixo, os módulos de entrada de rede: autorizar um (com um perfil que pode administrar) permite usar os seus fluxos; revogá-lo deixa de os usar. Nenhuma das ações inicia a emissão.",
