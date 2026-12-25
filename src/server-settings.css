@@ -1,0 +1,21 @@
+/* SYNWAVE-STUDIO - src/server-settings.css
+   Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+   GPL-3.0-or-later - see LICENSE */
+/* The tabs of the configuration, the groups of the server and the save bar. Colours come from the theme. */
+.server-tabs, .server-index { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.8rem; }
+.server-tabs button[aria-selected="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--strong); }
+.server-index small { color: var(--muted); }
+.server-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr)); gap: 1rem; align-items: start; }
+.server-groups fieldset { min-width: 0; padding: 0.8rem 1rem; border: 1px solid color-mix(in srgb, var(--line) 55%, transparent); background: var(--surface); }
+.server-groups legend { padding: 0 0.4rem; font-weight: 700; color: var(--strong); }
+.server-setting { padding: 0.6rem 0 0.7rem; border-top: 1px solid color-mix(in srgb, var(--line) 35%, transparent); }
+.server-setting[data-changed] { border-left: 3px solid var(--accent); padding-left: 0.6rem; }
+.server-setting label { display: block; font-weight: 600; }
+.server-control { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.25rem; }
+.server-control input[type="text"] { flex: 1 1 12rem; min-width: 0; }
+.server-control input[aria-invalid="true"] { border: 2px solid var(--alarm); }
+.server-unit { color: var(--muted); font-size: 0.86rem; }
+.server-facts { display: flex; flex-wrap: wrap; gap: 0.25rem 0.9rem; margin: 0.25rem 0; font-size: 0.78rem; color: var(--muted); overflow-wrap: anywhere; }
+.server-facts [data-source="saved"], .server-facts [data-applies="restart"] { color: var(--strong); }
+.server-pending { padding: 0.5rem 0.8rem; border: 1px solid var(--accent); border-radius: 8px; }
+.server-save { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 1rem; padding: 0.7rem 1rem; border: 1px solid var(--accent); border-radius: 10px; background: var(--surface); }

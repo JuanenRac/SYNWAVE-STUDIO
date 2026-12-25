@@ -8,7 +8,7 @@
 import type { Language } from "./i18n";
 
 const en = {
-  choose: "Encoder of this station", general: "General one of the service ({name})", missing: "not installed on the server",
+  encoderInUse: "Encoder", choose: "Encoder of this station", general: "General one of the service ({name})", missing: "not installed on the server",
   other: "Your own command", none: "No encoder", now: "Coding now with {name}.",
   notPublished: "This station service does not say which encoders it has, so none can be chosen here. It reports: {name}.",
   whyExternal: "Your external encoder codes this station: the encoder, the channel mode and HE-AAC are set in that encoder, not here.",
@@ -23,7 +23,7 @@ const en = {
 export type EncoderTexts = typeof en;
 
 const es: EncoderTexts = {
-  choose: "Codificador de esta emisora", general: "El general del servicio ({name})", missing: "no instalado en el servidor",
+  encoderInUse: "Codificador", choose: "Codificador de esta emisora", general: "El general del servicio ({name})", missing: "no instalado en el servidor",
   other: "Su propia orden", none: "Sin codificador", now: "Ahora codifica con {name}.",
   notPublished: "Este servicio de emisoras no dice qué codificadores tiene, así que aquí no se puede elegir. Indica: {name}.",
   whyExternal: "Esta emisora la codifica su codificador externo: el codificador, el modo de canal y HE-AAC se ajustan en él, no aquí.",
@@ -37,7 +37,7 @@ const es: EncoderTexts = {
 };
 
 const de: EncoderTexts = {
-  choose: "Encoder dieses Senders", general: "Der allgemeine des Dienstes ({name})", missing: "auf dem Server nicht installiert",
+  encoderInUse: "Encoder", choose: "Encoder dieses Senders", general: "Der allgemeine des Dienstes ({name})", missing: "auf dem Server nicht installiert",
   other: "Eigener Befehl", none: "Kein Encoder", now: "Codiert gerade mit {name}.",
   notPublished: "Dieser Senderdienst gibt nicht an, welche Encoder er hat, daher ist hier keine Auswahl möglich. Er meldet: {name}.",
   whyExternal: "Diesen Sender codiert Ihr externer Encoder: Encoder, Kanalmodus und HE-AAC werden dort eingestellt, nicht hier.",
@@ -51,7 +51,7 @@ const de: EncoderTexts = {
 };
 
 const fr: EncoderTexts = {
-  choose: "Encodeur de cette station", general: "Le général du service ({name})", missing: "non installé sur le serveur",
+  encoderInUse: "Encodeur", choose: "Encodeur de cette station", general: "Le général du service ({name})", missing: "non installé sur le serveur",
   other: "Votre propre commande", none: "Aucun encodeur", now: "Encode actuellement avec {name}.",
   notPublished: "Ce service de stations n'indique pas quels encodeurs il a : aucun ne peut être choisi ici. Il signale : {name}.",
   whyExternal: "Votre encodeur externe encode cette station : l'encodeur, le mode de canal et HE-AAC se règlent dans celui-ci, pas ici.",
@@ -65,7 +65,7 @@ const fr: EncoderTexts = {
 };
 
 const it: EncoderTexts = {
-  choose: "Codificatore di questa stazione", general: "Quello generale del servizio ({name})", missing: "non installato sul server",
+  encoderInUse: "Codificatore", choose: "Codificatore di questa stazione", general: "Quello generale del servizio ({name})", missing: "non installato sul server",
   other: "Il proprio comando", none: "Nessun codificatore", now: "Ora codifica con {name}.",
   notPublished: "Questo servizio delle stazioni non dice quali codificatori ha, quindi qui non se ne può scegliere uno. Indica: {name}.",
   whyExternal: "Questa stazione è codificata dal codificatore esterno: codificatore, modo di canale e HE-AAC si regolano lì, non qui.",
@@ -79,7 +79,7 @@ const it: EncoderTexts = {
 };
 
 const ja: EncoderTexts = {
-  choose: "この局のエンコーダー", general: "サービス全体の設定（{name}）", missing: "サーバーに未インストール",
+  encoderInUse: "エンコーダー", choose: "この局のエンコーダー", general: "サービス全体の設定（{name}）", missing: "サーバーに未インストール",
   other: "独自のコマンド", none: "エンコーダーなし", now: "現在 {name} で符号化しています。",
   notPublished: "この局サービスは利用できるエンコーダーを通知しないため、ここでは選択できません。通知内容：{name}。",
   whyExternal: "この局は外部エンコーダーが符号化します。エンコーダー、チャンネルモード、HE-AAC はそちらで設定してください。",
@@ -93,7 +93,7 @@ const ja: EncoderTexts = {
 };
 
 const zh: EncoderTexts = {
-  choose: "该电台的编码器", general: "服务的通用设置（{name}）", missing: "服务器上未安装",
+  encoderInUse: "编码器", choose: "该电台的编码器", general: "服务的通用设置（{name}）", missing: "服务器上未安装",
   other: "您自己的命令", none: "无编码器", now: "当前使用 {name} 编码。",
   notPublished: "该电台服务未说明它有哪些编码器，因此无法在此选择。它报告：{name}。",
   whyExternal: "该电台由您的外部编码器编码：编码器、声道模式和 HE-AAC 在那里设置，而不是在此处。",
@@ -107,7 +107,7 @@ const zh: EncoderTexts = {
 };
 
 const pt: EncoderTexts = {
-  choose: "Codificador desta estação", general: "O geral do serviço ({name})", missing: "não instalado no servidor",
+  encoderInUse: "Codificador", choose: "Codificador desta estação", general: "O geral do serviço ({name})", missing: "não instalado no servidor",
   other: "O seu próprio comando", none: "Sem codificador", now: "Agora codifica com {name}.",
   notPublished: "Este serviço de estações não indica que codificadores tem, por isso não se pode escolher aqui. Indica: {name}.",
   whyExternal: "Esta estação é codificada pelo seu codificador externo: o codificador, o modo de canal e o HE-AAC ajustam-se nele, não aqui.",

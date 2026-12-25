@@ -28,6 +28,7 @@ const PATHS: Record<Area, string> = {
   settings: "M4 7h9 M17 7h3 M15 5v4 M4 17h3 M11 17h9 M9 15v4",
   maintenance: "M14 6a4 4 0 0 0 5 5L9 21a2.8 2.8 0 0 1-4-4L15 7Z M14 6l3-3 4 4-3 3",
   security: "M6 11h12v10H6Z M9 11V7a3 3 0 0 1 6 0v4",
+  about: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18 M12 11v6 M12 7h.01",
   help: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18 M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.7 M12 17h.01",
 };
 

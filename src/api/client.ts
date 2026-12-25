@@ -18,7 +18,7 @@ import {
   type Capabilities, type LevelCeiling, type Destination, type NodeList, type InputModuleList, type QuantityCatalog, type HistorySeries, type HistoryExport,
   type Outputs, type FmSnapshot, type DabSnapshot, type DabChain, DabMultiplexView, type SettingsCatalog, type SettingsView,
   type AnalyzerAnswer, type AnalyzerCheck, type AnalyzerDocument, type AnalyzerSummary, type NotificationsView, type SupervisorService,
-  type ChosenSource, type StationFields, type StationSwitches, type StationsView, type StationLevelsView, type Ensemble,
+  type ChosenSource, type ServerSettingValue, type ServerSettingsView, type StationFields, type StationSwitches, type StationsView, type StationLevelsView, type Ensemble,
 } from "./types";
 
 export type FailureCode = ApiCode | "NETWORK";
@@ -53,7 +53,7 @@ interface Envelope {
   timestamp_utc?: string;
   config_generation?: number;
   data?: unknown;
-  error?: { code?: string; message?: string; details?: Record<string, unknown> };
+  error?: { code?: string; message?: string; key?: string; details?: Record<string, unknown> };
 }
 
 export class Client {
@@ -70,7 +70,7 @@ export class Client {
     this.transport = transport;
   }
 
-  private async request<T>(method: "GET" | "POST", path: string, body?: unknown, file?: { data: Blob; headers: Record<string, string> }): Promise<Answer<T>> {
+  private async request<T>(method: "GET" | "POST" | "PUT", path: string, body?: unknown, file?: { data: Blob; headers: Record<string, string> }): Promise<Answer<T>> {
     let envelope: Envelope;
     let ok: boolean;
     try {
@@ -91,7 +91,9 @@ export class Client {
     if (!ok || envelope.status !== "ok") {
       const error = envelope.error;
       const code = API_CODES.find((known) => known === error?.code) ?? "INTERNAL_FAULT";
-      throw new ApiFailure(code, error?.message, error?.details);
+      // The start of the server that refused tells a restart apart from a session that ended.
+      const details = { ...error?.details, ...(error?.key ? { key: error.key } : {}), ...(envelope.system_boot_id ? { boot_id: envelope.system_boot_id } : {}) };
+      throw new ApiFailure(code, error?.message, details);
     }
     return { data: envelope.data as T, boot_id: envelope.system_boot_id ?? "", config_generation: envelope.config_generation ?? 0, at: envelope.timestamp_utc };
   }
@@ -294,6 +296,20 @@ export class Client {
     // This one route answers without the envelope of the API.
     const response = await this.transport(`${this.base}/api/info`, { cache: "no-store", signal: AbortSignal.timeout(10_000) });
     return (await response.json()) as ServerInfo;
+  }
+
+  serverSettings() {
+    return this.request<ServerSettingsView>("GET", "/api/admin/settings");
+  }
+
+  /** null brings a setting back to its factory value. */
+  saveServerSettings(changes: Record<string, ServerSettingValue>) {
+    return this.request<ServerSettingsView>("PUT", "/api/admin/settings", { changes });
+  }
+
+  /** The services of the computer, as GET /api/mux-status counts them. */
+  muxServices() {
+    return this.request<{ services: { unit: string; state: string }[] }>("GET", "/api/mux-status");
   }
 
   systemInfo() {

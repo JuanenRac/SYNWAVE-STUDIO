@@ -34,7 +34,7 @@ const EMPTY: StudioState = {
   me: null, system: null, systemAt: null, alarms: [], readings: [], readingsAt: null, events: [], eventsGap: false, bootId: null, live: false, offline: false,
 };
 
-export function useStudio(client: Client, onRejected: () => void, socket?: SocketFactory) {
+export function useStudio(client: Client, onRejected: (why: "restarted" | "ended") => void, socket?: SocketFactory) {
   const [state, setState] = useState<StudioState>(() => ({ ...EMPTY, me: client.identity }));
   const [now, setNow] = useState(() => Date.now());
   const seen = useRef<{ boot: string; sequence: number } | null>(null);
@@ -95,7 +95,10 @@ export function useStudio(client: Client, onRejected: () => void, socket?: Socke
           await catchUp();
         }
       } catch (failure) {
-        if (failure instanceof ApiFailure && failure.code === "UNAUTHENTICATED") rejected.current();
+        if (failure instanceof ApiFailure && failure.code === "UNAUTHENTICATED") {
+          const boot = failure.details.boot_id;
+          rejected.current(typeof boot === "string" && client.identityBoot !== "" && boot !== client.identityBoot ? "restarted" : "ended");
+        }
         else setState((old) => ({ ...old, offline: true }));
       }
     } while (again.current);
