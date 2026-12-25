@@ -132,7 +132,7 @@ test("two-step verification is switched on with a QR code, takes a recovery code
   await security().getByLabel("Current password").last().fill(PASSWORD);
   await security().getByRole("button", { name: "Switch on" }).click();
   const secret = (await page.getByTestId("secret").innerText()).replace(/\s/g, "");
-  await expect(security().locator("form svg")).toBeVisible();
+  await expect(security().getByTestId("qr")).toBeVisible();
   await security().locator('input[name="code"]').fill(totp(secret));
   await security().getByRole("button", { name: "Confirm" }).click();
   await expect(page.getByTestId("two-factor")).toContainText("on");
