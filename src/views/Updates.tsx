@@ -104,7 +104,7 @@ export function Updates({ text, client }: { text: Texts; client: Client }) {
               if (archive && signature) void order(async () => client.updateUpload(archive, (await signature.text()).trim()));
             }}>
               <h3>{text.updFromFile}</h3>
-              <label>{text.updPackage}<input type="file" name="package" accept=".tgz" onChange={(event) => setArchive(event.target.files?.[0] ?? null)} /></label>
+              <label>{text.updPackage}<input type="file" name="package" accept=".tgz,.whl" onChange={(event) => setArchive(event.target.files?.[0] ?? null)} /></label>
               <label>{text.updSignature}<input type="file" name="signature" accept=".sig" onChange={(event) => setSignature(event.target.files?.[0] ?? null)} /></label>
               <button type="submit" disabled={off || !archive || !signature}>{text.updUpload}</button>
             </form>
