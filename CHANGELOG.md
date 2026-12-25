@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- The paths of the multiplex routes are written whole, so the parity check of the screen reads them.
+
 - New page "All outputs": the 8 FM stations and 4 DAB multiplexes at once, each switched on or off after a confirmation. The multiplex editor chooses which of the four multiplexes it applies to, and the DAB page shows the chain service of each. Eight languages. Simulation; needs a server with `GET /api/v1/outputs`.
 - Multiplex page: editor of the audio sources of the DAB chain (file, stream, sound card, AES67 or RTP, channel modes of each codec, SBR, silence report, TLS certificate check), applied through the server after a confirmation and with its switch, and a table of the sources in use with codec, input, channel mode, audio state, restarts and VU levels; a user who only reads gets no address.
 - RF analyzer: the DAB and FM spectra drawn against their masks, the transmitters identified (TII) with level and delay, and a card with the limits that raise alarms (switch and value of each), the switches of the analysis and the SIMULATED faults of the synthetic signal; eight languages, help included. Needs a server and an analyzer that offer them; tried with stand-ins and the simulation only.

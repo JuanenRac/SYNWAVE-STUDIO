@@ -152,11 +152,16 @@ export class Client {
   }
 
   dabMultiplex() {
-    return this.request<DabMultiplexView>("GET", `/api/v1/dab/multiplex${this.multiplex === 1 ? "" : `?channel=${this.multiplex}`}`);
+    return this.request<DabMultiplexView>("GET", this.ofMultiplex("/api/v1/dab/multiplex"));
+  }
+
+  /** A path about the multiplex of this client; the first one needs no query. */
+  private ofMultiplex(path: string) {
+    return this.multiplex === 1 ? path : `${path}?channel=${this.multiplex}`;
   }
 
   private multiplexOrder(action: "apply" | "revert", parameters: Record<string, unknown>) {
-    return this.order<DabMultiplexView>(`/api/v1/dab/multiplex${action === "revert" ? "/revert" : ""}`, `multiplex.${action}`, "multiplex",
+    return this.order<DabMultiplexView>(action === "revert" ? "/api/v1/dab/multiplex/revert" : "/api/v1/dab/multiplex", `multiplex.${action}`, "multiplex",
       { ...parameters, confirm: true, ...(this.multiplex === 1 ? {} : { channel: this.multiplex }) });
   }
 
