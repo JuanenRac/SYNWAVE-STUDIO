@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Updates: besides the server and Studio, every program of the machine is listed with its installed version and can be searched on GitHub, uploaded (also the analyzer wheel), installed and taken back.
+
 - Live stations: choose the general loudness leveller and the one of each station, see which one levels each, and switch writing ETI and EDI to files on or off; the language list is the one of the station service.
 - Every password, passphrase and token field has an eye that shows what is typed and hides it again; a test stops a secret field without one.
 - The language of a service (live stations and multiplex file) is chosen among all the codes of ETSI TS 101 756, with a search by name or code. The languages of the screen stay eight.

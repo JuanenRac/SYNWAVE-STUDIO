@@ -354,10 +354,10 @@ export const UPDATE_REASONS = [
   "disabled", "unavailable", "no_key", "busy", "bad_name", "bad_signature", "bad_hash", "bad_archive", "unsafe_path", "wrong_content",
   "too_large", "no_release", "incomplete_release", "github_unreachable", "plan_changed", "already_installed", "downgrade_unconfirmed",
   "nothing_to_restore", "confirmation_missing", "bad_request", "agent_disabled", "no_package", "downgrade_refused", "install_failed",
-  "not_healthy", "interrupted", "confirmation_expired", "not_quiet", "scheduled", "nothing_scheduled",
+  "not_healthy", "interrupted", "not_installed", "confirmation_expired", "not_quiet", "scheduled", "nothing_scheduled",
 ] as const;
 
-export type UpdateComponent = "server" | "studio";
+export type UpdateComponent = "server" | "studio" | "analyzer" | "mux" | "encoder" | "tools" | "os" | "agent";
 
 /** GET /api/admin/update, for the roles service and administrator. */
 export interface UpdateView {
