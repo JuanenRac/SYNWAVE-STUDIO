@@ -8,6 +8,7 @@
 // subsystem and users made for this run only. Every value on screen is simulated.
 // The update package is made and signed here with a throwaway key; the server only plays its installation.
 // The secret of the second factor and the recovery codes are covered in the pictures.
+// The analyzer pictures use SYNWAVE-RF-ANALYZER (SYNWAVE_ANALYZER_DIR) with its synthetic signal; it needs Python and NumPy.
 // Needs Playwright with Chromium: see .github/workflows/screenshots.yml.
 import { spawn } from "node:child_process";
 import { createHash, createHmac, generateKeyPairSync, randomBytes, randomUUID, sign } from "node:crypto";
@@ -23,6 +24,7 @@ const serverDir = resolve(process.env.SYNWAVE_SERVER_DIR || join(root, "..", "SY
 const output = join(root, "docs", "screenshots");
 const api = "http://127.0.0.1:8481";
 const studio = "http://127.0.0.1:5179";
+const analyzerDir = resolve(process.env.SYNWAVE_ANALYZER_DIR || join(root, "..", "SYNWAVE-RF-ANALYZER"));
 
 const folder = mkdtempSync(join(tmpdir(), "synwave-shots-"));
 const token = randomBytes(32).toString("base64url");
@@ -40,11 +42,14 @@ writeFileSync(securityFile, JSON.stringify({
 mkdirSync(output, { recursive: true });
 
 const children = [
+  spawn("python3", ["-m", "synwave_analyzer", "serve", "--synthetic"], {
+    cwd: folder, stdio: "inherit", env: { ...process.env, PYTHONPATH: join(analyzerDir, "python") },
+  }),
   spawn(process.execPath, ["dist/server.mjs"], {
     cwd: serverDir,
     stdio: "inherit",
     env: {
-      ...process.env, SYNWAVE_PORT: "8481", SYNWAVE_SECURITY_FILE: securityFile, SYNWAVE_SIMULATOR_CONTROL: "1",
+      ...process.env, SYNWAVE_PORT: "8481", SYNWAVE_SECURITY_FILE: securityFile, SYNWAVE_SIMULATOR_CONTROL: "1", SYNWAVE_ANALYZER_URL: "http://127.0.0.1:8095",
       SYNWAVE_ALLOWED_ORIGINS: studio, SYNWAVE_MQTT_URL: "", SYNWAVE_DATA_DIR: join(folder, "data"),
       SYNWAVE_UPDATE_SIMULATE: "1", SYNWAVE_UPDATE_UPLOAD: "1", SYNWAVE_UPDATE_GITHUB: "1", SYNWAVE_UPDATE_PUBLIC_KEY: updateKey,
     },
@@ -122,12 +127,17 @@ try {
   await ready(studio);
   browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, colorScheme: "dark", locale: "en-GB", reducedMotion: "reduce" });
-  const shot = async (name) => {
-    // The header stays at the top of the window: scroll back up or a full-page picture draws it across the middle of the page.
+  // The window is made as tall as the page for the picture: the header and the foot bar stay at their ends instead of being drawn across the middle.
+  const whole = async (name, options = {}) => {
+    const size = page.viewportSize();
     await page.evaluate(() => window.scrollTo(0, 0));
-    await page.waitForTimeout(400);
-    await page.screenshot({ path: join(output, `${name}.png`), fullPage: true });
+    const height = await page.evaluate(() => document.documentElement.scrollHeight);
+    await page.setViewportSize({ width: size.width, height: Math.max(size.height, height) });
+    await page.waitForTimeout(700);
+    await page.screenshot({ path: join(output, `${name}.png`), ...options });
+    await page.setViewportSize(size);
   };
+  const shot = (name) => whole(name);
   const area = (name) => page.click(`nav [data-area="${name}"]`);
 
   await page.goto(studio);
@@ -154,15 +164,6 @@ try {
   await page.click('[data-step="confirm"]');
   await page.locator('[data-testid="txn-state"][data-state="COMPLETE"]').waitFor();
   await shot("configuration-complete");
-
-  await fault("sensor_fault", true);
-  await fault("critical_fault", true);
-  await area("dashboard");
-  await page.locator('[data-action="panel-acknowledge"]').nth(1).waitFor();
-  await page.locator('[data-action="panel-acknowledge"]').first().click();
-  await shot("dashboard-alarms");
-  await area("alarms");
-  await shot("alarms");
 
   // A multiplex made in the editor: a document of the browser, nothing is sent to the server.
   await area("broadcast");
@@ -200,16 +201,32 @@ try {
   await page.waitForTimeout(400);
   await page.screenshot({ path: join(output, "settings.png") });
 
-  // No analyzer and no notice channel are configured for this run: the panels say so.
+  // The analyzer receives its own synthetic signal; a few blocks fill the waterfall.
   await area("analyzer");
-  await page.locator('[data-testid="analyzer-link"]').waitFor();
-  await shot("panel-analyzer");
+  const spectrum = page.locator('[data-testid="live-spectrum"] canvas').first();
+  await spectrum.waitFor({ timeout: 60_000 });
+  await page.waitForTimeout(20_000);
+  await page.setViewportSize({ width: 1280, height: 2600 });
+  await page.locator('[data-action="live-peak"], [data-testid="live-spectrum"] button:has-text("Marker to peak")').first().click().catch(() => {});
+  await page.waitForTimeout(1500);
+  await page.locator('[data-testid="live-spectrum"]').screenshot({ path: join(output, "analyzer-live.png") });
+  await page.setViewportSize({ width: 1280, height: 800 });
+
   await area("validation");
+  await page.locator('[data-testid="validation"] table, [data-testid="validation"] li').first().waitFor();
   await shot("validation");
+  await area("sync");
+  await page.locator('[data-testid="sync-source"]').waitFor();
+  await shot("sync");
+  await area("about");
+  await page.locator('[data-testid="about-server"]').filter({ hasText: /\d/ }).waitFor();
+  await shot("about");
 
   await page.setViewportSize({ width: 390, height: 844 });
   await area("dashboard");
-  await shot("dashboard-narrow");
+  await page.setViewportSize({ width: 390, height: 1900 });
+  await page.waitForTimeout(700);
+  await page.screenshot({ path: join(output, "dashboard-narrow.png") });
   await page.setViewportSize({ width: 1280, height: 800 });
 
   // The same dashboard in other themes; the choice is the one of the picker.
@@ -229,12 +246,24 @@ try {
   await page.click('button[type="submit"]');
   await page.locator('[data-testid="sign-out"]').waitFor();
 
+  // What only an administrator sees: the settings of the server and the network.
+  await area("settings");
+  await page.locator('[data-testid="server-settings"] .server-setting').first().waitFor();
+  // The first screens of it only: with every group it is much longer.
+  await page.setViewportSize({ width: 1280, height: 1700 });
+  await page.waitForTimeout(700);
+  await page.screenshot({ path: join(output, "server-settings.png") });
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await area("network");
+  await page.locator('[data-testid="network-phones"]').waitFor();
+  await page.waitForTimeout(1500);
+  await shot("network");
+
   await area("security");
   await page.locator('[data-user="demo-viewer"]').waitFor();
   await page.locator('[data-testid="audit"]').waitFor();
   // The times of the audit are the ones of this run: they are covered.
-  await page.waitForTimeout(400);
-  await page.screenshot({ path: join(output, "security-users.png"), fullPage: true, mask: [page.locator('[data-testid="audit"] td:first-child')], maskColor: "#5e656e" });
+  await whole("security-users", { mask: [page.locator('[data-testid="audit"] td:first-child')], maskColor: "#5e656e" });
 
   // Second factor: what is secret is covered before the picture is taken.
   const security = page.locator('[data-testid="security"]');
@@ -248,9 +277,12 @@ try {
     return { x: 0, y: 0, width: 1280, height: Math.ceil(box.y + await page.evaluate(() => window.scrollY)) - 8 };
   };
   const covered = async (name, ...secrets) => {
+    const size = page.viewportSize();
     await page.evaluate(() => window.scrollTo(0, 0));
-    await page.waitForTimeout(400);
-    await page.screenshot({ path: join(output, `${name}.png`), fullPage: true, clip: await upToUsers(), mask: secrets, maskColor: "#5e656e" });
+    await page.setViewportSize({ width: size.width, height: Math.max(size.height, await page.evaluate(() => document.documentElement.scrollHeight)) });
+    await page.waitForTimeout(700);
+    await page.screenshot({ path: join(output, `${name}.png`), clip: await upToUsers(), mask: secrets, maskColor: "#5e656e" });
+    await page.setViewportSize(size);
   };
   await covered("two-factor-setup", page.locator('[data-testid="qr"]'), page.locator('[data-testid="secret"]'), security.locator('a[href^="otpauth"]'));
   await page.fill('input[name="code"]', oneTimeCode(secret));
@@ -266,6 +298,16 @@ try {
   await page.locator('form:has(input[name="package"]) button[type="submit"]').click();
   await page.locator('[data-testid="update-plan"]').waitFor();
   await shot("maintenance");
+
+  // Last, two simulated faults, so that the other pictures are not taken with alarms active.
+  await fault("sensor_fault", true);
+  await fault("critical_fault", true);
+  await area("dashboard");
+  await page.locator('[data-action="panel-acknowledge"]').nth(1).waitFor();
+  await page.locator('[data-action="panel-acknowledge"]').first().click();
+  await shot("dashboard-alarms");
+  await area("alarms");
+  await shot("alarms");
 } finally {
   await browser?.close();
   for (const child of children) child.kill();

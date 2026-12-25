@@ -112,6 +112,24 @@ Taken from the running Studio against SYNWAVE-SERVER with its simulated subsyste
 </p>
 
 <p align="center">
+  <img src="docs/screenshots/stations.png" alt="Streaming stations of a DAB+ multiplex: capacity, level meters and the encoder of each card (test tones, software only)" width="90%">
+  <br>
+  <sub>Streaming stations of a DAB+ multiplex: capacity, level meters and the encoder of each card (test tones, software only)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/station-encoder.png" alt="Editing a station: the choice of encoder and the options it supports" width="70%">
+  <br>
+  <sub>Editing a station: the choice of encoder and the options it supports</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/stations-phone.png" alt="The stations on a narrow screen" width="40%">
+  <br>
+  <sub>The stations on a narrow screen</sub>
+</p>
+
+<p align="center">
   <img src="docs/screenshots/configuration-transaction.png" alt="Configuration transaction, before the commit" width="90%">
   <br>
   <sub>Configuration transaction, before the commit</sub>
@@ -148,6 +166,36 @@ Taken from the running Studio against SYNWAVE-SERVER with its simulated subsyste
 </p>
 
 <p align="center">
+  <img src="docs/screenshots/server-settings.png" alt="Configuration, Server tab (administrator): the settings the server offers, with the session duration" width="90%">
+  <br>
+  <sub>Configuration, Server tab (administrator): the settings the server offers, with the session duration</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/validation.png" alt="Validation: the preflight check of the server, condition by condition (simulated)" width="90%">
+  <br>
+  <sub>Validation: the preflight check of the server, condition by condition (simulated)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/sync.png" alt="Synchronisation: the time reference and the time left without it (simulated)" width="90%">
+  <br>
+  <sub>Synchronisation: the time reference and the time left without it (simulated)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/network.png" alt="Network: discovery and pairing of phones, station service, EDI destinations" width="90%">
+  <br>
+  <sub>Network: discovery and pairing of phones, station service, EDI destinations</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/about.png" alt="About: versions, services and links" width="90%">
+  <br>
+  <sub>About: versions, services and links</sub>
+</p>
+
+<p align="center">
   <img src="docs/screenshots/panel-pa.png" alt="Power amplifier panel: power, standing wave ratio, temperatures and fans (simulated)" width="90%">
   <br>
   <sub>Power amplifier panel: power, standing wave ratio, temperatures and fans (simulated)</sub>
@@ -157,12 +205,6 @@ Taken from the running Studio against SYNWAVE-SERVER with its simulated subsyste
   <img src="docs/screenshots/panel-power.png" alt="Power supply panel: voltages, currents and consumption (simulated)" width="90%">
   <br>
   <sub>Power supply panel: voltages, currents and consumption (simulated)</sub>
-</p>
-
-<p align="center">
-  <img src="docs/screenshots/area-pending.png" alt="One of the areas that are still empty" width="90%">
-  <br>
-  <sub>One of the areas that are still empty</sub>
 </p>
 
 <p align="center">
