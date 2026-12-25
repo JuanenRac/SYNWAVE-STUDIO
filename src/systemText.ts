@@ -22,6 +22,7 @@ const en = {
   helpIntro: "What each part of Studio does.",
   helpSafety: "Arming and activation exist only towards a simulated supervisor, are off unless the server switches them on, and need your confirmation. Nothing shown here is real hardware.",
   about: "About", studioVersion: "Studio version", serverVersion: "Server version", license: "License", author: "Author", source: "Source code",
+  restartUnavailable: "The server cannot be restarted from here on this installation.", restartTooSoon: "The server started a moment ago. Try again in {0} s.", restartLost: "The server has not answered yet. Look at the computer and sign in again when it is back.", anTitle: "RF analyzer service", anIntro: "The program that reads the RF analyzer on this computer. It only receives. A new installation has it off.", anOn: "Switched on", anOff: "Switched off", anSwitchOn: "Switch on", anSwitchOff: "Switch off", anAskOn: "Switch the RF analyzer service on?", anAskOff: "Switch the RF analyzer service off?", anPending: "Waiting for the computer to do it.", anNotInstalled: "The RF analyzer program is not installed on this computer.", anNoSwitch: "This installation offers no switch for the RF analyzer service.", anFailed: "The last request did not work.",
 };
 
 export type SystemTexts = typeof en;
@@ -41,6 +42,7 @@ const es: SystemTexts = {
   helpIntro: "Qué hace cada parte de Studio.",
   helpSafety: "El armado y la activación existen solo hacia un supervisor simulado, están apagados salvo que el servidor los active y piden su confirmación. Nada de lo que se ve es hardware real.",
   about: "Acerca de", studioVersion: "Versión de Studio", serverVersion: "Versión del servidor", license: "Licencia", author: "Autor", source: "Código fuente",
+  restartUnavailable: "El servidor no se puede reiniciar desde aquí en esta instalación.", restartTooSoon: "El servidor acaba de arrancar. Vuelva a intentarlo dentro de {0} s.", restartLost: "El servidor todavía no ha respondido. Revise el equipo y vuelva a entrar cuando esté de nuevo.", anTitle: "Servicio del analizador de RF", anIntro: "El programa que lee el analizador de RF en este equipo. Solo recibe. Una instalación nueva lo tiene apagado.", anOn: "Encendido", anOff: "Apagado", anSwitchOn: "Encender", anSwitchOff: "Apagar", anAskOn: "¿Encender el servicio del analizador de RF?", anAskOff: "¿Apagar el servicio del analizador de RF?", anPending: "Esperando a que el equipo lo haga.", anNotInstalled: "El programa del analizador de RF no está instalado en este equipo.", anNoSwitch: "Esta instalación no ofrece interruptor para el servicio del analizador de RF.", anFailed: "La última petición no funcionó.",
 };
 
 const de: SystemTexts = {
@@ -58,6 +60,7 @@ const de: SystemTexts = {
   helpIntro: "Was die einzelnen Teile von Studio tun.",
   helpSafety: "Scharfschalten und Aktivieren gibt es nur zu einer simulierten Überwachung, sie sind aus, solange der Server sie nicht einschaltet, und verlangen Ihre Bestätigung. Nichts hier ist echte Hardware.",
   about: "Über", studioVersion: "Version von Studio", serverVersion: "Version des Servers", license: "Lizenz", author: "Autor", source: "Quellcode",
+  restartUnavailable: "Der Server kann in dieser Installation nicht von hier aus neu gestartet werden.", restartTooSoon: "Der Server ist gerade erst gestartet. In {0} s erneut versuchen.", restartLost: "Der Server hat noch nicht geantwortet. Prüfen Sie den Rechner und melden Sie sich an, sobald er wieder da ist.", anTitle: "Dienst des HF-Analysators", anIntro: "Das Programm, das den HF-Analysator an diesem Rechner liest. Es empfängt nur. Bei einer neuen Installation ist es aus.", anOn: "Eingeschaltet", anOff: "Ausgeschaltet", anSwitchOn: "Einschalten", anSwitchOff: "Ausschalten", anAskOn: "Den Dienst des HF-Analysators einschalten?", anAskOff: "Den Dienst des HF-Analysators ausschalten?", anPending: "Warten, bis der Rechner es ausführt.", anNotInstalled: "Das Programm des HF-Analysators ist auf diesem Rechner nicht installiert.", anNoSwitch: "Diese Installation bietet keinen Schalter für den Dienst des HF-Analysators.", anFailed: "Die letzte Anforderung ist fehlgeschlagen.",
 };
 
 const fr: SystemTexts = {
@@ -75,6 +78,7 @@ const fr: SystemTexts = {
   helpIntro: "Ce que fait chaque partie de Studio.",
   helpSafety: "L'armement et l'activation n'existent que vers un superviseur simulé, sont coupés tant que le serveur ne les active pas et demandent votre confirmation. Rien de ce qui est affiché n'est du matériel réel.",
   about: "À propos", studioVersion: "Version de Studio", serverVersion: "Version du serveur", license: "Licence", author: "Auteur", source: "Code source",
+  restartUnavailable: "Sur cette installation, le serveur ne peut pas être redémarré d'ici.", restartTooSoon: "Le serveur vient de démarrer. Réessayez dans {0} s.", restartLost: "Le serveur n'a pas encore répondu. Vérifiez la machine et reconnectez-vous quand il sera revenu.", anTitle: "Service de l'analyseur RF", anIntro: "Le programme qui lit l'analyseur RF sur cette machine. Il ne fait que recevoir. Une nouvelle installation l'a arrêté.", anOn: "En marche", anOff: "Arrêté", anSwitchOn: "Mettre en marche", anSwitchOff: "Arrêter", anAskOn: "Mettre en marche le service de l'analyseur RF ?", anAskOff: "Arrêter le service de l'analyseur RF ?", anPending: "En attente que la machine le fasse.", anNotInstalled: "Le programme de l'analyseur RF n'est pas installé sur cette machine.", anNoSwitch: "Cette installation n'offre pas d'interrupteur pour le service de l'analyseur RF.", anFailed: "La dernière demande a échoué.",
 };
 
 const it: SystemTexts = {
@@ -92,6 +96,7 @@ const it: SystemTexts = {
   helpIntro: "Che cosa fa ogni parte di Studio.",
   helpSafety: "Armamento e attivazione esistono solo verso un supervisore simulato, sono spenti finché il server non li attiva e richiedono la sua conferma. Niente di ciò che si vede è hardware reale.",
   about: "Informazioni", studioVersion: "Versione di Studio", serverVersion: "Versione del server", license: "Licenza", author: "Autore", source: "Codice sorgente",
+  restartUnavailable: "In questa installazione il server non si può riavviare da qui.", restartTooSoon: "Il server è appena partito. Riprovare tra {0} s.", restartLost: "Il server non ha ancora risposto. Controllare il computer e rientrare quando sarà tornato.", anTitle: "Servizio dell'analizzatore RF", anIntro: "Il programma che legge l'analizzatore RF su questo computer. Riceve soltanto. In una nuova installazione è spento.", anOn: "Acceso", anOff: "Spento", anSwitchOn: "Accendi", anSwitchOff: "Spegni", anAskOn: "Accendere il servizio dell'analizzatore RF?", anAskOff: "Spegnere il servizio dell'analizzatore RF?", anPending: "In attesa che il computer lo faccia.", anNotInstalled: "Il programma dell'analizzatore RF non è installato su questo computer.", anNoSwitch: "Questa installazione non offre un interruttore per il servizio dell'analizzatore RF.", anFailed: "L'ultima richiesta non è riuscita.",
 };
 
 const ja: SystemTexts = {
@@ -109,6 +114,7 @@ const ja: SystemTexts = {
   helpIntro: "Studio の各部分の役割です。",
   helpSafety: "アームと送信開始は模擬の監視装置に対してのみあり、サーバーで有効にしない限り無効で、確認が必要です。表示内容は実機のものではありません。",
   about: "このソフトウェアについて", studioVersion: "Studio のバージョン", serverVersion: "サーバーのバージョン", license: "ライセンス", author: "作者", source: "ソースコード",
+  restartUnavailable: "この構成では、ここからサーバーを再起動できません。", restartTooSoon: "サーバーは起動したばかりです。{0} 秒後にもう一度お試しください。", restartLost: "サーバーがまだ応答しません。コンピューターを確認し、復帰したらもう一度サインインしてください。", anTitle: "RF アナライザーのサービス", anIntro: "このコンピューターで RF アナライザーを読み取るプログラムです。受信のみ行います。新規インストールでは停止しています。", anOn: "起動中", anOff: "停止中", anSwitchOn: "起動する", anSwitchOff: "停止する", anAskOn: "RF アナライザーのサービスを起動しますか。", anAskOff: "RF アナライザーのサービスを停止しますか。", anPending: "コンピューターの実行を待っています。", anNotInstalled: "このコンピューターには RF アナライザーのプログラムがインストールされていません。", anNoSwitch: "この構成には RF アナライザーのサービスの切り替えがありません。", anFailed: "前回の要求は失敗しました。",
 };
 
 const zh: SystemTexts = {
@@ -126,6 +132,7 @@ const zh: SystemTexts = {
   helpIntro: "Studio 各部分的作用。",
   helpSafety: "待发和启动仅面向模拟的监控器，除非服务器启用否则处于关闭状态，并且需要您确认。这里显示的内容都不是真实硬件。",
   about: "关于", studioVersion: "Studio 版本", serverVersion: "服务器版本", license: "许可证", author: "作者", source: "源代码",
+  restartUnavailable: "此安装无法从这里重启服务器。", restartTooSoon: "服务器刚刚启动。请在 {0} 秒后重试。", restartLost: "服务器尚未响应。请检查计算机，恢复后重新登录。", anTitle: "射频分析仪服务", anIntro: "在这台计算机上读取射频分析仪的程序。它只接收。新安装默认关闭。", anOn: "已开启", anOff: "已关闭", anSwitchOn: "开启", anSwitchOff: "关闭", anAskOn: "开启射频分析仪服务吗？", anAskOff: "关闭射频分析仪服务吗？", anPending: "正在等待计算机执行。", anNotInstalled: "这台计算机未安装射频分析仪程序。", anNoSwitch: "此安装不提供射频分析仪服务的开关。", anFailed: "上一次请求未成功。",
 };
 
 const pt: SystemTexts = {
@@ -143,6 +150,7 @@ const pt: SystemTexts = {
   helpIntro: "O que faz cada parte do Studio.",
   helpSafety: "O armamento e a ativação existem apenas para um supervisor simulado, estão desligados salvo se o servidor os ativar e pedem a sua confirmação. Nada do que se vê é equipamento real.",
   about: "Acerca de", studioVersion: "Versão do Studio", serverVersion: "Versão do servidor", license: "Licença", author: "Autor", source: "Código-fonte",
+  restartUnavailable: "Nesta instalação o servidor não pode ser reiniciado daqui.", restartTooSoon: "O servidor acabou de arrancar. Tente novamente dentro de {0} s.", restartLost: "O servidor ainda não respondeu. Verifique o computador e volte a entrar quando estiver de volta.", anTitle: "Serviço do analisador de RF", anIntro: "O programa que lê o analisador de RF neste computador. Só recebe. Numa instalação nova está desligado.", anOn: "Ligado", anOff: "Desligado", anSwitchOn: "Ligar", anSwitchOff: "Desligar", anAskOn: "Ligar o serviço do analisador de RF?", anAskOff: "Desligar o serviço do analisador de RF?", anPending: "A aguardar que o computador o faça.", anNotInstalled: "O programa do analisador de RF não está instalado neste computador.", anNoSwitch: "Esta instalação não oferece um interruptor para o serviço do analisador de RF.", anFailed: "O último pedido não funcionou.",
 };
 
 export const SYSTEM_TEXT: Record<Language, SystemTexts> = { en, es, de, fr, it, ja, zh, pt };

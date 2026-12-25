@@ -22,6 +22,7 @@ import { ApplyMultiplex } from "./ApplyMultiplex";
 import { CapacityBar } from "./CapacityBar";
 import { ChainNetworkPanel } from "./ChainNetworkPanel";
 import { ChainSourcesPanel } from "./ChainSourcesPanel";
+import { LanguageCodeSelect } from "./LanguageCodeSelect";
 
 const fill = (template: string, ...values: (string | number)[]) =>
   values.reduce<string>((done, value, index) => done.replace(`{${index}}`, String(value)), template);
@@ -53,18 +54,6 @@ const freeId = (subchannels: MuxSubchannel[]) => {
   while (subchannels.some((item) => item.id === id)) id += 1;
   return id;
 };
-
-/** Text that becomes a number only when it is one; what is typed stays as typed. */
-function HexByte({ value, onChange }: { value: number | undefined; onChange: (value: number | undefined) => void }) {
-  return (
-    <input name="language-code" maxLength={2} size={3} value={value === undefined ? "" : value.toString(16).toUpperCase()}
-      onChange={(event) => {
-        const typed = event.target.value;
-        if (typed === "") onChange(undefined);
-        else if (/^[0-9a-fA-F]{1,2}$/.test(typed)) onChange(Number.parseInt(typed, 16));
-      }} />
-  );
-}
 
 function ClusterList({ value, onChange }: { value: number[] | undefined; onChange: (value: number[] | undefined) => void }) {
   const [typed, setTyped] = useState((value ?? []).join(", "));
@@ -210,7 +199,7 @@ export function Multiplex({ language, client, me = null }: { language: Language;
             <label>{own.sid}<input name="sid" maxLength={4} value={item.sid} onChange={(event) => service(index, (old) => ({ ...old, sid: event.target.value }))} /></label>
             <label>{own.label}<input name="service-label" maxLength={16} value={item.label} onChange={(event) => service(index, (old) => ({ ...old, label: event.target.value }))} /></label>
             <label>{own.short}<input name="service-short" maxLength={8} value={item.short_label} onChange={(event) => service(index, (old) => ({ ...old, short_label: event.target.value }))} /></label>
-            <label>{own.language}<HexByte value={item.language} onChange={(value) => service(index, (old) => optional(old, "language", value))} /></label>
+            <LanguageCodeSelect label={own.language} name="language-code" screen={language} optional value={item.language} onChange={(value) => service(index, (old) => optional(old, "language", value))} />
             <label>{own.pty}<input name="pty" type="number" min={0} max={31} value={item.programme_type ?? ""} onChange={(event) => service(index, (old) => optional(old, "programme_type", wholeOr(event.target.value)))} /></label>
             <label className="check"><input type="checkbox" name="slideshow" checked={item.slideshow ?? false} onChange={(event) => service(index, (old) => optional(old, "slideshow", event.target.checked || undefined))} />{own.slideshow}</label>
           </div>

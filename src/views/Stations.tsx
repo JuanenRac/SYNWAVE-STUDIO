@@ -9,7 +9,7 @@
 // transmission.
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ApiFailure, type Client } from "../api/client";
-import { STATION_SWITCHES, type Identity, type Station, type StationFields, type StationLevels, type StationSwitches, type StationsView } from "../api/types";
+import { STATION_SWITCHES, type Identity, type Leveller, type Station, type StationFields, type StationLevels, type StationSwitches, type StationsView } from "../api/types";
 import { codecName, levelName, unitsOf } from "../dabAudio";
 import type { Language, Texts } from "../i18n";
 import { may } from "../model";
@@ -17,6 +17,7 @@ import { EDITOR_TEXT, fill, refusalWords, type EditorTexts } from "../multiplexE
 import { play } from "../stationsAudio";
 import { STATION_TEXT, type StationTexts } from "../stationsText";
 import { ENCODER_TEXT } from "../encoderText";
+import { LEVELLING_TEXT } from "../levellingText";
 import { encoderName } from "./stations/EncoderChoice";
 import { STATION_EDITOR_TEXT } from "../stationEditorText";
 import { CapacityBar } from "./CapacityBar";
@@ -205,7 +206,7 @@ export function Stations({ language, text, client, me, onAvailable }: {
   const form = (station: Station | null) => report && (
     <StationForm own={own} more={more} parts={parts} modes={report.channel_modes ?? null} externals={report.external_inputs ?? null} zmqOff={report.network?.zmq_enabled === false} language={language} text={text} start={station ? fieldsOf(station) : EMPTY} adding={station === null} busy={busy}
       offer={{ installed: report.encoders ?? null, capabilities: report.encoder_capabilities ?? null, general: report.encoder, ...(station?.encoder_in_use ? { inUse: station.encoder_in_use } : {}) }}
-      sbr={report.sbr_available === true} tls={report.tls_switch === true} addressOnly={station?.tls === "address_only"} editor={editor} used={used} output={output} problem={problem}
+      levellers={report.leveller === undefined ? null : report.levellers ?? {}} languages={report.languages} sbr={report.sbr_available === true} tls={report.tls_switch === true} addressOnly={station?.tls === "address_only"} editor={editor} used={used} output={output} problem={problem}
       counted={station && station.enabled ? unitsOf(station.bitrate_kbps, station.protection ?? 3, station.codec) : 0}
       onSave={(fields, picture) => void save(fields, picture)} onCancel={() => open(null)}
       {...(station === null ? {} : {
@@ -291,7 +292,8 @@ export function Stations({ language, text, client, me, onAvailable }: {
             {tabs.map(([id, words]) => <button key={id} type="button" data-action={`section-${id}`} aria-pressed={section === id} onClick={() => setSection(id)}>{words}</button>)}
           </div>
           {section === "subchannels" && <SubchannelTable language={language} parts={parts} stations={report.stations} />}
-          {section === "outputs" && <OutputsPanel parts={parts} report={report} />}
+          {section === "outputs" && <OutputsPanel language={language} text={text} parts={parts} report={report} restartWords={more.restartsMux} allowed={allowed} switchedOn={switches.output !== false} busy={busy}
+            onFiles={(files) => void send(() => client.setStationsFiles(files))} />}
           {section === "outputs" && report.network && (
             <NetworkPanel language={language} parts={parts} text={text} inUse={report.network} switchedOn={switches.network !== false} allowed={allowed} busy={busy}
               onApply={(network) => void send(() => client.setStationsNetwork(network))} />
@@ -306,6 +308,20 @@ export function Stations({ language, text, client, me, onAvailable }: {
           {editing === "new" && switches.edit && <div ref={showForm}>{form(null)}</div>}
           {moving !== null && <Ask words={parts.confirmOrder} action="station-order" busy={busy} text={text} onNo={() => setMoving(null)}
             onYes={() => { const ids = moving; setMoving(null); void send(() => client.orderStations(ids)); }} />}
+          {report.leveller !== undefined && (
+            <div className="row" data-testid="general-leveller">
+              <label>{LEVELLING_TEXT[language].leveller}
+                <select name="general-leveller" value={report.leveller} disabled={!allowed || !switches.edit || busy}
+                  onChange={(event) => { const chosen = event.target.value as Leveller | ""; void send(() => client.setStationsLeveller(chosen)); }}>
+                  <option value="">{LEVELLING_TEXT[language].ofService}</option>
+                  {(["synwave", "loudnorm"] as const).map((one) => (
+                    <option key={one} value={one} disabled={report.levellers?.[one] === false}>{LEVELLING_TEXT[language][one]}{report.levellers?.[one] === false ? ` (${LEVELLING_TEXT[language].missing})` : ""}</option>
+                  ))}
+                </select>
+              </label>
+              {report.loudness_target && <span className="hint">{fill(LEVELLING_TEXT[language].target, { lufs: report.loudness_target.lufs, peak: report.loudness_target.true_peak_dbtp })}</span>}
+            </div>
+          )}
           {report.stations.length === 0 && editing === null && <p className="empty">{own.none}</p>}
           <div className="station-cards">
             {report.stations.map((station, at) => (
@@ -329,6 +345,7 @@ export function Stations({ language, text, client, me, onAvailable }: {
                 <span className="station-now">{own.onReceiver}: {station.label_on_air || "—"}</span>
                 <span className="hint">{station.label} · {station.sid} · {codecName(station.codec)}{station.channel_mode === undefined ? "" : ` · ${parts[`cm_${station.channel_mode}`]}`} · {station.bitrate_kbps} kbit/s{station.sbr === true ? " · HE-AAC" : ""}{station.external_encoder ? ` · ${station.external_encoder}` : ""}{editor ? ` · ${levelName(station.protection ?? 3, station.codec ?? "dab+")} · ${unitsOf(station.bitrate_kbps, station.protection ?? 3, station.codec)} CU` : ""}</span>
                 {station.encoder_in_use && <span className="station-now" data-testid="encoder-in-use">{ENCODER_TEXT[language].encoderInUse}: <strong>{encoderName(station.encoder_in_use, ENCODER_TEXT[language])}</strong></span>}
+                {station.leveller_in_use && <span className="station-now" data-testid="leveller-in-use">{LEVELLING_TEXT[language].inUse}: <strong>{(LEVELLING_TEXT[language] as Record<string, string>)[station.leveller_in_use] ?? station.leveller_in_use}</strong></span>}
                 <div className="row">
                   {switches.listen && (
                     <button type="button" data-action="station-listen" aria-pressed={listening === station.id} disabled={station.on_air === "off" || station.on_air === "external"} onClick={() => listen(station.id)}>

@@ -101,3 +101,24 @@ describe("the words of the settings of the server", () => {
     }
   });
 });
+
+describe("addresses of which only a part is shown", () => {
+  const broker: ServerSetting = { key: "mqtt.broker", type: "text", value: "mqtt://broker.example:1883", default: "", redacted: true, editable: true, applies: "restart", source: "environment" };
+
+  it("sends one only when a person writes it anew, or switches it off", async () => {
+    view.groups.push({ id: "mqtt", items: [broker] });
+    try {
+      await render();
+      const input = find<HTMLInputElement>('input[name="mqtt.broker"]');
+      expect(input.value).toBe("");
+      expect(input.placeholder).toBe(broker.value);
+      expect(host.querySelector('[data-action="save"]')).toBeNull();
+      await click('[data-key="mqtt.broker"] [data-action="switch-off"]');
+      await click('[data-action="save"]');
+      await click('[data-action="save-confirm"]');
+      expect(sent.at(-1)).toEqual({ method: "PUT", body: { changes: { "mqtt.broker": "" } } });
+    } finally {
+      view.groups.pop();
+    }
+  });
+});

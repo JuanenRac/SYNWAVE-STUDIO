@@ -32,7 +32,7 @@ With a server that has the streaming stations of SYNWAVE-MUX set up, the Broadca
 
 1. Name the multiplex ("Edit multiplex name").
 2. Try an address before adding it ("Test a stream before adding it").
-3. "Add station": name, stream address, text, programme type and, if wished, its logo.
+3. "Add station": name, stream address, text, programme type, language (any code of ETSI TS 101 756, searched by name or code) and, if wished, its logo.
 4. Watch the level meters; "Listen here" plays a station in the browser.
 5. Change, reorder, save the whole multiplex under a name, stop and start the output.
 
@@ -44,6 +44,7 @@ The page is split into **Services**, **Sub-channels**, **Outputs** and **Functio
 - **Functions** switches each part of the editor off (needs SYNWAVE-SERVER with these switches). Stopping is never blocked.
 - The encoder of each station is chosen in its coding part, where the station service publishes which encoders it has: the general one, SYNWAVE-ENCODER or ODR-AudioEnc (one that is not installed cannot be chosen). Only the channel modes and bit rates that encoder publishes can be chosen, the psychoacoustic model only with SYNWAVE-ENCODER, and a table says what each can do. With an external encoder or without any, the channel mode and HE-AAC are greyed out.
 - A station takes a stream address, a fallback file or your own encoder (ZeroMQ, TCP or UDP with an IPv4 address and port); such a station has no meters or audio here.
+- Where the station service offers it, the general loudness leveller (SYNWAVE or FFmpeg loudnorm) is chosen above the stations, a station can name its own, and each card says which one is levelling it. In **Outputs**, writing ETI and EDI to files is switched on or off (off as shipped, confirmed while the output runs).
 - **Outputs** also sets and applies ZeroMQ, live changes and further EDI destinations of the multiplex of the stations (switch `network`).
 
 In **Multiplex file**, "Network inputs and outputs" writes the `chain.conf` lines for ZeroMQ encoder inputs, up to 16 further EDI destinations and live changes
@@ -60,6 +61,8 @@ GitHub Actions, with ten synthetic streams and made-up station names.
 <img src="screenshots/stations-phone.png" alt="The streaming stations on a narrow screen (synthetic streams)" width="40%">
 
 ## Sign in
+
+Every field that hides what is typed (password, token, passphrase) has an eye that shows it and hides it again.
 
 The screen asks for a user name and a password; tick "Sign in with a token" to use a token of the security file instead. Studio asks the server who it is
 (`GET /api/v1/me`) and offers only what the role may do; the server still checks every order. A SYNWAVE-SERVER without that route is too old for this Studio.
@@ -128,6 +131,14 @@ npm run test:server
 ```
 
 It starts the server on port 8479 with users and tokens made for that run only.
+
+## Server restart, addresses, analyzer service and backups
+
+Restart is offered in Maintenance and in the Server tab when changes wait for it: Studio orders it after a confirmation, waits until `/api/health` answers again and asks you to sign in again. The server refuses it when it is switched off, when it cannot restart itself and during the first seconds after a start (Studio says how long to wait).
+
+Of an address that may carry a secret (MQTT broker, webhook) only a part is shown. It is sent only when you write a new one; "Switch off" sends an empty address.
+
+Maintenance also switches the RF analyzer service of the computer on or off (the installation has to offer it), checks a backup file without restoring it, and after a restore says which server settings wait for a restart or could not be taken.
 
 ## Two-step verification and recovery codes
 

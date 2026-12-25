@@ -53,7 +53,7 @@ export function Login({ text, language, busy, error, reason, onSignIn, onPasswor
             {text.userName}
             <input name="user" value={user} autoComplete="username" required onChange={(event) => setUser(event.target.value)} />
           </label>
-          <PasswordField label={text.password} name="password" value={password} autoComplete="current-password" onChange={setPassword} {...own} />
+          <PasswordField label={text.password} name="password" value={password} autoComplete="current-password" onChange={setPassword} caps={own.caps} />
           {askCode && (
             <label>
               {text.codeOrRecovery}
@@ -64,7 +64,7 @@ export function Login({ text, language, busy, error, reason, onSignIn, onPasswor
       ) : (
         <>
           <p>{text.loginIntro}</p>
-          <PasswordField label={text.token} name="token" value={token} autoComplete="current-password" onChange={setToken} {...own} />
+          <PasswordField label={text.token} name="token" value={token} autoComplete="current-password" onChange={setToken} caps={own.caps} />
         </>
       )}
       <label className="check">

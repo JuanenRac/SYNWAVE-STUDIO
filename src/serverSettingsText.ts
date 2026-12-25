@@ -25,6 +25,7 @@ const english = {
   gh_notices: "Where alarms are told.", gh_system: "History, records and limits of the server.",
   k_session_duration_s: "Session duration", h_session_duration_s: "Time a session lasts after signing in with a password.",
   k_panel_session_s: "Screen session (PIN)", h_panel_session_s: "Idle time after which a PIN session on the equipment screen ends.",
+  r_bad_address: "not a valid address", r_holds_a_secret: "the server holds a password for this link, so from here the address can only stay where it is or point to the server's own computer", hidden: "Part of this address is hidden, since it may hold a secret. Write a new address to replace it.", switchOff: "Switch off", willOff: "Will be switched off.",
 };
 
 export type ServerSettingsTexts = typeof english;
@@ -49,6 +50,7 @@ export const SERVER_SETTINGS_TEXT: Record<Language, ServerSettingsTexts> = {
     gh_notices: "Dónde se avisa de las alarmas.", gh_system: "Histórico, registros y límites del servidor.",
     k_session_duration_s: "Duración de la sesión", h_session_duration_s: "Tiempo que dura una sesión tras entrar con contraseña.",
     k_panel_session_s: "Sesión de la pantalla (PIN)", h_panel_session_s: "Tiempo sin uso tras el que termina una sesión con PIN en la pantalla del equipo.",
+    r_bad_address: "no es una dirección válida", r_holds_a_secret: "el servidor guarda una contraseña para este enlace, así que desde aquí la dirección solo puede quedarse donde está o apuntar al propio equipo del servidor", hidden: "Parte de esta dirección está oculta porque puede contener un secreto. Escriba una nueva para sustituirla.", switchOff: "Desactivar", willOff: "Quedará desactivado.",
   },
   de: {
     r_wrong_type: "falsche Art von Wert", r_out_of_range: "außerhalb der Grenzen", r_not_a_choice: "keine der Auswahlen", r_unknown_key: "dem Server unbekannt", r_read_only: "nur lesbar", r_no_data_folder: "der Server hat keinen Datenordner zum Speichern", r_conflict: "passt nicht zu den übrigen Einstellungen",
@@ -68,6 +70,7 @@ export const SERVER_SETTINGS_TEXT: Record<Language, ServerSettingsTexts> = {
     gh_notices: "Wohin Alarme gemeldet werden.", gh_system: "Verlauf, Protokolle und Grenzen des Servers.",
     k_session_duration_s: "Sitzungsdauer", h_session_duration_s: "Dauer einer Sitzung nach der Anmeldung mit Passwort.",
     k_panel_session_s: "Bildschirmsitzung (PIN)", h_panel_session_s: "Zeit ohne Bedienung, nach der eine PIN-Sitzung am Gerätebildschirm endet.",
+    r_bad_address: "keine gültige Adresse", r_holds_a_secret: "der Server hat für diese Verbindung ein Passwort, daher kann die Adresse von hier aus nur bleiben oder auf den Rechner des Servers zeigen", hidden: "Ein Teil dieser Adresse ist verborgen, weil er ein Geheimnis enthalten kann. Zum Ersetzen eine neue Adresse eingeben.", switchOff: "Ausschalten", willOff: "Wird ausgeschaltet.",
   },
   fr: {
     r_wrong_type: "type de valeur incorrect", r_out_of_range: "hors des limites", r_not_a_choice: "ne fait pas partie des choix", r_unknown_key: "inconnu du serveur", r_read_only: "en lecture seule", r_no_data_folder: "le serveur n'a pas de dossier de données pour l'enregistrer", r_conflict: "incompatible avec les autres réglages",
@@ -87,6 +90,7 @@ export const SERVER_SETTINGS_TEXT: Record<Language, ServerSettingsTexts> = {
     gh_notices: "Où les alarmes sont signalées.", gh_system: "Historique, journaux et limites du serveur.",
     k_session_duration_s: "Durée de la session", h_session_duration_s: "Durée d'une session après connexion par mot de passe.",
     k_panel_session_s: "Session de l'écran (PIN)", h_panel_session_s: "Temps d'inactivité après lequel une session PIN sur l'écran de l'équipement se termine.",
+    r_bad_address: "adresse non valide", r_holds_a_secret: "le serveur détient un mot de passe pour cette liaison : d'ici, l'adresse ne peut que rester la même ou viser la machine du serveur", hidden: "Une partie de cette adresse est masquée, car elle peut contenir un secret. Saisissez une nouvelle adresse pour la remplacer.", switchOff: "Désactiver", willOff: "Sera désactivé.",
   },
   it: {
     r_wrong_type: "tipo di valore errato", r_out_of_range: "fuori dai limiti", r_not_a_choice: "non è una delle scelte", r_unknown_key: "sconosciuto al server", r_read_only: "si può solo leggere", r_no_data_folder: "il server non ha una cartella dati in cui salvarlo", r_conflict: "non è compatibile con le altre impostazioni",
@@ -106,6 +110,7 @@ export const SERVER_SETTINGS_TEXT: Record<Language, ServerSettingsTexts> = {
     gh_notices: "Dove si segnalano gli allarmi.", gh_system: "Storico, registri e limiti del server.",
     k_session_duration_s: "Durata della sessione", h_session_duration_s: "Durata di una sessione dopo l'accesso con password.",
     k_panel_session_s: "Sessione dello schermo (PIN)", h_panel_session_s: "Tempo senza uso dopo il quale termina una sessione PIN sullo schermo dell'apparato.",
+    r_bad_address: "indirizzo non valido", r_holds_a_secret: "il server conserva una password per questo collegamento, quindi da qui l'indirizzo può solo restare dov'è o puntare al computer del server", hidden: "Parte di questo indirizzo è nascosta perché può contenere un segreto. Scriverne uno nuovo per sostituirlo.", switchOff: "Disattiva", willOff: "Verrà disattivato.",
   },
   ja: {
     r_wrong_type: "値の種類が違います", r_out_of_range: "範囲外です", r_not_a_choice: "選択肢にありません", r_unknown_key: "サーバーが認識しない項目です", r_read_only: "読み取り専用です", r_no_data_folder: "保存先のデータフォルダーがありません", r_conflict: "他の設定と整合しません",
@@ -125,6 +130,7 @@ export const SERVER_SETTINGS_TEXT: Record<Language, ServerSettingsTexts> = {
     gh_notices: "アラームの通知先。", gh_system: "サーバーの履歴、記録、上限。",
     k_session_duration_s: "セッションの長さ", h_session_duration_s: "パスワードでログインしたセッションが続く時間。",
     k_panel_session_s: "画面セッション（PIN）", h_panel_session_s: "機器画面の PIN セッションが無操作で終了するまでの時間。",
+    r_bad_address: "有効なアドレスではありません", r_holds_a_secret: "サーバーはこの接続のパスワードを保持しているため、ここからはアドレスを変えないか、サーバー自身のコンピューターを指すことしかできません", hidden: "このアドレスの一部は秘密を含む可能性があるため隠されています。置き換えるには新しいアドレスを入力してください。", switchOff: "無効にする", willOff: "無効になります。",
   },
   zh: {
     r_wrong_type: "值的类型不对", r_out_of_range: "超出范围", r_not_a_choice: "不在可选项中", r_unknown_key: "服务器不认识该项", r_read_only: "只能读取", r_no_data_folder: "服务器没有可保存它的数据目录", r_conflict: "与其他设置冲突",
@@ -144,6 +150,7 @@ export const SERVER_SETTINGS_TEXT: Record<Language, ServerSettingsTexts> = {
     gh_notices: "告警通知到哪里。", gh_system: "服务器的历史、记录和限制。",
     k_session_duration_s: "会话时长", h_session_duration_s: "使用密码登录后会话持续的时间。",
     k_panel_session_s: "屏幕会话（PIN）", h_panel_session_s: "设备屏幕上的 PIN 会话在无操作多久后结束。",
+    r_bad_address: "地址无效", r_holds_a_secret: "服务器保存着此连接的密码，因此从这里只能保持原地址，或指向服务器所在的计算机", hidden: "此地址的一部分可能包含机密，已隐藏。输入新地址即可替换。", switchOff: "停用", willOff: "将被停用。",
   },
   pt: {
     r_wrong_type: "tipo de valor incorreto", r_out_of_range: "fora dos limites", r_not_a_choice: "não é uma das opções", r_unknown_key: "o servidor não a conhece", r_read_only: "só pode ser lida", r_no_data_folder: "o servidor não tem pasta de dados onde a guardar", r_conflict: "não é compatível com as outras definições",
@@ -163,5 +170,6 @@ export const SERVER_SETTINGS_TEXT: Record<Language, ServerSettingsTexts> = {
     gh_notices: "Para onde são avisados os alarmes.", gh_system: "Histórico, registos e limites do servidor.",
     k_session_duration_s: "Duração da sessão", h_session_duration_s: "Tempo que dura uma sessão depois de entrar com palavra-passe.",
     k_panel_session_s: "Sessão do ecrã (PIN)", h_panel_session_s: "Tempo sem uso após o qual termina uma sessão com PIN no ecrã do equipamento.",
+    r_bad_address: "não é um endereço válido", r_holds_a_secret: "o servidor guarda uma palavra-passe para esta ligação, por isso daqui o endereço só pode ficar como está ou apontar para o computador do servidor", hidden: "Parte deste endereço está oculta, pois pode conter um segredo. Escreva um novo para o substituir.", switchOff: "Desativar", willOff: "Ficará desativado.",
   },
 };

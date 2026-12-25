@@ -19,7 +19,8 @@ import {
   type Outputs, type FmSnapshot, type DabSnapshot, type DabChain, DabMultiplexView, type SettingsCatalog, type SettingsView,
   type AnalyzerAnswer, type AnalyzerCheck, type AnalyzerDocument, type AnalyzerSummary, type NotificationsView, type SupervisorService,
   type ChosenSource, type ServerSettingValue, type ServerSettingsView,
-  type MuxLinks, type PairingCode, type PairingView, type Preflight, type ReceptionView, type StationFields, type StationSwitches, type StationsView, type StationLevelsView, type Ensemble,
+  type BackupCheck, type BackupRestored,
+  type MuxLinks, type PairingCode, type PairingView, type Preflight, type ReceptionView, type Leveller, type StationFields, type StationSwitches, type StationsView, type StationLevelsView, type Ensemble,
 } from "./types";
 
 export type FailureCode = ApiCode | "NETWORK";
@@ -353,6 +354,15 @@ export class Client {
     return this.request<Record<string, unknown>>("GET", "/api/admin/system/diagnostics");
   }
 
+  /** Answers to anybody: whether the server is there. */
+  health() {
+    return this.request<undefined>("GET", "/api/health");
+  }
+
+  setAnalyzerService(on: boolean) {
+    return this.request<{ requested: boolean; on: boolean }>("POST", "/api/admin/system/analyzer", { on, confirm: true });
+  }
+
   restartServer() {
     return this.request<{ restarting: boolean }>("POST", "/api/admin/system/restart", { confirm: true });
   }
@@ -398,6 +408,15 @@ export class Client {
   }
 
   /** Starts or stops the multiplexer and its encoders; software only. */
+  setStationsLeveller(leveller: Leveller | "") {
+    return this.request<object>("POST", "/api/stations/leveller", { leveller });
+  }
+
+  /** What is not named stays as it was. */
+  setStationsFiles(files: { eti?: boolean; edi?: boolean }) {
+    return this.request<object>("POST", "/api/stations/files", files);
+  }
+
   setStationsOutput(running: boolean) {
     return this.request<object>("POST", "/api/stations/output", { running });
   }
@@ -563,8 +582,12 @@ export class Client {
     return this.request<BackupDocument>("POST", "/api/admin/backup", { passphrase });
   }
 
+  verifyBackup(passphrase: string, backup: unknown) {
+    return this.request<BackupCheck>("POST", "/api/admin/backup/verify", { passphrase, backup });
+  }
+
   restoreBackup(passphrase: string, backup: unknown) {
-    return this.request<{ config_generation: number }>("POST", "/api/admin/backup/restore", { passphrase, backup, confirm: true });
+    return this.request<BackupRestored>("POST", "/api/admin/backup/restore", { passphrase, backup, confirm: true });
   }
 
   /** Asks to mute. It can only ever take RF away. */

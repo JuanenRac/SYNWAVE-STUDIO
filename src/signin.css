@@ -27,8 +27,6 @@ div.welcome form.login button[type="submit"] { width: 100%; min-height: 2.7rem; 
 div.welcome form.login .eyebrow { text-align: center; font: 500 0.65rem ui-monospace, Consolas, monospace; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
 div.welcome form.login .login-brand { text-align: center; font-size: 2rem; font-weight: 800; letter-spacing: 0.04em; line-height: 1.1; color: var(--strong); }
 .login-brand span { color: var(--alarm); }
-.secret { position: relative; display: grid; gap: 0.25rem; }
-div.welcome form.login .secret input { padding-right: 5rem; }
-div.welcome form.login .secret button.secret-eye { position: absolute; right: 0.25rem; top: 1.62rem; min-height: 2.1rem; margin: 0; padding: 0 0.6rem; border: 0; background: transparent; color: var(--muted); font-size: 0.72rem; }
+.secret { display: grid; gap: 0.25rem; }
 div.welcome form.login .login-note { padding-top: 0.7rem; border-top: 1px solid color-mix(in srgb, var(--line) 45%, transparent); font-size: 0.7rem; color: var(--muted); text-align: center; }
 div.welcome form.login label.login-other { justify-content: center; font-weight: 500; font-size: 0.75rem; color: var(--muted); }

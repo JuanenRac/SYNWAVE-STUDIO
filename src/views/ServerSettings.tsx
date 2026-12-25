@@ -11,6 +11,8 @@ import { ApiFailure, type Client } from "../api/client";
 import type { ServerSetting, ServerSettingValue, ServerSettingsView } from "../api/types";
 import { label, type Language, type Texts } from "../i18n";
 import { SERVER_KEY_TEXT } from "../serverKeyText";
+import { SYSTEM_TEXT } from "../systemText";
+import { RestartState, useRestart } from "./Restart";
 import { SERVER_SETTINGS_TEXT, type ServerSettingsTexts } from "../serverSettingsText";
 import "../server-settings.css";
 
@@ -59,6 +61,8 @@ function Field({ language, own, item, typed, onType }: { language: Language; own
   const unit = item.unit ?? "";
   const bad = typeof typed === "string" && parsed(item, typed) === undefined;
   const id = `server-${item.key}`;
+  // Only what a person writes anew is sent: what the server shows of such an address is not all of it.
+  const hidden = item.redacted === true;
   return (
     <div className="server-setting" data-key={item.key} data-changed={typed !== undefined || undefined}>
       <label htmlFor={id}>{name}</label>
@@ -67,6 +71,9 @@ function Field({ language, own, item, typed, onType }: { language: Language; own
           <select id={id} name={item.key} value={shown} disabled={!item.editable} onChange={(event) => onType(event.target.value)}>
             {(item.type === "boolean" ? ["true", "false"] : (item.choices ?? []).map(String)).map((choice) => <option key={choice} value={choice}>{say(choice)}</option>)}
           </select>
+        ) : hidden ? (
+          <input id={id} name={item.key} type="text" value={typeof typed === "string" ? typed : ""} placeholder={written(item.value)} autoComplete="off" spellCheck={false}
+            disabled={!item.editable} aria-invalid={bad || undefined} onChange={(event) => onType(event.target.value === "" ? undefined : event.target.value)} />
         ) : (
           <input id={id} name={item.key} type={item.type === "integer" ? "number" : "text"} value={shown} min={item.min} max={item.max}
             disabled={!item.editable} aria-invalid={bad || undefined} onChange={(event) => onType(event.target.value)} />
@@ -75,6 +82,9 @@ function Field({ language, own, item, typed, onType }: { language: Language; own
         {unit === "s" && /^\d+$/.test(shown) && Number(shown) >= 60 && <span className="server-unit">= {span(Number(shown))}</span>}
       </div>
       {help && <p className="hint">{help}</p>}
+      {hidden && <p className="hint">{own.hidden}</p>}
+      {hidden && item.editable && typed === undefined && <button type="button" data-action="switch-off" onClick={() => onType("")}>{own.switchOff}</button>}
+      {hidden && typed === "" && <p role="status">{own.willOff}</p>}
       <p className="server-facts">
         <span data-source={item.source}>{item.source === "saved" ? own.saved : item.source === "environment" ? own.environment : own.factory}</span>
         <span data-applies={item.applies}>{item.applies === "restart" ? own.restartNeeded : own.now}</span>
@@ -90,7 +100,11 @@ function Field({ language, own, item, typed, onType }: { language: Language; own
   );
 }
 
-export function ServerSettings({ language, text, client }: { language: Language; text: Texts; client: Client }) {
+export function ServerSettings({ language, text, client, onRestarted }: {
+  language: Language; text: Texts; client: Client;
+  /** The server answers again after a restart ordered here. */
+  onRestarted?: () => void;
+}) {
   const own = SERVER_SETTINGS_TEXT[language];
   const [view, setView] = useState<ServerSettingsView | null>(null);
   const [problem, setProblem] = useState<"tooOld" | "denied" | "failed" | null>(null);
@@ -98,6 +112,7 @@ export function ServerSettings({ language, text, client }: { language: Language;
   const [asking, setAsking] = useState<"save" | "restart" | null>(null);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<{ good: boolean; message: string } | null>(null);
+  const restart = useRestart(client, onRestarted);
 
   const take = (data: ServerSettingsView) => {
     if (!Array.isArray(data?.groups)) throw new ApiFailure("INTERNAL_FAULT");
@@ -143,7 +158,7 @@ export function ServerSettings({ language, text, client }: { language: Language;
     setDraft((old) => {
       const next = { ...old };
       const item = items.find((found) => found.key === key)!;
-      if (value === undefined || (value !== null && value === written(item.value))) delete next[key];
+      if (value === undefined || (value !== null && item.redacted !== true && value === written(item.value))) delete next[key];
       else next[key] = value;
       return next;
     });
@@ -169,10 +184,6 @@ export function ServerSettings({ language, text, client }: { language: Language;
     setDraft({});
     setNotice({ good: true, message: own.done });
   });
-  const restart = () => run(async () => {
-    await client.restartServer();
-    setNotice({ good: true, message: own.restarting });
-  });
   const title = (id: string) => word(own, "g", id) ?? id;
 
   return (
@@ -185,12 +196,13 @@ export function ServerSettings({ language, text, client }: { language: Language;
           {asking === "restart" ? (
             <span className="confirm" role="alertdialog" aria-label={own.restartAsk}>
               <span>{own.restartAsk}</span>
-              <button type="button" data-action="restart-confirm" disabled={busy} onClick={() => void restart()}>{text.confirm}</button>
+              <button type="button" data-action="restart-confirm" disabled={busy} onClick={() => { setAsking(null); setNotice(null); void restart.order(); }}>{text.confirm}</button>
               <button type="button" onClick={() => setAsking(null)}>{text.cancel}</button>
             </span>
-          ) : <button type="button" data-action="restart" disabled={busy} onClick={() => setAsking("restart")}>{own.restart}</button>}
+          ) : <button type="button" data-action="restart" disabled={busy || restart.waiting} onClick={() => setAsking("restart")}>{own.restart}</button>}
         </p>
       )}
+      <RestartState own={SYSTEM_TEXT[language]} text={text} restart={restart} />
       <nav className="server-index" aria-label={own.title}>
         {view.groups.map((group) => (
           <button key={group.id} type="button" data-jump={group.id} onClick={() => document.getElementById(`server-group-${group.id}`)?.scrollIntoView?.({ behavior: "smooth" })}>

@@ -446,3 +446,53 @@ describe("the multiplex editor", () => {
     expect(refusalWords(EDITOR_TEXT.en, {})).toBeNull();
   });
 });
+
+describe("the leveller, the ETI and EDI files and the languages of the service", () => {
+  const offered = {
+    ...editable,
+    report: {
+      ...editable.report!, leveller: "synwave", levellers: { synwave: false, loudnorm: true }, loudness_target: { lufs: -23, true_peak_dbtp: -2 },
+      files: { eti: false, edi: false }, languages: [{ code: 0, tag: "", name: "Unknown" }, { code: 10, tag: "es", name: "Spanish" }],
+      alarms: [{ code: "LEVELLER_FALLBACK", severity: "warning" }],
+      stations: [{ ...editable.report!.stations[0]!, leveller: "", leveller_in_use: "loudnorm" }],
+    },
+  } as StationsView;
+  const select = (name: string) => box.querySelector<HTMLSelectElement>(`select[name="${name}"]`)!;
+  const pick = (name: string, value: string) => act(async () => {
+    Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value")!.set!.call(select(name), value);
+    select(name).dispatchEvent(new Event("change", { bubbles: true }));
+  });
+
+  it("chooses the general leveller and says which one levels each station", async () => {
+    const sent = await show({ view: offered });
+    expect(box.querySelector('[data-testid="leveller-in-use"]')!.textContent).toContain("FFmpeg loudnorm");
+    expect(box.querySelector('[data-testid="general-leveller"]')!.textContent).toContain("-23 LUFS");
+    expect([...select("general-leveller").options].map((one) => one.disabled)).toEqual([false, true, false]);
+    expect(box.querySelector('[data-testid="station-alarms"]')!.textContent).not.toContain("LEVELLER_FALLBACK");
+    await pick("general-leveller", "loudnorm");
+    expect(orders(sent).map((one) => [one.path, one.body])).toEqual([["/api/stations/leveller", { leveller: "loudnorm" }]]);
+  });
+
+  it("turns an ETI file on only after a confirmation while the output runs", async () => {
+    const sent = await show({ view: offered });
+    await click("section-outputs");
+    await act(async () => box.querySelector<HTMLInputElement>('input[name="eti-file"]')!.click());
+    expect(orders(sent)).toHaveLength(0);
+    await click("station-files-confirm");
+    expect(orders(sent).map((one) => [one.path, one.body])).toEqual([["/api/stations/files", { eti: true }]]);
+  });
+
+  it("offers the languages the service knows and the leveller of a station", async () => {
+    await show({ view: offered });
+    await click("station-edit");
+    expect([...select("language").options].map((one) => one.value)).toEqual(["0", "10"]);
+    expect([...select("leveller").options].map((one) => one.value)).toEqual(["", "synwave", "loudnorm"]);
+  });
+
+  it("shows none of it with a service without the choice", async () => {
+    await show({ view: editable });
+    expect(box.querySelector('[data-testid="general-leveller"]')).toBeNull();
+    await click("section-outputs");
+    expect(box.querySelector('[data-testid="station-files"]')).toBeNull();
+  });
+});

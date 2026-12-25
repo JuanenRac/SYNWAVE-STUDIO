@@ -9,6 +9,9 @@ import { useCallback, useEffect, useState } from "react";
 import { ApiFailure, type Client } from "../api/client";
 import type { LogLine, SystemInfo } from "../api/types";
 import { label, type Language, type Texts } from "../i18n";
+import { restartRefusal } from "../restart";
+import { AnalyzerSwitch } from "./AnalyzerSwitch";
+import { RestartState, useRestart } from "./Restart";
 import { SYSTEM_TEXT, type SystemTexts } from "../systemText";
 
 function save(name: string, content: string, type: string): void {
@@ -33,20 +36,23 @@ const size = (bytes: number) => (bytes >= 1024 ** 3 ? `${(bytes / 1024 ** 3).toF
 const line = (entry: LogLine) => `${entry.timestamp_utc} ${entry.level.toUpperCase()} ${entry.message}`;
 
 function problem(own: SystemTexts, text: Texts, failure: unknown): string {
-  if (!(failure instanceof ApiFailure)) return text.err_INTERNAL_FAULT;
-  if (failure.code === "NOT_FOUND") return own.tooOld;
-  if (failure.details.reason === "restart_disabled") return own.restartOff;
-  return `${own.refused} ${label(text, "err", failure.code)}`;
+  if (failure instanceof ApiFailure && failure.details.reason === "analyzer_not_installed") return own.anNotInstalled;
+  if (failure instanceof ApiFailure && failure.details.reason === "analyzer_unavailable") return own.anNoSwitch;
+  return restartRefusal(own, text, failure);
 }
 
-export function SystemPanel({ language, text, client }: { language: Language; text: Texts; client: Client }) {
+export function SystemPanel({ language, text, client, onRestarted }: {
+  language: Language; text: Texts; client: Client;
+  /** The server answers again after a restart ordered here. */
+  onRestarted?: () => void;
+}) {
   const own = SYSTEM_TEXT[language];
   const [info, setInfo] = useState<SystemInfo | null>(null);
   const [log, setLog] = useState<LogLine[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [asked, setAsked] = useState(false);
-  const [restarting, setRestarting] = useState(false);
+  const restart = useRestart(client, onRestarted);
 
   const order = useCallback(async (run: () => Promise<void>) => {
     setBusy(true);
@@ -62,7 +68,6 @@ export function SystemPanel({ language, text, client }: { language: Language; te
 
   const read = useCallback(() => order(async () => {
     setInfo((await client.systemInfo()).data);
-    setRestarting(false);
   }), [client, order]);
 
   useEffect(() => {
@@ -89,7 +94,7 @@ export function SystemPanel({ language, text, client }: { language: Language; te
       <h2>{own.title}</h2>
       <p className="hint">{own.intro}</p>
       {error && <p role="alert" className="problem">{error}</p>}
-      {restarting && <p role="status">{own.restarting}</p>}
+      <RestartState own={own} text={text} restart={restart} />
       <table>
         <tbody>
           {rows.map(([name, value]) => <tr key={name}><th scope="row">{name}</th><td>{value}</td></tr>)}
@@ -106,18 +111,20 @@ export function SystemPanel({ language, text, client }: { language: Language; te
           <span className="confirm" role="alertdialog" aria-label={own.restartConfirm}>
             <span>{own.restartConfirm}</span>
             <button type="button" data-action="server-restart-confirm" disabled={busy}
-              onClick={() => void order(async () => {
-                await client.restartServer();
-                setRestarting(true);
-              })}>{text.confirm}</button>
+              onClick={() => { setAsked(false); setError(null); void restart.order(); }}>{text.confirm}</button>
             <button type="button" onClick={() => setAsked(false)}>{text.cancel}</button>
           </span>
         ) : (
-          <button type="button" data-action="server-restart" disabled={busy || restarting} onClick={() => setAsked(true)}>{own.restart}</button>
+          <button type="button" data-action="server-restart" disabled={busy || restart.waiting} onClick={() => setAsked(true)}>{own.restart}</button>
         ))}
       </p>
       <p className="hint">{own.diagnosticsHint}</p>
       {info && !info.restart_available && <p className="hint">{own.restartOff}</p>}
+      {info?.analyzer_service && <AnalyzerSwitch own={own} text={text} service={info.analyzer_service} busy={busy}
+        onSwitch={(on) => void order(async () => {
+          await client.setAnalyzerService(on);
+          setInfo((await client.systemInfo()).data);
+        })} />}
       {log && (
         <div data-testid="server-log">
           <h3>{own.logs}</h3>
