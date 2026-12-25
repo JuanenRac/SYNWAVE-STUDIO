@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "ecosystem": "SYNWAVE",
   "name": "SYNWAVE-STUDIO",
-  "version": "0.0.7",
+  "version": "0.0.8",
   "role": "Configuration and operation from a computer",
   "stack": "React 19, TypeScript, Vite",
   "technologies": [
@@ -17,7 +17,7 @@
   "hardware_bound": false,
   "family": "Clients",
   "parent": "SYNWAVE-CORE",
-  "native_version": "0.0.7",
+  "native_version": "0.0.8",
   "build": "npm ci && npm run build && npm test",
   "notes": "Web console over the draft API of SYNWAVE-SERVER with sign-in, roles, dashboard, alarms, events and configuration transactions in eight languages, tried against the simulated subsystem. Arming and activation go only to a simulated supervisor, are off unless the server switches them on and need a confirmation; nothing is transmitted. Nothing has run on SYNWAVE hardware."
 }

@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.0.8] - Certificate check for each streaming station
+
 - CI: the CodeQL actions are updated to their current revision, and TypeScript is updated to 7.1.2.
 - Streaming stations: the certificate check of `https` addresses is switched for each station, with a warning when it is off and for HLS playlists (only the written address is checked), also in the stream test and in the audio sources of the DAB chain. Needs a station service that offers it; eight languages.
 
