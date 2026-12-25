@@ -25,7 +25,6 @@ test("a timetable is edited, saved and shown on a narrow phone in every language
   const failures: string[] = [];
   page.on("pageerror", (error) => failures.push(String(error)));
   await page.goto(stack.url);
-  await page.locator('input[name="by-password"]').check();
   await page.locator('input[name="user"]').fill("planner");
   await page.locator('input[name="password"]').fill(PASSWORD);
   await page.locator('form.login button[type="submit"]').click();

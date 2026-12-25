@@ -7,18 +7,23 @@ import type { Client } from "../api/client";
 import { label, type Language, type Texts } from "../i18n";
 import { Glance } from "./Glance";
 import { StatusPanel } from "./StatusPanel";
+import { LevelsConsole } from "./LevelsConsole";
+import { Hero } from "./Hero";
+import type { Area } from "../i18n";
 import { isFresh, shownReading, shownValue } from "../model";
 import type { StudioState } from "../useStudio";
 import { isReal, readingKey } from "../quantities";
 import { Mark, QualityMark } from "./Marks";
 
-export function Dashboard({ language, text, client, state, now, onChanged }: {
+export function Dashboard({ language, text, client, state, now, onChanged, onOpen }: {
   language: Language;
   text: Texts;
   client: Client;
   state: StudioState;
   now: number;
   onChanged: () => void;
+  /** Opens the area of a tile. */
+  onOpen?: (area: Area) => void;
 }) {
   const fresh = isFresh(state.systemAt, now) && !state.offline;
   const system = state.system;
@@ -26,6 +31,8 @@ export function Dashboard({ language, text, client, state, now, onChanged }: {
   return (
     <>
       <h1>{text.dashboard}</h1>
+      <Hero language={language} text={text} state={state} fresh={fresh} now={now} onOpen={onOpen} />
+      <LevelsConsole language={language} client={client} />
       <StatusPanel text={text} client={client} state={state} now={now} onChanged={onChanged} />
       {!fresh && <p role="alert" className="problem">{text.notFresh}</p>}
       <Glance language={language} text={text} readings={state.readings} since={state.offline ? Number.POSITIVE_INFINITY : since} />

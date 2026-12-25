@@ -13,7 +13,7 @@ export const zh: Texts = {
 
   loginTitle: "登录", loginIntro: "使用服务器安全文件中的令牌。", token: "令牌",
   serverTooOld: "此服务器无法说明令牌属于谁。请更新 SYNWAVE-SERVER。",
-  remember: "在此浏览器中记住我", rememberHint: "不勾选时，令牌只保存在内存中，关闭页面即消失。",
+  remember: "在此浏览器中记住我", rememberHint: "不勾选时，会话只保存在内存中，关闭页面即消失。",
   signIn: "登录", signingIn: "正在登录…", signOut: "退出",
 
   connected: "实时", reconnecting: "实时通道已断开，每 2 秒查询一次", offline: "服务器没有响应",

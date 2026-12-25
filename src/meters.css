@@ -1,25 +1,16 @@
 /* SYNWAVE-STUDIO - src/meters.css
    Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
    GPL-3.0-or-later - see LICENSE */
-/* The level meters and the multiplex editor. The zones of a meter keep the colours every broadcast meter has, on a dark
-   face, in all the themes; everything around them takes the tokens of the theme. */
-.vu { --vu-face: #101216; --vu-green: #27c46b; --vu-amber: #ffb000; --vu-red: #ff2a3c; display: grid; gap: 4px; padding: 0.55rem 0.6rem 0.35rem; background: var(--vu-face); color: #c9cfd6; border: 1px solid #3a4049; border-radius: 10px; }
-.vu-channel { display: grid; grid-template-columns: 1.7rem minmax(0, 1fr) 2.6rem 4.4rem; align-items: center; gap: 0.45rem; }
-.vu-side { font-size: 0.72rem; font-weight: 700; text-align: center; overflow: hidden; }
-.vu-track { position: relative; height: 0.85rem; border-radius: 3px; overflow: hidden; background: linear-gradient(90deg, var(--vu-green) 0 69.6%, var(--vu-amber) 70.4% 84.6%, var(--vu-red) 85.4% 100%); }
-.vu-track::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 5px, var(--vu-face) 5px 6px); }
-.vu-cover { position: absolute; top: 0; bottom: 0; right: 0; background: #1b1f26; opacity: 0.94; transition: width 90ms linear; }
-.vu-rms { position: absolute; left: 0; top: 36%; bottom: 36%; background: #ffffff; opacity: 0.75; transition: width 140ms linear; z-index: 1; }
-.vu-hold { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -3px; background: #ffffff; transition: left 90ms linear; z-index: 2; }
-.vu-clip { height: 0.95rem; line-height: 0.95rem; font-size: 0.58rem; font-weight: 800; letter-spacing: 0.06em; text-align: center; border-radius: 3px; background: #2a2e36; overflow: hidden; }
-.vu-clip[data-on="true"] { background: var(--vu-red); color: #ffffff; box-shadow: 0 0 8px var(--vu-red); }
-.vu-value { font-size: 0.74rem; font-variant-numeric: tabular-nums; text-align: right; }
-.vu-scale { position: relative; height: 0.8rem; margin: 0 7.9rem 0 2.15rem; font-size: 0.62rem; color: #8b929b; }
-.vu-scale span { position: absolute; transform: translateX(-50%); }
-.vu-state { font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: #8b929b; }
-.vu[data-state="none"] .vu-track { filter: grayscale(1); }
-.vu[data-state="silent"] .vu-state { color: var(--vu-amber); font-weight: 700; }
-@media (prefers-reduced-motion: reduce) { .vu-cover, .vu-rms, .vu-hold { transition: none; } }
+/* The on-air levels console and the multiplex editor; everything takes the tokens of the theme. */
+/* The on-air levels: one card for each source. The instruments style themselves (src/instruments). */
+.levels-console { margin: 0 0 1rem; }
+.levels-console > header { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; padding: 0; border: 0; background: none; }
+.levels-console > header h2 { margin: 0.4rem 0; }
+.levels-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr)); gap: 0.75rem; }
+.levels-card { display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; padding: 0.7rem; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.levels-card h3 { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.3rem; margin: 0; }
+.levels-card h3 small { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.levels-mpx { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.5rem; }
 
 /* ---- the multiplex ------------------------------------------------------------------------------------------------------ */
 .mux-head { display: grid; gap: 0.7rem; padding: 1rem 1.2rem; margin-bottom: 1rem; background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 14px; }

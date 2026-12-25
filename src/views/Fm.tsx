@@ -10,13 +10,18 @@ import type { Client } from "../api/client";
 import type { FmSnapshot } from "../api/types";
 import { BROADCAST_TEXT, type BroadcastTexts } from "../broadcastText";
 import type { Language, Texts } from "../i18n";
-import { Facts, Level, MISSING, Problem, SnapshotHead, writer } from "./snapshotParts";
+import { Gauge, type GaugeScale } from "../instruments/Gauge";
+import { LevelMeter } from "../instruments/LevelMeter";
+import { DEVIATION_SCALE, POWER_SCALE } from "./LevelsConsole";
+import { Facts, MISSING, Problem, SnapshotHead, writer } from "./snapshotParts";
 import { hasFigures, shownQuality, useSnapshots } from "./useSnapshots";
 
 const fill = (template: string, value: string | number) => template.replace("{0}", String(value));
 /** The levels drawn, in dB: what is below or above stays at the edge. */
 const FLOOR = -80;
 const CEILING = 0;
+/** The pilot is 8 to 10 % of 75 kHz. */
+const PILOT_SCALE: GaugeScale = { min: 0, max: 10, zones: [[0, "warn"], [6, "ok"], [7.5, "over"]], ticks: [0, 2, 4, 6, 8, 10], target: true };
 /** Pilot, stereo subcarrier and RDS, in kHz. */
 const MARKS = [19, 38, 57];
 
@@ -44,14 +49,24 @@ function Channel({ own, text, snapshot, old }: { own: BroadcastTexts; text: Text
   const believed = hasFigures(quality);
   const write = writer(own, believed);
   const { input, processing, mpx, rds } = snapshot;
+  const simulated = snapshot.origin !== "HARDWARE";
+  // Without figures to believe the instruments stay dark, the same as the written values.
+  const figure = (value: number | null, per: number) => (believed && value !== null ? value / per : null);
+  const channel = (name: string, level: number | null, peak: number | null) => ({ name, rms: figure(level, 1), peak: figure(peak, 1) ?? figure(level, 1) });
   const mhz = snapshot.frequency_hz === null ? null : (snapshot.frequency_hz / 1e6).toFixed(2);
   return (
     <article className="channel" data-channel={snapshot.channel} data-quality={quality}>
       <SnapshotHead text={text} title={fill(own.channel, snapshot.channel)} quality={quality} origin={snapshot.origin} />
       <Facts name="carrier" rows={[[own.frequency, write(mhz, "MHz")], [own.onAir, write(snapshot.on_air)]]} />
       <h3>{own.audio}</h3>
-      <Level name={own.left} value={input.level_left_dbfs} written={write(input.level_left_dbfs, "dBFS")} />
-      <Level name={own.right} value={input.level_right_dbfs} written={write(input.level_right_dbfs, "dBFS")} />
+      <LevelMeter stamp={snapshot} simulated={simulated} silent={believed && input.silence === true} channels={[
+        channel(own.left, input.level_left_dbfs, input.peak_left_dbfs),
+        channel(own.right, input.level_right_dbfs, input.peak_right_dbfs),
+      ]} />
+      <p className="row level-figures">
+        {own.left}: <span data-testid="level-value">{write(input.level_left_dbfs, "dBFS")}</span>
+        {own.right}: <span data-testid="level-value">{write(input.level_right_dbfs, "dBFS")}</span>
+      </p>
       <Facts name="input" rows={[
         [own.peakLeft, write(input.peak_left_dbfs, "dBFS")], [own.peakRight, write(input.peak_right_dbfs, "dBFS")],
         [own.source, write(input.source)], [own.silence, write(input.silence)],
@@ -60,6 +75,11 @@ function Channel({ own, text, snapshot, old }: { own: BroadcastTexts; text: Text
       <h3>{own.mpx}</h3>
       {believed && mpx.spectrum !== null && mpx.spectrum.level_db.length > 1
         ? <Spectrum spectrum={mpx.spectrum} name={own.spectrum} /> : <p className="hint">{own.spectrum}: {MISSING}</p>}
+      <div className="fm-gauges">
+        <Gauge label={own.deviation} unit="kHz" stamp={snapshot} simulated={simulated} scale={DEVIATION_SCALE} value={figure(mpx.deviation_peak_hz, 1000)} />
+        <Gauge label={own.pilotDeviation} unit="kHz" decimals={2} stamp={snapshot} simulated={simulated} scale={PILOT_SCALE} value={figure(mpx.pilot_deviation_hz, 1000)} />
+        <Gauge label={own.mpxPower} unit="dBr" stamp={snapshot} simulated={simulated} scale={POWER_SCALE} value={figure(mpx.power_dbr, 1)} />
+      </div>
       <Facts name="mpx" rows={[
         [own.deviation, write(mpx.deviation_peak_hz, "Hz")], [own.mpxPower, write(mpx.power_dbr, "dBr")],
         [own.pilotDeviation, write(mpx.pilot_deviation_hz, "Hz")], [own.pilotFrequency, write(mpx.pilot_frequency_hz, "Hz")],

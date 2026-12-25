@@ -72,11 +72,11 @@ for (const [label, options] of [
   ["the narrowest phone", { viewport: { width: 320, height: 640 }, isMobile: true, hasTouch: true }],
 ] as const) {
   test(`${label}: signing in and every area fit in all the languages`, async ({ browser }) => {
-    test.setTimeout(180_000);
-    const context = await browser.newContext({ ...options, locale: "en-US" });
+    test.setTimeout(360_000);
+    // The instruments do not glide here: a machine without a graphics card draws every frame on its processor.
+    const context = await browser.newContext({ ...options, locale: "en-US", reducedMotion: "reduce" });
     const page = await context.newPage();
     await page.goto(stack.url);
-    await page.locator('input[name="by-password"]').check();
     for (const language of LANGUAGES) {
       await page.locator('select[name="language"]').selectOption(language);
       expect(await overflow(page), `signed out, ${language}`).toBe("");

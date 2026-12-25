@@ -106,13 +106,6 @@ span.problem { display: inline-block; padding: 0.3rem 0.6rem; }
 [data-testid="panel-no-alarms"] { padding: 0.9rem 1rem; border: 1px dashed color-mix(in srgb, var(--line) 80%, transparent); border-radius: 12px; color: var(--muted); text-align: center; }
 main > p.hint, main section > p.hint { max-width: 75ch; }
 
-/* ---- sign-in page ------------------------------------------------------------------------------------------------------ */
-.welcome header { justify-content: flex-start; }
-.welcome main { max-width: 28rem; }
-.welcome form.login { padding: 1.4rem 1.5rem 1.6rem; background: var(--surface); border: 1px solid color-mix(in srgb, var(--line) 55%, transparent); border-top: 3px solid var(--accent); border-radius: 14px; }
-.welcome form.login h1, .welcome form.login h2 { margin-top: 0; }
-.welcome form.login button[type="submit"] { width: 100%; margin: 0.8rem 0 0; }
-
 /* ---- narrower windows: the menu goes back above the page --------------------------------------------------------------- */
 @media (max-width: 62rem) {
   .shell { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; }

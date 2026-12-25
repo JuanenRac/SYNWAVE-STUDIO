@@ -60,16 +60,23 @@ GitHub Actions, with ten synthetic streams and made-up station names.
 
 ## Sign in
 
-Sign in with a token of the security file. Studio asks the server who it is (`GET /api/v1/me`), so no user name is typed, and offers only what the role may
-do; the server still checks every order. A SYNWAVE-SERVER without that route is too old for this Studio.
+The screen asks for a user name and a password; tick "Sign in with a token" to use a token of the security file instead. Studio asks the server who it is
+(`GET /api/v1/me`) and offers only what the role may do; the server still checks every order. A SYNWAVE-SERVER without that route is too old for this Studio.
 
-A user created by an administrator (Security area; the server needs `SYNWAVE_DATA_DIR`) signs in with name and password, and with a one-time code if they switched two-step verification on. The Security area holds the own password, two-step verification, the users and the audit; the server backup is in Maintenance.
+A user created by an administrator (Security area; the server needs `SYNWAVE_DATA_DIR`; the first one is created with a token) signs in with name and password, and with a one-time code if they switched two-step verification on. The Security area holds the own password, two-step verification, the users and the audit; the server backup is in Maintenance.
 
 The audit is offered to who the server allows: by default an administrator and the role `auditor`, not an engineer. "Check the chain" asks the server
 (`GET /api/v1/audit/verify`) whether the hash chain of the audit is intact and, if not, at which line it breaks; it detects, it stops nothing. An
 `auditor` sees only Security and Help: the status, the live channel and the other areas are closed to that role.
 
 The token stays in memory only. With "remember me" it is written to the storage of the browser until sign out, encrypted with a key the browser keeps and never hands out (this needs HTTPS or `localhost`; elsewhere nothing is remembered). Anyone who can use that browser is still signed in, so do not use it on a shared computer.
+
+## Meters and the frame
+
+- **Level meters.** A VU needle (300 ms) beside a peak bar (fast attack, 20 dB in 1.7 s) with peak hold, a clip lamp and a scale in dBFS. Without readings they show none; computed readings carry the simulated mark.
+- **VU needles** and **0 VU =** are on the meter itself: the needles can be switched off (on from the factory) and 0 VU set to -20, -18, -14, -12 or -9 dBFS (-18 from the factory). Both are kept in this browser.
+- **Menu.** The arrow beside the logo folds the menu; the choice is kept in this browser.
+- **Levels console.** "Hide meters" on the dashboard switches it off (shown from the factory), kept in this browser.
 
 ## Themes
 

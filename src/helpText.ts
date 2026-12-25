@@ -30,7 +30,7 @@ const en: HelpTexts = {
   title_header: "Header",
   topics: {
     signin: [
-      "Sign in with a token of the security file of the server, or with a user name and password; the one-time code, or a recovery code, is asked for when two-step verification is on. Studio asks the server who you are and offers only what your role may do; the server checks every order again.",
+      "Sign in with your user name and password; the one-time code, or a recovery code, is asked for when two-step verification is on. To use a token of the security file of the server instead, tick “Sign in with a token”. Studio asks the server who you are and offers only what your role may do; the server checks every order again.",
       "“Remember me” keeps the session encrypted in this browser until you sign out. It needs HTTPS or localhost, and anyone who uses the browser is then signed in.",
     ],
     header: [
@@ -133,7 +133,7 @@ const es: HelpTexts = {
   title_header: "Cabecera",
   topics: {
     signin: [
-      "Entre con un token del fichero de seguridad del servidor, o con usuario y contraseña; el código de un solo uso, o un código de recuperación, se pide cuando la verificación en dos pasos está activada. Studio pregunta al servidor quién es usted y ofrece solo lo que su perfil puede hacer; el servidor vuelve a comprobar cada orden.",
+      "Entre con su usuario y contraseña; el código de un solo uso, o un código de recuperación, se pide cuando la verificación en dos pasos está activada. Para usar en su lugar un token del fichero de seguridad del servidor, marque «Entrar con un token». Studio pregunta al servidor quién es usted y ofrece solo lo que su perfil puede hacer; el servidor vuelve a comprobar cada orden.",
       "«Recordarme» guarda la sesión cifrada en este navegador hasta que cierre la sesión. Necesita HTTPS o localhost, y quien use el navegador entrará sin más.",
     ],
     header: [
@@ -236,7 +236,7 @@ const de: HelpTexts = {
   title_header: "Kopfzeile",
   topics: {
     signin: [
-      "Melden Sie sich mit einem Token aus der Sicherheitsdatei des Servers oder mit Benutzername und Passwort an; der Einmalcode oder ein Wiederherstellungscode wird bei aktiver Bestätigung in zwei Schritten verlangt. Studio fragt den Server, wer Sie sind, und bietet nur an, was Ihre Rolle darf; der Server prüft jeden Befehl erneut.",
+      "Melden Sie sich mit Benutzername und Passwort an; der Einmalcode oder ein Wiederherstellungscode wird bei aktiver Bestätigung in zwei Schritten verlangt. Um stattdessen ein Token aus der Sicherheitsdatei des Servers zu verwenden, haken Sie „Mit einem Token anmelden“ an. Studio fragt den Server, wer Sie sind, und bietet nur an, was Ihre Rolle darf; der Server prüft jeden Befehl erneut.",
       "„Angemeldet bleiben“ speichert die Sitzung verschlüsselt in diesem Browser bis zur Abmeldung. Dafür braucht es HTTPS oder localhost, und wer den Browser benutzt, ist dann angemeldet.",
     ],
     header: [
@@ -339,7 +339,7 @@ const fr: HelpTexts = {
   title_header: "En-tête",
   topics: {
     signin: [
-      "Connectez-vous avec un jeton du fichier de sécurité du serveur, ou avec un nom d'utilisateur et un mot de passe ; le code à usage unique, ou un code de récupération, est demandé quand la vérification en deux étapes est activée. Studio demande au serveur qui vous êtes et ne propose que ce que votre rôle permet ; le serveur vérifie de nouveau chaque ordre.",
+      "Connectez-vous avec votre nom d'utilisateur et votre mot de passe ; le code à usage unique, ou un code de récupération, est demandé quand la vérification en deux étapes est activée. Pour utiliser plutôt un jeton du fichier de sécurité du serveur, cochez « Se connecter avec un jeton ». Studio demande au serveur qui vous êtes et ne propose que ce que votre rôle permet ; le serveur vérifie de nouveau chaque ordre.",
       "« Se souvenir de moi » garde la session chiffrée dans ce navigateur jusqu'à la déconnexion. Il faut HTTPS ou localhost, et quiconque utilise le navigateur est alors connecté.",
     ],
     header: [
@@ -442,7 +442,7 @@ const it: HelpTexts = {
   title_header: "Intestazione",
   topics: {
     signin: [
-      "Accedere con un token del file di sicurezza del server, o con nome utente e password; il codice monouso, o un codice di recupero, viene chiesto quando la verifica in due passaggi è attiva. Studio chiede al server chi è l'utente e offre solo ciò che il suo ruolo può fare; il server ricontrolla ogni ordine.",
+      "Accedere con nome utente e password; il codice monouso, o un codice di recupero, viene chiesto quando la verifica in due passaggi è attiva. Per usare invece un token del file di sicurezza del server, selezionare «Accedi con un token». Studio chiede al server chi è l'utente e offre solo ciò che il suo ruolo può fare; il server ricontrolla ogni ordine.",
       "«Ricordami» conserva la sessione cifrata in questo browser fino all'uscita. Richiede HTTPS o localhost, e chiunque usi il browser risulta poi collegato.",
     ],
     header: [
@@ -545,7 +545,7 @@ const ja: HelpTexts = {
   title_header: "ヘッダー",
   topics: {
     signin: [
-      "サーバーのセキュリティファイルのトークン、またはユーザー名とパスワードでサインインします。二段階認証が有効な場合はワンタイムコードか回復コードを求められます。Studio はあなたの身元をサーバーに確認し、役割で許される操作だけを提示します。サーバーはすべての命令を改めて確認します。",
+      "ユーザー名とパスワードでサインインします。二段階認証が有効な場合はワンタイムコードか回復コードを求められます。代わりにサーバーのセキュリティファイルのトークンを使う場合は「トークンでサインイン」にチェックを入れます。Studio はあなたの身元をサーバーに確認し、役割で許される操作だけを提示します。サーバーはすべての命令を改めて確認します。",
       "「ログイン状態を保持」はサインアウトするまでセッションを暗号化してこのブラウザーに保存します。HTTPS か localhost が必要で、このブラウザーを使う人は誰でもサインインした状態になります。",
     ],
     header: [
@@ -648,7 +648,7 @@ const zh: HelpTexts = {
   title_header: "页眉",
   topics: {
     signin: [
-      "使用服务器安全文件中的令牌，或用户名和密码登录；启用两步验证时需输入一次性验证码或恢复码。Studio 向服务器询问您的身份，只提供您的角色允许的操作；服务器会再次检查每条命令。",
+      "使用用户名和密码登录；启用两步验证时需输入一次性验证码或恢复码。如需改用服务器安全文件中的令牌，请勾选“使用令牌登录”。Studio 向服务器询问您的身份，只提供您的角色允许的操作；服务器会再次检查每条命令。",
       "“记住我”会将会话加密保存在本浏览器中，直到退出登录。需要 HTTPS 或 localhost，使用该浏览器的任何人都将处于登录状态。",
     ],
     header: [
@@ -751,7 +751,7 @@ const pt: HelpTexts = {
   title_header: "Cabeçalho",
   topics: {
     signin: [
-      "Entre com um token do ficheiro de segurança do servidor, ou com nome de utilizador e palavra-passe; o código de utilização única, ou um código de recuperação, é pedido quando a verificação em dois passos está ativa. O Studio pergunta ao servidor quem é e oferece apenas o que o seu perfil pode fazer; o servidor volta a verificar cada ordem.",
+      "Entre com o nome de utilizador e a palavra-passe; o código de utilização única, ou um código de recuperação, é pedido quando a verificação em dois passos está ativa. Para usar antes um token do ficheiro de segurança do servidor, assinale «Entrar com um token». O Studio pergunta ao servidor quem é e oferece apenas o que o seu perfil pode fazer; o servidor volta a verificar cada ordem.",
       "«Lembrar-me» guarda a sessão cifrada neste navegador até terminar a sessão. Precisa de HTTPS ou localhost, e quem usar o navegador fica com a sessão iniciada.",
     ],
     header: [

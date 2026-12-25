@@ -14,7 +14,7 @@ export const fr: Texts = {
   loginTitle: "Connexion", loginIntro: "Utilisez un jeton du fichier de sécurité du serveur.",
   serverTooOld: "Ce serveur ne sait pas dire à qui est le jeton. Mettez à jour SYNWAVE-SERVER.",
   token: "Jeton", remember: "Se souvenir de moi dans ce navigateur",
-  rememberHint: "Sans cette case, le jeton reste en mémoire et disparaît à la fermeture de la page.",
+  rememberHint: "Sans cette case, la session reste en mémoire et disparaît à la fermeture de la page.",
   signIn: "Se connecter", signingIn: "Connexion…", signOut: "Se déconnecter",
 
   connected: "En direct", reconnecting: "Canal en direct fermé ; interrogation toutes les 2 s", offline: "Le serveur ne répond pas",

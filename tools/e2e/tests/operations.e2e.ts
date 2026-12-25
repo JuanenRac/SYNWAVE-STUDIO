@@ -53,7 +53,6 @@ const step = (name: string) => page.locator(`button[data-step="${name}"]`).click
 const state = () => page.getByTestId("txn-state");
 
 async function signIn(name: string) {
-  await page.locator('input[name="by-password"]').check();
   await page.locator('input[name="user"]').fill(name);
   await page.locator('input[name="password"]').fill(PASSWORD);
   await page.getByRole("button", { name: "Sign in", exact: true }).click();

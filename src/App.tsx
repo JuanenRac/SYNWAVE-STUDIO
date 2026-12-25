@@ -41,6 +41,10 @@ import { StopButton } from "./views/StopButton";
 import { Updates } from "./views/Updates";
 import { ThemePicker } from "./views/ThemePicker";
 import { Sidebar } from "./views/Sidebar";
+import { StatusBar } from "./views/StatusBar";
+import { AreaIcon } from "./views/AreaIcon";
+import { SHELL_TEXT } from "./shellText";
+import "./shell.css";
 
 interface Connections {
   base?: string;
@@ -63,7 +67,21 @@ function LanguagePicker({ text, language, onChange }: { text: Texts; language: L
 const PA_GROUPS = ["pa", "thermal", "fans"] as const;
 const POWER_GROUPS = ["supply", "psu"] as const;
 
-const Brand = () => <strong>SYN<span>WAVE</span> Studio</strong>;
+const Brand = ({ console: under }: { console: string }) => (
+  <>
+    <img className="brand-mark" src="/icon.svg" alt="" width="40" height="40" />
+    <span className="brand-name"><strong>SYN<span>WAVE</span></strong><small>{under}</small></span>
+  </>
+);
+
+const MENU_KEY = "synwave.studio.menu";
+const menuSaved = (): boolean => {
+  try {
+    return globalThis.localStorage?.getItem(MENU_KEY) === "collapsed";
+  } catch {
+    return false;
+  }
+};
 
 /** The signed-in page: the permanent header, the menu of the areas and the area chosen. */
 function Workspace({ client, language, picker, socket, onSignOut, onRejected }: {
@@ -92,6 +110,16 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected }: 
   const changed = useCallback(() => void refresh(), [refresh]);
   const notices = useNotices(state.alarms, state.systemAt !== null, language);
   const views = { text, language, client, state, now, onChanged: changed };
+  const shell = SHELL_TEXT[language];
+  const [collapsed, setCollapsed] = useState(menuSaved);
+  const collapse = () => {
+    try {
+      globalThis.localStorage?.setItem(MENU_KEY, collapsed ? "open" : "collapsed");
+    } catch {
+      // The choice then lasts for this page only.
+    }
+    setCollapsed(!collapsed);
+  };
   const choose = (id: Area) => {
     setArea(id);
     if (id === "programme") setProgrammeOpened(true);
@@ -100,8 +128,9 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected }: 
   };
 
   return (
-    <div className="shell">
+    <div className="shell" data-menu={collapsed ? "collapsed" : undefined}>
       <header>
+        <div className="top-title" aria-hidden="true"><AreaIcon area={area} /><span>{text[area]}</span></div>
         <div className="top-status">
           {!closed && (
             <>
@@ -127,19 +156,17 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected }: 
           </div>
         )}
         <div className="top-tools">
-          {state.me && <span className="user" data-testid="user">{text.user}: {state.me.actor} ({label(text, "role", state.me.role)})</span>}
           {picker}
-          <button type="button" data-testid="sign-out" onClick={onSignOut}>{text.signOut}</button>
         </div>
       </header>
       <p className="banner">
         {state.system?.simulated && <Mark shape="triangle" sign="!" tone="attention" text={text.simulated} />}
         <span>{text.noTransmit}</span>
       </p>
-      <Sidebar brand={<Brand />} language={language} text={text} areas={areas} area={area} onChoose={choose} />
+      <Sidebar brand={<Brand console={shell.console} />} toggle={{ collapsed, label: collapsed ? shell.expand : shell.collapse, onToggle: collapse }} language={language} text={text} areas={areas} area={area} onChoose={choose} />
       <main>
         {area !== "help" && <ScreenHelp key={`help-${area}`} language={language} topic={area} />}
-        {area === "dashboard" && <Dashboard language={language} text={text} client={client} state={state} now={now} onChanged={changed} />}
+        {area === "dashboard" && <Dashboard language={language} text={text} client={client} state={state} now={now} onChanged={changed} onOpen={choose} />}
         {area === "outputs" && <Outputs language={language} text={text} client={client} me={state.me} onChanged={changed} />}
         {area === "alarms" && (
           <>
@@ -186,10 +213,14 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected }: 
         {area !== "dashboard" && area !== "outputs" && area !== "broadcast" && area !== "fm" && area !== "analyzer" && area !== "rf" && area !== "dab" && area !== "settings" && area !== "programme" && area !== "rds" && area !== "alarms" && area !== "nodes" && area !== "pa" && area !== "power" && area !== "profiles" && area !== "maintenance" && area !== "security" && area !== "help" && (
           <>
             <h1>{text[area]}</h1>
-            <p>{text.pending}</p>
+            <p className="pending-area">{text.pending}</p>
           </>
         )}
       </main>
+      <StatusBar language={language} client={client} linked={!state.offline && state.systemAt !== null} simulated={state.system?.simulated === true}>
+        {state.me && <span className="user" data-testid="user">{text.user}: {state.me.actor} ({label(text, "role", state.me.role)})</span>}
+        <button type="button" data-testid="sign-out" onClick={onSignOut}>{text.signOut}</button>
+      </StatusBar>
     </div>
   );
 }
@@ -279,15 +310,11 @@ export function App({ initial, connections = {} }: { initial?: Language; connect
   }
   return (
     <div className="welcome">
-      <header>
-        <Brand />
-        <span className="spacer" />
-        {picker}
-      </header>
+      <header>{picker}</header>
       <main>
-        <ScreenHelp language={language} topic="signin" />
-        <Login text={text} busy={busy} error={error} reason={reason}
+        <Login text={text} language={language} busy={busy} error={error} reason={reason}
           onPassword={(credentials, remember) => void signInWithPassword(credentials, remember)} onSignIn={(session, remember) => void signIn(session, remember)} />
+        <ScreenHelp language={language} topic="signin" />
       </main>
     </div>
   );

@@ -11,7 +11,7 @@ export const en = {
 
   loginTitle: "Sign in", loginIntro: "Use a token from the security file of the server.", token: "Token",
   serverTooOld: "This server cannot say who the token belongs to. Update SYNWAVE-SERVER.",
-  remember: "Remember me in this browser", rememberHint: "Unchecked, the token stays in memory only and is gone when the page closes.",
+  remember: "Remember me in this browser", rememberHint: "Unchecked, the session stays in memory only and is gone when the page closes.",
   signIn: "Sign in", signingIn: "Signing in…", signOut: "Sign out",
 
   connected: "Live", reconnecting: "Live channel closed; asking every 2 s", offline: "No answer from the server",

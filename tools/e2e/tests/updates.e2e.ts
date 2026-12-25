@@ -13,6 +13,7 @@ test.afterAll(async () => {
 
 test("a signed package is checked, installed only after confirming, and can be undone", async ({ page }) => {
   await page.goto(stack.url);
+  await page.locator('input[name="by-token"]').check();
   await page.locator('input[name="token"]').fill(stack.adminToken);
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
   await page.locator('nav button[data-area="maintenance"]').click();

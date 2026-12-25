@@ -414,6 +414,13 @@ export class Client {
     return body;
   }
 
+  /** The levels for the meters as server-sent events, until `signal` stops it. */
+  async levelStream(signal: AbortSignal, rate = 25): Promise<ReadableStream<Uint8Array>> {
+    const { body } = await this.raw(`/api/levels/stream?rate=${rate}`, signal);
+    if (!body) throw new ApiFailure("NETWORK");
+    return body;
+  }
+
   inputModules() {
     return this.request<InputModuleList>("GET", "/api/v1/input-modules");
   }
