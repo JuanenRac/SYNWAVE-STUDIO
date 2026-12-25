@@ -107,8 +107,14 @@ jobs:
           repository: JuanenRac/SYNWAVE-MUX
           path: synwave-mux
           persist-credentials: false
+      - name: Check out SYNWAVE-ENCODER
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: JuanenRac/SYNWAVE-ENCODER
+          path: synwave-encoder
+          persist-credentials: false
       - name: Install the multiplexer and the encoders
-        run: sh synwave-mux/tools/install_stations.sh --no-service
+        run: sh synwave-mux/tools/install_stations.sh --encoder synwave-encoder --no-service
       - name: Set up Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
