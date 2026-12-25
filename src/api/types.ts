@@ -864,8 +864,13 @@ export interface StationOutputs {
   edi_udp?: string;
 }
 
+/** What the certificate check of a station covers: "address_only" is HLS, where only the written address is checked. */
+export type CertificateCheck = "none" | "verified" | "address_only" | "off";
+
 /** What a person writes about a streaming station. */
 export interface StationFields {
+  /** The certificate of https addresses has to be good; only with a station service that takes the switch. */
+  tls_verify?: boolean;
   /** "" (off) or "zmq|tcp|udp:ADDRESS:PORT", where the multiplexer listens for an encoder of the user; only with a service that takes it. */
   external_encoder?: string;
   /** Only with a station service that says which channel modes it takes. */
@@ -911,6 +916,8 @@ export interface StationPreview {
   on_air: string;
   title: string;
   failed: boolean;
+  tls?: CertificateCheck;
+  certificate_refused?: boolean;
   levels: Levels | null;
   seconds_left: number;
 }
@@ -940,6 +947,7 @@ export interface SavedMultiplex {
 
 export interface Station extends StationFields {
   id: number;
+  tls?: CertificateCheck;
   /** Where the logo comes from; empty without one. */
   logo: string;
   on_air: "main" | "backup" | "file" | "silence" | "external" | "off";
@@ -962,6 +970,8 @@ export interface StationAlarm {
 export interface StationsReport {
   /** True when a station can be asked for HE-AAC. */
   sbr_available?: boolean;
+  /** Stations take tls_verify. */
+  tls_switch?: boolean;
   /** The channel modes a station may ask for, per coding; absent when the service takes none. */
   channel_modes?: Partial<Record<"dab" | "dab+", ChannelMode[]>>;
   outputs?: StationOutputs;

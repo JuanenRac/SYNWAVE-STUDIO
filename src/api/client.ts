@@ -362,7 +362,7 @@ export class Client {
   }
 
   /** Measures a stream that is not in the multiplex; an empty object stops it. */
-  previewStream(what: { url?: string; station?: number }) {
+  previewStream(what: { url?: string; station?: number; tls_verify?: boolean }) {
     return this.request<object>("POST", "/api/stations/preview", what);
   }
 
