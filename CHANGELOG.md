@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.1.2] - Choose the encoder of each station and see what each one does
+
 - The three empty screens of the menu now work: Validation (the preflight check of the server, condition by condition), Synchronisation (time reference, time left without it with its renewal, related alarms) and Network (discovery and pairing of phones by QR, station service, EDI destinations, output files, MQTT and the EDI reception with its switches). Eight languages, with help.
 
 - Configuration menu (the former Settings): for an administrator, a Server tab draws every setting the server offers on `/api/admin/settings` in groups, the session duration among them, with a name and help for each one in eight languages, limits, factory value, origin and whether a restart is needed; changes are confirmed before they are saved. A server without that route is told as such. The transmitter settings stay in their own tab. Eight languages.
