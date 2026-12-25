@@ -16,7 +16,7 @@ import {
   type ProgrammeFields, type ProgrammePreview, type ProgrammeView, type StoredTimetable, type Timetable,
   type RdsSettings, type RdsSource, type PowerTimetable, PowerView, RdsSourcesView, type RdsSourceTest, type RdsView,
   type Capabilities, type LevelCeiling, type Destination, type NodeList, type InputModuleList, type QuantityCatalog, type HistorySeries, type HistoryExport,
-  type FmSnapshot, type DabSnapshot, type DabChain, DabMultiplexView, type SettingsCatalog, type SettingsView,
+  type Outputs, type FmSnapshot, type DabSnapshot, type DabChain, DabMultiplexView, type SettingsCatalog, type SettingsView,
   type AnalyzerAnswer, type AnalyzerCheck, type AnalyzerDocument, type AnalyzerSummary, type NotificationsView, type SupervisorService,
   type ChosenSource, type StationFields, type StationSwitches, type StationsView, type StationLevelsView, type Ensemble,
 } from "./types";
@@ -130,32 +130,59 @@ export class Client {
     return this.request<{ channels: FmSnapshot[] }>("GET", "/api/v1/telemetry/fm");
   }
 
-  dab() {
-    return this.request<{ channels: DabSnapshot[]; chain?: DabChain }>("GET", "/api/v1/telemetry/dab");
+  /** The multiplex that dab(), dabMultiplex() and the orders of the multiplex are about. */
+  private multiplex = 1;
+
+  /** This client for another multiplex; the session is the same. */
+  forMultiplex(channel: number): Client {
+    const other = Object.create(this) as Client;
+    other.multiplex = channel;
+    return other;
+  }
+
+  /** The DAB snapshots; `chain` is that of the multiplex of this client, `chains` all of them when there are several. */
+  async dab() {
+    const answer = await this.request<{ channels: DabSnapshot[]; chain?: DabChain; chains?: (DabChain & { channel: number })[] }>("GET", "/api/v1/telemetry/dab");
+    if (this.multiplex === 1) return answer;
+    return { ...answer, data: { ...answer.data, chain: answer.data.chains?.find((item) => item.channel === this.multiplex) } };
+  }
+
+  outputs() {
+    return this.request<Outputs>("GET", "/api/v1/outputs");
   }
 
   dabMultiplex() {
-    return this.request<DabMultiplexView>("GET", "/api/v1/dab/multiplex");
+    return this.request<DabMultiplexView>("GET", this.ofMultiplex("/api/v1/dab/multiplex"));
+  }
+
+  /** A path about the multiplex of this client; the first one needs no query. */
+  private ofMultiplex(path: string) {
+    return this.multiplex === 1 ? path : `${path}?channel=${this.multiplex}`;
+  }
+
+  private multiplexOrder(action: "apply" | "revert", parameters: Record<string, unknown>) {
+    return this.order<DabMultiplexView>(action === "revert" ? "/api/v1/dab/multiplex/revert" : "/api/v1/dab/multiplex", `multiplex.${action}`, "multiplex",
+      { ...parameters, confirm: true, ...(this.multiplex === 1 ? {} : { channel: this.multiplex }) });
   }
 
   /** The order of a person, once confirmed: the text of multiplex.conf for the DAB chain service. */
   applyDabMultiplex(multiplex: string) {
-    return this.order<DabMultiplexView>("/api/v1/dab/multiplex", "multiplex.apply", "multiplex", { multiplex, confirm: true });
+    return this.multiplexOrder("apply", { multiplex });
   }
 
   /** The order of a person, once confirmed: the network settings of the DAB chain service, whole; the multiplex in use stays. */
   applyDabNetwork(network: ChainNetwork) {
-    return this.order<DabMultiplexView>("/api/v1/dab/multiplex", "multiplex.apply", "multiplex", { network, confirm: true });
+    return this.multiplexOrder("apply", { network });
   }
 
   /** The order of a person, once confirmed: the audio sources chosen here, the whole list; the multiplex in use stays. */
   applyDabSources(sources: ChosenSource[]) {
-    return this.order<DabMultiplexView>("/api/v1/dab/multiplex", "multiplex.apply", "multiplex", { sources, confirm: true });
+    return this.multiplexOrder("apply", { sources });
   }
 
   /** The order of a person, once confirmed: the configuration that ran before the last one kept. */
   revertDabMultiplex() {
-    return this.order<DabMultiplexView>("/api/v1/dab/multiplex/revert", "multiplex.revert", "multiplex", { confirm: true });
+    return this.multiplexOrder("revert", {});
   }
 
   /** The link with the RF analyzer, its channel figures and the verdict of the DAB mask. Levels are relative and uncalibrated. */

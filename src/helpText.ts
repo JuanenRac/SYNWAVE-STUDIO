@@ -43,6 +43,10 @@ const en: HelpTexts = {
       "Time reference and “local only” lock appear when the server sends them. Without the reference, a role that may arm can renew the time left after a confirmation, for FM only; nothing is armed or transmitted.",
       "A reading that stops arriving is shown as old after a few seconds, and old state is shown as unknown. Readings that do not come from hardware are marked as simulated.",
     ],
+    outputs: [
+      "Every output at once: the 8 FM stations and the 4 DAB multiplexes, whether each one is on, its frequency or block, name and, for a multiplex, the state of its chain service.",
+      "A role that may configure switches one on or off after a confirmation; it is the setting of that output, so the server applies its own rules. Everything is simulated: nothing is armed or transmitted.",
+    ],
     broadcast: [
       "A DAB multiplex editor: ensemble, sub-channels with their protection and bit rate, services and components, the capacity used of 864 units and every problem found.",
       "The draft stays in this browser. You can open and save the JSON document, and save multiplex.conf when there is no problem. A role that may configure can apply it, after a confirmation, to the DAB chain service of the server computer: it is checked there, the outputs stop for a moment and the previous one comes back if it does not run; you can also go back to the previous one. It needs a server set up for it; it is a simulation and nothing here starts transmission.",
@@ -141,6 +145,10 @@ const es: HelpTexts = {
       "El estado del transmisor, la condición de RF, la petición de silencio, la telemetría y las primeras alarmas activas, que se pueden reconocer aquí; después la salud de los subsistemas, la generación de configuración, las condiciones de emisión sin cumplir y la tabla de lecturas.",
       "La referencia de tiempo y el bloqueo «solo local» aparecen cuando el servidor los envía. Sin referencia, un perfil que puede armar puede renovar el tiempo restante tras confirmarlo, solo para FM; no arma ni emite nada.",
       "Una lectura que deja de llegar se muestra como antigua a los pocos segundos, y un estado antiguo como desconocido. Las lecturas que no vienen del hardware se marcan como simuladas.",
+    ],
+    outputs: [
+      "Todas las salidas a la vez: las 8 emisoras FM y los 4 múltiplex DAB, si cada una está activa, su frecuencia o bloque, el nombre y, en un múltiplex, el estado de su servicio de cadena.",
+      "Un rol que puede configurar activa o desactiva una tras confirmar; es el ajuste de esa salida, así que el servidor aplica sus reglas. Todo es simulado: no se arma ni se emite nada.",
     ],
     broadcast: [
       "Un editor de multiplex DAB: ensemble, subcanales con su protección y tasa binaria, servicios y componentes, la capacidad usada de 864 unidades y todos los problemas encontrados.",
@@ -241,6 +249,10 @@ const de: HelpTexts = {
       "Zeitreferenz und Sperre „nur lokal“ erscheinen, wenn der Server sie sendet. Ohne Referenz kann eine Rolle, die scharfschalten darf, nach Bestätigung die Restzeit erneuern, nur für FM; nichts wird scharfgeschaltet oder gesendet.",
       "Ein Messwert, der ausbleibt, wird nach wenigen Sekunden als veraltet gezeigt, ein veralteter Zustand als unbekannt. Messwerte, die nicht von Hardware stammen, sind als simuliert markiert.",
     ],
+    outputs: [
+      "Alle Ausgänge auf einmal: die 8 UKW-Sender und die 4 DAB-Multiplexe, ob sie eingeschaltet sind, Frequenz oder Block, Name und bei einem Multiplex der Zustand seines Kettendienstes.",
+      "Eine Rolle mit Konfigurationsrecht schaltet einen nach Bestätigung ein oder aus; das ist die Einstellung dieses Ausgangs, der Server wendet seine Regeln an. Alles ist simuliert: nichts wird scharfgeschaltet oder gesendet.",
+    ],
     broadcast: [
       "Ein Editor für DAB-Multiplexe: Ensemble, Unterkanäle mit Schutz und Bitrate, Dienste und Komponenten, die belegte Kapazität von 864 Einheiten und alle gefundenen Probleme.",
       "Der Entwurf bleibt in diesem Browser. Sie können das JSON-Dokument öffnen und speichern und multiplex.conf speichern, wenn kein Problem vorliegt. Eine Rolle mit Konfigurationsrecht kann ihn nach einer Bestätigung auf den DAB-Kettendienst des Serverrechners anwenden: dort wird er geprüft, die Ausgänge halten kurz an, und läuft er nicht, kommt der vorige zurück; auch von Hand kann man zum vorigen zurück. Dafür muss der Server eingerichtet sein; es ist eine Simulation, und nichts hier startet die Aussendung.",
@@ -339,6 +351,10 @@ const fr: HelpTexts = {
       "L'état de l'émetteur, la condition RF, la demande de coupure, la télémesure et les premières alarmes actives, que l'on peut acquitter ici ; puis la santé des sous-systèmes, la génération de configuration, les conditions d'émission non remplies et le tableau des mesures.",
       "La référence de temps et le verrou « local seulement » apparaissent quand le serveur les envoie. Sans référence, un rôle qui peut armer peut renouveler le temps restant après confirmation, en FM seulement ; rien n'est armé ni émis.",
       "Une mesure qui cesse d'arriver est montrée comme ancienne après quelques secondes, et un état ancien comme inconnu. Les mesures qui ne viennent pas du matériel sont marquées comme simulées.",
+    ],
+    outputs: [
+      "Toutes les sorties à la fois : les 8 stations FM et les 4 multiplex DAB, si chacune est activée, sa fréquence ou son bloc, son nom et, pour un multiplex, l'état de son service de chaîne.",
+      "Un rôle autorisé à configurer en active ou désactive une après confirmation ; c'est le réglage de cette sortie, le serveur applique donc ses règles. Tout est simulé : rien n'est armé ni émis.",
     ],
     broadcast: [
       "Un éditeur de multiplex DAB : ensemble, sous-canaux avec leur protection et leur débit, services et composantes, la capacité utilisée sur 864 unités et tous les problèmes trouvés.",
@@ -439,6 +455,10 @@ const it: HelpTexts = {
       "Il riferimento di tempo e il blocco «solo locale» compaiono quando il server li invia. Senza riferimento, un ruolo che può armare può rinnovare il tempo residuo dopo conferma, solo per FM; non arma né trasmette nulla.",
       "Una lettura che smette di arrivare è mostrata come vecchia dopo pochi secondi, e uno stato vecchio come sconosciuto. Le letture che non vengono dall'hardware sono segnate come simulate.",
     ],
+    outputs: [
+      "Tutte le uscite insieme: le 8 stazioni FM e i 4 multiplex DAB, se ciascuna è attiva, frequenza o blocco, nome e, per un multiplex, lo stato del suo servizio di catena.",
+      "Un ruolo che può configurare ne attiva o disattiva una dopo conferma; è l'impostazione di quell'uscita, quindi il server applica le sue regole. Tutto è simulato: nulla viene armato o trasmesso.",
+    ],
     broadcast: [
       "Un editor di multiplex DAB: ensemble, sottocanali con protezione e bit rate, servizi e componenti, la capacità usata su 864 unità e tutti i problemi trovati.",
       "La bozza resta in questo browser. Si può aprire e salvare il documento JSON, e salvare multiplex.conf quando non ci sono problemi. Un ruolo che può configurare può applicarlo, dopo una conferma, al servizio della catena DAB del computer del server: lì viene controllato, le uscite si fermano un momento e torna il precedente se non funziona; si può anche tornare al precedente. Serve un server predisposto; è una simulazione e qui nulla avvia la trasmissione.",
@@ -537,6 +557,10 @@ const ja: HelpTexts = {
       "送信機の状態、RF の状態、ミュート要求、テレメトリと、ここで確認できる有効なアラーム。続いて各サブシステムの状態、設定の世代、満たされていない送信条件、測定値の表です。",
       "時刻基準と「ローカル限定」ロックは、サーバーが送る場合に表示されます。基準がない場合、アーム可能な役割は確認のうえ残り時間を更新できます（FM のみ）。アームも送信もされません。",
       "届かなくなった測定値は数秒後に古いと表示され、古い状態は不明になります。ハードウェアに由来しない測定値には模擬の印が付きます。",
+    ],
+    outputs: [
+      "すべての出力を一覧します。FM 8 局と DAB マルチプレックス 4 系統のオン/オフ、周波数またはブロック、名前、マルチプレックスはチェーンサービスの状態を表示します。",
+      "設定権限のある役割は、確認のうえ出力をオン/オフできます。これはその出力の設定なので、サーバーの規則が適用されます。すべて模擬で、送信準備も送信もしません。",
     ],
     broadcast: [
       "DAB 多重の編集画面です。アンサンブル、保護とビットレートを持つサブチャンネル、サービスとコンポーネント、864 ユニットに対する使用容量、見つかった問題を表示します。",
@@ -637,6 +661,10 @@ const zh: HelpTexts = {
       "时间基准和“仅本地”锁定仅在服务器发送时显示。没有基准时，可武装的角色经确认后可续期剩余时间（仅 FM）；不会武装或发射任何内容。",
       "停止到达的读数数秒后显示为过期，过期状态显示为未知。非硬件来源的读数标记为模拟。",
     ],
+    outputs: [
+      "一次查看全部输出：8 个调频电台和 4 个 DAB 复用是否开启、频率或频块、名称，以及复用的链路服务状态。",
+      "有配置权限的角色经确认后可开启或关闭某一路；这就是该输出的设置，服务器照常应用其规则。全部为模拟：不预备也不发射。",
+    ],
     broadcast: [
       "DAB 复用编辑器：复合体、带保护级别和比特率的子信道、业务和组件、864 个容量单元中的已用容量以及发现的所有问题。",
       "草稿保存在本浏览器中。可打开和保存 JSON 文档，无问题时可保存 multiplex.conf。有配置权限的角色在确认后可将其应用到服务器计算机上的 DAB 链服务：在那里先检查，输出短暂停止，若无法运行则退回上一个；也可手动退回上一个。需要服务器已为此设置；这是模拟，此处任何操作都不会开始发射。",
@@ -735,6 +763,10 @@ const pt: HelpTexts = {
       "O estado do emissor, a condição de RF, o pedido de silêncio, a telemetria e os primeiros alarmes ativos, que se podem reconhecer aqui; depois a saúde dos subsistemas, a geração da configuração, as condições de emissão por cumprir e a tabela de leituras.",
       "A referência de tempo e o bloqueio «apenas local» aparecem quando o servidor os envia. Sem referência, um perfil que pode armar pode renovar o tempo restante após confirmação, apenas para FM; nada é armado nem emitido.",
       "Uma leitura que deixa de chegar é mostrada como antiga ao fim de poucos segundos, e um estado antigo como desconhecido. As leituras que não vêm do hardware são assinaladas como simuladas.",
+    ],
+    outputs: [
+      "Todas as saídas de uma vez: as 8 estações FM e os 4 multiplex DAB, se cada uma está ativa, frequência ou bloco, nome e, num multiplex, o estado do seu serviço de cadeia.",
+      "Um papel com permissão de configurar ativa ou desativa uma após confirmação; é o ajuste dessa saída, por isso o servidor aplica as suas regras. Tudo é simulado: nada é armado nem emitido.",
     ],
     broadcast: [
       "Um editor de multiplex DAB: ensemble, subcanais com a sua proteção e débito, serviços e componentes, a capacidade usada de 864 unidades e todos os problemas encontrados.",

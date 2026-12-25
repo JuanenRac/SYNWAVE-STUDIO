@@ -26,7 +26,7 @@ GPL-3.0-or-later - see LICENSE
 <p align="center">
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-D90429.svg" alt="GPL-3.0-or-later">
   <img src="https://img.shields.io/badge/Language-React-5E656E.svg" alt="Language: React">
-  <img src="https://img.shields.io/badge/Version-0.0.6-D90429.svg" alt="Version: 0.0.6">
+  <img src="https://img.shields.io/badge/Version-0.0.7-D90429.svg" alt="Version: 0.0.7">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-0B0B0D.svg" alt="Maturity: scaffolding">
 </p>
 
@@ -40,12 +40,12 @@ GPL-3.0-or-later - see LICENSE
 
 | | |
 |---|---|
-| Version | `0.0.6` |
+| Version | `0.0.7` |
 | Maturité | Phase initiale |
 | Technologies | React 19, TypeScript, Vite |
 | Cible | Navigateur web |
 | Licence | GPL-3.0-or-later |
-| Tests | 464 (`vitest`) |
+| Tests | 471 (`vitest`) |
 
 ## 📡 De quoi il s'agit
 
@@ -69,7 +69,7 @@ Les paquets d'une version sont signés avec Ed25519. La clé publique est [`synw
 
 Un premier Studio sur l'API à l'état de brouillon de SYNWAVE-SERVER, essayé contre son sous-système simulé : connexion par jeton ou par utilisateur et mot de passe (code à usage unique facultatif), utilisateurs et rôles, audit et sauvegardes du serveur, seul ce que le rôle de l'utilisateur permet est proposé, tableau de bord avec qualité et fraîcheur de la télémétrie, alarmes avec acquittement et effacement des défauts verrouillés, demande de coupure RF, événements et transaction de configuration avec ses gardes, en huit langues. Un en-tête permanent reste visible avec un panneau d'état de l'émetteur (état, condition RF, résumé de la télémétrie qui avertit quand les mesures sont anciennes, et alarmes actives), et la demande de coupure RF est toujours à portée. Un test de contrat vérifie que chaque route, corps et code d'erreur utilisé par le client figure dans le contrat de SYNWAVE-CORE et dans le client TypeScript de SYNWAVE-SDK. Il a vingt thèmes, clairs, sombres et à fort contraste (le principal en blanc, argent, rouge et noir du logo), et peut suivre le réglage du système ; un thème ne change que les couleurs. Le panneau d'état indique si la coupure est demandée, confirmée par une mesure ou non confirmée. Pour un administrateur, la zone Maintenance propose la mise à jour des programmes depuis GitHub ou depuis un paquet signé, voies désactivées par défaut dans le serveur. La zone Programmation montre la grille, ce qui est en vigueur, les prochains changements et un forçage manuel. Le panneau d'état montre aussi la référence de temps et le verrou « local uniquement », les mises à jour sont confirmées deux fois et peuvent être planifiées, un administrateur voit les informations, le journal et le diagnostic du serveur, et une zone d'aide existe. La zone Analyseur montre ce que l'analyseur RF a reçu, avec des niveaux relatifs et non étalonnés, et la zone Alarmes montre les canaux d'avis du serveur. Une partie du menu est encore vide. La zone RF demande l'armement et l'activation de l'émetteur simulé, et l'arrêt est présent dans toutes les zones. Ils ne s'adressent qu'à un superviseur simulé, sont coupés tant que le serveur ne les active pas et demandent une confirmation ; rien n'est émis. Le lancement est décrit dans docs/USAGE.md. La zone de diffusion édite un multiplex DAB avec sa capacité l'enregistre dans un fichier et, avec un serveur réglé pour cela, l'applique après confirmation au service simulé de la chaîne DAB, avec retour au précédent ; les zones PA et alimentation montrent les mesures en direct, pour l'instant simulées, avec des jauges, des graphiques et l'historique du serveur. Les zones FM et DAB montrent chaque canal tel que le serveur le signale (niveaux, spectre MPX, pilote et RDS ; ensemble, services, capacité, ETI et EDI), et la zone Réglages modifie tous les réglages du catalogue du serveur avec recherche, confirmation et annulation ; les valeurs sont pour l'instant simulées et marquées comme telles. La zone Analyseur offre aussi un spectre et une cascade en direct, avec zoom, deux marqueurs, pause, maintien des maxima, moyenne, noms de bande et export PNG et CSV, et liste les signaux trouvés, avec la constellation et la réponse impulsionnelle DAB quand l'analyseur les fournit ; essayé uniquement avec des données synthétiques.
 
-Les réglages RDS sont présentés en quatre niveaux au choix de chaque utilisateur (de base, intermédiaire, avancé, complet), avec préréglages, grille hebdomadaire et sources de données ; la zone PA règle le niveau de sortie selon l'heure, également en quatre niveaux. La zone de diffusion édite le multiplex des stations de radio par internet (services, sous-canaux, sorties et fonctions, chacune avec son interrupteur). Rien de cela n'a été essayé avec un récepteur ni un émetteur. Studio applique aussi les réglages réseau de la chaîne DAB et des stations de radio par internet, où une station peut prendre son audio d'un encodeur externe.
+Les réglages RDS sont présentés en quatre niveaux au choix de chaque utilisateur (de base, intermédiaire, avancé, complet), avec préréglages, grille hebdomadaire et sources de données ; la zone PA règle le niveau de sortie selon l'heure, également en quatre niveaux. La zone de diffusion édite le multiplex des stations de radio par internet (services, sous-canaux, sorties et fonctions, chacune avec son interrupteur). Rien de cela n'a été essayé avec un récepteur ni un émetteur. Studio applique aussi les réglages réseau de la chaîne DAB et des stations de radio par internet, où une station peut prendre son audio d'un encodeur externe. La zone Analyseur trace les spectres face à leurs gabarits, liste les émetteurs identifiés et règle les limites qui déclenchent des alarmes.
 
 ## 📸 Captures d'écran
 

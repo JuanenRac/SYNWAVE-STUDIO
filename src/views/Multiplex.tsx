@@ -6,7 +6,7 @@
 // The editor of the DAB multiplex: a document of this browser, saved to a file.
 // It goes to the server only when a person applies it (ApplyMultiplex.tsx), and
 // nothing leads to transmission.
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { Client } from "../api/client";
 import type { Identity } from "../api/types";
 import { TEXT, type Language } from "../i18n";
@@ -16,6 +16,7 @@ import {
   type AnnouncementType, type ComponentType, type Protection, type MultiplexDocument, type MuxEnsemble, type MuxService, type MuxSubchannel, type Problem,
 } from "../multiplex";
 import { MULTIPLEX_TEXT, type MultiplexTexts } from "../multiplexText";
+import { OUTPUTS_TEXT } from "../outputsText";
 import { STATION_EDITOR_TEXT } from "../stationEditorText";
 import { ApplyMultiplex } from "./ApplyMultiplex";
 import { CapacityBar } from "./CapacityBar";
@@ -78,6 +79,9 @@ function ClusterList({ value, onChange }: { value: number[] | undefined; onChang
 
 export function Multiplex({ language, client, me = null }: { language: Language; client?: Client; me?: Identity | null }) {
   const own = MULTIPLEX_TEXT[language];
+  // Which of the multiplexes of the server the panels below read and order.
+  const [channel, setChannel] = useState(1);
+  const target = useMemo(() => (channel === 1 || !client ? client : client.forMultiplex(channel)), [client, channel]);
   const sections = STATION_EDITOR_TEXT[language];
   const [doc, setDoc] = useState<MultiplexDocument>(savedDraft);
   // A new number for each document opened, so that the fields with their own text start over.
@@ -261,9 +265,17 @@ export function Multiplex({ language, client, me = null }: { language: Language;
           {found.map((problem, n) => <li key={n} data-code={problem.code}>{place(own, problem)}: {own[`p_${problem.code}`]}</li>)}
         </ul>
       )}
-      <ChainNetworkPanel language={language} subchannels={doc.subchannels.map((item) => item.id)} client={client} me={me} />
-      <ChainSourcesPanel language={language} subchannels={doc.subchannels.map((item) => item.id)} client={client} me={me} />
-      {client && <ApplyMultiplex language={language} text={TEXT[language]} client={client} me={me} conf={found.length === 0 ? toMuxConfig(doc) : null} />}
+      {client && (
+        <label>
+          {OUTPUTS_TEXT[language].multiplex}
+          <select name="multiplex-channel" value={channel} onChange={(event) => setChannel(Number(event.target.value))}>
+            {[1, 2, 3, 4].map((number) => <option key={number} value={number}>{number}</option>)}
+          </select>
+        </label>
+      )}
+      <ChainNetworkPanel key={`network-${channel}`} language={language} subchannels={doc.subchannels.map((item) => item.id)} client={target} me={me} />
+      <ChainSourcesPanel key={`sources-${channel}`} language={language} subchannels={doc.subchannels.map((item) => item.id)} client={target} me={me} />
+      {target && <ApplyMultiplex key={`apply-${channel}`} language={language} text={TEXT[language]} client={target} me={me} conf={found.length === 0 ? toMuxConfig(doc) : null} />}
     </section>
   );
 }

@@ -26,7 +26,7 @@ GPL-3.0-or-later - see LICENSE
 <p align="center">
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-D90429.svg" alt="GPL-3.0-or-later">
   <img src="https://img.shields.io/badge/Language-React-5E656E.svg" alt="Language: React">
-  <img src="https://img.shields.io/badge/Version-0.0.6-D90429.svg" alt="Version: 0.0.6">
+  <img src="https://img.shields.io/badge/Version-0.0.7-D90429.svg" alt="Version: 0.0.7">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-0B0B0D.svg" alt="Maturity: scaffolding">
 </p>
 
@@ -40,12 +40,12 @@ GPL-3.0-or-later - see LICENSE
 
 | | |
 |---|---|
-| Versão | `0.0.6` |
+| Versão | `0.0.7` |
 | Maturidade | Fase inicial |
 | Tecnologia | React 19, TypeScript, Vite |
 | Destino | Navegador web |
 | Licença | GPL-3.0-or-later |
-| Testes | 464 (`vitest`) |
+| Testes | 471 (`vitest`) |
 
 ## 📡 O que é
 
@@ -69,7 +69,7 @@ Os pacotes de cada versão publicada são assinados com Ed25519. A chave públic
 
 Um primeiro Studio sobre a API em rascunho do SYNWAVE-SERVER, experimentado contra o seu subsistema simulado: acesso com token ou com utilizador e palavra-passe (código de uso único opcional), utilizadores e funções, auditoria e cópias de segurança do servidor, apresentando só o que a função do utilizador pode fazer, painel com qualidade e frescura da telemetria, alarmes com reconhecimento e limpeza de avarias retidas, pedido de silêncio de RF, eventos e a transação de configuração com as suas guardas, em oito idiomas. Um cabeçalho permanente fica sempre à vista, com um painel de estado do emissor (estado, condição de RF, resumo da telemetria que avisa quando as leituras são antigas, e alarmes ativos), e o pedido de silêncio de RF está sempre à mão. Um teste de contrato verifica que cada rota, corpo e código de erro usado pelo cliente consta do contrato do SYNWAVE-CORE e do cliente TypeScript do SYNWAVE-SDK. Tem vinte temas, claros, escuros e de alto contraste (o principal com o branco, prata, vermelho e preto do logótipo), e pode seguir a definição do sistema; um tema só muda cores. O painel de estado mostra se o silêncio foi pedido, confirmado por uma leitura ou não confirmado. A um administrador, a área de Manutenção oferece a atualização dos programas a partir do GitHub ou de um pacote assinado, vias desligadas por omissão no servidor. A área Programação mostra a grelha, o que está em vigor, as próximas alterações e uma sobreposição manual. O painel de estado mostra também a referência de tempo e o bloqueio «apenas local», as atualizações confirmam-se duas vezes e podem ser agendadas, um administrador vê a informação, o registo e o diagnóstico do servidor, e há uma área de ajuda. A área Analisador mostra o que o analisador de RF recebeu, com níveis relativos e não calibrados, e a área Alarmes mostra os canais de aviso do servidor. Parte do menu continua vazia. A área RF pede o armamento e a ativação do emissor simulado, e Parar está em todas as áreas. Vão apenas para um supervisor simulado, estão desligados salvo se o servidor os ativar e pedem confirmação; nada é transmitido. Como o pôr a funcionar está em docs/USAGE.md. A área de emissão edita um multiplex DAB com a sua capacidade guarda-o num ficheiro e, com um servidor preparado, aplica-o após confirmação ao serviço simulado da cadeia DAB, podendo voltar ao anterior; as áreas de PA e alimentação mostram as leituras em direto, por agora simuladas, com medidores, gráficos e o histórico do servidor. As áreas FM e DAB mostram cada canal tal como o servidor o comunica (níveis, espetro MPX, piloto e RDS; ensemble, serviços, capacidade, ETI e EDI), e a área Definições altera todas as definições do catálogo do servidor com procura, confirmação e anulação; por agora os valores são simulados e assim marcados. A área Analisador tem também um espetro e uma cascata em direto, com zoom, dois marcadores, pausa, retenção de máximos, média, nomes de banda e exportação PNG e CSV, e lista os sinais encontrados, com a constelação e a resposta ao impulso DAB quando o analisador as dá; experimentado apenas com dados sintéticos.
 
-As definições RDS são apresentadas em quatro níveis que cada utilizador escolhe (básico, intermédio, avançado, completo), com predefinições, horário semanal e fontes de dados; a área PA define o nível de saída conforme a hora, também em quatro níveis. A área de emissão edita o múltiplex das rádios pela internet (serviços, subcanais, saídas e funções, cada uma com o seu interruptor). Nada disto foi experimentado com um recetor ou um transmissor. O Studio aplica também as definições de rede da cadeia DAB e das rádios pela internet, onde uma estação pode receber o áudio de um codificador externo.
+As definições RDS são apresentadas em quatro níveis que cada utilizador escolhe (básico, intermédio, avançado, completo), com predefinições, horário semanal e fontes de dados; a área PA define o nível de saída conforme a hora, também em quatro níveis. A área de emissão edita o múltiplex das rádios pela internet (serviços, subcanais, saídas e funções, cada uma com o seu interruptor). Nada disto foi experimentado com um recetor ou um transmissor. O Studio aplica também as definições de rede da cadeia DAB e das rádios pela internet, onde uma estação pode receber o áudio de um codificador externo. A área Analisador desenha os espetros face às suas máscaras, enumera os emissores identificados e define os limites que dão alarme.
 
 ## 📸 Capturas de ecrã
 

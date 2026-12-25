@@ -23,6 +23,7 @@ import { Login, type Credentials } from "./views/Login";
 import { BroadcastArea } from "./views/BroadcastArea";
 import { InputModules } from "./views/InputModules";
 import { Nodes } from "./views/Nodes";
+import { Outputs } from "./views/Outputs";
 import { Equipment } from "./views/Equipment";
 import { Dab } from "./views/Dab";
 import { Fm } from "./views/Fm";
@@ -139,6 +140,7 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected }: 
       <main>
         {area !== "help" && <ScreenHelp key={`help-${area}`} language={language} topic={area} />}
         {area === "dashboard" && <Dashboard language={language} text={text} client={client} state={state} now={now} onChanged={changed} />}
+        {area === "outputs" && <Outputs language={language} text={text} client={client} me={state.me} onChanged={changed} />}
         {area === "alarms" && (
           <>
             <Alarms {...views} notices={notices} />
@@ -181,7 +183,7 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected }: 
         )}
         {area === "security" && <Security text={text} client={client} me={state.me} />}
         {area === "help" && <Help language={language} text={text} client={client} />}
-        {area !== "dashboard" && area !== "broadcast" && area !== "fm" && area !== "analyzer" && area !== "rf" && area !== "dab" && area !== "settings" && area !== "programme" && area !== "rds" && area !== "alarms" && area !== "nodes" && area !== "pa" && area !== "power" && area !== "profiles" && area !== "maintenance" && area !== "security" && area !== "help" && (
+        {area !== "dashboard" && area !== "outputs" && area !== "broadcast" && area !== "fm" && area !== "analyzer" && area !== "rf" && area !== "dab" && area !== "settings" && area !== "programme" && area !== "rds" && area !== "alarms" && area !== "nodes" && area !== "pa" && area !== "power" && area !== "profiles" && area !== "maintenance" && area !== "security" && area !== "help" && (
           <>
             <h1>{text[area]}</h1>
             <p>{text.pending}</p>

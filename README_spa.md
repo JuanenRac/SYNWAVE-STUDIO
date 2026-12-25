@@ -26,7 +26,7 @@ GPL-3.0-or-later - see LICENSE
 <p align="center">
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-D90429.svg" alt="GPL-3.0-or-later">
   <img src="https://img.shields.io/badge/Language-React-5E656E.svg" alt="Language: React">
-  <img src="https://img.shields.io/badge/Version-0.0.6-D90429.svg" alt="Version: 0.0.6">
+  <img src="https://img.shields.io/badge/Version-0.0.7-D90429.svg" alt="Version: 0.0.7">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-0B0B0D.svg" alt="Maturity: scaffolding">
 </p>
 
@@ -40,12 +40,12 @@ GPL-3.0-or-later - see LICENSE
 
 | | |
 |---|---|
-| Versión | `0.0.6` |
+| Versión | `0.0.7` |
 | Madurez | Fase inicial |
 | Tecnología | React 19, TypeScript, Vite |
 | Destino | Navegador web |
 | Licencia | GPL-3.0-or-later |
-| Pruebas | 464 (`vitest`) |
+| Pruebas | 471 (`vitest`) |
 
 ## 📡 Qué es
 
@@ -69,7 +69,7 @@ Los paquetes de cada versión publicada van firmados con Ed25519. La clave públ
 
 Un primer Studio sobre la API en borrador de SYNWAVE-SERVER, probado contra su subsistema simulado: acceso con token o con usuario y contraseña (código de un solo uso opcional), usuarios y roles, auditoría y copias de seguridad del servidor, ofreciendo solo lo que el rol del usuario puede hacer, panel con calidad y frescura de la telemetría, alarmas con reconocimiento y borrado de fallos enclavados, petición de silencio RF, eventos y la transacción de configuración con sus guardas, en ocho idiomas. Una cabecera permanente siempre a la vista con un panel de estado del transmisor (estado, condición de RF, resumen de la telemetría que avisa cuando las lecturas son antiguas y las alarmas activas), y la petición de silencio RF siempre al alcance. Una prueba de contrato comprueba que cada ruta, cuerpo y código de error que usa el cliente está en el contrato de SYNWAVE-CORE y en el cliente TypeScript de SYNWAVE-SDK. Tiene veinte temas, claros, oscuros y de alto contraste (el principal con el blanco, plata, rojo y negro del logotipo), y puede seguir el ajuste del sistema; un tema solo cambia colores. El panel de estado muestra si el silencio RF está pedido, confirmado por una lectura o sin confirmar. A un administrador, el área de Mantenimiento le ofrece actualizar los programas desde GitHub o desde un paquete firmado, vías que el servidor trae apagadas. El área Programación muestra la parrilla, lo que está en vigor, los próximos cambios y una anulación manual. El panel de estado muestra además la referencia de tiempo y el bloqueo de «solo local», las actualizaciones se confirman dos veces y se pueden programar, un administrador ve la información, el registro y el diagnóstico del servidor, y hay un área de ayuda. El área Analizador muestra lo que ha recibido el analizador de RF, con niveles relativos y sin calibrar, y el área Alarmas muestra los canales de aviso del servidor. Parte del menú sigue vacía. El área RF pide armar y activar el transmisor simulado, y Parar está en todas las áreas. El armado y la activación van solo a un supervisor simulado, están apagados salvo que el servidor los active y piden confirmación; no se transmite nada. Cómo ponerlo en marcha está en docs/USAGE.md. El área de emisión edita un múltiplex DAB con su capacidad lo guarda en un fichero y, con un servidor configurado para ello, lo aplica tras una confirmación al servicio simulado de la cadena DAB y puede volver al anterior; las áreas de PA y alimentación muestran las lecturas en vivo, por ahora simuladas, con medidores, gráficas y el histórico del servidor. Las zonas FM y DAB muestran cada canal según lo comunica el servidor (niveles, espectro MPX, piloto y RDS; conjunto, servicios, capacidad, ETI y EDI), y la zona Ajustes cambia todos los ajustes del catálogo del servidor con búsqueda, confirmación y vuelta atrás; las cifras son simuladas por ahora y así se marcan. El área Analizador tiene además un espectro y una cascada en directo, con zoom, dos marcadores, pausa, retención de máximos, media, nombres de banda y exportación a PNG y CSV, y lista las señales encontradas, con la constelación y la respuesta al impulso DAB cuando el analizador las da; probado solo con datos sintéticos.
 
-Los ajustes RDS se muestran en cuatro niveles que elige cada usuario (básico, intermedio, avanzado, completo), con preajustes, un horario semanal y fuentes de datos; el área PA fija el nivel de salida según la hora, también en cuatro niveles. El área de emisión edita el múltiplex de las emisoras de radio por internet (servicios, subcanales, salidas y funciones, cada una con su interruptor). Nada de esto se ha probado con un receptor ni con un transmisor. Studio aplica además los ajustes de red de la cadena DAB y de las emisoras de radio por internet, donde una emisora puede tomar su audio de un codificador externo.
+Los ajustes RDS se muestran en cuatro niveles que elige cada usuario (básico, intermedio, avanzado, completo), con preajustes, un horario semanal y fuentes de datos; el área PA fija el nivel de salida según la hora, también en cuatro niveles. El área de emisión edita el múltiplex de las emisoras de radio por internet (servicios, subcanales, salidas y funciones, cada una con su interruptor). Nada de esto se ha probado con un receptor ni con un transmisor. Studio aplica además los ajustes de red de la cadena DAB y de las emisoras de radio por internet, donde una emisora puede tomar su audio de un codificador externo. El área Analizador dibuja los espectros frente a sus máscaras, enumera los transmisores identificados y fija los límites que dan alarma.
 
 ## 📸 Capturas de pantalla
 

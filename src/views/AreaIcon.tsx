@@ -8,6 +8,7 @@
 import type { Area } from "../i18n";
 
 const PATHS: Record<Area, string> = {
+  outputs: "M3 4h5v5H3Z M10 4h5v5h-5Z M17 4h4v5h-4Z M3 15h5v5H3Z M10 15h5v5h-5Z M17 15h4v5h-4Z",
   dashboard: "M3 3h7v9H3Z M14 3h7v5h-7Z M14 12h7v9h-7Z M3 16h7v5H3Z",
   alarms: "M6 16V11a6 6 0 0 1 12 0v5l2 2H4Z M10 21h4",
   broadcast: "M12 12v9 M9 21h6 M8.5 8.5a5 5 0 0 0 0 7 M15.5 8.5a5 5 0 0 1 0 7 M5.5 5.5a9 9 0 0 0 0 13 M18.5 5.5a9 9 0 0 1 0 13 M12 12h.01",
