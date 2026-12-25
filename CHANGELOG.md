@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Listening to a station or to the preview no longer breaks up when the server is busy: the player keeps a cushion of 1.2 seconds (before, 0.25) and accepts up to 3.5 seconds waiting. The sound starts about a second later.
+
 ## [0.1.0] - Choose the encoder of each station and see what each one does
 
 - Streaming stations: the encoder of each station can be chosen (the general one of the service, SYNWAVE-ENCODER or ODR-AudioEnc), with only the options that apply, the reason for what is greyed out, only the channel modes and bit rates the encoder publishes, the psychoacoustic model where it applies, a table of what each encoder can do and the encoder that codes it now. A station service that does not publish its encoders offers no choice and the screen says so. Eight languages.

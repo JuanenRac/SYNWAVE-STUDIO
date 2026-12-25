@@ -8,9 +8,16 @@
 // header, so it is read with fetch and played with Web Audio.
 
 const RATE = 48_000;
+/** The cushion before the first piece and after a gap: the audio arrives in pieces of about 0.2 s and a busy server delays them. */
+export const LEAD_S = 1.2;
 /** More than this waiting to be played is dropped, so that the delay does not grow. */
-const AHEAD_MAX_S = 1.5;
-const LEAD_S = 0.25;
+export const AHEAD_MAX_S = 3.5;
+
+/** When the next piece starts, or null to drop it. */
+export function startAt(due: number, now: number): number | null {
+  if (due < now) return now + LEAD_S;
+  return due - now > AHEAD_MAX_S ? null : due;
+}
 
 /** The whole frames of a piece, one array per channel, and the bytes left for the next one. */
 export function frames(kept: Uint8Array, piece: Uint8Array): { left: Float32Array<ArrayBuffer>; right: Float32Array<ArrayBuffer>; rest: Uint8Array } {
@@ -43,16 +50,16 @@ export async function play(open: (signal: AbortSignal) => Promise<ReadableStream
       const { left, right, rest } = frames(kept, value);
       kept = rest;
       if (left.length === 0) continue;
-      if (due < context.currentTime) due = context.currentTime + LEAD_S;
-      if (due - context.currentTime > AHEAD_MAX_S) continue;
+      const at = startAt(due, context.currentTime);
+      if (at === null) continue;
       const buffer = context.createBuffer(2, left.length, RATE);
       buffer.copyToChannel(left, 0);
       buffer.copyToChannel(right, 1);
       const source = context.createBufferSource();
       source.buffer = buffer;
       source.connect(context.destination);
-      source.start(due);
-      due += buffer.duration;
+      source.start(at);
+      due = at + buffer.duration;
     }
   } finally {
     void context.close();
