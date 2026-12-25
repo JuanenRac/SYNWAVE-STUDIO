@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.0.7] - All outputs page, RDS editor profiles, multiplex sources and RF analyzer views
+
 - The paths of the multiplex routes are written whole, so the parity check of the screen reads them.
 
 - New page "All outputs": the 8 FM stations and 4 DAB multiplexes at once, each switched on or off after a confirmation. The multiplex editor chooses which of the four multiplexes it applies to, and the DAB page shows the chain service of each. Eight languages. Simulation; needs a server with `GET /api/v1/outputs`.
