@@ -118,6 +118,32 @@ describe("the streaming stations", () => {
   const tick = () => box.querySelector<HTMLInputElement>('input[name="sbr"]')!;
   const submit = () => act(async () => box.querySelector("form")!.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })));
 
+  it("switch the certificate check of each station and warn about what it does not cover, in the eight languages", async () => {
+    const secure: Station = { ...station, url: "https://one.test/list.m3u8", tls_verify: true, tls: "address_only" };
+    const offered = { ...view, report: { ...view.report!, tls_switch: true, stations: [secure] } };
+    for (const language of Object.keys(LANGUAGE_NAMES) as Language[]) {
+      const own = STATION_TEXT[language];
+      const sent = await show({ view: offered, language });
+      expect(box.textContent, language).toContain(own.tlsHls);
+      await click("station-edit");
+      const verify = box.querySelector<HTMLInputElement>('input[name="tls"]')!;
+      expect(verify.checked, language).toBe(true);
+      await act(async () => verify.click());
+      expect(box.querySelector("form")!.textContent, language).toContain(own.tlsOff);
+      await act(async () => box.querySelector("form")!.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })));
+      expect(orders(sent)[0]!.body).toMatchObject({ tls_verify: false });
+      expect(own.a_CERTIFICATE).not.toBe("");
+      await act(async () => root!.unmount());
+      root = null;
+      box.remove();
+    }
+    const plain = await show();
+    await click("station-edit");
+    expect(box.querySelector('input[name="tls"]')).toBeNull();
+    await act(async () => box.querySelector("form")!.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })));
+    expect(orders(plain)[0]!.body).not.toHaveProperty("tls_verify");
+  });
+
   it("keep HE-AAC greyed out and unsent where the service does not offer it", async () => {
     const sent = await show();
     await click("station-add");

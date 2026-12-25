@@ -8,6 +8,7 @@
 import type { Language } from "./i18n";
 
 const en = {
+  tls: "Check the certificate of https addresses", tlsOff: "Without the check any server that answers is believed.", tlsHls: "HLS over https: only the certificate of the written address is checked, not that of the addresses the playlist names.", a_CERTIFICATE: "The certificate of the address is not good: the station is not read", tlsStationOff: "Certificate check off for this station",
   a_BLOCKED: "The address is not allowed: only internet addresses, or a network the station service was told to permit (private_networks)",
   title: "Streaming stations (DAB+)",
   intro: "Internet radio streams that the server computer encodes into one DAB+ multiplex. It runs in software on real audio; there is no radio output and nothing here transmits.",
@@ -39,6 +40,7 @@ const en = {
 export type StationTexts = typeof en;
 
 const es: StationTexts = {
+  tls: "Comprobar el certificado de las direcciones https", tlsOff: "Sin la comprobación se cree a cualquier servidor que responda.", tlsHls: "HLS por https: solo se verifica el certificado de la dirección escrita, no el de las direcciones que nombra la lista.", a_CERTIFICATE: "El certificado de la dirección no es válido: la emisora no se lee", tlsStationOff: "Comprobación del certificado desactivada en esta emisora",
   a_BLOCKED: "Dirección no permitida: solo direcciones de internet, o una red que se haya autorizado en el servicio de emisoras (private_networks)",
   title: "Emisoras de streaming (DAB+)",
   intro: "Radios por internet que el equipo del servidor codifica en un múltiplex DAB+. Funciona por software con audio real; no hay salida de radio y nada de aquí emite.",
@@ -68,6 +70,7 @@ const es: StationTexts = {
 };
 
 const de: StationTexts = {
+  tls: "Zertifikat von https-Adressen prüfen", tlsOff: "Ohne Prüfung wird jedem Server geglaubt, der antwortet.", tlsHls: "HLS über https: Geprüft wird nur das Zertifikat der eingetragenen Adresse, nicht das der Adressen, die die Wiedergabeliste nennt.", a_CERTIFICATE: "Das Zertifikat der Adresse ist ungültig: Der Sender wird nicht gelesen", tlsStationOff: "Zertifikatsprüfung für diesen Sender ausgeschaltet",
   a_BLOCKED: "Adresse nicht erlaubt: nur Internetadressen oder ein Netz, das dem Senderdienst freigegeben wurde (private_networks)",
   title: "Streaming-Sender (DAB+)",
   intro: "Internetradios, die der Serverrechner in einen DAB+-Multiplex codiert. Es läuft in Software mit echtem Ton; es gibt keinen Funkausgang und nichts hier sendet.",
@@ -97,6 +100,7 @@ const de: StationTexts = {
 };
 
 const fr: StationTexts = {
+  tls: "Vérifier le certificat des adresses https", tlsOff: "Sans vérification, tout serveur qui répond est cru.", tlsHls: "HLS en https : seul le certificat de l'adresse saisie est vérifié, pas celui des adresses que la liste nomme.", a_CERTIFICATE: "Le certificat de l'adresse n'est pas valable : la station n'est pas lue", tlsStationOff: "Vérification du certificat désactivée pour cette station",
   a_BLOCKED: "Adresse non autorisée : seulement des adresses internet, ou un réseau autorisé dans le service des stations (private_networks)",
   title: "Stations en streaming (DAB+)",
   intro: "Des radios par internet que l'ordinateur du serveur encode dans un multiplex DAB+. Cela fonctionne en logiciel sur du son réel ; il n'y a aucune sortie radio et rien ici n'émet.",
@@ -126,6 +130,7 @@ const fr: StationTexts = {
 };
 
 const it: StationTexts = {
+  tls: "Controlla il certificato degli indirizzi https", tlsOff: "Senza il controllo si crede a qualunque server che risponde.", tlsHls: "HLS su https: si controlla solo il certificato dell'indirizzo scritto, non quello degli indirizzi nominati dalla lista.", a_CERTIFICATE: "Il certificato dell'indirizzo non è valido: la stazione non viene letta", tlsStationOff: "Controllo del certificato disattivato per questa stazione",
   a_BLOCKED: "Indirizzo non consentito: solo indirizzi internet, o una rete autorizzata nel servizio delle stazioni (private_networks)",
   title: "Stazioni in streaming (DAB+)",
   intro: "Radio via internet che il computer del server codifica in un multiplex DAB+. Funziona via software con audio reale; non c'è uscita radio e nulla qui trasmette.",
@@ -155,6 +160,7 @@ const it: StationTexts = {
 };
 
 const ja: StationTexts = {
+  tls: "https アドレスの証明書を確認する", tlsOff: "確認しない場合、応答するサーバーをすべて信用します。", tlsHls: "https の HLS：確認するのは入力したアドレスの証明書だけで、プレイリストが指すアドレスの証明書は確認しません。", a_CERTIFICATE: "アドレスの証明書が無効です。この局は読み込みません", tlsStationOff: "この局は証明書の確認がオフです",
   a_BLOCKED: "このアドレスは許可されていません。インターネットのアドレスか、放送局サービスで許可したネットワーク（private_networks）のみです",
   title: "ストリーミング局（DAB+）",
   intro: "サーバーのコンピューターがインターネットラジオを一つの DAB+ マルチプレックスに符号化します。実際の音声をソフトウェアで処理します。無線出力はなく、ここから送信されるものはありません。",
@@ -184,6 +190,7 @@ const ja: StationTexts = {
 };
 
 const zh: StationTexts = {
+  tls: "检查 https 地址的证书", tlsOff: "不检查时，任何应答的服务器都会被信任。", tlsHls: "https 上的 HLS：只检查所填地址的证书，不检查播放列表中列出的地址的证书。", a_CERTIFICATE: "地址的证书无效：不读取该电台", tlsStationOff: "该电台已关闭证书检查",
   a_BLOCKED: "不允许使用该地址：只允许互联网地址，或在电台服务中放行的网络（private_networks）",
   title: "网络流电台（DAB+）",
   intro: "服务器计算机把网络电台编码到一个 DAB+ 复用中。它以软件处理真实音频；没有无线输出，这里的任何操作都不会发射。",
@@ -213,6 +220,7 @@ const zh: StationTexts = {
 };
 
 const pt: StationTexts = {
+  tls: "Verificar o certificado dos endereços https", tlsOff: "Sem a verificação acredita-se em qualquer servidor que responda.", tlsHls: "HLS por https: só é verificado o certificado do endereço escrito, não o dos endereços indicados na lista.", a_CERTIFICATE: "O certificado do endereço não é válido: a estação não é lida", tlsStationOff: "Verificação do certificado desligada nesta estação",
   a_BLOCKED: "Endereço não permitido: apenas endereços da internet, ou uma rede autorizada no serviço de estações (private_networks)",
   title: "Estações em streaming (DAB+)",
   intro: "Rádios pela internet que o computador do servidor codifica num multiplex DAB+. Funciona por software com áudio real; não há saída de rádio e nada aqui emite.",

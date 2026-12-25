@@ -199,7 +199,7 @@ export function Stations({ language, text, client, me, onAvailable }: {
   const used = report?.capacity.used ?? 0;
   const form = (station: Station | null) => report && (
     <StationForm own={own} more={more} parts={parts} modes={report.channel_modes ?? null} externals={report.external_inputs ?? null} zmqOff={report.network?.zmq_enabled === false} language={language} text={text} start={station ? fieldsOf(station) : EMPTY} adding={station === null} busy={busy}
-      sbr={report.sbr_available === true} editor={editor} used={used} output={output} problem={problem}
+      sbr={report.sbr_available === true} tls={report.tls_switch === true} addressOnly={station?.tls === "address_only"} editor={editor} used={used} output={output} problem={problem}
       counted={station && station.enabled ? unitsOf(station.bitrate_kbps, station.protection ?? 3, station.codec) : 0}
       onSave={(fields, picture) => void save(fields, picture)} onCancel={() => open(null)}
       {...(station === null ? {} : {
@@ -280,7 +280,7 @@ export function Stations({ language, text, client, me, onAvailable }: {
               })} />
           )}
           {allowed && switches.setups && panel === "saved" && <SavedPanel more={more} text={text} client={client} report={report} busy={busy} send={send} />}
-          {allowed && switches.preview && panel === "test" && <TestPanel own={own} more={more} client={client} preview={preview} busy={busy} send={send} listening={listening === 0} listen={switches.listen ? () => listen(0) : null} meters={switches.levels} />}
+          {allowed && switches.preview && panel === "test" && <TestPanel tls={report.tls_switch === true} own={own} more={more} client={client} preview={preview} busy={busy} send={send} listening={listening === 0} listen={switches.listen ? () => listen(0) : null} meters={switches.levels} />}
           <div className="sections" role="group" aria-label={parts.sections}>
             {tabs.map(([id, words]) => <button key={id} type="button" data-action={`section-${id}`} aria-pressed={section === id} onClick={() => setSection(id)}>{words}</button>)}
           </div>
@@ -317,6 +317,7 @@ export function Stations({ language, text, client, me, onAvailable }: {
                     </span>
                   )}
                 </div>
+                {(station.tls === "off" || station.tls === "address_only") && <p className="hint" data-testid="certificate-note">{station.tls === "off" ? own.tlsStationOff : own.tlsHls}</p>}
                 {switches.levels && <VuMeter levels={levelsOf(station)} own={more} left={own.left} right={own.right} />}
                 <span className="station-now">{own.title_now}: {station.title || "—"}</span>
                 <span className="station-now">{own.onReceiver}: {station.label_on_air || "—"}</span>

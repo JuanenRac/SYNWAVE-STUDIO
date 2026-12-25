@@ -26,11 +26,16 @@ export const EMPTY: StationFields = {
 export const fieldsOf = (station: Station) =>
   ({
     ...Object.fromEntries((Object.keys(EMPTY) as (keyof StationFields)[]).map((key) => [key, station[key] ?? EMPTY[key]])), sbr: station.sbr === true,
+    ...(station.tls_verify === undefined ? {} : { tls_verify: station.tls_verify }),
     ...(station.channel_mode === undefined ? {} : { channel_mode: station.channel_mode }),
   }) as unknown as StationFields;
 
 /** Where an external encoder of a new station is listened for until a person writes another place. */
 const EXTERNAL_START = "zmq:127.0.0.1:9201";
+/** Whether an address is followed over https, and whether it is an HLS playlist there. */
+export const overHttps = (url: string) => /^https:\/\//i.test(url.trim());
+export const hlsOverHttps = (url: string) => overHttps(url) && /\.m3u8($|[?#])/i.test(url.trim());
+
 const EXTERNAL_NAMES = { zmq: "ZeroMQ", tcp: "TCP (EDI)", udp: "UDP (EDI)" } as const;
 
 function languageName(code: string, shown: Language): string {
@@ -41,7 +46,7 @@ function languageName(code: string, shown: Language): string {
   }
 }
 
-export function StationForm({ own, more, parts, externals, zmqOff, modes, language, text, start, adding, busy, sbr, editor, used, counted, output, problem, onSave, onCancel, onLogo, onLogoRemove }: {
+export function StationForm({ own, more, parts, externals, zmqOff, modes, language, text, start, adding, busy, sbr, tls, addressOnly, editor, used, counted, output, problem, onSave, onCancel, onLogo, onLogoRemove }: {
   own: StationTexts; more: EditorTexts; parts: StationEditorTexts;
   /** How an external encoder can reach the multiplexer; null when the service takes none. */
   externals: StationsReport["external_inputs"] | null;
@@ -49,6 +54,10 @@ export function StationForm({ own, more, parts, externals, zmqOff, modes, langua
   zmqOff: boolean;
   /** The channel modes the station service takes, per coding; null when it takes none. */
   modes: StationsReport["channel_modes"] | null; language: Language; text: Texts; start: StationFields; adding: boolean; busy: boolean; sbr: boolean;
+  /** The station service takes the certificate switch of a station. */
+  tls: boolean;
+  /** The service found the saved address to be an HLS playlist, whatever its name. */
+  addressOnly: boolean;
   editor: boolean; used: number; counted: number; output: boolean; problem: string | null;
   onSave: (fields: StationFields, picture: File | null) => void; onCancel: () => void;
   onLogo?: (picture: File) => void; onLogoRemove?: () => void;
@@ -87,11 +96,12 @@ export function StationForm({ own, more, parts, externals, zmqOff, modes, langua
     setFields({ ...fields, external_encoder: `${next.kind ?? kind}:${(next.address ?? address).replace(/:/g, "")}:${next.port ?? port}` });
   const save = () => {
     // A service without a choice refuses the field, so it is only sent where it is offered.
-    const { sbr: chosen, codec: coding, protection: level, channel_mode: channels, external_encoder: encoder, ...rest } = fields;
+    const { sbr: chosen, codec: coding, protection: level, channel_mode: channels, external_encoder: encoder, tls_verify: verify, ...rest } = fields;
     onSave({
       ...rest, ...(sbr ? { sbr: codec === "dab+" && chosen === true } : {}), ...(editor ? { codec: coding ?? "dab+", protection: level ?? 3 } : {}),
       ...(offered !== null && offered.length > 0 ? { channel_mode: channels ?? "stereo" } : {}),
       ...(externals ? { external_encoder: encoder ?? "" } : {}),
+      ...(tls ? { tls_verify: verify !== false } : {}),
     }, picture);
   };
   return (
@@ -127,6 +137,9 @@ export function StationForm({ own, more, parts, externals, zmqOff, modes, langua
           <div className="form-grid">
             {input("url", own.url, 500, "url")}
             {input("backup_url", own.backup, 500, "url")}
+            {tls && (overHttps(fields.url) || overHttps(fields.backup_url)) && (
+              <label className="check"><input name="tls" type="checkbox" checked={fields.tls_verify !== false} onChange={(event) => setFields({ ...fields, tls_verify: event.target.checked })} /> {own.tls}</label>
+            )}
             {input("fallback_file", own.file, 128)}
             {check("loudness", own.loudness)}
             <label className="check"><input name="external-encoder" type="checkbox" checked={Boolean(externals) && external !== ""} disabled={!externals} aria-describedby="station-external-help"
@@ -143,6 +156,9 @@ export function StationForm({ own, more, parts, externals, zmqOff, modes, langua
               </>
             )}
           </div>
+          {tls && (overHttps(fields.url) || overHttps(fields.backup_url)) && fields.tls_verify === false && <p className="problem" role="note">{own.tlsOff}</p>}
+          {tls && fields.tls_verify !== false && (hlsOverHttps(fields.url) || hlsOverHttps(fields.backup_url) || (addressOnly && fields.url === start.url && fields.backup_url === start.backup_url))
+            && <p className="problem" role="note">{own.tlsHls}</p>}
           <p className="hint" id="station-external-help">{externals ? parts.externalHelp : parts.externalWhy}</p>
           {externals && external !== "" && kind === "zmq" && zmqOff && <p className="problem" data-testid="zmq-off">{own.a_ZMQ_OFF}</p>}
         </fieldset>
