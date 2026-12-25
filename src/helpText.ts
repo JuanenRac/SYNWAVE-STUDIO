@@ -109,6 +109,10 @@ const en: HelpTexts = {
       "Every setting of the server catalog and the alarm limits, with search and a channel chooser. Changes are applied together or not at all, on the version they were made on.",
       "A change that is not live asks for confirmation and the last one can be undone. What your role may not change is locked, and so is what needs RF off while that is not confirmed. No setting turns RF on.",
       "An output level above the licensed limit is refused, not cut: the screen says the limit and nothing is applied.",
+      "For an administrator the Server tab holds everything the server lets you set, the session duration among it, with where each value comes from and whether it needs a restart.",
+    ],
+    about: [
+      "Versions of Studio and of the server, the services the server declares, author, license and source code.",
     ],
     maintenance: [
       "For an administrator: server information, log, a diagnostics file without passwords or keys, restart (when the server allows it), updates and an encrypted backup with a passphrase of at least 12 characters. Restoring ends every session.",
@@ -212,6 +216,10 @@ const es: HelpTexts = {
       "Todos los ajustes del catálogo del servidor y los límites de alarma, con búsqueda y selector de canal. Los cambios se aplican juntos o no se aplican, sobre la versión en la que se hicieron.",
       "Un cambio que no es en caliente pide confirmación y el último se puede deshacer. Lo que su perfil no puede cambiar está bloqueado, igual que lo que exige la RF apagada mientras no esté confirmado. Ningún ajuste enciende la RF.",
       "Un nivel de salida por encima del límite de la licencia se rechaza, no se recorta: la pantalla dice el límite y no se aplica nada.",
+      "Para un administrador, la pestaña Servidor reúne todo lo que el servidor permite ajustar, incluida la duración de la sesión, con el origen de cada valor y si necesita reiniciar.",
+    ],
+    about: [
+      "Versiones de Studio y del servidor, los servicios que declara el servidor, autor, licencia y código fuente.",
     ],
     maintenance: [
       "Para un administrador: información del servidor, registro, un fichero de diagnóstico sin contraseñas ni claves, reinicio (si el servidor lo permite), actualizaciones y una copia cifrada con una frase de al menos 12 caracteres. Restaurar cierra todas las sesiones.",
@@ -315,6 +323,10 @@ const de: HelpTexts = {
       "Alle Einstellungen aus dem Katalog des Servers und die Alarmgrenzen, mit Suche und Kanalwahl. Änderungen werden gemeinsam oder gar nicht übernommen, auf dem Stand, auf dem sie gemacht wurden.",
       "Eine Änderung, die nicht im laufenden Betrieb wirkt, verlangt eine Bestätigung, und die letzte lässt sich rückgängig machen. Was Ihre Rolle nicht ändern darf, ist gesperrt, ebenso was HF aus verlangt, solange das nicht bestätigt ist. Keine Einstellung schaltet HF ein.",
       "Ein Ausgangspegel über der lizenzierten Grenze wird abgewiesen, nicht gekappt: Die Ansicht nennt die Grenze und nichts wird angewendet.",
+      "Für Administratoren enthält der Reiter Server alles, was der Server einstellen lässt, auch die Sitzungsdauer, mit Herkunft jedes Werts und ob ein Neustart nötig ist.",
+    ],
+    about: [
+      "Versionen von Studio und Server, die vom Server gemeldeten Dienste, Autor, Lizenz und Quellcode.",
     ],
     maintenance: [
       "Für Administratoren: Serverinformationen, Protokoll, eine Diagnosedatei ohne Passwörter oder Schlüssel, Neustart (wenn der Server es erlaubt), Aktualisierungen und eine verschlüsselte Sicherung mit einer Kennwortphrase von mindestens 12 Zeichen. Eine Wiederherstellung beendet alle Sitzungen.",
@@ -418,6 +430,10 @@ const fr: HelpTexts = {
       "Tous les réglages du catalogue du serveur et les limites d'alarme, avec recherche et choix du canal. Les changements s'appliquent ensemble ou pas du tout, sur la version sur laquelle ils ont été faits.",
       "Un changement qui ne se fait pas à chaud demande confirmation et le dernier peut être annulé. Ce que votre rôle ne peut pas modifier est verrouillé, comme ce qui exige la RF coupée tant que ce n'est pas confirmé. Aucun réglage n'allume la RF.",
       "Un niveau de sortie au-dessus de la limite autorisée est refusé, pas écrêté : l'écran indique la limite et rien n'est appliqué.",
+      "Pour un administrateur, l'onglet Serveur réunit tout ce que le serveur permet de régler, dont la durée de la session, avec l'origine de chaque valeur et le besoin de redémarrer.",
+    ],
+    about: [
+      "Versions de Studio et du serveur, services déclarés par le serveur, auteur, licence et code source.",
     ],
     maintenance: [
       "Pour un administrateur : informations du serveur, journal, un fichier de diagnostic sans mots de passe ni clés, redémarrage (si le serveur le permet), mises à jour et sauvegarde chiffrée avec une phrase secrète d'au moins 12 caractères. Restaurer met fin à toutes les sessions.",
@@ -521,6 +537,10 @@ const it: HelpTexts = {
       "Tutte le impostazioni del catalogo del server e i limiti di allarme, con ricerca e scelta del canale. Le modifiche si applicano insieme o per nulla, sulla versione su cui sono state fatte.",
       "Una modifica non applicabile a caldo chiede conferma e l'ultima si può annullare. Ciò che il ruolo non può cambiare è bloccato, come ciò che richiede la RF spenta finché non è confermato. Nessuna impostazione accende la RF.",
       "Un livello di uscita oltre il limite della licenza viene rifiutato, non tagliato: la schermata indica il limite e non si applica nulla.",
+      "Per un amministratore la scheda Server raccoglie tutto ciò che il server consente di impostare, compresa la durata della sessione, con l'origine di ogni valore e se serve un riavvio.",
+    ],
+    about: [
+      "Versioni di Studio e del server, servizi dichiarati dal server, autore, licenza e codice sorgente.",
     ],
     maintenance: [
       "Per un amministratore: informazioni del server, registro, un file di diagnostica senza password né chiavi, riavvio (se il server lo consente), aggiornamenti e una copia cifrata con una frase segreta di almeno 12 caratteri. Il ripristino chiude tutte le sessioni.",
@@ -624,6 +644,10 @@ const ja: HelpTexts = {
       "サーバーのカタログにある全設定とアラーム限界値を、検索とチャンネル選択つきで表示します。変更は、行った時点の版に対してまとめて適用されるか、まったく適用されません。",
       "稼働中に反映できない変更は確認を求め、直前の変更は元に戻せます。役割で変更できない項目はロックされ、RF 停止が必要な項目も停止が確認されるまでロックされます。どの設定も RF を入れません。",
       "免許上の上限を超える出力レベルは、切り下げずに拒否します。画面に上限が表示され、何も適用されません。",
+      "管理者には「サーバー」タブがあり、セッションの長さを含むサーバーの全設定と、各値の由来、再起動の要否が表示されます。",
+    ],
+    about: [
+      "Studio とサーバーのバージョン、サーバーが申告するサービス、作者、ライセンス、ソースコードを表示します。",
     ],
     maintenance: [
       "管理者向け：サーバー情報、ログ、パスワードや鍵を含まない診断ファイル、再起動（サーバーが許可する場合）、更新、12 文字以上のパスフレーズによる暗号化バックアップ。復元するとすべてのセッションが終了します。",
@@ -727,6 +751,10 @@ const zh: HelpTexts = {
       "服务器目录中的全部设置和告警限值，支持搜索和信道选择。更改基于编辑时的版本整体应用，或完全不应用。",
       "非运行中生效的更改需要确认，最近一次更改可撤销。角色无权修改的项目被锁定，需要关闭射频的项目在确认关闭前也被锁定。任何设置都不会开启射频。",
       "超过许可上限的输出电平会被拒绝而不是截断：页面显示上限，且不应用任何更改。",
+      "管理员可在“服务器”标签页中设置服务器允许的全部内容（包括会话时长），并查看每个值的来源以及是否需要重启。",
+    ],
+    about: [
+      "显示 Studio 和服务器的版本、服务器声明的服务、作者、许可证和源代码。",
     ],
     maintenance: [
       "面向管理员：服务器信息、日志、不含密码和密钥的诊断文件、重启（服务器允许时）、更新，以及使用至少 12 个字符口令的加密备份。恢复会结束所有会话。",
@@ -830,6 +858,10 @@ const pt: HelpTexts = {
       "Todas as definições do catálogo do servidor e os limites de alarme, com pesquisa e escolha do canal. As alterações são aplicadas em conjunto ou não são aplicadas, sobre a versão em que foram feitas.",
       "Uma alteração que não se faz em funcionamento pede confirmação e a última pode ser anulada. O que o seu perfil não pode alterar está bloqueado, tal como o que exige a RF desligada enquanto isso não estiver confirmado. Nenhuma definição liga a RF.",
       "Um nível de saída acima do limite licenciado é recusado, não cortado: o ecrã diz o limite e nada é aplicado.",
+      "Para um administrador, o separador Servidor reúne tudo o que o servidor permite ajustar, incluindo a duração da sessão, com a origem de cada valor e se é preciso reiniciar.",
+    ],
+    about: [
+      "Versões do Studio e do servidor, serviços declarados pelo servidor, autor, licença e código-fonte.",
     ],
     maintenance: [
       "Para um administrador: informações do servidor, registo, um ficheiro de diagnóstico sem palavras-passe nem chaves, reinício (se o servidor o permitir), atualizações e uma cópia cifrada com uma frase-passe de pelo menos 12 caracteres. Restaurar termina todas as sessões.",

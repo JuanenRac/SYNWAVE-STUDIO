@@ -12,6 +12,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "./App";
 import { AREAS, LANGUAGE_NAMES, TEXT, type Language } from "./i18n";
 import { SESSION_KEY } from "./session";
+import { SESSION_END_TEXT } from "./sessionEndText";
 import { alarm, FakeServer, FakeSocket, reading, system } from "./testServer";
 import { QualityMark, RfMark, SeverityMark } from "./views/Marks";
 
@@ -89,7 +90,7 @@ afterEach(() => {
 
 describe("texts", () => {
   it("has every area and every key in the eight languages", () => {
-    expect(AREAS).toHaveLength(21);
+    expect(AREAS).toHaveLength(22);
     expect(Object.keys(LANGUAGE_NAMES)).toHaveLength(8);
     for (const language of Object.keys(LANGUAGE_NAMES) as Language[]) {
       expect(Object.keys(TEXT[language]).sort()).toEqual(Object.keys(TEXT.en).sort());
@@ -153,7 +154,17 @@ describe("access", () => {
       await vi.advanceTimersByTimeAsync(2100);
     });
     expect(host.textContent).toContain(TEXT.en.loginTitle);
-    expect(host.textContent).toContain(TEXT.en.err_UNAUTHENTICATED);
+    expect(find('[data-testid="session-ended"]').textContent).toBe(SESSION_END_TEXT.en.ended);
+  });
+
+  it("says that the server restarted when that is why the session is gone", async () => {
+    await signIn();
+    server.token = "rotated";
+    server.boot = "boot-2";
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(2100);
+    });
+    expect(find('[data-testid="session-ended"]').textContent).toBe(SESSION_END_TEXT.en.restarted);
   });
 });
 

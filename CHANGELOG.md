@@ -4,6 +4,11 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Configuration menu (the former Settings): for an administrator, a Server tab draws every setting the server offers on `/api/admin/settings` in groups, the session duration among them, with help, limits, factory value, origin and whether a restart is needed; changes are confirmed before they are saved. A server without that route is told as such. The transmitter settings stay in their own tab. Eight languages.
+- New About screen: versions of Studio and of the server, installed components, services the server declares, services of the computer, author, license and links to the source code. Eight languages, with help.
+- The sign-in page says why it came back: the server restarted, the server ended the session, or the remembered session is no longer valid.
+- Streaming stations: the form of a station is brought into view when Edit or Add is pressed, and each card shows the encoder that codes it now.
+
 - Listening to a station or to the preview no longer breaks up when the server is busy: the player keeps a cushion of 1.2 seconds (before, 0.25) and accepts up to 3.5 seconds waiting. The sound starts about a second later.
 
 ## [0.1.0] - Choose the encoder of each station and see what each one does

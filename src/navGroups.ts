@@ -14,7 +14,7 @@ export const NAV_GROUPS: readonly { id: GroupId; areas: readonly Area[] }[] = [
   { id: "signal", areas: ["broadcast", "fm", "dab", "programme", "rds"] },
   { id: "rf", areas: ["rf", "analyzer", "pa", "power", "sync"] },
   { id: "links", areas: ["network", "nodes"] },
-  { id: "system", areas: ["profiles", "validation", "settings", "maintenance", "security", "help"] },
+  { id: "system", areas: ["profiles", "validation", "settings", "maintenance", "security", "help", "about"] },
 ];
 
 export const GROUP_TEXT: Record<Language, Record<GroupId, string>> = {

@@ -43,6 +43,9 @@ import { ThemePicker } from "./views/ThemePicker";
 import { Sidebar } from "./views/Sidebar";
 import { StatusBar } from "./views/StatusBar";
 import { AreaIcon } from "./views/AreaIcon";
+import { About } from "./views/About";
+import { ConfigurationArea } from "./views/ConfigurationArea";
+import { SESSION_END_TEXT, type SessionEnd } from "./sessionEndText";
 import { SHELL_TEXT } from "./shellText";
 import "./shell.css";
 
@@ -90,11 +93,11 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected }: 
   picker: ReactNode;
   socket: SocketFactory | undefined;
   onSignOut: () => void;
-  onRejected: () => void;
+  onRejected: (why: "restarted" | "ended") => void;
 }) {
   const text = TEXT[language];
   const closed = auditOnly(client.identity);
-  const areas: readonly Area[] = closed ? ["security", "help"] : AREAS;
+  const areas: readonly Area[] = closed ? ["security", "help", "about"] : AREAS;
   const [area, setArea] = useState<Area>(closed ? "security" : "dashboard");
   // Once opened, the programme stays mounted, so that leaving the area does not lose a timetable being edited.
   const [programmeOpened, setProgrammeOpened] = useState(false);
@@ -184,7 +187,13 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected }: 
         {area === "fm" && <Fm language={language} text={text} client={client} />}
         {area === "dab" && <Dab language={language} text={text} client={client} />}
         {/* Stays mounted once opened, so that leaving the area does not lose changes not yet applied. */}
-        {settingsOpened && <div hidden={area !== "settings"}><SettingsPanel language={language} text={text} client={client} me={state.me} generation={state.system?.config_generation} onChanged={changed} /></div>}
+        {settingsOpened && (
+          <div hidden={area !== "settings"}>
+            <ConfigurationArea language={language} text={text} client={client} me={state.me}>
+              <SettingsPanel language={language} text={text} client={client} me={state.me} generation={state.system?.config_generation} onChanged={changed} />
+            </ConfigurationArea>
+          </div>
+        )}
         {area === "nodes" && (
           <>
             <Nodes text={text} language={language} client={client} me={state.me} />
@@ -210,7 +219,8 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected }: 
         )}
         {area === "security" && <Security text={text} client={client} me={state.me} />}
         {area === "help" && <Help language={language} text={text} client={client} />}
-        {area !== "dashboard" && area !== "outputs" && area !== "broadcast" && area !== "fm" && area !== "analyzer" && area !== "rf" && area !== "dab" && area !== "settings" && area !== "programme" && area !== "rds" && area !== "alarms" && area !== "nodes" && area !== "pa" && area !== "power" && area !== "profiles" && area !== "maintenance" && area !== "security" && area !== "help" && (
+        {area === "about" && <About language={language} text={text} client={client} />}
+        {area !== "dashboard" && area !== "outputs" && area !== "broadcast" && area !== "fm" && area !== "analyzer" && area !== "rf" && area !== "dab" && area !== "settings" && area !== "programme" && area !== "rds" && area !== "alarms" && area !== "nodes" && area !== "pa" && area !== "power" && area !== "profiles" && area !== "maintenance" && area !== "security" && area !== "help" && area !== "about" && (
           <>
             <h1>{text[area]}</h1>
             <p className="pending-area">{text.pending}</p>
@@ -233,6 +243,7 @@ export function App({ initial, connections = {} }: { initial?: Language; connect
   const text = TEXT[language];
   const [reason, setReason] = useState<string | null>(null);
   const [theme, chooseTheme] = useTheme();
+  const [ended, setEnded] = useState<SessionEnd | null>(null);
   const started = useRef(false);
 
   useEffect(() => {
@@ -245,9 +256,10 @@ export function App({ initial, connections = {} }: { initial?: Language; connect
   };
 
   /** A session is accepted only after the server has answered to its token. */
-  const signIn = async (session: Session, remember: boolean) => {
+  const signIn = async (session: Session, remember: boolean, saved = false) => {
     setBusy(true);
     setError(null);
+    setEnded(null);
     const candidate = new Client(session, connections.base, connections.transport);
     try {
       await candidate.identify();
@@ -256,7 +268,8 @@ export function App({ initial, connections = {} }: { initial?: Language; connect
     } catch (failure) {
       const code = failure instanceof ApiFailure ? failure.code : "INTERNAL_FAULT";
       if (code === "UNAUTHENTICATED") forget();
-      setError(code);
+      if (saved && code === "UNAUTHENTICATED") setEnded("saved");
+      else setError(code);
     }
     setBusy(false);
   };
@@ -265,6 +278,7 @@ export function App({ initial, connections = {} }: { initial?: Language; connect
     setBusy(true);
     setError(null);
     setReason(null);
+    setEnded(null);
     try {
       const token = await passwordToken(user, password, code, connections.base, connections.transport);
       await signIn({ token }, remember);
@@ -281,7 +295,7 @@ export function App({ initial, connections = {} }: { initial?: Language; connect
     if (started.current) return;
     started.current = true;
     void remembered().then((session) => {
-      if (session !== null) void signIn(session, true);
+      if (session !== null) void signIn(session, true, true);
     });
   });
 
@@ -305,13 +319,17 @@ export function App({ initial, connections = {} }: { initial?: Language; connect
           // The server forgets a session; a token of the security file has none.
           if (client.session.token.startsWith("s.")) void client.logout().catch(() => undefined);
           leave(null);
-        }} onRejected={() => leave("UNAUTHENTICATED")} />
+        }} onRejected={(why) => {
+          leave(null);
+          setEnded(why);
+        }} />
     );
   }
   return (
     <div className="welcome">
       <header>{picker}</header>
       <main>
+        {ended && <p role="alert" className="problem session-ended" data-testid="session-ended">{SESSION_END_TEXT[language][ended]}</p>}
         <Login text={text} language={language} busy={busy} error={error} reason={reason}
           onPassword={(credentials, remember) => void signInWithPassword(credentials, remember)} onSignIn={(session, remember) => void signIn(session, remember)} />
         <ScreenHelp language={language} topic="signin" />

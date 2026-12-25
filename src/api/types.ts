@@ -265,6 +265,10 @@ export interface ArmView {
 export interface Capabilities {
   simulated: boolean;
   arm?: boolean;
+  /** The services the server declares. */
+  services?: string[];
+  analyzer?: boolean;
+  pa?: boolean;
 }
 
 /** GET /api/v1/transmitter/level-ceiling; `level_dbm` is null when none is set or it cannot be read. */
@@ -459,6 +463,28 @@ export interface ServerInfo {
   ecosystem: string;
   name: string;
   version: string;
+}
+
+export type ServerSettingValue = string | number | boolean | null;
+
+export interface ServerSetting {
+  key: string;
+  type: "integer" | "boolean" | "text" | "choice";
+  value: ServerSettingValue;
+  default: ServerSettingValue;
+  min?: number;
+  max?: number;
+  choices?: (string | number)[];
+  unit?: string;
+  editable: boolean;
+  applies: "now" | "restart";
+  source: "default" | "environment" | "saved";
+}
+
+/** GET and PUT /api/admin/settings */
+export interface ServerSettingsView {
+  groups: { id: string; items: ServerSetting[] }[];
+  restart_pending: boolean;
 }
 
 /** GET /api/admin/system */

@@ -16,6 +16,8 @@ import { may } from "../model";
 import { EDITOR_TEXT, fill, refusalWords, type EditorTexts } from "../multiplexEditorText";
 import { play } from "../stationsAudio";
 import { STATION_TEXT, type StationTexts } from "../stationsText";
+import { ENCODER_TEXT } from "../encoderText";
+import { encoderName } from "./stations/EncoderChoice";
 import { STATION_EDITOR_TEXT } from "../stationEditorText";
 import { CapacityBar } from "./CapacityBar";
 import { Ask } from "./stations/Ask";
@@ -29,6 +31,9 @@ import { SubchannelTable } from "./stations/SubchannelTable";
 import { SwitchesPanel } from "./stations/SwitchesPanel";
 import { TestPanel } from "./stations/TestPanel";
 import { VuMeter } from "./VuMeter";
+
+/** The form opens below the meters of its card: it is brought into view. */
+const showForm = (node: HTMLDivElement | null) => node?.scrollIntoView?.({ behavior: "smooth", block: "start" });
 
 const POLL_MS = 500;
 const LEVELS_MS = 100;
@@ -298,7 +303,7 @@ export function Stations({ language, text, client, me, onAvailable }: {
           {!allowed ? <p className="hint">{own.noRole}</p> : editing === null && switches.edit && (
             <button type="button" className="primary" data-action="station-add" onClick={() => open("new")}>+ {own.add}</button>
           )}
-          {editing === "new" && switches.edit && form(null)}
+          {editing === "new" && switches.edit && <div ref={showForm}>{form(null)}</div>}
           {moving !== null && <Ask words={parts.confirmOrder} action="station-order" busy={busy} text={text} onNo={() => setMoving(null)}
             onYes={() => { const ids = moving; setMoving(null); void send(() => client.orderStations(ids)); }} />}
           {report.stations.length === 0 && editing === null && <p className="empty">{own.none}</p>}
@@ -323,6 +328,7 @@ export function Stations({ language, text, client, me, onAvailable }: {
                 <span className="station-now">{own.title_now}: {station.title || "—"}</span>
                 <span className="station-now">{own.onReceiver}: {station.label_on_air || "—"}</span>
                 <span className="hint">{station.label} · {station.sid} · {codecName(station.codec)}{station.channel_mode === undefined ? "" : ` · ${parts[`cm_${station.channel_mode}`]}`} · {station.bitrate_kbps} kbit/s{station.sbr === true ? " · HE-AAC" : ""}{station.external_encoder ? ` · ${station.external_encoder}` : ""}{editor ? ` · ${levelName(station.protection ?? 3, station.codec ?? "dab+")} · ${unitsOf(station.bitrate_kbps, station.protection ?? 3, station.codec)} CU` : ""}</span>
+                {station.encoder_in_use && <span className="station-now" data-testid="encoder-in-use">{ENCODER_TEXT[language].encoderInUse}: <strong>{encoderName(station.encoder_in_use, ENCODER_TEXT[language])}</strong></span>}
                 <div className="row">
                   {switches.listen && (
                     <button type="button" data-action="station-listen" aria-pressed={listening === station.id} disabled={station.on_air === "off" || station.on_air === "external"} onClick={() => listen(station.id)}>
@@ -346,7 +352,7 @@ export function Stations({ language, text, client, me, onAvailable }: {
                   <Ask words={output && editor ? `${own.removeConfirm} ${more.restartsMux}` : own.removeConfirm} action="station-remove" busy={busy} text={text}
                     onNo={() => setRemoving(null)} onYes={() => { setRemoving(null); void send(() => client.removeStation(station.id)); }} />
                 )}
-                {editing === station.id && switches.edit && form(station)}
+                {editing === station.id && switches.edit && <div ref={showForm}>{form(station)}</div>}
               </article>
             ))}
           </div>

@@ -1,0 +1,90 @@
+// =============================================================================
+// SYNWAVE - src/views/About.tsx
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
+// =============================================================================
+// What runs here and whose it is. Each part is asked apart: what a server or a
+// role does not give is left out.
+import { useEffect, useState } from "react";
+import studio from "../../package.json";
+import { ABOUT_TEXT } from "../aboutText";
+import type { Client } from "../api/client";
+import type { Capabilities, UpdateView } from "../api/types";
+import type { Language, Texts } from "../i18n";
+
+const REPOSITORIES = ["SYNWAVE-STUDIO", "SYNWAVE-SERVER", "SYNWAVE-CORE", "SYNWAVE-DOCS"];
+
+interface Unit {
+  unit: string;
+  state: string;
+}
+
+export function About({ language, text, client }: { language: Language; text: Texts; client: Client }) {
+  const own = ABOUT_TEXT[language];
+  const [server, setServer] = useState<string | null>(null);
+  const [capabilities, setCapabilities] = useState<Capabilities | null>(null);
+  const [units, setUnits] = useState<Unit[]>([]);
+  const [components, setComponents] = useState<UpdateView["components"]>([]);
+
+  useEffect(() => {
+    let shown = true;
+    const quiet = () => undefined;
+    void client.serverInfo().then((info) => shown && typeof info?.version === "string" && setServer(info.version), quiet);
+    void client.capabilities().then(({ data }) => shown && Array.isArray(data?.services) && setCapabilities(data), quiet);
+    void client.muxServices().then(({ data }) => shown && Array.isArray(data?.services) && setUnits(data.services), quiet);
+    if (client.identity?.role === "administrator" || client.identity?.role === "service") {
+      void client.updates().then(({ data }) => shown && Array.isArray(data?.components) && setComponents(data.components), quiet);
+    }
+    return () => {
+      shown = false;
+    };
+  }, [client]);
+
+  const state = (value: string) => (value === "running" ? own.running : value === "not_running" ? own.stopped : own.unknown);
+  return (
+    <section data-testid="about">
+      <h1>{text.about}</h1>
+      <p>{own.intro}</p>
+      {capabilities?.simulated && <p role="status">{own.simulated}</p>}
+      <h2>{own.versions}</h2>
+      <dl>
+        <dt>Studio</dt><dd data-testid="about-studio">{studio.version}</dd>
+        <dt>{own.server}</dt><dd data-testid="about-server">{server ?? "—"}</dd>
+        {components.filter((component) => component.installed !== null).map((component) => [
+          <dt key={`${component.id}-name`}>{component.id}</dt>,
+          <dd key={component.id}>{own.installed.replace("{0}", component.installed!)}</dd>,
+        ])}
+      </dl>
+      {capabilities?.services && (
+        <>
+          <h2>{own.services}</h2>
+          {capabilities.services.length === 0 ? <p>{own.none}</p> : <ul>{capabilities.services.map((service) => <li key={service}>{service}</li>)}</ul>}
+          <h3>{own.functions}</h3>
+          <dl>
+            <dt>{own.analyzer}</dt><dd>{capabilities.analyzer ? own.yes : own.no}</dd>
+            <dt>{own.pa}</dt><dd>{capabilities.pa ? own.yes : own.no}</dd>
+          </dl>
+        </>
+      )}
+      {units.length > 0 && (
+        <>
+          <h2>{own.computer}</h2>
+          <dl>
+            {units.map((item) => [<dt key={`${item.unit}-name`}>{item.unit}</dt>, <dd key={item.unit}>{state(item.state)}</dd>])}
+          </dl>
+        </>
+      )}
+      <h2>{own.authorship}</h2>
+      <dl>
+        <dt>{own.author}</dt><dd>JuanenRac (Electro Hobby 3D)</dd>
+        <dt>{own.license}</dt><dd>GPL-3.0-or-later</dd>
+        <dt>{own.code}</dt>
+        <dd>
+          <ul>
+            {REPOSITORIES.map((name) => <li key={name}><a href={`https://github.com/JuanenRac/${name}`} target="_blank" rel="noreferrer">{name}</a></li>)}
+          </ul>
+        </dd>
+      </dl>
+    </section>
+  );
+}
