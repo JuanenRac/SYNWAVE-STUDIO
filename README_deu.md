@@ -112,6 +112,24 @@ Aufgenommen aus dem laufenden Studio gegen SYNWAVE-SERVER mit seinem simulierten
 </p>
 
 <p align="center">
+  <img src="docs/screenshots/stations.png" alt="Internetsender eines DAB+-Multiplex: Kapazität, Pegelanzeigen und der Encoder jeder Karte (Testtöne, nur Software)" width="90%">
+  <br>
+  <sub>Internetsender eines DAB+-Multiplex: Kapazität, Pegelanzeigen und der Encoder jeder Karte (Testtöne, nur Software)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/station-encoder.png" alt="Einen Sender bearbeiten: Wahl des Encoders und die Optionen, die er unterstützt" width="70%">
+  <br>
+  <sub>Einen Sender bearbeiten: Wahl des Encoders und die Optionen, die er unterstützt</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/stations-phone.png" alt="Die Sender auf einem schmalen Bildschirm" width="40%">
+  <br>
+  <sub>Die Sender auf einem schmalen Bildschirm</sub>
+</p>
+
+<p align="center">
   <img src="docs/screenshots/configuration-transaction.png" alt="Konfigurationstransaktion vor dem Übernehmen" width="90%">
   <br>
   <sub>Konfigurationstransaktion vor dem Übernehmen</sub>
@@ -148,6 +166,36 @@ Aufgenommen aus dem laufenden Studio gegen SYNWAVE-SERVER mit seinem simulierten
 </p>
 
 <p align="center">
+  <img src="docs/screenshots/server-settings.png" alt="Konfiguration, Reiter Server (Administrator): die Einstellungen des Servers, mit der Sitzungsdauer" width="90%">
+  <br>
+  <sub>Konfiguration, Reiter Server (Administrator): die Einstellungen des Servers, mit der Sitzungsdauer</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/validation.png" alt="Validierung: die Vorabprüfung des Servers, Bedingung für Bedingung (simuliert)" width="90%">
+  <br>
+  <sub>Validierung: die Vorabprüfung des Servers, Bedingung für Bedingung (simuliert)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/sync.png" alt="Synchronisation: die Zeitreferenz und die verbleibende Zeit ohne sie (simuliert)" width="90%">
+  <br>
+  <sub>Synchronisation: die Zeitreferenz und die verbleibende Zeit ohne sie (simuliert)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/network.png" alt="Netzwerk: Erkennung und Kopplung von Telefonen, Senderdienst, EDI-Ziele" width="90%">
+  <br>
+  <sub>Netzwerk: Erkennung und Kopplung von Telefonen, Senderdienst, EDI-Ziele</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/about.png" alt="Info: Versionen, Dienste und Links" width="90%">
+  <br>
+  <sub>Info: Versionen, Dienste und Links</sub>
+</p>
+
+<p align="center">
   <img src="docs/screenshots/panel-pa.png" alt="Verstärkeransicht: Leistung, Stehwellenverhältnis, Temperaturen und Lüfter (simuliert)" width="90%">
   <br>
   <sub>Verstärkeransicht: Leistung, Stehwellenverhältnis, Temperaturen und Lüfter (simuliert)</sub>
@@ -157,12 +205,6 @@ Aufgenommen aus dem laufenden Studio gegen SYNWAVE-SERVER mit seinem simulierten
   <img src="docs/screenshots/panel-power.png" alt="Versorgungsansicht: Spannungen, Ströme und Verbrauch (simuliert)" width="90%">
   <br>
   <sub>Versorgungsansicht: Spannungen, Ströme und Verbrauch (simuliert)</sub>
-</p>
-
-<p align="center">
-  <img src="docs/screenshots/area-pending.png" alt="Einer der noch leeren Bereiche" width="90%">
-  <br>
-  <sub>Einer der noch leeren Bereiche</sub>
 </p>
 
 <p align="center">

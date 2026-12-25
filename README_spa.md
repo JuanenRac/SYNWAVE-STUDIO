@@ -112,6 +112,24 @@ Tomadas del Studio en marcha contra SYNWAVE-SERVER con su subsistema simulado: t
 </p>
 
 <p align="center">
+  <img src="docs/screenshots/stations.png" alt="Emisoras por internet de un múltiplex DAB+: capacidad, vúmetros y el encoder en cada tarjeta (tonos de prueba, solo software)" width="90%">
+  <br>
+  <sub>Emisoras por internet de un múltiplex DAB+: capacidad, vúmetros y el encoder en cada tarjeta (tonos de prueba, solo software)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/station-encoder.png" alt="Edición de una emisora: la elección del encoder y las opciones que admite" width="70%">
+  <br>
+  <sub>Edición de una emisora: la elección del encoder y las opciones que admite</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/stations-phone.png" alt="Las emisoras en una pantalla estrecha" width="40%">
+  <br>
+  <sub>Las emisoras en una pantalla estrecha</sub>
+</p>
+
+<p align="center">
   <img src="docs/screenshots/configuration-transaction.png" alt="Transacción de configuración, antes de confirmar" width="90%">
   <br>
   <sub>Transacción de configuración, antes de confirmar</sub>
@@ -148,6 +166,36 @@ Tomadas del Studio en marcha contra SYNWAVE-SERVER con su subsistema simulado: t
 </p>
 
 <p align="center">
+  <img src="docs/screenshots/server-settings.png" alt="Configuración, pestaña Servidor (administrador): los ajustes que ofrece el servidor, con la duración de la sesión" width="90%">
+  <br>
+  <sub>Configuración, pestaña Servidor (administrador): los ajustes que ofrece el servidor, con la duración de la sesión</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/validation.png" alt="Validación: la comprobación previa del servidor, condición a condición (simulada)" width="90%">
+  <br>
+  <sub>Validación: la comprobación previa del servidor, condición a condición (simulada)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/sync.png" alt="Sincronización: la referencia de tiempo y el margen que queda sin ella (simulado)" width="90%">
+  <br>
+  <sub>Sincronización: la referencia de tiempo y el margen que queda sin ella (simulado)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/network.png" alt="Red: descubrimiento y vinculación de móviles, servicio de emisoras y destinos EDI" width="90%">
+  <br>
+  <sub>Red: descubrimiento y vinculación de móviles, servicio de emisoras y destinos EDI</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/about.png" alt="Acerca de: versiones, servicios y enlaces" width="90%">
+  <br>
+  <sub>Acerca de: versiones, servicios y enlaces</sub>
+</p>
+
+<p align="center">
   <img src="docs/screenshots/panel-pa.png" alt="Panel del amplificador: potencia, ROE, temperaturas y ventiladores (simulados)" width="90%">
   <br>
   <sub>Panel del amplificador: potencia, ROE, temperaturas y ventiladores (simulados)</sub>
@@ -157,12 +205,6 @@ Tomadas del Studio en marcha contra SYNWAVE-SERVER con su subsistema simulado: t
   <img src="docs/screenshots/panel-power.png" alt="Panel de alimentación: tensiones, corrientes y consumos (simulados)" width="90%">
   <br>
   <sub>Panel de alimentación: tensiones, corrientes y consumos (simulados)</sub>
-</p>
-
-<p align="center">
-  <img src="docs/screenshots/area-pending.png" alt="Una de las áreas que siguen vacías" width="90%">
-  <br>
-  <sub>Una de las áreas que siguen vacías</sub>
 </p>
 
 <p align="center">

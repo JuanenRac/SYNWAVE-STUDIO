@@ -112,6 +112,24 @@ RDS 設定は利用者が選ぶ 4 段階（基本、中級、上級、すべて�
 </p>
 
 <p align="center">
+  <img src="docs/screenshots/stations.png" alt="DAB+ マルチプレックスの配信局：容量、レベルメーター、各カードのエンコーダー（テストトーン、ソフトウェアのみ）" width="90%">
+  <br>
+  <sub>DAB+ マルチプレックスの配信局：容量、レベルメーター、各カードのエンコーダー（テストトーン、ソフトウェアのみ）</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/station-encoder.png" alt="局の編集：エンコーダーの選択と対応するオプション" width="70%">
+  <br>
+  <sub>局の編集：エンコーダーの選択と対応するオプション</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/stations-phone.png" alt="狭い画面の配信局" width="40%">
+  <br>
+  <sub>狭い画面の配信局</sub>
+</p>
+
+<p align="center">
   <img src="docs/screenshots/configuration-transaction.png" alt="コミット前の設定トランザクション" width="90%">
   <br>
   <sub>コミット前の設定トランザクション</sub>
@@ -148,6 +166,36 @@ RDS 設定は利用者が選ぶ 4 段階（基本、中級、上級、すべて�
 </p>
 
 <p align="center">
+  <img src="docs/screenshots/server-settings.png" alt="設定の「サーバー」タブ（管理者）：セッション時間を含むサーバーの設定項目" width="90%">
+  <br>
+  <sub>設定の「サーバー」タブ（管理者）：セッション時間を含むサーバーの設定項目</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/validation.png" alt="検証：サーバーの事前チェックを条件ごとに表示（シミュレーション）" width="90%">
+  <br>
+  <sub>検証：サーバーの事前チェックを条件ごとに表示（シミュレーション）</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/sync.png" alt="同期：時刻基準と、基準なしで残る時間（シミュレーション）" width="90%">
+  <br>
+  <sub>同期：時刻基準と、基準なしで残る時間（シミュレーション）</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/network.png" alt="ネットワーク：端末の検出とペアリング、局サービス、EDI の送信先" width="90%">
+  <br>
+  <sub>ネットワーク：端末の検出とペアリング、局サービス、EDI の送信先</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/about.png" alt="バージョン情報：バージョン、サービス、リンク" width="90%">
+  <br>
+  <sub>バージョン情報：バージョン、サービス、リンク</sub>
+</p>
+
+<p align="center">
   <img src="docs/screenshots/panel-pa.png" alt="パワーアンプの画面：電力、定在波比、温度、ファン（シミュレーション）" width="90%">
   <br>
   <sub>パワーアンプの画面：電力、定在波比、温度、ファン（シミュレーション）</sub>
@@ -157,12 +205,6 @@ RDS 設定は利用者が選ぶ 4 段階（基本、中級、上級、すべて�
   <img src="docs/screenshots/panel-power.png" alt="電源の画面：電圧、電流、消費電力（シミュレーション）" width="90%">
   <br>
   <sub>電源の画面：電圧、電流、消費電力（シミュレーション）</sub>
-</p>
-
-<p align="center">
-  <img src="docs/screenshots/area-pending.png" alt="まだ空のエリアの例" width="90%">
-  <br>
-  <sub>まだ空のエリアの例</sub>
 </p>
 
 <p align="center">

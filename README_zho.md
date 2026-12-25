@@ -112,6 +112,24 @@ RDS 设置按每位用户所选的四个级别显示（基础、中级、高级�
 </p>
 
 <p align="center">
+  <img src="docs/screenshots/stations.png" alt="DAB+ 复用的网络电台：容量、电平表以及每张卡片上的编码器（测试音，纯软件）" width="90%">
+  <br>
+  <sub>DAB+ 复用的网络电台：容量、电平表以及每张卡片上的编码器（测试音，纯软件）</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/station-encoder.png" alt="编辑电台：选择编码器及其支持的选项" width="70%">
+  <br>
+  <sub>编辑电台：选择编码器及其支持的选项</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/stations-phone.png" alt="窄屏上的电台" width="40%">
+  <br>
+  <sub>窄屏上的电台</sub>
+</p>
+
+<p align="center">
   <img src="docs/screenshots/configuration-transaction.png" alt="提交前的配置事务" width="90%">
   <br>
   <sub>提交前的配置事务</sub>
@@ -148,6 +166,36 @@ RDS 设置按每位用户所选的四个级别显示（基础、中级、高级�
 </p>
 
 <p align="center">
+  <img src="docs/screenshots/server-settings.png" alt="配置的“服务器”选项卡（管理员）：服务器提供的设置，包括会话时长" width="90%">
+  <br>
+  <sub>配置的“服务器”选项卡（管理员）：服务器提供的设置，包括会话时长</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/validation.png" alt="验证：服务器的预检结果，逐项显示（模拟）" width="90%">
+  <br>
+  <sub>验证：服务器的预检结果，逐项显示（模拟）</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/sync.png" alt="同步：时间基准以及失去基准后的剩余时间（模拟）" width="90%">
+  <br>
+  <sub>同步：时间基准以及失去基准后的剩余时间（模拟）</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/network.png" alt="网络：手机发现与配对、电台服务、EDI 目的地" width="90%">
+  <br>
+  <sub>网络：手机发现与配对、电台服务、EDI 目的地</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/about.png" alt="关于：版本、服务和链接" width="90%">
+  <br>
+  <sub>关于：版本、服务和链接</sub>
+</p>
+
+<p align="center">
   <img src="docs/screenshots/panel-pa.png" alt="功率放大器面板：功率、驻波比、温度和风扇（模拟）" width="90%">
   <br>
   <sub>功率放大器面板：功率、驻波比、温度和风扇（模拟）</sub>
@@ -157,12 +205,6 @@ RDS 设置按每位用户所选的四个级别显示（基础、中级、高级�
   <img src="docs/screenshots/panel-power.png" alt="电源面板：电压、电流和功耗（模拟）" width="90%">
   <br>
   <sub>电源面板：电压、电流和功耗（模拟）</sub>
-</p>
-
-<p align="center">
-  <img src="docs/screenshots/area-pending.png" alt="尚为空白的区域之一" width="90%">
-  <br>
-  <sub>尚为空白的区域之一</sub>
 </p>
 
 <p align="center">
