@@ -14,7 +14,7 @@ import { zh } from "./locales/zh";
 
 export type { Key, Texts };
 
-export const AREAS = ["dashboard", "broadcast", "fm", "dab", "programme", "rds", "profiles", "validation", "rf", "analyzer", "pa", "sync", "power", "network", "nodes", "alarms", "settings", "maintenance", "security", "help"] as const;
+export const AREAS = ["dashboard", "outputs", "broadcast", "fm", "dab", "programme", "rds", "profiles", "validation", "rf", "analyzer", "pa", "sync", "power", "network", "nodes", "alarms", "settings", "maintenance", "security", "help"] as const;
 export type Area = (typeof AREAS)[number];
 
 export const LANGUAGE_NAMES = {

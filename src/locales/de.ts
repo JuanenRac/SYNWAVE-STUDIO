@@ -6,6 +6,7 @@ import type { Texts } from "./en";
 
 export const de: Texts = {
   fm: "UKW", dab: "DAB", settings: "Einstellungen",
+  outputs: "Alle Ausgänge",
   dashboard: "Übersicht", broadcast: "Ausstrahlung", programme: "Programmplan", rds: "RDS", nodes: "Knoten", profiles: "Profile", validation: "Prüfung", rf: "HF", analyzer: "Analysator",
   pa: "Endstufe", sync: "Synchronisation", power: "Stromversorgung", network: "Netzwerk", alarms: "Alarme", maintenance: "Wartung", help: "Hilfe",
   security: "Sicherheit", pending: "Noch nicht umgesetzt", language: "Sprache",
