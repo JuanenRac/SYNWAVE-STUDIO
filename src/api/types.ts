@@ -564,6 +564,40 @@ export interface DabMultiplexView {
   can_revert: boolean;
   /** The chain service takes network settings with an apply; absent from an older server. */
   takes_network?: boolean;
+  /** The same for audio sources, and the switch of the server that allows choosing them. */
+  takes_sources?: boolean;
+  sources_on?: boolean;
+}
+
+/** The channel modes each codec of the chain takes. */
+export const CHAIN_CODEC_MODES = {
+  aac: ["auto", "mono", "stereo", "joint_stereo", "parametric_stereo"],
+  mp2: ["auto", "mono", "stereo", "joint_stereo", "dual_mono"],
+} as const;
+export type ChainCodec = keyof typeof CHAIN_CODEC_MODES;
+export type ChainChannelMode = (typeof CHAIN_CODEC_MODES)[ChainCodec][number];
+
+/** A source of the chain as it is chosen here (the parameters of multiplex.apply). */
+export interface ChosenSource {
+  subchannel: number;
+  codec: ChainCodec;
+  input: string;
+  channel_mode?: ChainChannelMode;
+  sbr?: boolean;
+  silence_after_s?: number;
+  tls_verify?: boolean;
+}
+
+/** A source as the chain service has it; `input` is null for who may only read. */
+export interface ChainAudioSetting {
+  subchannel: number;
+  codec: ChainCodec;
+  input: string | null;
+  channel_mode: ChainChannelMode | null;
+  sbr: boolean;
+  silence_after_s: number | null;
+  tls_verify: boolean;
+  chosen: boolean;
 }
 
 export interface DabChain {
@@ -584,7 +618,14 @@ export interface DabChain {
     input_state: "ok" | "silence" | "stale" | "buffering" | "silent" | "disabled" | null; underruns: number | null; encoder_frames: number | null;
     /** Highest sample of each channel, 0 to 32767, as a ZeroMQ encoder reports it. */
     level_left?: number | null; level_right?: number | null;
+    /** Only for audio that the chain service codes itself. */
+    codec?: ChainCodec; input_kind?: "file" | "sdp" | "http" | "https" | "alsa" | "rtp"; channel_mode?: ChainChannelMode | null;
+    audio?: {
+      state: "waiting" | "starting" | "ok" | "silent" | "no_audio"; restarts: number | null; starved_frames: number | null;
+      level: { peak_dbfs: number[]; rms_dbfs: number[]; hold_dbfs: number[]; clip: boolean[]; silent: boolean; silent_s: number } | null;
+    };
   }[];
+  audio_settings?: ChainAudioSetting[];
   multiplex_updates?: number | null;
   multiplex_refused?: string | null;
   /** The network settings in use; null or absent from a service that does not write them. */
@@ -778,7 +819,7 @@ export interface NotificationsView {
 export type ChannelMode = "stereo" | "mono" | "joint_stereo" | "dual_mono" | "parametric_stereo";
 
 /** The functions of the live multiplex editor that can be switched off. */
-export const STATION_SWITCHES = ["edit", "ensemble", "order", "setups", "output", "preview", "listen", "monitor", "levels", "network"] as const;
+export const STATION_SWITCHES = ["edit", "ensemble", "order", "setups", "output", "preview", "listen", "monitor", "levels", "network", "sources"] as const;
 export type StationSwitch = (typeof STATION_SWITCHES)[number];
 export type StationSwitches = Record<StationSwitch, boolean>;
 

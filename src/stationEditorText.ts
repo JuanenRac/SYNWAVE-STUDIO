@@ -31,7 +31,7 @@ const en = {
   featureOff: "This function of the editor is switched off.",
   sw_network: "Change the network settings (ZeroMQ, EDI destinations)",
   sw_edit: "Add, change and remove services", sw_ensemble: "Change the name of the multiplex", sw_order: "Change the order of the services", sw_setups: "Saved multiplexes",
-  sw_output: "Start the output", sw_preview: "Test a stream before adding it", sw_listen: "Listen to the audio here", sw_monitor: "Play on the server computer", sw_levels: "Level meters",
+  sw_output: "Start the output", sw_preview: "Test a stream before adding it", sw_listen: "Listen to the audio here", sw_monitor: "Play on the server computer", sw_levels: "Level meters", sw_sources: "Choose the audio sources of the DAB chain",
 };
 export type StationEditorTexts = typeof en;
 
@@ -58,7 +58,7 @@ const es: StationEditorTexts = {
   featureOff: "Esta función del editor está desactivada.",
   sw_network: "Cambiar los ajustes de red (ZeroMQ, destinos EDI)",
   sw_edit: "Añadir, cambiar y quitar servicios", sw_ensemble: "Cambiar el nombre del múltiplex", sw_order: "Cambiar el orden de los servicios", sw_setups: "Múltiplex guardados",
-  sw_output: "Arrancar la salida", sw_preview: "Probar un stream antes de añadirlo", sw_listen: "Escuchar el audio aquí", sw_monitor: "Reproducir en el equipo del servidor", sw_levels: "Medidores de nivel",
+  sw_output: "Arrancar la salida", sw_preview: "Probar un stream antes de añadirlo", sw_listen: "Escuchar el audio aquí", sw_monitor: "Reproducir en el equipo del servidor", sw_levels: "Medidores de nivel", sw_sources: "Elegir las fuentes de audio de la cadena DAB",
 };
 
 const de: StationEditorTexts = {
@@ -84,7 +84,7 @@ const de: StationEditorTexts = {
   featureOff: "Diese Funktion des Editors ist ausgeschaltet.",
   sw_network: "Netzeinstellungen ändern (ZeroMQ, EDI-Ziele)",
   sw_edit: "Dienste hinzufügen, ändern und entfernen", sw_ensemble: "Namen des Multiplex ändern", sw_order: "Reihenfolge der Dienste ändern", sw_setups: "Gespeicherte Multiplexe",
-  sw_output: "Ausgang starten", sw_preview: "Stream vor dem Hinzufügen testen", sw_listen: "Ton hier anhören", sw_monitor: "Am Serverrechner abspielen", sw_levels: "Pegelanzeigen",
+  sw_output: "Ausgang starten", sw_preview: "Stream vor dem Hinzufügen testen", sw_listen: "Ton hier anhören", sw_monitor: "Am Serverrechner abspielen", sw_levels: "Pegelanzeigen", sw_sources: "Audioquellen der DAB-Kette wählen",
 };
 
 const fr: StationEditorTexts = {
@@ -110,7 +110,7 @@ const fr: StationEditorTexts = {
   featureOff: "Cette fonction de l'éditeur est désactivée.",
   sw_network: "Changer les réglages réseau (ZeroMQ, destinations EDI)",
   sw_edit: "Ajouter, modifier et retirer des services", sw_ensemble: "Changer le nom du multiplex", sw_order: "Changer l'ordre des services", sw_setups: "Multiplex enregistrés",
-  sw_output: "Démarrer la sortie", sw_preview: "Tester un flux avant de l'ajouter", sw_listen: "Écouter le son ici", sw_monitor: "Jouer sur l'ordinateur du serveur", sw_levels: "Indicateurs de niveau",
+  sw_output: "Démarrer la sortie", sw_preview: "Tester un flux avant de l'ajouter", sw_listen: "Écouter le son ici", sw_monitor: "Jouer sur l'ordinateur du serveur", sw_levels: "Indicateurs de niveau", sw_sources: "Choisir les sources audio de la chaîne DAB",
 };
 
 const it: StationEditorTexts = {
@@ -136,7 +136,7 @@ const it: StationEditorTexts = {
   featureOff: "Questa funzione dell'editor è disattivata.",
   sw_network: "Cambiare le impostazioni di rete (ZeroMQ, destinazioni EDI)",
   sw_edit: "Aggiungere, cambiare e togliere servizi", sw_ensemble: "Cambiare il nome del multiplex", sw_order: "Cambiare l'ordine dei servizi", sw_setups: "Multiplex salvati",
-  sw_output: "Avviare l'uscita", sw_preview: "Provare un flusso prima di aggiungerlo", sw_listen: "Ascoltare l'audio qui", sw_monitor: "Riprodurre sul computer del server", sw_levels: "Indicatori di livello",
+  sw_output: "Avviare l'uscita", sw_preview: "Provare un flusso prima di aggiungerlo", sw_listen: "Ascoltare l'audio qui", sw_monitor: "Riprodurre sul computer del server", sw_levels: "Indicatori di livello", sw_sources: "Scegliere le sorgenti audio della catena DAB",
 };
 
 const ja: StationEditorTexts = {
@@ -162,7 +162,7 @@ const ja: StationEditorTexts = {
   featureOff: "エディターのこの機能は無効です。",
   sw_network: "ネットワーク設定の変更（ZeroMQ、EDI 送信先）",
   sw_edit: "サービスの追加・変更・削除", sw_ensemble: "マルチプレックス名の変更", sw_order: "サービスの順序の変更", sw_setups: "保存したマルチプレックス",
-  sw_output: "出力の開始", sw_preview: "追加前のストリーム試験", sw_listen: "ここで音声を聴く", sw_monitor: "サーバー機で再生", sw_levels: "レベルメーター",
+  sw_output: "出力の開始", sw_preview: "追加前のストリーム試験", sw_listen: "ここで音声を聴く", sw_monitor: "サーバー機で再生", sw_levels: "レベルメーター", sw_sources: "DAB チェーンの音声ソースの選択",
 };
 
 const zh: StationEditorTexts = {
@@ -188,7 +188,7 @@ const zh: StationEditorTexts = {
   featureOff: "编辑器的该功能已关闭。",
   sw_network: "修改网络设置（ZeroMQ、EDI 目的地）",
   sw_edit: "添加、修改和删除业务", sw_ensemble: "修改复用名称", sw_order: "调整业务顺序", sw_setups: "已保存的复用",
-  sw_output: "启动输出", sw_preview: "添加前测试串流", sw_listen: "在此收听音频", sw_monitor: "在服务器计算机上播放", sw_levels: "电平表",
+  sw_output: "启动输出", sw_preview: "添加前测试串流", sw_listen: "在此收听音频", sw_monitor: "在服务器计算机上播放", sw_levels: "电平表", sw_sources: "选择 DAB 链的音频源",
 };
 
 const pt: StationEditorTexts = {
@@ -214,7 +214,7 @@ const pt: StationEditorTexts = {
   featureOff: "Esta função do editor está desligada.",
   sw_network: "Alterar as definições de rede (ZeroMQ, destinos EDI)",
   sw_edit: "Adicionar, alterar e retirar serviços", sw_ensemble: "Alterar o nome do multiplex", sw_order: "Alterar a ordem dos serviços", sw_setups: "Multiplex guardados",
-  sw_output: "Iniciar a saída", sw_preview: "Testar um fluxo antes de o adicionar", sw_listen: "Ouvir o áudio aqui", sw_monitor: "Reproduzir no computador do servidor", sw_levels: "Medidores de nível",
+  sw_output: "Iniciar a saída", sw_preview: "Testar um fluxo antes de o adicionar", sw_listen: "Ouvir o áudio aqui", sw_monitor: "Reproduzir no computador do servidor", sw_levels: "Medidores de nível", sw_sources: "Escolher as fontes de áudio da cadeia DAB",
 };
 
 export const STATION_EDITOR_TEXT: Record<Language, StationEditorTexts> = { en, es, de, fr, it, ja, zh, pt };
