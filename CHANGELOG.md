@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- CI: the CodeQL actions are updated to their current revision, and TypeScript is updated to 7.1.2.
+
 ## [0.0.7] - All outputs page, RDS editor profiles, multiplex sources and RF analyzer views
 
 - The paths of the multiplex routes are written whole, so the parity check of the screen reads them.
