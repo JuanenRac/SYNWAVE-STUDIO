@@ -102,7 +102,12 @@ keep their shapes, signs, words and patterns in all of them.
 | RDS | What the encoder would take, traffic announcements with a time limit (operator, engineer), the settings in four profiles (see below), the data sources and the settings text for the encoder. Nothing is sent to an encoder and nothing has been checked on a receiver |
 | Nodes | The modules of the unit (simulated), which are enrolled and how each one is: online, not heard, fault, another unit at its place or two at one place. An administrator enrols the exact unit shown and removes it, each with a confirmation; the server needs the node routes. It never starts transmission. Below, the network input modules (simulated) with their type, serial number and fingerprint: authorized, new or not seen; a role with the `administer` permission authorizes the fingerprint shown or revokes it, each with a confirmation |
 | Alarms | Active alarms and the closed ones with when they closed and how long they were open, acknowledgement (also after closing), clearing of latched faults, optional browser notices, events since the session started. Below, the notice channels of the server (webhook, syslog, e-mail, Telegram): which are on and how they are doing; an administrator can queue a test notice |
-| Help | The help of every screen (sign-in, header and each area), with search, safety notes and the versions of Studio and server. Each screen also has a "Help for this screen" button. Areas not implemented yet say so |
+| Validation | The preflight check of the server: each condition of the transmitter and of the server with its result. It only reads |
+| Synchronisation | Time reference, time left without it with its confirmed renewal, and the alarms about it |
+| Network | Discovery and pairing of phones by QR (administrator), station service, EDI destinations, output files, MQTT and the EDI reception with its switches |
+| Configuration | For an administrator, every setting of the server in groups (session duration among them), and in a second tab the settings of the transmitter |
+| About | Versions, services the server declares, author, license and source code |
+| Help | The help of every screen (sign-in, header and each area), with search, safety notes and the versions of Studio and server. Each screen also has a "Help for this screen" button. |
 | Maintenance | For an administrator: server information, health, log and diagnostics to download, restart when switched on; program updates from GitHub or from a package with its signature, at once or at a set time, and the return to the previous version, each confirmed twice. A service user sees the updates only |
 
 The other areas are empty.

@@ -9,7 +9,7 @@ export const es: Texts = {
   outputs: "Todas las salidas",
   dashboard: "Panel", broadcast: "Emisión", programme: "Programación", rds: "RDS", nodes: "Nodos", profiles: "Perfiles", validation: "Validación", rf: "RF", analyzer: "Analizador",
   pa: "Amplificador", sync: "Sincronización", power: "Alimentación", network: "Red", alarms: "Alarmas", maintenance: "Mantenimiento", help: "Ayuda",
-  security: "Seguridad", pending: "Todavía sin implementar", language: "Idioma",
+  security: "Seguridad", language: "Idioma",
 
   loginTitle: "Acceso", loginIntro: "Usa un token del fichero de seguridad del servidor.",
   serverTooOld: "Este servidor no sabe decir de quién es el token. Actualiza SYNWAVE-SERVER.",

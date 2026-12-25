@@ -9,7 +9,7 @@ export const fr: Texts = {
   outputs: "Toutes les sorties",
   dashboard: "Tableau de bord", broadcast: "Diffusion", programme: "Programmation", rds: "RDS", nodes: "Nœuds", profiles: "Profils", validation: "Validation", rf: "RF", analyzer: "Analyseur",
   pa: "Amplificateur", sync: "Synchronisation", power: "Alimentation", network: "Réseau", alarms: "Alarmes", maintenance: "Maintenance", help: "Aide",
-  security: "Sécurité", pending: "Pas encore implémenté", language: "Langue",
+  security: "Sécurité", language: "Langue",
 
   loginTitle: "Connexion", loginIntro: "Utilisez un jeton du fichier de sécurité du serveur.",
   serverTooOld: "Ce serveur ne sait pas dire à qui est le jeton. Mettez à jour SYNWAVE-SERVER.",

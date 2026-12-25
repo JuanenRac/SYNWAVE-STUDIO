@@ -18,7 +18,8 @@ import {
   type Capabilities, type LevelCeiling, type Destination, type NodeList, type InputModuleList, type QuantityCatalog, type HistorySeries, type HistoryExport,
   type Outputs, type FmSnapshot, type DabSnapshot, type DabChain, DabMultiplexView, type SettingsCatalog, type SettingsView,
   type AnalyzerAnswer, type AnalyzerCheck, type AnalyzerDocument, type AnalyzerSummary, type NotificationsView, type SupervisorService,
-  type ChosenSource, type ServerSettingValue, type ServerSettingsView, type StationFields, type StationSwitches, type StationsView, type StationLevelsView, type Ensemble,
+  type ChosenSource, type ServerSettingValue, type ServerSettingsView,
+  type MuxLinks, type PairingCode, type PairingView, type Preflight, type ReceptionView, type StationFields, type StationSwitches, type StationsView, type StationLevelsView, type Ensemble,
 } from "./types";
 
 export type FailureCode = ApiCode | "NETWORK";
@@ -310,6 +311,34 @@ export class Client {
   /** The services of the computer, as GET /api/mux-status counts them. */
   muxServices() {
     return this.request<{ services: { unit: string; state: string }[] }>("GET", "/api/mux-status");
+  }
+
+  preflight() {
+    return this.request<Preflight>("GET", "/api/v1/preflight");
+  }
+
+  pairing() {
+    return this.request<PairingView>("GET", "/api/pairing/settings");
+  }
+
+  setPairing(changes: { pairing?: boolean; discovery?: boolean }) {
+    return this.request<PairingView>("POST", "/api/pairing/settings", changes);
+  }
+
+  pairingCode(origin: string) {
+    return this.request<PairingCode>("POST", "/api/pairing/code", { origin });
+  }
+
+  muxLinks() {
+    return this.request<MuxLinks>("GET", "/api/mux-status");
+  }
+
+  reception() {
+    return this.request<ReceptionView>("GET", "/api/reception");
+  }
+
+  switchReception(name: "multicast" | "announce" | "read_labels", value: boolean) {
+    return this.request<ReceptionView>("POST", "/api/reception/switch", { name, value });
   }
 
   systemInfo() {

@@ -23,6 +23,9 @@ import { Login, type Credentials } from "./views/Login";
 import { BroadcastArea } from "./views/BroadcastArea";
 import { InputModules } from "./views/InputModules";
 import { Nodes } from "./views/Nodes";
+import { Network } from "./views/Network";
+import { Sync } from "./views/Sync";
+import { Validation } from "./views/Validation";
 import { Outputs } from "./views/Outputs";
 import { Equipment } from "./views/Equipment";
 import { Dab } from "./views/Dab";
@@ -194,6 +197,9 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected }: 
             </ConfigurationArea>
           </div>
         )}
+        {area === "validation" && <Validation language={language} text={text} client={client} />}
+        {area === "sync" && <Sync language={language} text={text} client={client} state={state} onChanged={changed} />}
+        {area === "network" && <Network language={language} text={text} client={client} me={state.me} />}
         {area === "nodes" && (
           <>
             <Nodes text={text} language={language} client={client} me={state.me} />
@@ -220,12 +226,6 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected }: 
         {area === "security" && <Security text={text} client={client} me={state.me} />}
         {area === "help" && <Help language={language} text={text} client={client} />}
         {area === "about" && <About language={language} text={text} client={client} />}
-        {area !== "dashboard" && area !== "outputs" && area !== "broadcast" && area !== "fm" && area !== "analyzer" && area !== "rf" && area !== "dab" && area !== "settings" && area !== "programme" && area !== "rds" && area !== "alarms" && area !== "nodes" && area !== "pa" && area !== "power" && area !== "profiles" && area !== "maintenance" && area !== "security" && area !== "help" && area !== "about" && (
-          <>
-            <h1>{text[area]}</h1>
-            <p className="pending-area">{text.pending}</p>
-          </>
-        )}
       </main>
       <StatusBar language={language} client={client} linked={!state.offline && state.systemAt !== null} simulated={state.system?.simulated === true}>
         {state.me && <span className="user" data-testid="user">{text.user}: {state.me.actor} ({label(text, "role", state.me.role)})</span>}
