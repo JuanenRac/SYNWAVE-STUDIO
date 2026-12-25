@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Screenshots of the README taken again from the current Studio: new sign-in and frame, level meters, the encoder of each station, the settings of the server, About, Validation, Synchronisation, Network and the live spectrum of the RF analyzer. All values in them are simulated.
+
 ## [0.1.2] - Choose the encoder of each station and see what each one does
 
 - The three empty screens of the menu now work: Validation (the preflight check of the server, condition by condition), Synchronisation (time reference, time left without it with its renewal, related alarms) and Network (discovery and pairing of phones by QR, station service, EDI destinations, output files, MQTT and the EDI reception with its switches). Eight languages, with help.

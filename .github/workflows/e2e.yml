@@ -34,7 +34,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: JuanenRac/SYNWAVE-SERVER
-          ref: 27dfce05be7049839414d9076d91773cd4fa2310
+          ref: 8680005c71462e2666e3cd60ec956bee27247f0b
           path: synwave-server
           persist-credentials: false
       - name: Check out SYNWAVE-MUX
@@ -98,7 +98,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: JuanenRac/SYNWAVE-SERVER
-          ref: 27dfce05be7049839414d9076d91773cd4fa2310
+          ref: 8680005c71462e2666e3cd60ec956bee27247f0b
           path: synwave-server
           persist-credentials: false
       - name: Check out SYNWAVE-MUX

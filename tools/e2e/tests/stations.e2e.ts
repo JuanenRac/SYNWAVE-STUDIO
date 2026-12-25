@@ -121,8 +121,12 @@ async function shot(page: Page, name: string, full = true): Promise<void> {
   if (shots === "") return;
   mkdirSync(shots, { recursive: true });
   await page.evaluate(() => window.scrollTo(0, 0));
-  await page.waitForTimeout(300);
-  await page.screenshot({ path: join(shots, `${name}.png`), fullPage: full });
+  // The window is made as tall as the page, so that the foot bar stays at the bottom and not across the middle of the picture.
+  const size = page.viewportSize()!;
+  if (full) await page.setViewportSize({ width: size.width, height: Math.max(size.height, await page.evaluate(() => document.documentElement.scrollHeight)) });
+  await page.waitForTimeout(600);
+  await page.screenshot({ path: join(shots, `${name}.png`) });
+  await page.setViewportSize(size);
 }
 
 const action = (page: Page, name: string) => page.locator(`[data-action="${name}"]`);
@@ -202,6 +206,7 @@ test("a multiplex of ten streaming stations is made, changed, played, listened t
     await expect(page.locator(`[data-station="${number}"]`)).toContainText(`Artist ${number} - Song ${number}`, { timeout: 30_000 });
   }
   await shot(page, "04-ten-on-air");
+  await shot(page, "04b-ten-on-air-top", false);
 
   // Every input is listened to in this browser.
   const heard = () => page.evaluate(() => (window as unknown as { heard: { pieces: number; peak: number } }).heard);
@@ -227,6 +232,7 @@ test("a multiplex of ten streaming stations is made, changed, played, listened t
   await page.getByTestId("station-form").locator('select[name="codec"]').selectOption("dab");
   await page.getByTestId("station-form").locator('select[name="bitrate_kbps"]').selectOption("128");
   await shot(page, "06-edit-form");
+  if (shots !== "") await page.getByTestId("station-form").screenshot({ path: join(shots, "06c-encoder.png") });
   await action(page, "station-save").click();
   await action(page, "station-restart-confirm").click();
   await expect(page.getByTestId("station-form")).toHaveCount(0, { timeout: 20_000 });
