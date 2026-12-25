@@ -8,6 +8,7 @@
 import { useCallback } from "react";
 import type { Client } from "../api/client";
 import type { DabChain, DabSnapshot } from "../api/types";
+import { OUTPUTS_TEXT } from "../outputsText";
 import { BROADCAST_TEXT, type BroadcastTexts } from "../broadcastText";
 import type { Language, Texts } from "../i18n";
 import { DabChainCard } from "./DabChain";
@@ -91,7 +92,10 @@ function Ensemble({ own, text, snapshot, old }: { own: BroadcastTexts; text: Tex
 
 export function Dab({ language, text, client }: { language: Language; text: Texts; client: Client }) {
   const own = BROADCAST_TEXT[language];
-  const { channels, chain, old, problem } = useSnapshots<DabSnapshot, DabChain>(useCallback(() => client.dab(), [client]));
+  const { channels, chain, old, problem } = useSnapshots<DabSnapshot, DabChain | (DabChain & { channel: number })[]>(useCallback(async () => {
+    const { data } = await client.dab();
+    return { data: { channels: data.channels, chain: data.chains ?? data.chain } };
+  }, [client]));
   return (
     <section className="broadcast" data-testid="dab">
       <h1>{text.dab}</h1>
@@ -99,7 +103,12 @@ export function Dab({ language, text, client }: { language: Language; text: Text
       <Problem own={own} problem={problem} old={old} text={text} />
       {channels === null && problem === null && <p>{own.loading}</p>}
       {channels?.length === 0 && <p>{own.none}</p>}
-      {typeof chain === "object" && chain !== null && <DabChainCard language={language} text={text} chain={chain} old={old} />}
+      {Array.isArray(chain) ? chain.map((item) => (
+        <div key={item.channel} data-multiplex={item.channel}>
+          <h2>{fill(OUTPUTS_TEXT[language].multiplexN, item.channel)}</h2>
+          <DabChainCard language={language} text={text} chain={item} old={old} />
+        </div>
+      )) : typeof chain === "object" && chain !== null && <DabChainCard language={language} text={text} chain={chain} old={old} />}
       <div className="channels">{channels?.map((snapshot) => <Ensemble key={snapshot.channel} own={own} text={text} snapshot={snapshot} old={old} />)}</div>
     </section>
   );

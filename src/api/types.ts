@@ -552,6 +552,8 @@ type Count = number | null;
 /** The DAB chain service of the server computer, beside the channels of GET /api/v1/telemetry/dab when the server reads it. */
 /** Applying a multiplex to the DAB chain service of the server computer, as the server says it. */
 export interface DabMultiplexView {
+  /** The multiplex this is about; absent with a server of one multiplex. */
+  channel?: number;
   enabled: boolean;
   origin: "SIMULATED";
   link: DabChain["link"] | null;
@@ -598,6 +600,36 @@ export interface ChainAudioSetting {
   silence_after_s: number | null;
   tls_verify: boolean;
   chosen: boolean;
+}
+
+/** One FM or DAB output of GET /api/v1/outputs; null is unknown (also while the output is off). */
+export interface FmOutput {
+  channel: number;
+  enabled: boolean;
+  frequency_hz: number;
+  on_air: boolean | null;
+  quality: Quality | null;
+  name: string | null;
+  deviation_peak_hz: number | null;
+}
+
+export interface DabOutput {
+  channel: number;
+  enabled: boolean;
+  block: string;
+  frequency_hz: number | null;
+  on_air: boolean | null;
+  quality: Quality | null;
+  label: string | null;
+  services: number | null;
+  used_cu: number | null;
+  chain: { link: DabChain["link"]; state: DabChain["state"] } | null;
+}
+
+export interface Outputs {
+  origin: "SIMULATED";
+  fm: FmOutput[];
+  dab: DabOutput[];
 }
 
 export interface DabChain {
