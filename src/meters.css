@@ -78,4 +78,8 @@ p.empty { padding: 1.6rem 1rem; border: 1px dashed var(--line); border-radius: 1
 .sections button { margin: 0 0 -2px; border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: transparent; }
 .sections button[aria-pressed="true"] { border-bottom-color: var(--accent); color: var(--strong); }
 .station-form .form-part { margin: 0 0 0.8rem; }
+.encoder-choice table { border-collapse: collapse; width: 100%; font-size: 0.85rem; }
+.encoder-choice th, .encoder-choice td { text-align: left; vertical-align: top; padding: 0.2rem 0.6rem 0.2rem 0; }
+.encoder-choice th[aria-current="true"] { text-decoration: underline; }
+.encoder-choice details { overflow-x: auto; }
 .switch-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 0.45rem 1rem; }

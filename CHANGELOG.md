@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Streaming stations: the encoder of each station can be chosen (the general one of the service, SYNWAVE-ENCODER or ODR-AudioEnc), with only the options that apply, the reason for what is greyed out, only the channel modes and bit rates the encoder publishes, the psychoacoustic model where it applies, a table of what each encoder can do and the encoder that codes it now. A station service that does not publish its encoders offers no choice and the screen says so. Eight languages.
+
 ## [0.0.9] - New sign-in, professional layout and smooth level meters
 
 - Sign-in screen redone: a centred card with the logo, user name and password in view and the access by token as a second option, show or hide the password and a warning for Caps Lock. Eight languages, with help.

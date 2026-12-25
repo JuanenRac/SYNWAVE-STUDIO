@@ -199,6 +199,7 @@ export function Stations({ language, text, client, me, onAvailable }: {
   const used = report?.capacity.used ?? 0;
   const form = (station: Station | null) => report && (
     <StationForm own={own} more={more} parts={parts} modes={report.channel_modes ?? null} externals={report.external_inputs ?? null} zmqOff={report.network?.zmq_enabled === false} language={language} text={text} start={station ? fieldsOf(station) : EMPTY} adding={station === null} busy={busy}
+      offer={{ installed: report.encoders ?? null, capabilities: report.encoder_capabilities ?? null, general: report.encoder, ...(station?.encoder_in_use ? { inUse: station.encoder_in_use } : {}) }}
       sbr={report.sbr_available === true} tls={report.tls_switch === true} addressOnly={station?.tls === "address_only"} editor={editor} used={used} output={output} problem={problem}
       counted={station && station.enabled ? unitsOf(station.bitrate_kbps, station.protection ?? 3, station.codec) : 0}
       onSave={(fields, picture) => void save(fields, picture)} onCancel={() => open(null)}
