@@ -8,7 +8,8 @@
 import type { Language } from "./i18n";
 
 const english = {
-  tabServer: "Server", tabRadio: "Transmitter", title: "Server configuration",
+  r_wrong_type: "wrong kind of value", r_out_of_range: "outside the limits", r_not_a_choice: "not one of the choices", r_unknown_key: "the server does not know it", r_read_only: "it can only be read", r_no_data_folder: "the server has no data folder to save it in", r_conflict: "it does not fit with the other settings",
+    tabServer: "Server", tabRadio: "Transmitter", title: "Server configuration",
   intro: "Everything the server lets you set. Changes are saved on the server; nothing here turns RF on.",
   loading: "Reading the configuration…", tooOld: "This server does not offer its configuration here. Update SYNWAVE-SERVER.",
   denied: "Only an administrator may see and change the configuration of the server.", failed: "The configuration could not be read.", retry: "Try again",
@@ -31,6 +32,7 @@ export type ServerSettingsTexts = typeof english;
 export const SERVER_SETTINGS_TEXT: Record<Language, ServerSettingsTexts> = {
   en: english,
   es: {
+    r_wrong_type: "tipo de valor incorrecto", r_out_of_range: "fuera de los límites", r_not_a_choice: "no es una de las opciones", r_unknown_key: "el servidor no lo conoce", r_read_only: "solo se puede leer", r_no_data_folder: "el servidor no tiene carpeta de datos donde guardarlo", r_conflict: "no encaja con los demás ajustes",
     tabServer: "Servidor", tabRadio: "Transmisor", title: "Configuración del servidor",
     intro: "Todo lo que el servidor permite ajustar. Los cambios se guardan en el servidor; nada de aquí enciende la RF.",
     loading: "Leyendo la configuración…", tooOld: "Este servidor no ofrece aquí su configuración. Actualice SYNWAVE-SERVER.",
@@ -49,6 +51,7 @@ export const SERVER_SETTINGS_TEXT: Record<Language, ServerSettingsTexts> = {
     k_panel_session_s: "Sesión de la pantalla (PIN)", h_panel_session_s: "Tiempo sin uso tras el que termina una sesión con PIN en la pantalla del equipo.",
   },
   de: {
+    r_wrong_type: "falsche Art von Wert", r_out_of_range: "außerhalb der Grenzen", r_not_a_choice: "keine der Auswahlen", r_unknown_key: "dem Server unbekannt", r_read_only: "nur lesbar", r_no_data_folder: "der Server hat keinen Datenordner zum Speichern", r_conflict: "passt nicht zu den übrigen Einstellungen",
     tabServer: "Server", tabRadio: "Sender", title: "Serverkonfiguration",
     intro: "Alles, was der Server einstellen lässt. Änderungen werden auf dem Server gespeichert; nichts hier schaltet HF ein.",
     loading: "Konfiguration wird gelesen…", tooOld: "Dieser Server bietet seine Konfiguration hier nicht an. Aktualisieren Sie SYNWAVE-SERVER.",
@@ -67,6 +70,7 @@ export const SERVER_SETTINGS_TEXT: Record<Language, ServerSettingsTexts> = {
     k_panel_session_s: "Bildschirmsitzung (PIN)", h_panel_session_s: "Zeit ohne Bedienung, nach der eine PIN-Sitzung am Gerätebildschirm endet.",
   },
   fr: {
+    r_wrong_type: "type de valeur incorrect", r_out_of_range: "hors des limites", r_not_a_choice: "ne fait pas partie des choix", r_unknown_key: "inconnu du serveur", r_read_only: "en lecture seule", r_no_data_folder: "le serveur n'a pas de dossier de données pour l'enregistrer", r_conflict: "incompatible avec les autres réglages",
     tabServer: "Serveur", tabRadio: "Émetteur", title: "Configuration du serveur",
     intro: "Tout ce que le serveur permet de régler. Les changements sont enregistrés sur le serveur ; rien ici n'allume la RF.",
     loading: "Lecture de la configuration…", tooOld: "Ce serveur ne propose pas sa configuration ici. Mettez SYNWAVE-SERVER à jour.",
@@ -85,6 +89,7 @@ export const SERVER_SETTINGS_TEXT: Record<Language, ServerSettingsTexts> = {
     k_panel_session_s: "Session de l'écran (PIN)", h_panel_session_s: "Temps d'inactivité après lequel une session PIN sur l'écran de l'équipement se termine.",
   },
   it: {
+    r_wrong_type: "tipo di valore errato", r_out_of_range: "fuori dai limiti", r_not_a_choice: "non è una delle scelte", r_unknown_key: "sconosciuto al server", r_read_only: "si può solo leggere", r_no_data_folder: "il server non ha una cartella dati in cui salvarlo", r_conflict: "non è compatibile con le altre impostazioni",
     tabServer: "Server", tabRadio: "Trasmettitore", title: "Configurazione del server",
     intro: "Tutto ciò che il server consente di impostare. Le modifiche si salvano sul server; nulla qui accende la RF.",
     loading: "Lettura della configurazione…", tooOld: "Questo server non offre qui la sua configurazione. Aggiornare SYNWAVE-SERVER.",
@@ -103,6 +108,7 @@ export const SERVER_SETTINGS_TEXT: Record<Language, ServerSettingsTexts> = {
     k_panel_session_s: "Sessione dello schermo (PIN)", h_panel_session_s: "Tempo senza uso dopo il quale termina una sessione PIN sullo schermo dell'apparato.",
   },
   ja: {
+    r_wrong_type: "値の種類が違います", r_out_of_range: "範囲外です", r_not_a_choice: "選択肢にありません", r_unknown_key: "サーバーが認識しない項目です", r_read_only: "読み取り専用です", r_no_data_folder: "保存先のデータフォルダーがありません", r_conflict: "他の設定と整合しません",
     tabServer: "サーバー", tabRadio: "送信機", title: "サーバー設定",
     intro: "サーバーで設定できる項目のすべてです。変更はサーバーに保存され、ここで RF がオンになることはありません。",
     loading: "設定を読み込んでいます…", tooOld: "このサーバーは設定を提供していません。SYNWAVE-SERVER を更新してください。",
@@ -121,6 +127,7 @@ export const SERVER_SETTINGS_TEXT: Record<Language, ServerSettingsTexts> = {
     k_panel_session_s: "画面セッション（PIN）", h_panel_session_s: "機器画面の PIN セッションが無操作で終了するまでの時間。",
   },
   zh: {
+    r_wrong_type: "值的类型不对", r_out_of_range: "超出范围", r_not_a_choice: "不在可选项中", r_unknown_key: "服务器不认识该项", r_read_only: "只能读取", r_no_data_folder: "服务器没有可保存它的数据目录", r_conflict: "与其他设置冲突",
     tabServer: "服务器", tabRadio: "发射机", title: "服务器配置",
     intro: "服务器允许设置的全部内容。更改保存在服务器上；这里的任何操作都不会开启射频。",
     loading: "正在读取配置…", tooOld: "该服务器未提供配置。请更新 SYNWAVE-SERVER。",
@@ -139,6 +146,7 @@ export const SERVER_SETTINGS_TEXT: Record<Language, ServerSettingsTexts> = {
     k_panel_session_s: "屏幕会话（PIN）", h_panel_session_s: "设备屏幕上的 PIN 会话在无操作多久后结束。",
   },
   pt: {
+    r_wrong_type: "tipo de valor incorreto", r_out_of_range: "fora dos limites", r_not_a_choice: "não é uma das opções", r_unknown_key: "o servidor não a conhece", r_read_only: "só pode ser lida", r_no_data_folder: "o servidor não tem pasta de dados onde a guardar", r_conflict: "não é compatível com as outras definições",
     tabServer: "Servidor", tabRadio: "Emissor", title: "Configuração do servidor",
     intro: "Tudo o que o servidor permite ajustar. As alterações ficam guardadas no servidor; nada aqui liga a RF.",
     loading: "A ler a configuração…", tooOld: "Este servidor não disponibiliza aqui a sua configuração. Atualize o SYNWAVE-SERVER.",

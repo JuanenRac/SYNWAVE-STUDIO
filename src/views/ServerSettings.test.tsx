@@ -12,6 +12,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { Client } from "../api/client";
 import type { ServerSetting, ServerSettingsView } from "../api/types";
 import { TEXT } from "../i18n";
+import { SERVER_KEY_TEXT, SERVER_KEYS } from "../serverKeyText";
 import { SERVER_SETTINGS_TEXT } from "../serverSettingsText";
 import { parsed, ServerSettings, span } from "./ServerSettings";
 
@@ -90,5 +91,13 @@ describe("the configuration of the server", () => {
     expect(parsed(duration, "59")).toBeUndefined();
     expect(parsed(duration, "600")).toBe(600);
     expect(span(90061)).toBe("1 d 1 h 1 min 1 s");
+  });
+});
+
+describe("the words of the settings of the server", () => {
+  it("has a name and a help for every key in the eight languages", () => {
+    for (const [language, words] of Object.entries(SERVER_KEY_TEXT)) {
+      for (const key of SERVER_KEYS) expect(words[key]?.split("|").filter(Boolean), `${language} ${key}`).toHaveLength(2);
+    }
   });
 });

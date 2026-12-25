@@ -10,6 +10,7 @@ import { useCallback, useEffect, useState } from "react";
 import { ApiFailure, type Client } from "../api/client";
 import type { ServerSetting, ServerSettingValue, ServerSettingsView } from "../api/types";
 import { label, type Language, type Texts } from "../i18n";
+import { SERVER_KEY_TEXT } from "../serverKeyText";
 import { SERVER_SETTINGS_TEXT, type ServerSettingsTexts } from "../serverSettingsText";
 import "../server-settings.css";
 
@@ -45,9 +46,14 @@ export function parsed(item: ServerSetting, typed: string): ServerSettingValue |
   return (item.min !== undefined && value < item.min) || (item.max !== undefined && value > item.max) ? undefined : value;
 }
 
-function Field({ own, item, typed, onType }: { own: ServerSettingsTexts; item: ServerSetting; typed: string | null | undefined; onType: (value: string | null | undefined) => void }) {
-  const name = word(own, "k", item.key) ?? plain(item.key);
-  const help = word(own, "h", item.key);
+/** Name and help of a setting; a key nobody here knows has its own name and no help. */
+function described(language: Language, own: ServerSettingsTexts, key: string): { name: string; help: string | undefined } {
+  const [name, help] = SERVER_KEY_TEXT[language][key]?.split("|") ?? [];
+  return { name: word(own, "k", key) ?? name ?? plain(key), help: word(own, "h", key) ?? help };
+}
+
+function Field({ language, own, item, typed, onType }: { language: Language; own: ServerSettingsTexts; item: ServerSetting; typed: string | null | undefined; onType: (value: string | null | undefined) => void }) {
+  const { name, help } = described(language, own, item.key);
   const shown = typed === undefined ? written(item.value) : typed === null ? written(item.default) : typed;
   const say = (value: ServerSettingValue) => (value === true || value === "true" ? own.yes : value === false || value === "false" ? own.no : written(value) || own.empty);
   const unit = item.unit ?? "";
@@ -129,7 +135,7 @@ export function ServerSettings({ language, text, client }: { language: Language;
     return [key, typed === null || typed === undefined ? null : parsed(item, typed)];
   }));
   const valid = Object.values(changes).every((value) => value !== undefined);
-  const name = (key: string) => word(own, "k", key) ?? key;
+  const name = (key: string) => (items.some((item) => item.key === key) ? described(language, own, key).name : key);
 
   const type = (key: string, value: string | null | undefined) => {
     setNotice(null);
@@ -152,7 +158,8 @@ export function ServerSettings({ language, text, client }: { language: Language;
     } catch (failure) {
       const known = failure instanceof ApiFailure ? failure : null;
       const key = typeof known?.details.key === "string" ? known.details.key : null;
-      const why = typeof known?.details.reason === "string" ? label(text, "acc", known.details.reason) : label(text, "err", known?.code ?? "INTERNAL_FAULT");
+      const reason = typeof known?.details.reason === "string" ? known.details.reason : null;
+      const why = reason === null ? label(text, "err", known?.code ?? "INTERNAL_FAULT") : word(own, "r", reason) ?? label(text, "acc", reason);
       setNotice({ good: false, message: key === null ? why : fill(own.refused, name(key), why) });
     }
     setBusy(false);
@@ -196,7 +203,7 @@ export function ServerSettings({ language, text, client }: { language: Language;
           <fieldset key={group.id} id={`server-group-${group.id}`} data-group={group.id}>
             <legend>{title(group.id)}</legend>
             {word(own, "gh", group.id) && <p className="hint">{word(own, "gh", group.id)}</p>}
-            {group.items.map((item) => <Field key={item.key} own={own} item={item} typed={draft[item.key]} onType={(value) => type(item.key, value)} />)}
+            {group.items.map((item) => <Field key={item.key} language={language} own={own} item={item} typed={draft[item.key]} onType={(value) => type(item.key, value)} />)}
           </fieldset>
         ))}
       </div>
