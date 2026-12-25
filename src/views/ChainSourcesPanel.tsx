@@ -20,6 +20,7 @@ import { VuMeter } from "./VuMeter";
 const POLL_MS = 2000;
 const MISSING = "\u2014";
 const overHttp = (input: string) => /^https?:/.test(input);
+const hlsOverHttps = (input: string) => /^https:.*\.m3u8($|[?#])/i.test(input.trim());
 
 /** A source of the chain as a row of the list, with nothing it does not say. */
 export function chosenOf(item: ChainAudioSetting): ChosenSource {
@@ -155,6 +156,7 @@ export function ChainSourcesPanel({ language, subchannels, client, me = null }: 
                     <>
                       <label className="check"><input type="checkbox" name={`tls-${index}`} checked={item.tls_verify !== false} onChange={(event) => change(index, { tls_verify: event.target.checked })} />{own.tls}</label>
                       {item.tls_verify === false && <p className="problem" role="note">{own.tlsOff}</p>}
+                      {item.tls_verify !== false && hlsOverHttps(item.input) && <p className="problem" role="note">{own.tlsHls}</p>}
                     </>
                   )}
                   <button type="button" data-action="remove-source" onClick={() => setDraft(list.filter((_, at) => at !== index))}>{own.remove}</button>
