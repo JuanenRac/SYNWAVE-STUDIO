@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.1.1] - Choose the encoder of each station and see what each one does
+
 - Listening to a station or to the preview no longer breaks up when the server is busy: the player keeps a cushion of 1.2 seconds (before, 0.25) and accepts up to 3.5 seconds waiting. The sound starts about a second later.
 
 ## [0.1.0] - Choose the encoder of each station and see what each one does
