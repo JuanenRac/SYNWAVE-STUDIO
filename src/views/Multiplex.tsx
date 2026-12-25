@@ -20,6 +20,7 @@ import { STATION_EDITOR_TEXT } from "../stationEditorText";
 import { ApplyMultiplex } from "./ApplyMultiplex";
 import { CapacityBar } from "./CapacityBar";
 import { ChainNetworkPanel } from "./ChainNetworkPanel";
+import { ChainSourcesPanel } from "./ChainSourcesPanel";
 
 const fill = (template: string, ...values: (string | number)[]) =>
   values.reduce<string>((done, value, index) => done.replace(`{${index}}`, String(value)), template);
@@ -261,6 +262,7 @@ export function Multiplex({ language, client, me = null }: { language: Language;
         </ul>
       )}
       <ChainNetworkPanel language={language} subchannels={doc.subchannels.map((item) => item.id)} client={client} me={me} />
+      <ChainSourcesPanel language={language} subchannels={doc.subchannels.map((item) => item.id)} client={client} me={me} />
       {client && <ApplyMultiplex language={language} text={TEXT[language]} client={client} me={me} conf={found.length === 0 ? toMuxConfig(doc) : null} />}
     </section>
   );

@@ -18,7 +18,7 @@ import {
   type Capabilities, type LevelCeiling, type Destination, type NodeList, type InputModuleList, type QuantityCatalog, type HistorySeries, type HistoryExport,
   type FmSnapshot, type DabSnapshot, type DabChain, DabMultiplexView, type SettingsCatalog, type SettingsView,
   type AnalyzerAnswer, type AnalyzerCheck, type AnalyzerDocument, type AnalyzerSummary, type NotificationsView, type SupervisorService,
-  type StationFields, type StationSwitches, type StationsView, type StationLevelsView, type Ensemble,
+  type ChosenSource, type StationFields, type StationSwitches, type StationsView, type StationLevelsView, type Ensemble,
 } from "./types";
 
 export type FailureCode = ApiCode | "NETWORK";
@@ -146,6 +146,11 @@ export class Client {
   /** The order of a person, once confirmed: the network settings of the DAB chain service, whole; the multiplex in use stays. */
   applyDabNetwork(network: ChainNetwork) {
     return this.order<DabMultiplexView>("/api/v1/dab/multiplex", "multiplex.apply", "multiplex", { network, confirm: true });
+  }
+
+  /** The order of a person, once confirmed: the audio sources chosen here, the whole list; the multiplex in use stays. */
+  applyDabSources(sources: ChosenSource[]) {
+    return this.order<DabMultiplexView>("/api/v1/dab/multiplex", "multiplex.apply", "multiplex", { sources, confirm: true });
   }
 
   /** The order of a person, once confirmed: the configuration that ran before the last one kept. */

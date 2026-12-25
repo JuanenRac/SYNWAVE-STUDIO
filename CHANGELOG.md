@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Multiplex page: editor of the audio sources of the DAB chain (file, stream, sound card, AES67 or RTP, channel modes of each codec, SBR, silence report, TLS certificate check), applied through the server after a confirmation and with its switch, and a table of the sources in use with codec, input, channel mode, audio state, restarts and VU levels; a user who only reads gets no address.
 - RF analyzer: the DAB and FM spectra drawn against their masks, the transmitters identified (TII) with level and delay, and a card with the limits that raise alarms (switch and value of each), the switches of the analysis and the SIMULATED faults of the synthetic signal; eight languages, help included. Needs a server and an analyzer that offer them; tried with stand-ins and the simulation only.
 
 - README (eight languages) and architecture page: what the repository does today and the current number of automated tests.
