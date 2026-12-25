@@ -14,7 +14,7 @@ export const it: Texts = {
   loginTitle: "Accesso", loginIntro: "Usa un token del file di sicurezza del server.",
   serverTooOld: "Questo server non sa dire di chi è il token. Aggiorna SYNWAVE-SERVER.",
   token: "Token", remember: "Ricordami in questo browser",
-  rememberHint: "Senza la spunta il token resta solo in memoria e sparisce alla chiusura della pagina.",
+  rememberHint: "Senza la spunta la sessione resta solo in memoria e sparisce alla chiusura della pagina.",
   signIn: "Entra", signingIn: "Accesso in corso…", signOut: "Esci",
 
   connected: "In diretta", reconnecting: "Canale in diretta chiuso; interrogazione ogni 2 s", offline: "Il server non risponde",

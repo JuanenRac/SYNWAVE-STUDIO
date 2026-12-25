@@ -134,6 +134,7 @@ try {
   await page.selectOption('select[name="language"]', "en");
   await shot("sign-in");
 
+  await page.check('input[name="by-token"]');
   await page.fill('input[name="token"]', token);
   await page.click('button[type="submit"]');
   await page.locator('[data-testid="health"]').filter({ hasText: /online/i }).waitFor();
@@ -222,7 +223,6 @@ try {
   await addUser("demo-engineer-2", "engineer");
   await addUser("demo-viewer", "viewer");
   await page.click('[data-testid="sign-out"]');
-  await page.check('input[name="by-password"]');
   await page.fill('input[name="user"]', "demo-admin");
   await page.fill('input[name="password"]', password);
   await shot("sign-in-password");

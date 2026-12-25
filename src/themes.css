@@ -175,3 +175,11 @@ span.confirm button { margin: 0; }
 .stations fieldset input, .stations fieldset select { max-width: 100%; }
 .stations .card { min-width: 0; overflow-wrap: anywhere; }
 .stations meter { flex: 1 1 6rem; }
+
+/* ---- the readings' own bars drawn as segments of light, like the instruments ---- */
+.equipment meter, .broadcast meter, .multiplex meter { appearance: none; height: 0.75rem; border: 1px solid var(--line); border-radius: 3px; background: var(--bg); overflow: hidden; }
+.equipment meter::-webkit-meter-bar, .broadcast meter::-webkit-meter-bar, .multiplex meter::-webkit-meter-bar { height: 0.75rem; border: 0; border-radius: 0; background: repeating-linear-gradient(90deg, var(--line) 0 4px, transparent 4px 6px) var(--bg); }
+.equipment meter::-webkit-meter-optimum-value, .broadcast meter::-webkit-meter-optimum-value, .multiplex meter::-webkit-meter-optimum-value { background: repeating-linear-gradient(90deg, var(--accent) 0 4px, var(--bg) 4px 6px); transition: width 0.4s linear; }
+.equipment meter::-moz-meter-bar, .broadcast meter::-moz-meter-bar, .multiplex meter::-moz-meter-bar { background: repeating-linear-gradient(90deg, var(--accent) 0 4px, var(--bg) 4px 6px); }
+.fm-gauges { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 0.6rem; margin: 0.6rem 0; }
+.pending-area { max-width: 48rem; padding: 2.5rem 1.5rem; border: 1px dashed var(--line); border-radius: 14px; background: var(--surface); color: var(--muted); text-align: center; font-weight: 600; }

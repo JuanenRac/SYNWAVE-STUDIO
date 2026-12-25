@@ -65,6 +65,7 @@ async function start() {
 
 async function signIn(remember = false, token = "good-token") {
   await start();
+  await click('input[name="by-token"]');
   type('input[name="token"]', token);
   if (remember) await click('input[name="remember"]');
   await click('button[type="submit"]');

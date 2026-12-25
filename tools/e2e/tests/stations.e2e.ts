@@ -147,7 +147,6 @@ test("a multiplex of ten streaming stations is made, changed, played, listened t
   });
 
   await page.goto(stack.url);
-  await page.locator('input[name="by-password"]').check();
   await page.locator('input[name="user"]').fill("builder");
   await page.locator('input[name="password"]').fill(PASSWORD);
   await page.locator('form.login button[type="submit"]').click();

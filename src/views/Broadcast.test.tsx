@@ -69,7 +69,7 @@ describe("the FM panel", () => {
     expect(box.querySelector('[data-testid="simulated"]')!.textContent).toContain(TEXT.en.simulatedReading);
     expect(facts("carrier")).toEqual(["100.50 MHz", "No"]);
     expect([...box.querySelectorAll('[data-testid="level-value"]')].map((item) => item.textContent)).toEqual(["-12 dBFS", "—"]);
-    expect(box.querySelectorAll(".level meter")).toHaveLength(1);
+    expect(box.querySelectorAll('[data-testid="vu"]')).toHaveLength(1);
     expect(facts("mpx").at(-1)).toBe("—");
     expect(facts("rds")).toContain("EXAMPLE");
     // PTY 0 is a real value and stays a zero; a TA that is not known is a dash.

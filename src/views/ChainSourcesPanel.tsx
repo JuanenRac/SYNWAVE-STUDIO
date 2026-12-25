@@ -196,7 +196,7 @@ export function ChainSourcesPanel({ language, subchannels, client, me = null }: 
                         <td>{item.channel_mode === null ? MISSING : own[`m_${item.channel_mode}`]}</td>
                         <td data-audio={found?.audio?.state ?? "unknown"}>{found?.audio ? own[`a_${found.audio.state}`] : MISSING}</td>
                         <td>{found?.audio?.restarts ?? MISSING}</td>
-                        <td><VuMeter levels={levelsOf(found?.audio?.level)} own={meter} left={`L ${item.subchannel}`} right={`R ${item.subchannel}`} /></td>
+                        <td><VuMeter compact simulated levels={levelsOf(found?.audio?.level)} stamp={found?.audio?.level} own={meter} left={`L ${item.subchannel}`} right={`R ${item.subchannel}`} /></td>
                         <td>
                           {item.chosen ? own.fromHere : own.fromFile}
                           {!item.chosen && allowed && item.input !== null && (

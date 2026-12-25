@@ -4,6 +4,12 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Sign-in screen redone: a centred card with the logo, user name and password in view and the access by token as a second option, show or hide the password and a warning for Caps Lock. Eight languages, with help.
+- New frame: menu with the logo that can be folded (kept in the browser), name of the section in the top bar, a foot bar with host, link, version, simulation, user, sign-out and clock, and a head with figures on the dashboard that open their area. Eight languages.
+- Levels console on the dashboard fed by the level stream of the server: meters per source and chain, deviation and multiplex power. It can be hidden (kept in the browser). Needs a SYNWAVE-SERVER with the level stream.
+- Level meters rebuilt: canvas instruments that move at the frame rate of the screen with real ballistics (VU needle and PPM bar), peak hold, clip lamp, scale in dBFS with zones, stereo. Without readings they show none and computed readings are marked as simulated. The VU needles can be switched off and the level of 0 VU chosen (-18 dBFS from the factory); both are kept in the browser. The same component in both Studios.
+- FM area: audio meters and gauges for deviation, pilot and multiplex power; the bars of the readings are drawn as segments.
+
 ## [0.0.8] - Certificate check for each streaming station
 
 - CI: the CodeQL actions are updated to their current revision, and TypeScript is updated to 7.1.2.

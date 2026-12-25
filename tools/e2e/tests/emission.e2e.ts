@@ -64,7 +64,6 @@ test.afterAll(async () => {
 
 test("arm, read the summary, activate and stop, each confirmed by a reading", async ({ page }) => {
   await page.goto(stack.url);
-  await page.locator('input[name="by-password"]').check();
   await page.locator('input[name="user"]').fill("onair");
   await page.locator('input[name="password"]').fill(PASSWORD);
   await page.locator('form.login button[type="submit"]').click();

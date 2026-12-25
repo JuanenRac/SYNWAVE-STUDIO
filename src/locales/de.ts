@@ -14,7 +14,7 @@ export const de: Texts = {
   loginTitle: "Anmelden", loginIntro: "Verwenden Sie ein Token aus der Sicherheitsdatei des Servers.",
   serverTooOld: "Dieser Server kann nicht sagen, wem das Token gehört. Aktualisieren Sie SYNWAVE-SERVER.",
   token: "Token", remember: "In diesem Browser merken",
-  rememberHint: "Ohne Haken bleibt das Token nur im Speicher und ist beim Schließen der Seite weg.",
+  rememberHint: "Ohne Haken bleibt die Sitzung nur im Speicher und ist beim Schließen der Seite weg.",
   signIn: "Anmelden", signingIn: "Anmeldung läuft…", signOut: "Abmelden",
 
   connected: "Live", reconnecting: "Live-Kanal geschlossen; Abfrage alle 2 s", offline: "Keine Antwort vom Server",

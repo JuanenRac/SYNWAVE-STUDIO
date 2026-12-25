@@ -5,7 +5,10 @@
 // =============================================================================
 import { useState, type FormEvent } from "react";
 import type { FailureCode, Session } from "../api/client";
-import { label, type Texts } from "../i18n";
+import { label, type Language, type Texts } from "../i18n";
+import { SIGN_IN_TEXT } from "../signInText";
+import { PasswordField } from "./PasswordField";
+import "../signin.css";
 
 export interface Credentials {
   user: string;
@@ -13,8 +16,9 @@ export interface Credentials {
   code: string;
 }
 
-export function Login({ text, busy, error, reason, onSignIn, onPassword }: {
+export function Login({ text, language, busy, error, reason, onSignIn, onPassword }: {
   text: Texts;
+  language: Language;
   busy: boolean;
   error: FailureCode | null;
   /** Why signing in with a password was refused. */
@@ -24,7 +28,8 @@ export function Login({ text, busy, error, reason, onSignIn, onPassword }: {
 }) {
   const [token, setToken] = useState("");
   const [remember, setRemember] = useState(false);
-  const [byPassword, setByPassword] = useState(false);
+  const [byToken, setByToken] = useState(false);
+  const byPassword = !byToken;
   const [user, setUser] = useState("");
   const [password, setPassword] = useState("");
   const [code, setCode] = useState("");
@@ -35,23 +40,20 @@ export function Login({ text, busy, error, reason, onSignIn, onPassword }: {
       if (user.trim() && password) onPassword({ user: user.trim(), password, code: code.trim() }, remember);
     } else if (token.trim()) onSignIn({ token: token.trim() }, remember);
   };
+  const own = SIGN_IN_TEXT[language];
   return (
     <form className="login" onSubmit={submit}>
+      <div className="login-orbit" aria-hidden="true"><img src="/icon.svg" alt="" width="66" height="66" /></div>
+      <p className="eyebrow">{own.tagline}</p>
+      <p className="login-brand">SYN<span>WAVE</span> Studio</p>
       <h1>{text.loginTitle}</h1>
-      <label className="check">
-        <input name="by-password" type="checkbox" checked={byPassword} onChange={(event) => setByPassword(event.target.checked)} />
-        {text.byPassword}
-      </label>
       {byPassword ? (
         <>
           <label>
             {text.userName}
             <input name="user" value={user} autoComplete="username" required onChange={(event) => setUser(event.target.value)} />
           </label>
-          <label>
-            {text.password}
-            <input name="password" type="password" value={password} autoComplete="current-password" required onChange={(event) => setPassword(event.target.value)} />
-          </label>
+          <PasswordField label={text.password} name="password" value={password} autoComplete="current-password" onChange={setPassword} {...own} />
           {askCode && (
             <label>
               {text.codeOrRecovery}
@@ -62,10 +64,7 @@ export function Login({ text, busy, error, reason, onSignIn, onPassword }: {
       ) : (
         <>
           <p>{text.loginIntro}</p>
-          <label>
-            {text.token}
-            <input name="token" type="password" value={token} autoComplete="current-password" required onChange={(event) => setToken(event.target.value)} />
-          </label>
+          <PasswordField label={text.token} name="token" value={token} autoComplete="current-password" onChange={setToken} {...own} />
         </>
       )}
       <label className="check">
@@ -77,6 +76,12 @@ export function Login({ text, busy, error, reason, onSignIn, onPassword }: {
       {byPassword && reason && <p role="alert" className="problem">{label(text, "acc", reason)}</p>}
       {error && !(byPassword && reason) && <p role="alert" className="problem">{error === "NOT_FOUND" ? text.serverTooOld : label(text, "err", error)}</p>}
       <button type="submit" disabled={busy}>{busy ? text.signingIn : text.signIn}</button>
+      {/* The other way in: a token of the security file, for setting up and for service. */}
+      <label className="check login-other">
+        <input name="by-token" type="checkbox" checked={byToken} onChange={(event) => setByToken(event.target.checked)} />
+        {own.byToken}
+      </label>
+      <p className="login-note">{text.noTransmit}</p>
     </form>
   );
 }

@@ -14,7 +14,7 @@ export const ja: Texts = {
   loginTitle: "サインイン", loginIntro: "サーバーのセキュリティファイルにあるトークンを使います。",
   serverTooOld: "このサーバーはトークンの持ち主を答えられません。SYNWAVE-SERVER を更新してください。",
   token: "トークン", remember: "このブラウザーに記憶する",
-  rememberHint: "チェックしなければトークンはメモリーにのみ保持され、ページを閉じると消えます。",
+  rememberHint: "チェックしなければセッションはメモリーにのみ保持され、ページを閉じると消えます。",
   signIn: "サインイン", signingIn: "サインイン中…", signOut: "サインアウト",
 
   connected: "ライブ", reconnecting: "ライブ接続が切れています。2 秒ごとに問い合わせます", offline: "サーバーから応答がありません",

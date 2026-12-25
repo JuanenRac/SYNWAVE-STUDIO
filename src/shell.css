@@ -1,0 +1,56 @@
+/* SYNWAVE-STUDIO - src/shell.css
+   Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+   GPL-3.0-or-later - see LICENSE */
+/* The frame around the screens: the brand and its menu, the top bar, the foot bar, and the head of the dashboard.
+   The selectors carry the frame's own names twice where they must win over the shared rules of design.css. */
+div.shell { grid-template-rows: auto auto 1fr auto; min-height: 100vh;
+  background: radial-gradient(circle at 75% -10%, color-mix(in srgb, var(--accent) 16%, transparent) 0, transparent 40%), var(--bg); }
+div.shell[data-menu="collapsed"] { grid-template-columns: 4.2rem minmax(0, 1fr); }
+div.shell > aside.sidebar { grid-row: 1 / 5; background: linear-gradient(180deg, var(--surface), color-mix(in srgb, var(--surface) 40%, var(--bg))); }
+div.shell .sidebar .brand { display: flex; align-items: center; gap: 0.6rem; padding: 0.7rem 0.7rem; }
+.brand-mark { flex: none; display: block; width: 2.5rem; height: 2.5rem; border-radius: 0.6rem; box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 45%, transparent); }
+div.shell .brand .brand-name { display: grid; min-width: 0; }
+div.shell .brand .brand-name strong { font-size: 1.05rem; }
+.brand-name small { font: 500 0.58rem ui-monospace, Consolas, monospace; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+div.shell .brand button.menu-toggle { margin: 0 0 0 auto; width: 1.9rem; min-height: 1.9rem; padding: 0; font-size: 1.1rem; }
+div.shell[data-menu="collapsed"] .brand { flex-direction: column; }
+div.shell[data-menu="collapsed"] .brand-name, div.shell[data-menu="collapsed"] .nav-title, div.shell[data-menu="collapsed"] .sidebar nav button span { display: none; }
+div.shell[data-menu="collapsed"] .brand button.menu-toggle { margin: 0; }
+div.shell[data-menu="collapsed"] .sidebar nav button { justify-content: center; padding: 0.45rem 0; }
+div.shell > header { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid color-mix(in srgb, var(--accent) 55%, transparent); }
+.top-title { display: flex; align-items: center; gap: 0.55rem; font-size: 1.05rem; font-weight: 700; color: var(--strong); margin-right: 0.5rem; }
+.top-title .area-icon { color: var(--accent); width: 22px; height: 22px; }
+div.shell > footer.statusbar { grid-column: 2; position: sticky; bottom: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 1.2rem; padding: 0.3rem 1.25rem; border-top: 1px solid color-mix(in srgb, var(--line) 55%, transparent); background: var(--surface); color: var(--muted); font: 600 0.66rem ui-monospace, Consolas, monospace; letter-spacing: 0.1em; text-transform: uppercase; }
+.statusbar strong { color: var(--strong); }
+.statusbar-host { padding: 0.15rem 0.6rem; border: 1px solid color-mix(in srgb, var(--line) 70%, transparent); border-radius: 5px; text-transform: none; }
+.statusbar-link::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 0.4rem; border-radius: 50%; background: #2ecc71; box-shadow: 0 0 8px #2ecc71; }
+.statusbar-link[data-linked="false"]::before { background: var(--alarm); box-shadow: 0 0 8px var(--alarm); }
+.statusbar-sim { border: 1px dashed #ffb000; border-radius: 5px; padding: 0 0.5rem; color: var(--strong); }
+.statusbar-space { flex: 1 1 auto; }
+.statusbar .user { text-transform: none; }
+div.shell .statusbar button { margin: 0; min-height: 1.6rem; font-size: 0.72rem; }
+.statusbar time { font-size: 1rem; color: var(--strong); font-variant-numeric: tabular-nums; }
+@media (max-width: 62rem) {
+  div.shell, div.shell[data-menu="collapsed"] { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto 1fr auto; }
+  div.shell > aside.sidebar, div.shell > footer.statusbar { grid-column: 1; grid-row: auto; }
+  div.shell .brand button.menu-toggle, .top-title { display: none; }
+  div.shell > footer.statusbar { position: static; }
+}
+
+/* ---- the head of the dashboard: its title stays for readers of the screen ---- */
+.hero { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1.2rem; margin-bottom: 0.7rem; padding: 0.9rem 1.2rem; border: 1px solid color-mix(in srgb, var(--accent) 60%, transparent); border-radius: 16px;
+  background: linear-gradient(105deg, color-mix(in srgb, var(--accent) 26%, var(--surface)), var(--surface) 55%); }
+.hero-mark .area-icon { width: 44px; height: 44px; color: var(--strong); }
+.hero p { margin: 0; }
+.hero-title { font-size: 1.35rem; font-weight: 800; font-style: italic; text-transform: uppercase; letter-spacing: 0.02em; color: var(--strong); }
+.hero-text { font-size: 0.8rem; color: var(--muted); }
+.hero-state { margin-left: auto; display: grid; padding: 0.4rem 1.2rem; border-radius: 12px; background: var(--bg); border: 1px solid color-mix(in srgb, var(--line) 70%, transparent); }
+.hero-state span { font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.hero-state strong { font-size: 1.15rem; text-transform: uppercase; color: var(--strong); }
+.metric-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr)); gap: 0.5rem; margin-bottom: 0.9rem; }
+div.shell .metric-strip button.metric { display: grid; justify-items: start; gap: 0.1rem; margin: 0; padding: 0.55rem 0.75rem; text-align: left; border-radius: 12px; background: linear-gradient(150deg, var(--surface), color-mix(in srgb, var(--surface) 55%, var(--bg))); }
+.metric-name { display: flex; align-items: center; gap: 0.4rem; font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.metric-name .area-icon { width: 14px; height: 14px; }
+.metric strong { font-size: 1.5rem; line-height: 1.15; color: var(--strong); font-variant-numeric: tabular-nums; }
+.metric small { min-height: 1em; font-size: 0.68rem; color: var(--muted); }
+div.shell .metric-strip button.metric[data-alarm] { border: 2px solid var(--alarm); }

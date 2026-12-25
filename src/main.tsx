@@ -9,6 +9,7 @@ import { App } from "./App";
 import { applyTheme, savedTheme } from "./theme";
 import "./themes.css";
 import "./design.css";
+import "./instruments/instruments.css";
 
 // Before the first drawing, so the page does not flash in the main theme when another one was chosen.
 applyTheme(savedTheme());

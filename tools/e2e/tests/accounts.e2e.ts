@@ -34,13 +34,12 @@ const user = (name: string) => page.locator(`li[data-user="${name}"]`);
 const security = () => page.getByTestId("security");
 
 async function withToken(token: string) {
+  await page.locator('input[name="by-token"]').check();
   await page.locator('input[name="token"]').fill(token);
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
 }
 
 async function signIn(name: string, password: string) {
-  const byPassword = page.locator('input[name="by-password"]');
-  await byPassword.check();
   await page.locator('input[name="user"]').fill(name);
   await page.locator('input[name="password"]').fill(password);
   await page.getByRole("button", { name: "Sign in", exact: true }).click();

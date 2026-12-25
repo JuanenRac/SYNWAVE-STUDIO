@@ -14,7 +14,7 @@ export const pt: Texts = {
   loginTitle: "Iniciar sessão", loginIntro: "Use um token do ficheiro de segurança do servidor.",
   serverTooOld: "Este servidor não sabe dizer de quem é o token. Atualize o SYNWAVE-SERVER.",
   token: "Token", remember: "Memorizar neste navegador",
-  rememberHint: "Sem a marca, o token fica apenas em memória e desaparece ao fechar a página.",
+  rememberHint: "Sem a marca, a sessão fica apenas em memória e desaparece ao fechar a página.",
   signIn: "Entrar", signingIn: "A entrar…", signOut: "Sair",
 
   connected: "Em direto", reconnecting: "Canal em direto fechado; consulta a cada 2 s", offline: "O servidor não responde",

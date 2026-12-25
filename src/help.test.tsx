@@ -97,6 +97,7 @@ describe("the help in Studio", () => {
     await flush();
     await click('[data-action="screen-help"]');
     expect(find("article[data-topic]").dataset.topic).toBe("signin");
+    await click('input[name="by-token"]');
     type('input[name="token"]', "good-token");
     await click('button[type="submit"]');
     for (const area of AREAS) {
