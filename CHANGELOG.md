@@ -4,6 +4,12 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Every password, passphrase and token field has an eye that shows what is typed and hides it again; a test stops a secret field without one.
+- The language of a service (live stations and multiplex file) is chosen among all the codes of ETSI TS 101 756, with a search by name or code. The languages of the screen stay eight.
+- Server restart from Studio waits until the server answers again and asks to sign in again, and says why a restart was refused (switched off, not possible, or too soon after a start).
+- Maintenance switches the RF analyzer service of the computer on or off, with a confirmation.
+- Configuration of the server: the new settings of updates, sign-in, audit and addresses, with their names in eight languages. An address of which only a part is shown is sent only when a new one is written, and can be switched off.
+- Backups: check a file without restoring it; after a restore, the server settings that wait for a restart or could not be taken are said.
 - Screenshots of the README taken again from the current Studio: new sign-in and frame, level meters, the encoder of each station, the settings of the server, About, Validation, Synchronisation, Network and the live spectrum of the RF analyzer. All values in them are simulated.
 
 ## [0.1.2] - Choose the encoder of each station and see what each one does

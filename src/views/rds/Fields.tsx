@@ -5,6 +5,7 @@
 // =============================================================================
 // The pieces the editor is made of: a field with its help, a switch and a panel.
 import { useId, type ReactNode } from "react";
+import { SecretInput } from "../SecretInput";
 
 export function Panel({ title, help, children, name }: { title: string; help?: string; children: ReactNode; name: string }) {
   return (
@@ -16,16 +17,20 @@ export function Panel({ title, help, children, name }: { title: string; help?: s
   );
 }
 
-export function Field({ name, label, help, value, max, type = "text", min, step, warning, onChange }: {
-  name: string; label: string; help?: string; value: string | number; max?: number; type?: string; min?: number; step?: number;
+export function Field({ name, label, help, value, max, type = "text", secret, min, step, warning, onChange }: {
+  name: string; label: string; help?: string; value: string | number; max?: number; type?: string; secret?: boolean; min?: number; step?: number;
   warning?: string; onChange: (value: string) => void;
 }) {
   const id = useId();
   return (
     <div className="rds-field">
       <label>{label}
-        <input name={name} type={type} min={min} max={type === "number" ? max : undefined} step={step} maxLength={type === "number" ? undefined : max}
-          value={value} spellCheck={false} aria-describedby={help ? id : undefined} onChange={(event) => onChange(event.target.value)} />
+        {secret ? (
+          <SecretInput name={name} maxLength={max} value={value} aria-describedby={help ? id : undefined} onChange={(event) => onChange(event.target.value)} />
+        ) : (
+          <input name={name} type={type} min={min} max={type === "number" ? max : undefined} step={step} maxLength={type === "number" ? undefined : max}
+            value={value} spellCheck={false} aria-describedby={help ? id : undefined} onChange={(event) => onChange(event.target.value)} />
+        )}
       </label>
       {help && <small id={id}>{help}</small>}
       {warning && <small className="rds-warning" role="status">{warning}</small>}

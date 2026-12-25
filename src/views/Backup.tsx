@@ -7,9 +7,11 @@
 // is only saved here; restoring asks for its passphrase and a confirmation.
 import { useState, type FormEvent } from "react";
 import type { Client } from "../api/client";
-import type { BackupDocument } from "../api/types";
-import type { Texts } from "../i18n";
+import type { BackupCheck, BackupDocument, BackupRestored } from "../api/types";
+import { BACKUP_TEXT } from "../backupText";
+import type { Language, Texts } from "../i18n";
 import { refusal } from "./refusal";
+import { SecretInput } from "./SecretInput";
 
 function save(document_: BackupDocument): void {
   const url = URL.createObjectURL(new Blob([JSON.stringify(document_)], { type: "application/json" }));
@@ -20,7 +22,23 @@ function save(document_: BackupDocument): void {
   URL.revokeObjectURL(url);
 }
 
-export function Backup({ text, client }: { text: Texts; client: Client }) {
+/** What a restore left to be known: settings that wait for a restart and settings this computer could not take. */
+export function RestoredNotice({ language, restored }: { language: Language; restored: BackupRestored }) {
+  const own = BACKUP_TEXT[language];
+  const left = restored.settings_left_out ?? [];
+  return (
+    <div role="status" data-testid="restored">
+      <p>{own.restored}</p>
+      {restored.restart_pending === true && <p>{own.restartPending}</p>}
+      {left.length > 0 && <p>{own.leftOut.replace("{0}", left.join(", "))}</p>}
+    </div>
+  );
+}
+
+export function Backup({ language, text, client, onRestored }: { language: Language; text: Texts; client: Client; onRestored?: (restored: BackupRestored) => void }) {
+  const own = BACKUP_TEXT[language];
+  const [checked, setChecked] = useState<BackupCheck | null>(null);
+  const [restored, setRestored] = useState<BackupRestored | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
@@ -33,10 +51,14 @@ export function Backup({ text, client }: { text: Texts; client: Client }) {
     setError(null);
     setDone(false);
     setAsked(false);
+    setChecked(null);
+    setRestored(null);
     try {
-      await run();
-      setDone(true);
-      setPassphrase("");
+      const keepPassphrase = await run();
+      if (keepPassphrase !== true) {
+        setDone(true);
+        setPassphrase("");
+      }
     } catch (failure) {
       setError(failure instanceof SyntaxError ? text.acc_bad_backup : refusal(text, failure));
     }
@@ -53,16 +75,28 @@ export function Backup({ text, client }: { text: Texts; client: Client }) {
       <h2>{text.bakTitle}</h2>
       <p className="hint">{text.bakIntro}</p>
       {error && <p role="alert" className="problem">{error}</p>}
-      {done && <p role="status">{text.doneNote}</p>}
+      {done && restored === null && <p role="status">{text.doneNote}</p>}
+      {checked && <p role="status" data-testid="backup-checked">{own.checked.replace("{0}", String(checked.users)).replace("{1}", String(checked.audit_entries)).replace("{2}", String(checked.server_settings ?? 0))}</p>}
+      {restored && <RestoredNotice language={language} restored={restored} />}
       <form onSubmit={make}>
-        <label>{text.passphrase}<input name="passphrase" type="password" autoComplete="off" value={passphrase} onChange={(event) => setPassphrase(event.target.value)} /></label>
+        <label>{text.passphrase}<SecretInput name="passphrase" autoComplete="off" value={passphrase} onChange={(event) => setPassphrase(event.target.value)} /></label>
         <button type="submit" data-action="backup-create" disabled={busy || passphrase.length < 12}>{text.bakCreate}</button>
-        <label>{text.bakFile}<input type="file" name="backup" accept=".swbk" onChange={(event) => setFile(event.target.files?.[0] ?? null)} /></label>
+        <label>{text.bakFile}<input type="file" name="backup" accept=".swbk" onChange={(event) => { setFile(event.target.files?.[0] ?? null); setChecked(null); }} /></label>
+        <button type="button" data-action="backup-verify" disabled={busy || !file || passphrase.length < 12}
+          onClick={() => file && void order(async () => {
+            setChecked((await client.verifyBackup(passphrase, JSON.parse(await file.text()) as unknown)).data);
+            // The passphrase stays, to restore the file that was just checked.
+            return true;
+          })}>{own.check}</button>
         {asked ? (
           <span className="confirm" role="alertdialog" aria-label={text.bakConfirm}>
             <span>{text.bakConfirm}</span>
             <button type="button" data-action="backup-restore-confirm" disabled={busy}
-              onClick={() => file && void order(async () => client.restoreBackup(passphrase, JSON.parse(await file.text()) as unknown))}>{text.confirm}</button>
+              onClick={() => file && void order(async () => {
+                const said = (await client.restoreBackup(passphrase, JSON.parse(await file.text()) as unknown)).data;
+                setRestored(said);
+                onRestored?.(said);
+              })}>{text.confirm}</button>
             <button type="button" onClick={() => setAsked(false)}>{text.cancel}</button>
           </span>
         ) : (

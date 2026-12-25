@@ -12,7 +12,9 @@ import type { Language, Texts } from "../i18n";
 import { SERVER_SETTINGS_TEXT } from "../serverSettingsText";
 import { ServerSettings } from "./ServerSettings";
 
-export function ConfigurationArea({ language, text, client, me, children }: { language: Language; text: Texts; client: Client; me: Identity | null; children: ReactNode }) {
+export function ConfigurationArea({ language, text, client, me, onRestarted, children }: {
+  language: Language; text: Texts; client: Client; me: Identity | null; onRestarted?: () => void; children: ReactNode;
+}) {
   const own = SERVER_SETTINGS_TEXT[language];
   const [tab, setTab] = useState<"server" | "radio">("server");
   if (me?.role !== "administrator") return <>{children}</>;
@@ -23,7 +25,7 @@ export function ConfigurationArea({ language, text, client, me, children }: { la
           <button key={id} type="button" role="tab" data-tab={id} aria-selected={tab === id} onClick={() => setTab(id)}>{id === "server" ? own.tabServer : own.tabRadio}</button>
         ))}
       </div>
-      <div hidden={tab !== "server"}><ServerSettings language={language} text={text} client={client} /></div>
+      <div hidden={tab !== "server"}><ServerSettings language={language} text={text} client={client} onRestarted={onRestarted} /></div>
       <div hidden={tab !== "radio"}>{children}</div>
     </>
   );

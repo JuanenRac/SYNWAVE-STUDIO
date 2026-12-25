@@ -11,6 +11,7 @@ import { ROLES, type Account, type AuditCheck, type AuditEntry, type Identity, t
 import { label, type Texts } from "../i18n";
 import { QrCode } from "./QrCode";
 import { refusal } from "./refusal";
+import { SecretInput } from "./SecretInput";
 
 type Run = (order: () => Promise<unknown>) => Promise<boolean>;
 
@@ -26,7 +27,7 @@ function Password({ name, title }: { name: string; title: string }) {
   return (
     <label>
       {title}
-      <input name={name} type="password" autoComplete={name === "current" ? "current-password" : "new-password"} required />
+      <SecretInput name={name} autoComplete={name === "current" ? "current-password" : "new-password"} required />
     </label>
   );
 }

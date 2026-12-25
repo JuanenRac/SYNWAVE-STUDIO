@@ -14,10 +14,9 @@ import { fill, type EditorTexts } from "../../multiplexEditorText";
 import type { StationEditorTexts } from "../../stationEditorText";
 import type { StationTexts } from "../../stationsText";
 import { Ask } from "./Ask";
+import { LanguageCodeSelect } from "../LanguageCodeSelect";
 import { EncoderChoice, encoderName, type EncoderOffer } from "./EncoderChoice";
 
-/** ETSI codes of the languages offered; the names come from the browser. */
-const LANGUAGES: readonly [number, string][] = [[10, "es"], [3, "ca"], [13, "eu"], [19, "gl"], [9, "en"], [15, "fr"], [8, "de"], [21, "it"], [33, "pt"]];
 /** What a change of these restarts the multiplexer; the rest only restarts the audio of the station. */
 const MUX_FIELDS = ["label", "short_label", "genre", "language", "sid", "bitrate_kbps", "codec", "protection", "enabled", "name", "external_encoder"] as const;
 
@@ -41,14 +40,6 @@ export const overHttps = (url: string) => /^https:\/\//i.test(url.trim());
 export const hlsOverHttps = (url: string) => overHttps(url) && /\.m3u8($|[?#])/i.test(url.trim());
 
 const EXTERNAL_NAMES = { zmq: "ZeroMQ", tcp: "TCP (EDI)", udp: "UDP (EDI)" } as const;
-
-function languageName(code: string, shown: Language): string {
-  try {
-    return new Intl.DisplayNames([shown], { type: "language" }).of(code) ?? code;
-  } catch {
-    return code;
-  }
-}
 
 export function StationForm({ own, more, parts, externals, zmqOff, modes, language, text, start, adding, busy, sbr, tls, addressOnly, offer, editor, used, counted, output, problem, onSave, onCancel, onLogo, onLogoRemove }: {
   own: StationTexts; more: EditorTexts; parts: StationEditorTexts;
@@ -86,7 +77,6 @@ export function StationForm({ own, more, parts, externals, zmqOff, modes, langua
   const check = (key: "loudness" | "enabled" | "logo_from_stream", title: string) => (
     <label className="check"><input name={key} type="checkbox" checked={fields[key]} onChange={(event) => setFields({ ...fields, [key]: event.target.checked })} /> {title}</label>
   );
-  const listed = LANGUAGES.some(([code]) => code === fields.language);
   const codec = fields.codec ?? "dab+";
   const protection = fields.protection ?? 3;
   const rates = codec === "dab" ? MP2_BITRATES : BITRATES;
@@ -145,12 +135,8 @@ export function StationForm({ own, more, parts, externals, zmqOff, modes, langua
             <label>{own.genre}
               <input name="genre" type="number" min={0} max={31} value={fields.genre} onChange={(event) => setFields({ ...fields, genre: Number(event.target.value) })} />
             </label>
-            <label>{own.language}
-              <select name="language" value={fields.language} onChange={(event) => setFields({ ...fields, language: Number(event.target.value) })}>
-                {LANGUAGES.map(([code, iso]) => <option key={code} value={code}>{languageName(iso, language)}</option>)}
-                {!listed && <option value={fields.language}>{fields.language.toString(16).toUpperCase()}</option>}
-              </select>
-            </label>
+            <LanguageCodeSelect label={own.language} name="language" screen={language} value={fields.language}
+              onChange={(value) => setFields({ ...fields, language: value ?? 0 })} />
             {check("enabled", own.enabled)}
           </div>
         </fieldset>

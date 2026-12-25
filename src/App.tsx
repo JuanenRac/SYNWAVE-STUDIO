@@ -49,6 +49,8 @@ import { AreaIcon } from "./views/AreaIcon";
 import { About } from "./views/About";
 import { ConfigurationArea } from "./views/ConfigurationArea";
 import { SESSION_END_TEXT, type SessionEnd } from "./sessionEndText";
+import type { BackupRestored } from "./api/types";
+import { RestoredNotice } from "./views/Backup";
 import { SHELL_TEXT } from "./shellText";
 import "./shell.css";
 
@@ -90,13 +92,14 @@ const menuSaved = (): boolean => {
 };
 
 /** The signed-in page: the permanent header, the menu of the areas and the area chosen. */
-function Workspace({ client, language, picker, socket, onSignOut, onRejected }: {
+function Workspace({ client, language, picker, socket, onSignOut, onRejected, onRestored }: {
   client: Client;
   language: Language;
   picker: ReactNode;
   socket: SocketFactory | undefined;
   onSignOut: () => void;
   onRejected: (why: "restarted" | "ended") => void;
+  onRestored: (restored: BackupRestored) => void;
 }) {
   const text = TEXT[language];
   const closed = auditOnly(client.identity);
@@ -192,7 +195,7 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected }: 
         {/* Stays mounted once opened, so that leaving the area does not lose changes not yet applied. */}
         {settingsOpened && (
           <div hidden={area !== "settings"}>
-            <ConfigurationArea language={language} text={text} client={client} me={state.me}>
+            <ConfigurationArea language={language} text={text} client={client} me={state.me} onRestarted={() => onRejected("restarted")}>
               <SettingsPanel language={language} text={text} client={client} me={state.me} generation={state.system?.config_generation} onChanged={changed} />
             </ConfigurationArea>
           </div>
@@ -216,9 +219,9 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected }: 
             <h1>{text.maintenance}</h1>
             {state.me?.role === "administrator" ? (
               <>
-                <SystemPanel language={language} text={text} client={client} />
+                <SystemPanel language={language} text={text} client={client} onRestarted={() => onRejected("restarted")} />
                 <Updates text={text} client={client} />
-                <Backup text={text} client={client} />
+                <Backup language={language} text={text} client={client} onRestored={onRestored} />
               </>
             ) : state.me?.role === "service" ? <Updates text={text} client={client} /> : <p>{text.updAdminOnly}</p>}
           </>
@@ -244,6 +247,8 @@ export function App({ initial, connections = {} }: { initial?: Language; connect
   const [reason, setReason] = useState<string | null>(null);
   const [theme, chooseTheme] = useTheme();
   const [ended, setEnded] = useState<SessionEnd | null>(null);
+  // A restore ends every session: what it said is shown again on the sign-in page.
+  const [restored, setRestored] = useState<BackupRestored | null>(null);
   const started = useRef(false);
 
   useEffect(() => {
@@ -260,6 +265,7 @@ export function App({ initial, connections = {} }: { initial?: Language; connect
     setBusy(true);
     setError(null);
     setEnded(null);
+    setRestored(null);
     const candidate = new Client(session, connections.base, connections.transport);
     try {
       await candidate.identify();
@@ -314,7 +320,7 @@ export function App({ initial, connections = {} }: { initial?: Language; connect
 
   if (client !== null) {
     return (
-      <Workspace client={client} language={language} picker={picker} socket={connections.socket}
+      <Workspace client={client} language={language} picker={picker} socket={connections.socket} onRestored={setRestored}
         onSignOut={() => {
           // The server forgets a session; a token of the security file has none.
           if (client.session.token.startsWith("s.")) void client.logout().catch(() => undefined);
@@ -330,6 +336,7 @@ export function App({ initial, connections = {} }: { initial?: Language; connect
       <header>{picker}</header>
       <main>
         {ended && <p role="alert" className="problem session-ended" data-testid="session-ended">{SESSION_END_TEXT[language][ended]}</p>}
+        {restored && <RestoredNotice language={language} restored={restored} />}
         <Login text={text} language={language} busy={busy} error={error} reason={reason}
           onPassword={(credentials, remember) => void signInWithPassword(credentials, remember)} onSignIn={(session, remember) => void signIn(session, remember)} />
         <ScreenHelp language={language} topic="signin" />

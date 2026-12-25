@@ -70,7 +70,7 @@ export function Sources({ client, text, t, mayChange }: { client: Client; text: 
       {list.map((source, index) => {
         const state = view.sources.find((item) => item.id === source.id);
         const tried = tests[index];
-        const field = (key: keyof RdsSource, title: string, extra?: { type?: string; max?: number; min?: number; help?: string }) => (
+        const field = (key: keyof RdsSource, title: string, extra?: { type?: string; secret?: boolean; max?: number; min?: number; help?: string }) => (
           <Field name={`source-${index}-${key}`} label={title} value={String(source[key])} {...extra}
             onChange={(value) => patch(index, { [key]: extra?.type === "number" ? Number(value) : value })} />
         );
@@ -88,7 +88,7 @@ export function Sources({ client, text, t, mayChange }: { client: Client; text: 
               {source.type !== "file" && (
                 <>
                   {field("username", t.username)}
-                  {field("password", t.password, { type: "password", help: state?.has_password ? t.passwordKept : undefined })}
+                  {field("password", t.password, { secret: true, help: state?.has_password ? t.passwordKept : undefined })}
                   <Check name={`source-${index}-insecure`} text={t.insecure} checked={source.insecure} onChange={(insecure) => patch(index, { insecure })} />
                 </>
               )}

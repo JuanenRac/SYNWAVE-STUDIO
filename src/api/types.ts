@@ -479,6 +479,8 @@ export interface ServerSetting {
   editable: boolean;
   applies: "now" | "restart";
   source: "default" | "environment" | "saved";
+  /** An address: more is saved than is shown, since the rest may hold a secret. */
+  redacted?: boolean;
 }
 
 /** GET and PUT /api/admin/settings */
@@ -547,6 +549,33 @@ export interface SystemInfo {
   data: { persisted: boolean; save_failed: boolean; disk: { free_bytes: number; total_bytes: number } | null };
   mqtt: { configured: boolean; connected: boolean };
   restart_available: boolean;
+  /** Absent on a server that cannot say. */
+  analyzer_service?: AnalyzerService;
+}
+
+/** The RF analyzer program of the computer of the server, switched by the installation on request. */
+export interface AnalyzerService {
+  /** false: this installation offers no switch. */
+  available: boolean;
+  installed?: boolean;
+  on?: boolean;
+  /** A request is waiting to be done. */
+  pending?: boolean;
+  last?: { on: boolean; ok: boolean; finished_at: string } | null;
+}
+
+/** POST /api/admin/backup/verify */
+export interface BackupCheck {
+  users: number;
+  audit_entries: number;
+  server_settings?: number;
+}
+
+/** POST /api/admin/backup/restore */
+export interface BackupRestored {
+  config_generation: number;
+  restart_pending?: boolean;
+  settings_left_out?: string[];
 }
 
 export interface LogLine {
