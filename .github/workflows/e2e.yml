@@ -136,6 +136,7 @@ jobs:
       - name: Run the tests of the stations
         working-directory: tools/e2e
         run: |
+          export PATH="/opt/synwave/encoder:$PATH"  # the test runs the service from its checkout, not from /opt/synwave/dab
           SYNWAVE_SERVER_DIR="$GITHUB_WORKSPACE/synwave-server" SYNWAVE_MUX_DIR="$GITHUB_WORKSPACE/synwave-mux" \
           SYNWAVE_E2E_STATIONS=1 SYNWAVE_MUXD=/opt/synwave/dab/synwave-muxd SYNWAVE_E2E_SHOTS="$GITHUB_WORKSPACE/tools/e2e/shots" \
           npx playwright test tests/stations.e2e.ts
