@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.1.2] - Choose the encoder of each station and see what each one does
+
 - Configuration menu (the former Settings): for an administrator, a Server tab draws every setting the server offers on `/api/admin/settings` in groups, the session duration among them, with a name and help for each one in eight languages, limits, factory value, origin and whether a restart is needed; changes are confirmed before they are saved. A server without that route is told as such. The transmitter settings stay in their own tab. Eight languages.
 - New About screen: versions of Studio and of the server, installed components, services the server declares, services of the computer, author, license and links to the source code. Eight languages, with help.
 - The sign-in page says why it came back: the server restarted, the server ended the session, or the remembered session is no longer valid.
