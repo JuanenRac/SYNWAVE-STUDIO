@@ -165,15 +165,6 @@ try {
   await page.locator('[data-testid="txn-state"][data-state="COMPLETE"]').waitFor();
   await shot("configuration-complete");
 
-  await fault("sensor_fault", true);
-  await fault("critical_fault", true);
-  await area("dashboard");
-  await page.locator('[data-action="panel-acknowledge"]').nth(1).waitFor();
-  await page.locator('[data-action="panel-acknowledge"]').first().click();
-  await shot("dashboard-alarms");
-  await area("alarms");
-  await shot("alarms");
-
   // A multiplex made in the editor: a document of the browser, nothing is sent to the server.
   await area("broadcast");
   await page.fill('input[name="ensemble-label"]', "SYNWAVE Demo");
@@ -215,7 +206,11 @@ try {
   const spectrum = page.locator('[data-testid="live-spectrum"] canvas').first();
   await spectrum.waitFor({ timeout: 60_000 });
   await page.waitForTimeout(20_000);
+  await page.setViewportSize({ width: 1280, height: 2600 });
+  await page.locator('[data-action="live-peak"], [data-testid="live-spectrum"] button:has-text("Marker to peak")').first().click().catch(() => {});
+  await page.waitForTimeout(1500);
   await page.locator('[data-testid="live-spectrum"]').screenshot({ path: join(output, "analyzer-live.png") });
+  await page.setViewportSize({ width: 1280, height: 800 });
 
   await area("validation");
   await page.locator('[data-testid="validation"] table, [data-testid="validation"] li').first().waitFor();
@@ -229,7 +224,9 @@ try {
 
   await page.setViewportSize({ width: 390, height: 844 });
   await area("dashboard");
-  await shot("dashboard-narrow");
+  await page.setViewportSize({ width: 390, height: 1900 });
+  await page.waitForTimeout(700);
+  await page.screenshot({ path: join(output, "dashboard-narrow.png") });
   await page.setViewportSize({ width: 1280, height: 800 });
 
   // The same dashboard in other themes; the choice is the one of the picker.
@@ -252,8 +249,11 @@ try {
   // What only an administrator sees: the settings of the server and the network.
   await area("settings");
   await page.locator('[data-testid="server-settings"] .server-setting').first().waitFor();
-  // The top of the page only: with every group it is several screens long.
+  // The first screens of it only: with every group it is much longer.
+  await page.setViewportSize({ width: 1280, height: 1700 });
+  await page.waitForTimeout(700);
   await page.screenshot({ path: join(output, "server-settings.png") });
+  await page.setViewportSize({ width: 1280, height: 800 });
   await area("network");
   await page.locator('[data-testid="network-phones"]').waitFor();
   await page.waitForTimeout(1500);
@@ -277,9 +277,12 @@ try {
     return { x: 0, y: 0, width: 1280, height: Math.ceil(box.y + await page.evaluate(() => window.scrollY)) - 8 };
   };
   const covered = async (name, ...secrets) => {
+    const size = page.viewportSize();
     await page.evaluate(() => window.scrollTo(0, 0));
-    await page.waitForTimeout(400);
-    await page.screenshot({ path: join(output, `${name}.png`), fullPage: true, clip: await upToUsers(), mask: secrets, maskColor: "#5e656e" });
+    await page.setViewportSize({ width: size.width, height: Math.max(size.height, await page.evaluate(() => document.documentElement.scrollHeight)) });
+    await page.waitForTimeout(700);
+    await page.screenshot({ path: join(output, `${name}.png`), clip: await upToUsers(), mask: secrets, maskColor: "#5e656e" });
+    await page.setViewportSize(size);
   };
   await covered("two-factor-setup", page.locator('[data-testid="qr"]'), page.locator('[data-testid="secret"]'), security.locator('a[href^="otpauth"]'));
   await page.fill('input[name="code"]', oneTimeCode(secret));
@@ -295,6 +298,16 @@ try {
   await page.locator('form:has(input[name="package"]) button[type="submit"]').click();
   await page.locator('[data-testid="update-plan"]').waitFor();
   await shot("maintenance");
+
+  // Last, two simulated faults, so that the other pictures are not taken with alarms active.
+  await fault("sensor_fault", true);
+  await fault("critical_fault", true);
+  await area("dashboard");
+  await page.locator('[data-action="panel-acknowledge"]').nth(1).waitFor();
+  await page.locator('[data-action="panel-acknowledge"]').first().click();
+  await shot("dashboard-alarms");
+  await area("alarms");
+  await shot("alarms");
 } finally {
   await browser?.close();
   for (const child of children) child.kill();
