@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.0.9] - New sign-in, professional layout and smooth level meters
+
 - Sign-in screen redone: a centred card with the logo, user name and password in view and the access by token as a second option, show or hide the password and a warning for Caps Lock. Eight languages, with help.
 - New frame: menu with the logo that can be folded (kept in the browser), name of the section in the top bar, a foot bar with host, link, version, simulation, user, sign-out and clock, and a head with figures on the dashboard that open their area. Eight languages.
 - Levels console on the dashboard fed by the level stream of the server: meters per source and chain, deviation and multiplex power. It can be hidden (kept in the browser). Needs a SYNWAVE-SERVER with the level stream.
