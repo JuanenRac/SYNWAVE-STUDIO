@@ -107,8 +107,14 @@ jobs:
           repository: JuanenRac/SYNWAVE-MUX
           path: synwave-mux
           persist-credentials: false
+      - name: Check out SYNWAVE-ENCODER
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: JuanenRac/SYNWAVE-ENCODER
+          path: synwave-encoder
+          persist-credentials: false
       - name: Install the multiplexer and the encoders
-        run: sh synwave-mux/tools/install_stations.sh --no-service
+        run: sh synwave-mux/tools/install_stations.sh --encoder synwave-encoder --no-service
       - name: Set up Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
@@ -130,6 +136,7 @@ jobs:
       - name: Run the tests of the stations
         working-directory: tools/e2e
         run: |
+          export PATH="/opt/synwave/encoder:$PATH"  # the test runs the service from its checkout, not from /opt/synwave/dab
           SYNWAVE_SERVER_DIR="$GITHUB_WORKSPACE/synwave-server" SYNWAVE_MUX_DIR="$GITHUB_WORKSPACE/synwave-mux" \
           SYNWAVE_E2E_STATIONS=1 SYNWAVE_MUXD=/opt/synwave/dab/synwave-muxd SYNWAVE_E2E_SHOTS="$GITHUB_WORKSPACE/tools/e2e/shots" \
           npx playwright test tests/stations.e2e.ts

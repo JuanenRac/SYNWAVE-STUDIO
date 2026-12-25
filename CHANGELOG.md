@@ -4,7 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.1.0] - Choose the encoder of each station and see what each one does
+
 - Streaming stations: the encoder of each station can be chosen (the general one of the service, SYNWAVE-ENCODER or ODR-AudioEnc), with only the options that apply, the reason for what is greyed out, only the channel modes and bit rates the encoder publishes, the psychoacoustic model where it applies, a table of what each encoder can do and the encoder that codes it now. A station service that does not publish its encoders offers no choice and the screen says so. Eight languages.
+- The browser test of the stations installs SYNWAVE-ENCODER too, as a real installation does, so it runs with the encoder the station service uses from the factory.
 
 ## [0.0.9] - New sign-in, professional layout and smooth level meters
 
