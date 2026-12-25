@@ -15,6 +15,8 @@ import { LANGUAGE_NAMES, TEXT, type Language } from "../i18n";
 import { frames } from "../stationsAudio";
 import { STATION_TEXT } from "../stationsText";
 import { EDITOR_TEXT, refusalWords } from "../multiplexEditorText";
+import { fill } from "../multiplexEditorText";
+import { ENCODER_TEXT } from "../encoderText";
 import { STATION_EDITOR_TEXT } from "../stationEditorText";
 import { CHANNEL_MODES, dbfsOfSample } from "../dabAudio";
 import { STATION_SWITCHES, type StationSwitches } from "../api/types";
@@ -295,6 +297,69 @@ describe("the multiplex editor", () => {
     expect(orders(sent)).toHaveLength(1);
     await click("station-restart-confirm");
     expect(orders(sent)[1]!.body).toMatchObject({ bitrate_kbps: 64 });
+  });
+
+  const all = [32, 64, 96, 128, 144, 192];
+  const capabilities = [
+    { id: "synwave", name: "SYNWAVE-ENCODER", installed: true, default: true, codecs: { "dab+": { channel_modes: { stereo: all, mono: all }, sbr: { selectable: true, always_up_to_kbps: 48, automatic_up_to_kbps: 80 } }, dab: { channel_modes: { stereo: [96, 128] } } },
+      options: [{ field: "psy_model", values: ["improved", "classic", "tuned"], default: "", codecs: ["dab+", "dab"] }] },
+    { id: "odr", name: "ODR-AudioEnc", installed: false, codecs: { "dab+": { channel_modes: { stereo: all, mono: [32, 64] }, sbr: { selectable: true, always_up_to_kbps: 48 } } }, options: [] },
+  ];
+
+  it("keeps to the bit rates the encoder publishes and offers the psychoacoustic model only where it applies", async () => {
+    const offered = { ...editable, report: { ...editable.report!, encoder: "synwave", encoders: { synwave: true, odr: true }, encoder_capabilities: capabilities, sbr_available: true,
+      channel_modes: { "dab+": ["stereo", "mono"], dab: ["stereo"] }, stations: [{ ...editable.report!.stations[0]!, encoder: "", psy_model: "", bitrate_kbps: 96 }] } } as StationsView;
+    const sent = await show({ view: offered });
+    await click("station-edit");
+    await choose("psy_model", "tuned");
+    await choose("channel_mode", "mono");
+    await submit();
+    expect(orders(sent)[0]!.body).toMatchObject({ psy_model: "tuned", channel_mode: "mono", encoder: "" });
+    await click("station-edit");
+    await choose("channel_mode", "mono");
+    await choose("encoder", "odr");
+    expect(field<HTMLSelectElement>("psy_model").disabled).toBe(true);
+    expect([...field<HTMLSelectElement>("bitrate_kbps").options].filter((one) => !one.disabled).map((one) => one.value)).toEqual(["32", "64"]);
+    expect(box.textContent).toContain(fill(ENCODER_TEXT.en.badRate, { rate: 96 }));
+    expect(box.querySelector<HTMLButtonElement>('[data-action="station-save"]')!.disabled).toBe(true);
+  });
+
+  it("offers only the encoders the service publishes, sends the one chosen and greys out what does not apply", async () => {
+    const offered = { ...editable, report: { ...editable.report!, encoder: "synwave", encoders: { synwave: true, odr: false }, sbr_available: true,
+      external_inputs: ["zmq"], encoder_capabilities: capabilities, channel_modes: { "dab+": ["stereo", "mono"], dab: ["stereo"] },
+      stations: [{ ...editable.report!.stations[0]!, encoder: "", encoder_in_use: "synwave" }] } } as StationsView;
+    for (const language of Object.keys(LANGUAGE_NAMES) as Language[]) {
+      const sent = await show({ view: offered, language });
+      await click("station-edit");
+      const own = ENCODER_TEXT[language];
+      const choice = field<HTMLSelectElement>("encoder");
+      expect([...choice.options].map((one) => [one.value, one.disabled]), language).toEqual([["", false], ["synwave", false], ["odr", true]]);
+      expect(choice.options[2]!.textContent, language).toContain(own.missing);
+      const table = box.querySelector('[data-testid="encoder-comparison"]')!.textContent;
+      expect(table, language).toContain("ODR-AudioEnc");
+      expect(table, language).toContain(fill(own.sbrAuto, { kbps: 80 }));
+      expect(STATION_TEXT[language].a_ENCODER_FALLBACK, language).not.toBe("");
+      await choose("encoder", "synwave");
+      await submit();
+      expect(orders(sent)[0]!.body, language).toMatchObject({ encoder: "synwave" });
+      await click("station-edit");
+      await act(async () => field<HTMLInputElement>("external-encoder").click());
+      expect([field<HTMLSelectElement>("encoder").disabled, field<HTMLSelectElement>("channel_mode").disabled, box.querySelector<HTMLInputElement>('input[name="sbr"]')!.disabled], language).toEqual([true, true, true]);
+      expect(box.querySelector("form")!.textContent, language).toContain(own.whyExternal);
+      await act(async () => root!.unmount());
+      root = null;
+      box.remove();
+    }
+  }, 30_000);
+
+  it("offers no encoder where the service does not publish them, says so and sends none", async () => {
+    const sent = await show({ view: editable });
+    await click("station-edit");
+    expect(box.querySelector('select[name="encoder"]')).toBeNull();
+    expect(box.querySelector('[data-testid="encoder-comparison"]')).toBeNull();
+    expect(box.querySelector('[data-testid="encoders-not-published"]')).not.toBeNull();
+    await submit();
+    expect(orders(sent)[0]!.body).not.toHaveProperty("encoder");
   });
 
   it("takes an external encoder where the service does, and applies the network settings after a confirmation", async () => {

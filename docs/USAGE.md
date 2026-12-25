@@ -42,6 +42,7 @@ The page is split into **Services**, **Sub-channels**, **Outputs** and **Functio
 - The channel mode offers only what the codec and the server take (mono, stereo and parametric stereo in DAB+; mono, stereo, joint stereo and dual mono in DAB). Modes a server does not take yet are greyed out, with the reason. Changing only the channel mode restarts that station, not the multiplexer.
 - Changing the ensemble or the order, or restarting while the output runs, is confirmed first.
 - **Functions** switches each part of the editor off (needs SYNWAVE-SERVER with these switches). Stopping is never blocked.
+- The encoder of each station is chosen in its coding part, where the station service publishes which encoders it has: the general one, SYNWAVE-ENCODER or ODR-AudioEnc (one that is not installed cannot be chosen). Only the channel modes and bit rates that encoder publishes can be chosen, the psychoacoustic model only with SYNWAVE-ENCODER, and a table says what each can do. With an external encoder or without any, the channel mode and HE-AAC are greyed out.
 - A station takes a stream address, a fallback file or your own encoder (ZeroMQ, TCP or UDP with an IPv4 address and port); such a station has no meters or audio here.
 - **Outputs** also sets and applies ZeroMQ, live changes and further EDI destinations of the multiplex of the stations (switch `network`).
 

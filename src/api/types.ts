@@ -867,8 +867,32 @@ export interface StationOutputs {
 /** What the certificate check of a station covers: "address_only" is HLS, where only the written address is checked. */
 export type CertificateCheck = "none" | "verified" | "address_only" | "off";
 
+/** The encoders a station can ask for. */
+export type StationEncoder = "synwave" | "odr";
+
+export type PsyModel = "improved" | "classic" | "tuned";
+
+/** What an encoder of the station service says it can do. */
+export interface EncoderCapability {
+  id: string;
+  name: string;
+  installed: boolean;
+  default?: boolean;
+  codecs: Partial<Record<"dab" | "dab+", {
+    sample_rates_hz?: number[];
+    /** The bit rates each channel mode takes. */
+    channel_modes: Partial<Record<ChannelMode, number[]>>;
+    sbr?: { selectable: boolean; always_up_to_kbps?: number; automatic_up_to_kbps?: number };
+  }>>;
+  options?: { field: string; values: string[]; default: string; codecs: ("dab" | "dab+")[] }[];
+}
+
 /** What a person writes about a streaming station. */
 export interface StationFields {
+  /** "" is the default of the encoder; only with a service whose encoders list the option. */
+  psy_model?: PsyModel | "";
+  /** "" (the general one), "synwave" or "odr"; only with a station service that publishes its encoders. */
+  encoder?: StationEncoder | "";
   /** The certificate of https addresses has to be good; only with a station service that takes the switch. */
   tls_verify?: boolean;
   /** "" (off) or "zmq|tcp|udp:ADDRESS:PORT", where the multiplexer listens for an encoder of the user; only with a service that takes it. */
@@ -959,6 +983,8 @@ export interface Station extends StationFields {
   /** The state of its input in the multiplexer; null without one. */
   mux_input?: string | null;
   alarms: StationAlarm[];
+  /** What codes it now; only with a service that publishes its encoders. */
+  encoder_in_use?: string;
 }
 
 export interface StationAlarm {
@@ -968,6 +994,10 @@ export interface StationAlarm {
 }
 
 export interface StationsReport {
+  /** Which encoders a station can ask for are installed; absent with a service without the choice. */
+  encoders?: Partial<Record<StationEncoder, boolean>>;
+  /** What each of those encoders can do. */
+  encoder_capabilities?: EncoderCapability[];
   /** True when a station can be asked for HE-AAC. */
   sbr_available?: boolean;
   /** Stations take tls_verify. */

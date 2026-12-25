@@ -6,13 +6,15 @@
 // One service of the live multiplex: what it is, where its audio comes from,
 // how it is coded and its picture.
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import type { ChannelMode, Station, StationFields, StationsReport } from "../../api/types";
+import type { ChannelMode, PsyModel, Station, StationFields, StationsReport } from "../../api/types";
+import { ENCODER_TEXT } from "../../encoderText";
 import { BITRATES, CAPACITY, CHANNEL_MODES, levelName, MP2_BITRATES, unitsOf } from "../../dabAudio";
 import type { Language, Texts } from "../../i18n";
 import { fill, type EditorTexts } from "../../multiplexEditorText";
 import type { StationEditorTexts } from "../../stationEditorText";
 import type { StationTexts } from "../../stationsText";
 import { Ask } from "./Ask";
+import { EncoderChoice, encoderName, type EncoderOffer } from "./EncoderChoice";
 
 /** ETSI codes of the languages offered; the names come from the browser. */
 const LANGUAGES: readonly [number, string][] = [[10, "es"], [3, "ca"], [13, "eu"], [19, "gl"], [9, "en"], [15, "fr"], [8, "de"], [21, "it"], [33, "pt"]];
@@ -28,6 +30,8 @@ export const fieldsOf = (station: Station) =>
     ...Object.fromEntries((Object.keys(EMPTY) as (keyof StationFields)[]).map((key) => [key, station[key] ?? EMPTY[key]])), sbr: station.sbr === true,
     ...(station.tls_verify === undefined ? {} : { tls_verify: station.tls_verify }),
     ...(station.channel_mode === undefined ? {} : { channel_mode: station.channel_mode }),
+    ...(station.encoder === undefined ? {} : { encoder: station.encoder }),
+    ...(station.psy_model === undefined ? {} : { psy_model: station.psy_model }),
   }) as unknown as StationFields;
 
 /** Where an external encoder of a new station is listened for until a person writes another place. */
@@ -46,7 +50,7 @@ function languageName(code: string, shown: Language): string {
   }
 }
 
-export function StationForm({ own, more, parts, externals, zmqOff, modes, language, text, start, adding, busy, sbr, tls, addressOnly, editor, used, counted, output, problem, onSave, onCancel, onLogo, onLogoRemove }: {
+export function StationForm({ own, more, parts, externals, zmqOff, modes, language, text, start, adding, busy, sbr, tls, addressOnly, offer, editor, used, counted, output, problem, onSave, onCancel, onLogo, onLogoRemove }: {
   own: StationTexts; more: EditorTexts; parts: StationEditorTexts;
   /** How an external encoder can reach the multiplexer; null when the service takes none. */
   externals: StationsReport["external_inputs"] | null;
@@ -58,6 +62,8 @@ export function StationForm({ own, more, parts, externals, zmqOff, modes, langua
   tls: boolean;
   /** The service found the saved address to be an HLS playlist, whatever its name. */
   addressOnly: boolean;
+  /** The encoders of the station service. */
+  offer: EncoderOffer;
   editor: boolean; used: number; counted: number; output: boolean; problem: string | null;
   onSave: (fields: StationFields, picture: File | null) => void; onCancel: () => void;
   onLogo?: (picture: File) => void; onLogoRemove?: () => void;
@@ -91,16 +97,32 @@ export function StationForm({ own, more, parts, externals, zmqOff, modes, langua
   const mode = fields.channel_mode ?? "stereo";
   const takes = (one: ChannelMode) => (offered === null ? one === "stereo" : offered.includes(one));
   const external = fields.external_encoder ?? "";
+  // With an external encoder or none at all there is nothing here to set how the audio is coded.
+  const elsewhere = Boolean(externals) && external !== "";
+  const uncoded = elsewhere || (fields.encoder || offer.general) === "none";
+  // What the encoder that codes this station publishes; without it the service decides as before.
+  const able = uncoded ? undefined : offer.capabilities?.find((one) => one.id === (fields.encoder || offer.general));
+  const coded = able?.codecs[codec];
+  const allowed = coded?.channel_modes[mode];
+  const badRate = allowed !== undefined && !allowed.includes(fields.bitrate_kbps);
+  const shownRates = allowed === undefined ? rates : badRate ? [...allowed, fields.bitrate_kbps].sort((a, b) => a - b) : allowed;
+  const noSbr = able !== undefined && coded?.sbr?.selectable !== true;
+  const hasPsy = offer.capabilities?.some((one) => one.options?.some((option) => option.field === "psy_model")) === true;
+  const psy = able?.options?.find((option) => option.field === "psy_model" && option.codecs.includes(codec));
+  const psyFrom = offer.capabilities?.find((one) => one.options?.some((option) => option.field === "psy_model"));
+  const words = ENCODER_TEXT[language];
   const [kind = "zmq", address = "", port = ""] = external.split(":");
   const listenAt = (next: { kind?: string; address?: string; port?: string }) =>
     setFields({ ...fields, external_encoder: `${next.kind ?? kind}:${(next.address ?? address).replace(/:/g, "")}:${next.port ?? port}` });
   const save = () => {
     // A service without a choice refuses the field, so it is only sent where it is offered.
-    const { sbr: chosen, codec: coding, protection: level, channel_mode: channels, external_encoder: encoder, tls_verify: verify, ...rest } = fields;
+    const { sbr: chosen, codec: coding, protection: level, channel_mode: channels, external_encoder: encoder, tls_verify: verify, encoder: coder, psy_model: model, ...rest } = fields;
     onSave({
       ...rest, ...(sbr ? { sbr: codec === "dab+" && chosen === true } : {}), ...(editor ? { codec: coding ?? "dab+", protection: level ?? 3 } : {}),
       ...(offered !== null && offered.length > 0 ? { channel_mode: channels ?? "stereo" } : {}),
       ...(externals ? { external_encoder: encoder ?? "" } : {}),
+      ...(offer.installed ? { encoder: coder ?? "" } : {}),
+      ...(hasPsy ? { psy_model: model ?? "" } : {}),
       ...(tls ? { tls_verify: verify !== false } : {}),
     }, picture);
   };
@@ -164,6 +186,8 @@ export function StationForm({ own, more, parts, externals, zmqOff, modes, langua
         </fieldset>
         <fieldset className="form-part" data-part="coding">
           <legend>{parts.codingGroup}</legend>
+          <EncoderChoice offer={offer} chosen={fields.encoder ?? ""} external={elsewhere} language={language}
+            onChoose={(encoder) => setFields({ ...fields, encoder })} />
           <div className="form-grid">
             {editor && (
               <label>{more.codec}
@@ -179,15 +203,15 @@ export function StationForm({ own, more, parts, externals, zmqOff, modes, langua
             )}
             {editor && (
               <label>{parts.channelMode}
-                <select name="channel_mode" value={mode} disabled={offered === null} aria-describedby="station-channel-help"
+                <select name="channel_mode" value={mode} disabled={offered === null || uncoded} aria-describedby="station-channel-help"
                   onChange={(event) => setFields({ ...fields, channel_mode: event.target.value as ChannelMode })}>
-                  {CHANNEL_MODES[codec].map((one) => <option key={one} value={one} disabled={!takes(one)}>{parts[`cm_${one}`]}</option>)}
+                  {CHANNEL_MODES[codec].map((one) => <option key={one} value={one} disabled={!takes(one) || (coded !== undefined && coded.channel_modes[one] === undefined)}>{parts[`cm_${one}`]}</option>)}
                 </select>
               </label>
             )}
             <label>{own.bitrate}
               <select name="bitrate_kbps" value={fields.bitrate_kbps} onChange={(event) => setFields({ ...fields, bitrate_kbps: Number(event.target.value) })}>
-                {rates.map((rate) => <option key={rate} value={rate}>{rate}</option>)}
+                {shownRates.map((rate) => <option key={rate} value={rate} disabled={allowed !== undefined && !allowed.includes(rate)}>{rate}</option>)}
               </select>
             </label>
             {editor && (
@@ -198,9 +222,19 @@ export function StationForm({ own, more, parts, externals, zmqOff, modes, langua
                 <span className="hint">{more.protectionHint}</span>
               </label>
             )}
-            <label className="check"><input name="sbr" type="checkbox" checked={sbr && codec === "dab+" && fields.sbr === true} disabled={!sbr || codec === "dab"} aria-describedby="station-sbr-help"
+            <label className="check"><input name="sbr" type="checkbox" checked={!uncoded && !noSbr && sbr && codec === "dab+" && fields.sbr === true} disabled={!sbr || codec === "dab" || uncoded || noSbr} aria-describedby="station-sbr-help"
               onChange={(event) => setFields({ ...fields, sbr: event.target.checked })} /> {own.sbr}</label>
+            {hasPsy && (
+              <label>{words.psy}
+                <select name="psy_model" value={fields.psy_model ?? ""} disabled={psy === undefined} onChange={(event) => setFields({ ...fields, psy_model: event.target.value as PsyModel | "" })}>
+                  <option value="">{words.psy_default}</option>
+                  {(["improved", "classic", "tuned"] as const).map((one) => <option key={one} value={one}>{words[`psy_${one}`]}</option>)}
+                </select>
+                {psy === undefined && !uncoded && psyFrom && <span className="hint">{fill(words.psyOnly, { name: encoderName(psyFrom.id, words) })}</span>}
+              </label>
+            )}
           </div>
+          {badRate && <p className="problem" role="alert">{fill(words.badRate, { rate: fields.bitrate_kbps })}</p>}
           {editor && <p className="hint" id="station-channel-help">{offered === null ? parts.cmNone : parts.cmSome}</p>}
           <p className="hint" id="station-sbr-help">{own.sbrHelp}{sbr ? "" : ` ${own.sbrMissing}`}</p>
           <p className="hint">{own.defaults}</p>
@@ -223,7 +257,7 @@ export function StationForm({ own, more, parts, externals, zmqOff, modes, langua
         {editor && output && <p className="interrupt" data-testid="interrupts">{restarts ? more.restartsMux : more.restartsStation}</p>}
         {asking && <Ask words={parts.confirmRestart} action="station-restart" busy={busy} text={text} onNo={() => setAsking(false)} onYes={() => { setAsking(false); save(); }} />}
         <div className="row">
-          <button type="submit" data-action="station-save" disabled={busy || asking || (editor && total > CAPACITY)}>{own.save}</button>
+          <button type="submit" data-action="station-save" disabled={busy || asking || badRate || (editor && total > CAPACITY)}>{own.save}</button>
           <button type="button" data-action="station-cancel" onClick={onCancel}>{text.cancel}</button>
         </div>
       </fieldset>
