@@ -206,7 +206,7 @@ export function ServerSettings({ language, text, client, onRestarted }: {
             <span className="confirm" role="alertdialog" aria-label={own.restartAsk}>
               <span>{own.restartAsk}</span>
               <button type="button" data-action="restart-confirm" disabled={busy} onClick={() => { setAsking(null); setNotice(null); void restart.order(); }}>{text.confirm}</button>
-              <button type="button" onClick={() => setAsking(null)}>{text.cancel}</button>
+              <button data-icon="x" type="button" onClick={() => setAsking(null)}>{text.cancel}</button>
             </span>
           ) : <button type="button" data-action="restart" disabled={busy || restart.waiting} onClick={() => setAsking("restart")}>{own.restart}</button>}
         </p>
@@ -252,7 +252,7 @@ export function ServerSettings({ language, text, client, onRestarted }: {
             <span className="confirm" role="alertdialog" aria-label={own.ask}>
               <span>{own.ask}</span>
               <button type="button" data-action="save-confirm" disabled={busy} onClick={() => void save()}>{text.confirm}</button>
-              <button type="button" onClick={() => setAsking(null)}>{text.cancel}</button>
+              <button data-icon="x" type="button" onClick={() => setAsking(null)}>{text.cancel}</button>
             </span>
           ) : <button type="button" data-action="save" disabled={busy || !valid} onClick={() => setAsking("save")}>{own.save}</button>}
           <button type="button" data-action="discard" disabled={busy} onClick={() => { setDraft({}); setAsking(null); setNotice(null); }}>{own.discard}</button>

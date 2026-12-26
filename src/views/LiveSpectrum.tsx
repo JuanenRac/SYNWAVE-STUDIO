@@ -310,7 +310,7 @@ export function LiveSpectrum({ language, spectrum, waterfall }: { language: Lang
       <Simulated when={synthetic} />
       {stamp !== null && !synthetic && <p data-testid="live-origin"><Mark shape="triangle" sign="!" tone="attention" text={stamp} /></p>}
       <div className="live-bar">
-        <button type="button" data-action="pause" aria-pressed={paused} onClick={() => setPaused((old) => !old)}>{paused ? own.resume : own.pause}</button>
+        <button type="button" data-action="pause" data-icon={paused ? "play" : "pause"} aria-pressed={paused} onClick={() => setPaused((old) => !old)}>{paused ? own.resume : own.pause}</button>
         <button type="button" data-action="zoom-in" onClick={() => closer(2)}>{own.zoomIn}</button>
         <button type="button" data-action="zoom-out" onClick={() => closer(0.5)}>{own.zoomOut}</button>
         <button type="button" data-action="zoom-full" onClick={() => setView(FULL)}>{own.fullSpan}</button>

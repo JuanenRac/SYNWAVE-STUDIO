@@ -122,7 +122,7 @@ export function Sources({ client, text, t, mayChange }: { client: Client; text: 
                   const answer = (await client.testRdsSource(source)).data;
                   setTests((old) => ({ ...old, [index]: answer }));
                 })}>{t.test}</button>
-                <button type="button" onClick={() => { patch(index, null); setTests({}); }}>{t.delete}</button>
+                <button data-icon="trash" type="button" onClick={() => { patch(index, null); setTests({}); }}>{t.delete}</button>
               </p>
             )}
             {tried && (

@@ -39,7 +39,7 @@ export function Timed({ form, edit, t, own, language }: EditorProps & { language
           <Field name={`timed-${index}-from`} label={t.from} type="time" value={item.from} onChange={(from) => patch(index, { from })} />
           <Field name={`timed-${index}-to`} label={t.to} type="time" value={item.to} onChange={(to) => patch(index, { to })} />
           <Field name={`timed-${index}-priority`} label={t.priority} type="number" min={0} max={9} value={item.priority} onChange={(value) => patch(index, { priority: Number(value) })} />
-          <button type="button" onClick={() => patch(index, null)}>{t.delete}</button>
+          <button data-icon="trash" type="button" onClick={() => patch(index, null)}>{t.delete}</button>
         </div>
       ))}
       <button type="button" data-action="add-timed" disabled={list.length >= 32}
@@ -59,7 +59,7 @@ export function Presets({ form, edit, t }: EditorProps) {
           <li key={item.name} data-preset={item.name}>
             <strong>{item.name}</strong>
             <button type="button" data-action="apply" onClick={() => edit(toForm({ ...fromForm(form), ...item.settings }))}>{t.apply}</button>
-            <button type="button" data-action="delete" onClick={() => edit({ presets: changed(list, index, null) })}>{t.delete}</button>
+            <button data-icon="trash" type="button" data-action="delete" onClick={() => edit({ presets: changed(list, index, null) })}>{t.delete}</button>
           </li>
         ))}
       </ul>
@@ -99,7 +99,7 @@ export function Timetable({ form, edit, t, language, when }: EditorProps & { lan
         <Field name={`${id}-from`} label={t.from} type="time" value={item.from} onChange={(from) => patch({ from })} />
         <Field name={`${id}-to`} label={t.to} type="time" value={item.to} onChange={(to) => patch({ to })} />
         <Field name={`${id}-priority`} label={t.priority} type="number" min={0} max={9} value={item.priority} onChange={(value) => patch({ priority: Number(value) })} />
-        <button type="button" onClick={() => patch(null)}>{t.delete}</button>
+        <button data-icon="trash" type="button" onClick={() => patch(null)}>{t.delete}</button>
       </div>
     );
   };
