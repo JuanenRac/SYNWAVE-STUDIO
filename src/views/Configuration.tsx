@@ -164,11 +164,11 @@ export function Configuration({ text, language, client, state, now, onChanged }:
                   <input name="setting-value" value={row.value} inputMode={row.type === "number" ? "decimal" : "text"} onChange={(event) => change(index, { value: event.target.value })} />
                 )}
               </label>
-              {rows.length > 1 && <button type="button" onClick={() => setRows((old) => old.filter((_row, at) => at !== index))}>{text.removeRow}</button>}
+              {rows.length > 1 && <button data-icon="trash" type="button" onClick={() => setRows((old) => old.filter((_row, at) => at !== index))}>{text.removeRow}</button>}
             </div>
           ))}
           {invalid && <p role="alert" className="problem">{text.invalidSettings}</p>}
-          <button type="button" onClick={() => setRows((old) => [...old, NEW_ROW])}>{text.addRow}</button>
+          <button data-icon="plus" type="button" onClick={() => setRows((old) => [...old, NEW_ROW])}>{text.addRow}</button>
           <button type="submit" disabled={busy || !fresh}>{text.create}</button>
         </form>
         </Panel>
@@ -202,7 +202,7 @@ export function Configuration({ text, language, client, state, now, onChanged }:
             <div className="confirm" role="alertdialog" aria-label={text.commitConfirm}>
               <p>{text.commitConfirm}</p>
               <button type="button" data-step="confirm" disabled={busy || !fresh} onClick={() => step("commit", txn.txn_id)}>{text.confirm}</button>
-              <button type="button" onClick={() => setConfirming(false)}>{text.cancel}</button>
+              <button data-icon="x" type="button" onClick={() => setConfirming(false)}>{text.cancel}</button>
             </div>
           ) : (
             <div className="steps">

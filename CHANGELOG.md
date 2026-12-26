@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Signs in place of words on the everyday buttons (save, cancel, confirm, refresh, add, remove, edit, download, undo, zoom and more) and in the header state chips. The words remain the name of each button and show as its tooltip on hover, keyboard focus or a long press, in the eight languages. Orders that change or stop what goes on air, restart or replace something keep their words next to the sign and keep their confirmation.
+
 ## [0.1.6] - Station grid, multiplexer control, encoder source cards and RDS2 profile
 
 - Audio sources of the DAB chain: a card for each source, with a backup input and its times, a test signal (tone, sweep, noise, left and right) and a stereo alarm, each off until chosen and offered only when the chain service takes it; a test signal is warned of before applying.

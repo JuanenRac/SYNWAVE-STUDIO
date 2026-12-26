@@ -30,7 +30,7 @@ export function RadioText({ form, edit, t, when }: EditorProps & { when: When })
           <Field name={`message-${index}-until`} label={t.validUntil} type="date" value={message.until} onChange={(until) => patch(index, { until })} />
           <button type="button" title={t.up} disabled={index === 0} onClick={() => edit({ rt_messages: moved(list, index, -1) })}>↑</button>
           <button type="button" title={t.down} disabled={index === list.length - 1} onClick={() => edit({ rt_messages: moved(list, index, 1) })}>↓</button>
-          <button type="button" onClick={() => patch(index, null)}>{t.delete}</button>
+          <button data-icon="trash" type="button" onClick={() => patch(index, null)}>{t.delete}</button>
         </div>
       ))}
       <button type="button" data-action="add-message" disabled={list.length >= 16}

@@ -92,7 +92,7 @@ export function Updates({ text, client }: { text: Texts; client: Client }) {
                   <span className="confirm" role="alertdialog" aria-label={text.updRestoreConfirm}>
                     <span>{text.updRestoreConfirm}</span>
                     <button type="button" data-action="update-restore-confirm" disabled={off} onClick={() => void order((id) => client.updateRollback(component.id, id))}>{text.confirm}</button>
-                    <button type="button" onClick={() => setAsked(null)}>{text.cancel}</button>
+                    <button data-icon="x" type="button" onClick={() => setAsked(null)}>{text.cancel}</button>
                   </span>
                 ) : (
                   <button type="button" data-action="update-restore" disabled={off} onClick={() => setAsked(component.id)}>{text.updRestore}</button>
@@ -127,7 +127,7 @@ export function Updates({ text, client }: { text: Texts; client: Client }) {
                     const when = at === "" ? undefined : new Date(at).toISOString();
                     void order((id) => client.updateInstall(plan.plan_id, older, id, when));
                   }}>{text.confirm}</button>
-                  <button type="button" onClick={() => setAsked(null)}>{text.cancel}</button>
+                  <button data-icon="x" type="button" onClick={() => setAsked(null)}>{text.cancel}</button>
                 </span>
               ) : (
                 <button type="button" data-action="update-install" disabled={off || plan.change === "same" || (plan.change === "downgrade" && !older)}
@@ -140,14 +140,14 @@ export function Updates({ text, client }: { text: Texts; client: Client }) {
               <p>{text.updConfirmAgain}</p>
               <p className="hint">{text.updStaysMuted}</p>
               <button type="button" data-action="update-again" disabled={off} onClick={() => void order(second.run, second.id)}>{text.confirm}</button>
-              <button type="button" onClick={() => setSecond(null)}>{text.cancel}</button>
+              <button data-icon="x" type="button" onClick={() => setSecond(null)}>{text.cancel}</button>
             </div>
           )}
           {view.quiet === false && <p className="problem" data-testid="update-not-quiet">{text.upd_not_quiet}</p>}
           {view.scheduled && (
             <p role="status" data-testid="update-scheduled">
               {text.updScheduled}: {label(text, "updPart", view.scheduled.component)} <code>{view.scheduled.version}</code> — {new Date(view.scheduled.at).toLocaleString()}
-              <button type="button" data-action="update-cancel" disabled={off} onClick={() => void order(() => client.updateCancel())}>{text.cancel}</button>
+              <button data-icon="x" type="button" data-action="update-cancel" disabled={off} onClick={() => void order(() => client.updateCancel())}>{text.cancel}</button>
             </p>
           )}
           {view.busy && <p role="status">{text.updWorking}</p>}

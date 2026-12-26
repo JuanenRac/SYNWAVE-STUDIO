@@ -98,7 +98,7 @@ export function Backup({ language, text, client, onRestored }: { language: Langu
                 setRestored(said);
                 onRestored?.(said);
               })}>{text.confirm}</button>
-            <button type="button" onClick={() => setAsked(false)}>{text.cancel}</button>
+            <button data-icon="x" type="button" onClick={() => setAsked(false)}>{text.cancel}</button>
           </span>
         ) : (
           <button type="button" data-action="backup-restore" disabled={busy || !file || passphrase.length < 12} onClick={() => setAsked(true)}>{text.bakRestore}</button>

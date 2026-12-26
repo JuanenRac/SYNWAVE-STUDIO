@@ -126,7 +126,7 @@ export function SystemPanel({ language, text, client, onRestarted }: {
             <span>{own.restartConfirm}</span>
             <button type="button" data-action="server-restart-confirm" disabled={busy}
               onClick={() => { setAsked(false); setError(null); void restart.order(); }}>{text.confirm}</button>
-            <button type="button" onClick={() => setAsked(false)}>{text.cancel}</button>
+            <button data-icon="x" type="button" onClick={() => setAsked(false)}>{text.cancel}</button>
           </span>
         ) : (
           <button type="button" data-action="server-restart" disabled={busy || restart.waiting} onClick={() => setAsked(true)}>{own.restart}</button>
