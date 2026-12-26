@@ -11,6 +11,7 @@ import { label, type Language, type Texts } from "../i18n";
 import { LINK_TEXT } from "../linkText";
 import { may } from "../model";
 import type { StudioState } from "../useStudio";
+import { SeverityMark } from "./Marks";
 
 const clock = (seconds: number) => `${Math.floor(seconds / 3600)}:${String(Math.floor(seconds / 60) % 60).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
 
@@ -64,7 +65,7 @@ export function Sync({ language, text, client, state, onChanged }: { language: L
       <h2>{own.clockAlarms}</h2>
       {alarms.length === 0 ? <p>{own.none}</p> : (
         <ul className="alarms">
-          {alarms.map((alarm) => <li key={alarm.alarm_id} data-severity={alarm.severity}><code>{alarm.code}</code> {label(text, "sev", alarm.severity)} · {alarm.source}</li>)}
+          {alarms.map((alarm) => <li key={alarm.alarm_id} data-severity={alarm.severity}><SeverityMark severity={alarm.severity} text={label(text, "sev", alarm.severity)} /> <code>{alarm.code}</code> <span className="hint">{alarm.source}</span></li>)}
         </ul>
       )}
     </section>

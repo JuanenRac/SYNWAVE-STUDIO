@@ -21,6 +21,7 @@ import {
   type ChosenSource, type ServerSettingValue, type ServerSettingsView,
   type BackupCheck, type BackupRestored,
   type MuxLinks, type PairingCode, type PairingView, type Preflight, type ReceptionView, type Leveller, type StationFields, type StationSwitches, type StationsView, type StationLevelsView, type Ensemble,
+  type BroadcastStatus, type EwsView,
 } from "./types";
 
 export type FailureCode = ApiCode | "NETWORK";
@@ -211,6 +212,43 @@ export class Client {
   /** Parts of the report of the analyzer, or a SIMULATED fault of its synthetic signal. */
   analyzerOptions(changes: { features?: Record<string, boolean>; simulation_fault?: string }) {
     return this.request<{ options: AnalyzerDocument }>("POST", "/api/analyzer/options", changes);
+  }
+
+  /** What SYNWAVE-BROADCAST says it is generating, from its status file on the server. */
+  broadcast() {
+    return this.request<BroadcastStatus>("GET", "/api/broadcast");
+  }
+
+  /** The campaigns and runs the analyzer keeps. */
+  analyzerCampaigns() {
+    return this.request<AnalyzerDocument>("GET", "/api/analyzer/campaigns");
+  }
+
+  /** One action of the campaigns: enable, save, delete, run, cancel or delete_run. Reception only. */
+  orderCampaign(body: Record<string, unknown>) {
+    return this.request<AnalyzerDocument>("POST", "/api/analyzer/campaigns", body);
+  }
+
+  /** A report of a run or of the comparison of two, as CSV or PDF. */
+  async analyzerReport(path: string): Promise<Blob> {
+    return (await this.raw(path, AbortSignal.timeout(30_000))).blob();
+  }
+
+  analyzerFmHistory() {
+    return this.request<AnalyzerDocument>("GET", "/api/analyzer/fm/history");
+  }
+
+  resetFmHistory() {
+    return this.request<AnalyzerDocument>("POST", "/api/analyzer/fm/history", { action: "reset" });
+  }
+
+  /** The emergency warning. It is launched from the screen of the equipment; from here it can only be ended. */
+  ews() {
+    return this.request<EwsView>("GET", "/api/v1/ews");
+  }
+
+  endEws() {
+    return this.order<EwsView>("/api/v1/ews", "ews.stop", "ews", { confirm: true });
   }
 
   analyzerSpectrum() {

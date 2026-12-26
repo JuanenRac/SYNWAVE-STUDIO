@@ -1196,3 +1196,28 @@ export interface PowerView {
   clock: { now: string; local: string; time_zone: string; synchronised: boolean };
   simulated: boolean;
 }
+
+export interface BroadcastStatus {
+  enabled: boolean;
+  link: "off" | "ok" | "stale" | "unreadable";
+  origin: "SIMULATED" | "FILE" | null;
+  age_ms: number | null;
+  mpx: Record<string, unknown> | null;
+  rds_set: Record<string, unknown> | null;
+  uecp: Record<string, unknown> | null;
+  ews: Record<string, unknown> | null;
+}
+
+export interface EwsView {
+  enabled: boolean;
+  active: boolean;
+  since: string | null;
+  until: string | null;
+  actor: string | null;
+  audio: boolean;
+  rds: boolean;
+  text: string;
+  broadcast: "ok" | "failed" | null;
+  max_minutes: number;
+  simulated: boolean;
+}

@@ -1,0 +1,91 @@
+// =============================================================================
+// SYNWAVE - src/broadcastAnalyzerText.ts
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
+// =============================================================================
+// Texts of the comparison with SYNWAVE-BROADCAST, the campaigns, the FM history and the emergency warning,
+// one row per text with the eight languages in the order of LANGUAGES below.
+import type { Language } from "./i18n";
+
+const LANGUAGES: readonly Language[] = ["en", "es", "de", "fr", "it", "ja", "zh", "pt"];
+
+export type ExtraKey = "on" | "off" | "tabs" | "tabMeasure" | "tabCampaigns" | "tabHistory" | "compare" | "compareHint" | "compareOff" | "compareStale" | "compareUnread" | "figure" | "generated" | "received" | "deviation" | "power" | "pilotDeviation" | "pilotFrequency" | "rdsDeviation" | "radiotext" | "loading" | "failed" | "unsupported" | "campaignsHint" | "switchOn" | "switchOff" | "notTunable" | "campaign" | "name" | "frequencies" | "points" | "every" | "save" | "badFrequencies" | "run" | "cancelRun" | "delete" | "running" | "runs" | "noCampaigns" | "noRuns" | "started" | "status" | "origin" | "simulated" | "compareTwo" | "before" | "after" | "historyHint" | "historyOff" | "covered" | "over77" | "maxPower" | "deviationVerdict" | "powerVerdict" | "within" | "exceeded" | "undecided" | "reset" | "resetAsk" | "noLines" | "frequency" | "time" | "ewsTitle" | "ewsHint" | "ewsDisabled" | "ewsIdle" | "ewsActive" | "ewsUntil" | "ewsBy" | "ewsEnd" | "ewsEndAsk";
+
+const ROWS: readonly (readonly [ExtraKey, ...string[]])[] = [
+  ["on", "On", "Activado", "Ein", "Activé", "Attivo", "オン", "已开启", "Ligado"],
+  ["off", "Off", "Desactivado", "Aus", "Désactivé", "Spento", "オフ", "已关闭", "Desligado"],
+  ["tabs", "Analyzer pages", "Páginas del analizador", "Seiten des Analysators", "Pages de l'analyseur", "Pagine dell'analizzatore", "アナライザーのページ", "分析仪页面", "Páginas do analisador"],
+  ["tabMeasure", "Measurements", "Medidas", "Messungen", "Mesures", "Misure", "測定", "测量", "Medições"],
+  ["tabCampaigns", "Campaigns", "Campañas", "Kampagnen", "Campagnes", "Campagne", "キャンペーン", "测量任务", "Campanhas"],
+  ["tabHistory", "FM history", "Histórico FM", "FM-Verlauf", "Historique FM", "Storico FM", "FM 履歴", "FM 历史", "Histórico FM"],
+  ["compare", "Generated and received", "Generado y recibido", "Erzeugt und empfangen", "Généré et reçu", "Generato e ricevuto", "生成と受信", "生成与接收", "Gerado e recebido"],
+  ["compareHint", "What SYNWAVE-BROADCAST generates beside what the analyzer receives. Simulated or recorded signals; no tolerance between them is declared.", "Lo que genera SYNWAVE-BROADCAST junto a lo que recibe el analizador. Señales simuladas o grabadas; no se declara tolerancia entre ambas.", "Was SYNWAVE-BROADCAST erzeugt, neben dem, was der Analysator empfängt. Simulierte oder aufgezeichnete Signale; keine Toleranz angegeben.", "Ce que génère SYNWAVE-BROADCAST à côté de ce que reçoit l'analyseur. Signaux simulés ou enregistrés ; aucune tolérance déclarée.", "Ciò che genera SYNWAVE-BROADCAST accanto a ciò che riceve l'analizzatore. Segnali simulati o registrati; nessuna tolleranza dichiarata.", "SYNWAVE-BROADCAST の生成値とアナライザーの受信値。模擬または録音の信号で、許容差は定めていません。", "SYNWAVE-BROADCAST 生成的值与分析仪接收的值并列。模拟或录制信号；未声明两者之间的容差。", "O que o SYNWAVE-BROADCAST gera ao lado do que o analisador recebe. Sinais simulados ou gravados; não se declara tolerância entre ambos."],
+  ["compareOff", "The status of SYNWAVE-BROADCAST is not set up on the server.", "El estado de SYNWAVE-BROADCAST no está configurado en el servidor.", "Der Status von SYNWAVE-BROADCAST ist auf dem Server nicht eingerichtet.", "L'état de SYNWAVE-BROADCAST n'est pas configuré sur le serveur.", "Lo stato di SYNWAVE-BROADCAST non è configurato sul server.", "サーバーに SYNWAVE-BROADCAST の状態が設定されていません。", "服务器未配置 SYNWAVE-BROADCAST 的状态。", "O estado do SYNWAVE-BROADCAST não está configurado no servidor."],
+  ["compareStale", "SYNWAVE-BROADCAST stopped writing its status; the figures are old.", "SYNWAVE-BROADCAST dejó de escribir su estado; las cifras son antiguas.", "SYNWAVE-BROADCAST schreibt seinen Status nicht mehr; die Werte sind alt.", "SYNWAVE-BROADCAST n'écrit plus son état ; les valeurs sont anciennes.", "SYNWAVE-BROADCAST non scrive più il suo stato; i valori sono vecchi.", "SYNWAVE-BROADCAST の状態が更新されていません。値は古いものです。", "SYNWAVE-BROADCAST 已停止写入状态；数值是旧的。", "O SYNWAVE-BROADCAST deixou de escrever o estado; os valores são antigos."],
+  ["compareUnread", "The status of SYNWAVE-BROADCAST cannot be read.", "No se puede leer el estado de SYNWAVE-BROADCAST.", "Der Status von SYNWAVE-BROADCAST ist nicht lesbar.", "L'état de SYNWAVE-BROADCAST est illisible.", "Lo stato di SYNWAVE-BROADCAST non è leggibile.", "SYNWAVE-BROADCAST の状態を読めません。", "无法读取 SYNWAVE-BROADCAST 的状态。", "Não é possível ler o estado do SYNWAVE-BROADCAST."],
+  ["figure", "Figure", "Cifra", "Größe", "Grandeur", "Grandezza", "項目", "项目", "Grandeza"],
+  ["generated", "Generated", "Generado", "Erzeugt", "Généré", "Generato", "生成", "生成", "Gerado"],
+  ["received", "Received", "Recibido", "Empfangen", "Reçu", "Ricevuto", "受信", "接收", "Recebido"],
+  ["deviation", "Peak deviation (Hz)", "Desviación de pico (Hz)", "Spitzenhub (Hz)", "Excursion de crête (Hz)", "Deviazione di picco (Hz)", "ピーク偏移 (Hz)", "峰值频偏 (Hz)", "Desvio de pico (Hz)"],
+  ["power", "MPX power (dBr)", "Potencia MPX (dBr)", "MPX-Leistung (dBr)", "Puissance MPX (dBr)", "Potenza MPX (dBr)", "MPX 電力 (dBr)", "MPX 功率 (dBr)", "Potência MPX (dBr)"],
+  ["pilotDeviation", "Pilot deviation (Hz)", "Desviación del piloto (Hz)", "Pilothub (Hz)", "Excursion du pilote (Hz)", "Deviazione del pilota (Hz)", "パイロット偏移 (Hz)", "导频频偏 (Hz)", "Desvio do piloto (Hz)"],
+  ["pilotFrequency", "Pilot frequency (Hz)", "Frecuencia del piloto (Hz)", "Pilotfrequenz (Hz)", "Fréquence du pilote (Hz)", "Frequenza del pilota (Hz)", "パイロット周波数 (Hz)", "导频频率 (Hz)", "Frequência do piloto (Hz)"],
+  ["rdsDeviation", "RDS deviation (Hz)", "Desviación del RDS (Hz)", "RDS-Hub (Hz)", "Excursion RDS (Hz)", "Deviazione RDS (Hz)", "RDS 偏移 (Hz)", "RDS 频偏 (Hz)", "Desvio do RDS (Hz)"],
+  ["radiotext", "Radio text", "Radiotexto", "Radiotext", "Radiotexte", "Radiotext", "ラジオテキスト", "广播文本", "Radiotexto"],
+  ["loading", "Loading…", "Cargando…", "Lädt…", "Chargement…", "Caricamento…", "読み込み中…", "正在加载…", "A carregar…"],
+  ["failed", "The analyzer did not answer.", "El analizador no ha respondido.", "Der Analysator hat nicht geantwortet.", "L'analyseur n'a pas répondu.", "L'analizzatore non ha risposto.", "アナライザーが応答しません。", "分析仪没有响应。", "O analisador não respondeu."],
+  ["unsupported", "This server or analyzer does not have this page.", "Este servidor o analizador no tiene esta página.", "Dieser Server oder Analysator hat diese Seite nicht.", "Ce serveur ou cet analyseur n'a pas cette page.", "Questo server o analizzatore non ha questa pagina.", "このサーバーまたはアナライザーにはこのページがありません。", "此服务器或分析仪没有该页面。", "Este servidor ou analisador não tem esta página."],
+  ["campaignsHint", "A campaign measures a list of frequencies one after another. Reception only; off as it comes.", "Una campaña mide una lista de frecuencias una tras otra. Solo recepción; apagado de fábrica.", "Eine Kampagne misst eine Liste von Frequenzen nacheinander. Nur Empfang; ab Werk aus.", "Une campagne mesure une liste de fréquences l'une après l'autre. Réception seule ; désactivé d'origine.", "Una campagna misura una lista di frequenze una dopo l'altra. Solo ricezione; spento di fabbrica.", "キャンペーンは周波数の一覧を順に測定します。受信のみ。初期状態はオフです。", "测量任务依次测量一组频率。仅接收；出厂默认关闭。", "Uma campanha mede uma lista de frequências uma a seguir à outra. Só receção; desligado de fábrica."],
+  ["switchOn", "Switch campaigns on", "Activar las campañas", "Kampagnen einschalten", "Activer les campagnes", "Attiva le campagne", "キャンペーンを有効にする", "启用测量任务", "Ligar as campanhas"],
+  ["switchOff", "Switch campaigns off", "Desactivar las campañas", "Kampagnen ausschalten", "Désactiver les campagnes", "Disattiva le campagne", "キャンペーンを無効にする", "停用测量任务", "Desligar as campanhas"],
+  ["notTunable", "The receiver cannot be tuned (a recording), so campaigns cannot run.", "El receptor no se puede sintonizar (es una grabación), así que no hay campañas.", "Der Empfänger ist nicht abstimmbar (Aufzeichnung); keine Kampagnen.", "Le récepteur n'est pas accordable (enregistrement) : pas de campagnes.", "Il ricevitore non si sintonizza (registrazione): niente campagne.", "受信機は同調できないため（録音）、実行できません。", "接收机无法调谐（录制信号），不能执行任务。", "O recetor não se sintoniza (gravação); não há campanhas."],
+  ["campaign", "Campaign", "Campaña", "Kampagne", "Campagne", "Campagna", "キャンペーン", "任务", "Campanha"],
+  ["name", "Name", "Nombre", "Name", "Nom", "Nome", "名前", "名称", "Nome"],
+  ["frequencies", "Frequencies (MHz, separated by commas)", "Frecuencias (MHz, separadas por comas)", "Frequenzen (MHz, durch Kommas getrennt)", "Fréquences (MHz, séparées par des virgules)", "Frequenze (MHz, separate da virgole)", "周波数（MHz、カンマ区切り）", "频率（MHz，用逗号分隔）", "Frequências (MHz, separadas por vírgulas)"],
+  ["points", "Points", "Puntos", "Punkte", "Points", "Punti", "点数", "测点", "Pontos"],
+  ["every", "Every (minutes, empty: by hand)", "Cada (minutos, vacío: a mano)", "Alle (Minuten, leer: von Hand)", "Toutes les (minutes, vide : à la main)", "Ogni (minuti, vuoto: a mano)", "間隔（分、空欄は手動）", "间隔（分钟，留空为手动）", "A cada (minutos, vazio: à mão)"],
+  ["save", "Save campaign", "Guardar campaña", "Kampagne speichern", "Enregistrer la campagne", "Salva campagna", "キャンペーンを保存", "保存任务", "Guardar campanha"],
+  ["badFrequencies", "Write 1 to 200 frequencies in MHz.", "Escribe de 1 a 200 frecuencias en MHz.", "1 bis 200 Frequenzen in MHz angeben.", "Saisir 1 à 200 fréquences en MHz.", "Scrivi da 1 a 200 frequenze in MHz.", "1〜200 個の周波数を MHz で入力してください。", "请输入 1 到 200 个频率（MHz）。", "Escreva de 1 a 200 frequências em MHz."],
+  ["run", "Run now", "Ejecutar ahora", "Jetzt ausführen", "Lancer maintenant", "Esegui ora", "今すぐ実行", "立即执行", "Executar agora"],
+  ["cancelRun", "Stop the run", "Detener la ejecución", "Lauf abbrechen", "Arrêter l'exécution", "Interrompi l'esecuzione", "実行を中止", "停止执行", "Parar a execução"],
+  ["delete", "Delete", "Borrar", "Löschen", "Supprimer", "Elimina", "削除", "删除", "Eliminar"],
+  ["running", "Running", "En marcha", "Läuft", "En cours", "In corso", "実行中", "执行中", "Em curso"],
+  ["runs", "Runs", "Ejecuciones", "Läufe", "Exécutions", "Esecuzioni", "実行結果", "执行记录", "Execuções"],
+  ["noCampaigns", "No campaign saved.", "No hay campañas guardadas.", "Keine Kampagne gespeichert.", "Aucune campagne enregistrée.", "Nessuna campagna salvata.", "保存されたキャンペーンはありません。", "没有已保存的任务。", "Não há campanhas guardadas."],
+  ["noRuns", "No run yet.", "Todavía no hay ejecuciones.", "Noch kein Lauf.", "Aucune exécution.", "Ancora nessuna esecuzione.", "実行結果はまだありません。", "尚无执行记录。", "Ainda sem execuções."],
+  ["started", "Started", "Inicio", "Beginn", "Début", "Inizio", "開始", "开始时间", "Início"],
+  ["status", "Status", "Estado", "Status", "État", "Stato", "状態", "状态", "Estado"],
+  ["origin", "Origin", "Origen", "Herkunft", "Origine", "Origine", "取得元", "来源", "Origem"],
+  ["simulated", "Simulated", "Simulado", "Simuliert", "Simulé", "Simulato", "模擬", "模拟", "Simulado"],
+  ["compareTwo", "Compare two runs", "Comparar dos ejecuciones", "Zwei Läufe vergleichen", "Comparer deux exécutions", "Confronta due esecuzioni", "2 件を比較", "比较两次执行", "Comparar duas execuções"],
+  ["before", "Before", "Antes", "Vorher", "Avant", "Prima", "前", "之前", "Antes"],
+  ["after", "After", "Después", "Nachher", "Après", "Dopo", "後", "之后", "Depois"],
+  ["historyHint", "Deviation and MPX power kept by the analyzer (ITU-R SM.1268). An indication, never a certification; off as it comes.", "Desviación y potencia MPX que guarda el analizador (ITU-R SM.1268). Una indicación, nunca una certificación; apagado de fábrica.", "Vom Analysator gespeicherter Hub und MPX-Leistung (ITU-R SM.1268). Ein Anhalt, keine Zertifizierung; ab Werk aus.", "Excursion et puissance MPX conservées par l'analyseur (ITU-R SM.1268). Une indication, jamais une certification ; désactivé d'origine.", "Deviazione e potenza MPX conservate dall'analizzatore (ITU-R SM.1268). Un'indicazione, mai una certificazione; spento di fabbrica.", "アナライザーが保存する偏移と MPX 電力（ITU-R SM.1268）。目安であり認証ではありません。初期状態はオフ。", "分析仪保存的频偏与 MPX 功率（ITU-R SM.1268）。仅供参考，不是认证；出厂默认关闭。", "Desvio e potência MPX guardados pelo analisador (ITU-R SM.1268). Uma indicação, nunca uma certificação; desligado de fábrica."],
+  ["historyOff", "The history is switched off (the parts of the report, under Measurements).", "El histórico está apagado (partes del informe, en Medidas).", "Der Verlauf ist ausgeschaltet (Berichtsteile unter Messungen).", "L'historique est désactivé (parties du rapport, dans Mesures).", "Lo storico è spento (parti del rapporto, in Misure).", "履歴はオフです（測定ページのレポート項目）。", "历史记录已关闭（在“测量”页的报告部分中设置）。", "O histórico está desligado (partes do relatório, em Medições)."],
+  ["covered", "Measured time (s)", "Tiempo medido (s)", "Gemessene Zeit (s)", "Durée mesurée (s)", "Tempo misurato (s)", "測定時間 (s)", "测量时长 (s)", "Tempo medido (s)"],
+  ["over77", "Samples above 77 kHz (%)", "Muestras por encima de 77 kHz (%)", "Proben über 77 kHz (%)", "Échantillons au-dessus de 77 kHz (%)", "Campioni sopra 77 kHz (%)", "77 kHz 超の割合 (%)", "超过 77 kHz 的样本 (%)", "Amostras acima de 77 kHz (%)"],
+  ["maxPower", "Highest MPX power (dBr)", "Potencia MPX máxima (dBr)", "Höchste MPX-Leistung (dBr)", "Puissance MPX maximale (dBr)", "Potenza MPX massima (dBr)", "最大 MPX 電力 (dBr)", "最大 MPX 功率 (dBr)", "Potência MPX máxima (dBr)"],
+  ["deviationVerdict", "Deviation", "Desviación", "Hub", "Excursion", "Deviazione", "偏移", "频偏", "Desvio"],
+  ["powerVerdict", "MPX power", "Potencia MPX", "MPX-Leistung", "Puissance MPX", "Potenza MPX", "MPX 電力", "MPX 功率", "Potência MPX"],
+  ["within", "Within the limit", "Dentro del límite", "Innerhalb der Grenze", "Dans la limite", "Entro il limite", "基準内", "在限值内", "Dentro do limite"],
+  ["exceeded", "Exceeded", "Superado", "Überschritten", "Dépassé", "Superato", "超過", "超限", "Excedido"],
+  ["undecided", "Not enough time measured", "Falta tiempo de medida", "Noch nicht genug gemessen", "Durée de mesure insuffisante", "Tempo di misura insufficiente", "測定時間が不足", "测量时间不足", "Tempo de medição insuficiente"],
+  ["reset", "Empty the history", "Vaciar el histórico", "Verlauf leeren", "Vider l'historique", "Svuota lo storico", "履歴を消去", "清空历史记录", "Esvaziar o histórico"],
+  ["resetAsk", "Empty the statistics and the history of the analyzer?", "¿Vaciar las estadísticas y el histórico del analizador?", "Statistik und Verlauf des Analysators leeren?", "Vider les statistiques et l'historique de l'analyseur ?", "Svuotare statistiche e storico dell'analizzatore?", "アナライザーの統計と履歴を消去しますか？", "清空分析仪的统计和历史记录吗？", "Esvaziar as estatísticas e o histórico do analisador?"],
+  ["noLines", "No line yet.", "Todavía no hay líneas.", "Noch keine Zeile.", "Aucune ligne.", "Ancora nessuna riga.", "まだ記録がありません。", "尚无记录。", "Ainda sem linhas."],
+  ["frequency", "Frequency (MHz)", "Frecuencia (MHz)", "Frequenz (MHz)", "Fréquence (MHz)", "Frequenza (MHz)", "周波数 (MHz)", "频率 (MHz)", "Frequência (MHz)"],
+  ["time", "Time", "Hora", "Zeit", "Heure", "Ora", "時刻", "时间", "Hora"],
+  ["ewsTitle", "Emergency warning (EWS)", "Aviso de emergencia (EWS)", "Notfallwarnung (EWS)", "Alerte d'urgence (EWS)", "Avviso di emergenza (EWS)", "緊急警報 (EWS)", "紧急预警 (EWS)", "Aviso de emergência (EWS)"],
+  ["ewsHint", "A warning is launched from the screen of the equipment with a PIN. Here it can be seen and ended; its switches are in the server settings. Simulated: nothing is transmitted.", "El aviso se lanza desde la pantalla del equipo con PIN. Aquí se ve y se puede terminar; sus interruptores están en los ajustes del servidor. Simulado: no se emite nada.", "Eine Warnung wird am Gerätebildschirm mit PIN ausgelöst. Hier sieht man sie und kann sie beenden; die Schalter stehen in den Servereinstellungen. Simuliert: nichts wird gesendet.", "L'alerte se lance depuis l'écran de l'équipement avec un PIN. Ici on la voit et on peut la terminer ; ses réglages sont dans ceux du serveur. Simulé : rien n'est émis.", "L'avviso si lancia dallo schermo dell'apparato con PIN. Qui si vede e si può terminare; gli interruttori sono nelle impostazioni del server. Simulato: non si trasmette nulla.", "警報は機器の画面から PIN で発令します。ここでは確認と終了ができます。スイッチはサーバー設定にあります。模擬のため送信はしません。", "预警需在设备屏幕上凭 PIN 发起。此处可查看和结束；开关位于服务器设置中。仅为模拟：不会发射任何信号。", "O aviso é lançado no ecrã do equipamento com PIN. Aqui vê-se e pode terminar-se; os interruptores estão nas definições do servidor. Simulado: nada é emitido."],
+  ["ewsDisabled", "Switched off", "Desactivado", "Ausgeschaltet", "Désactivée", "Disattivato", "オフ", "已关闭", "Desligado"],
+  ["ewsIdle", "Switched on, no warning in force", "Activado, sin aviso en curso", "Eingeschaltet, keine Warnung aktiv", "Activée, aucune alerte en cours", "Attivo, nessun avviso in corso", "有効、警報なし", "已启用，当前无预警", "Ligado, sem aviso em curso"],
+  ["ewsActive", "WARNING IN FORCE", "AVISO EN CURSO", "WARNUNG AKTIV", "ALERTE EN COURS", "AVVISO IN CORSO", "警報発令中", "预警进行中", "AVISO EM CURSO"],
+  ["ewsUntil", "Until", "Hasta", "Bis", "Jusqu'à", "Fino a", "終了予定", "截止时间", "Até"],
+  ["ewsBy", "Launched by", "Lanzado por", "Ausgelöst von", "Lancée par", "Lanciato da", "発令者", "发起人", "Lançado por"],
+  ["ewsEnd", "End the warning", "Terminar el aviso", "Warnung beenden", "Terminer l'alerte", "Termina l'avviso", "警報を終了", "结束预警", "Terminar o aviso"],
+  ["ewsEndAsk", "End the emergency warning now?", "¿Terminar ahora el aviso de emergencia?", "Die Notfallwarnung jetzt beenden?", "Terminer maintenant l'alerte d'urgence ?", "Terminare ora l'avviso di emergenza?", "緊急警報を今すぐ終了しますか？", "现在结束紧急预警吗？", "Terminar agora o aviso de emergência?"],
+];
+
+export const EXTRA_TEXT = Object.fromEntries(
+  LANGUAGES.map((language, at) => [language, Object.fromEntries(ROWS.map((row) => [row[0], row[at + 1]!]))]),
+) as Record<Language, Record<ExtraKey, string>>;
