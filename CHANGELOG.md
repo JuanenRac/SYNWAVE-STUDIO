@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- RF analyzer: the FM figures, the FM ITU mask and the deviation history are named among the parts that can be switched, and figures switched off are shown as switched off instead of `off`.
+
 - Operating system packages (Debian), for an administrator: check, the list of what would change, upgrade in two steps with a warning that the programme may be cut, restart pending and the log of apt.
 
 - Updates: besides the server and Studio, every program of the machine is listed with its installed version and can be searched on GitHub, uploaded (also the analyzer wheel), installed and taken back.
