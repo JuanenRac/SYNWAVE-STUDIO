@@ -18,22 +18,24 @@ const fill = (template: string, value: string | number) => template.replace("{0}
 const flag = (believed: boolean, value: boolean | null, on: NodeState = "ok", off: NodeState = "off"): NodeState =>
   (!believed || value === null ? "none" : value ? on : off);
 
-/** The last block, the same for every chain: the state of the transmitter as the server reads it. */
-function transmitterNode(text: Texts, language: Language, transmitter: Transmitter | undefined): ChainNode {
+/** The last blocks of every chain: its amplifier and its output, as the server reads the transmitter. */
+function airNodes(text: Texts, language: Language, transmitter: Transmitter | undefined): ChainNode[] {
   const rf = transmitter?.rf_condition ?? "UNKNOWN";
-  return {
-    id: "transmitter", glyph: "transmitter", name: VISUAL_TEXT[language].transmitter,
-    figure: transmitter ? label(text, "tx", transmitter.state) : MISSING,
-    state: rf === "ACTIVE" ? "ok" : rf === "FAULT-MUTED" ? "alarm" : rf === "MUTED" ? "off" : "none",
-    rows: [
-      [text.transmitterState, transmitter ? label(text, "tx", transmitter.state) : MISSING],
-      [text.rfCondition, label(text, "rf", rf)],
-    ],
-  };
+  const state: NodeState = rf === "ACTIVE" ? "ok" : rf === "FAULT-MUTED" ? "alarm" : rf === "MUTED" ? "off" : "none";
+  return [
+    {
+      id: "amplifier", glyph: "transmitter", name: VISUAL_TEXT[language].amplifier, state,
+      figure: transmitter ? label(text, "tx", transmitter.state) : MISSING,
+      rows: [[text.transmitterState, transmitter ? label(text, "tx", transmitter.state) : MISSING]],
+    },
+    { id: "output", glyph: "transmitter", name: VISUAL_TEXT[language].output, state, figure: label(text, "rf", rf), rows: [[text.rfCondition, label(text, "rf", rf)]] },
+  ];
 }
 
-export function FmChainDiagram({ language, text, snapshot, old, transmitter }: {
+export function FmChainDiagram({ language, text, snapshot, old, transmitter, rds2 }: {
   language: Language; text: Texts; snapshot: FmSnapshot; old: boolean; transmitter: Transmitter | undefined;
+  /** The additional carriers of RDS2 are on. */
+  rds2?: boolean;
 }) {
   const own = BROADCAST_TEXT[language];
   const words = VISUAL_TEXT[language];
@@ -52,19 +54,17 @@ export function FmChainDiagram({ language, text, snapshot, old, transmitter }: {
       rows: [[own.preemphasis, write(processing.preemphasis_us, "µs")], [own.stereo, write(processing.stereo)], [own.limiter, write(processing.limiter)]],
     },
     {
-      id: "rds", glyph: "rds", name: words.rds, figure: write(rds.ps), state: flag(believed, rds.enabled),
-      rows: [[own.enabled, write(rds.enabled)], ["PI", write(rds.pi)], ["PS", write(rds.ps)], [own.radiotext, write(rds.rt)]],
-    },
-    {
-      id: "multiplex", glyph: "multiplex", name: "MPX", figure: write(mpx.deviation_peak_hz === null ? null : Number((mpx.deviation_peak_hz / 1000).toFixed(1)), "kHz"),
+      id: "multiplex", glyph: "multiplex", picture: "/rds.gif", name: rds2 ? "MUX Stereo + RDS/RDS2" : "MUX Stereo + RDS",
+      figure: write(mpx.deviation_peak_hz === null ? null : Number((mpx.deviation_peak_hz / 1000).toFixed(1)), "kHz"),
       state: believed && mpx.deviation_peak_hz !== null ? (mpx.deviation_peak_hz > 75000 ? "warn" : "ok") : "none",
-      rows: [[own.deviation, write(mpx.deviation_peak_hz, "Hz")], [own.mpxPower, write(mpx.power_dbr, "dBr")], [own.pilotDeviation, write(mpx.pilot_deviation_hz, "Hz")]],
+      rows: [[own.deviation, write(mpx.deviation_peak_hz, "Hz")], [own.mpxPower, write(mpx.power_dbr, "dBr")], [own.pilotDeviation, write(mpx.pilot_deviation_hz, "Hz")],
+        [own.enabled, write(rds.enabled)], ["PI", write(rds.pi)], ["PS", write(rds.ps)], [own.radiotext, write(rds.rt)]],
     },
     {
       id: "modulator", glyph: "modulator", name: words.modulator, figure: write(mhz, "MHz"), state: flag(believed, snapshot.on_air),
       rows: [[own.frequency, write(mhz, "MHz")], [own.onAir, write(snapshot.on_air)]],
     },
-    transmitterNode(text, language, transmitter),
+    ...airNodes(text, language, transmitter),
   ];
   return <ChainDiagram language={language} title={`${words.chainFm} · ${fill(own.channel, snapshot.channel)}`} nodes={nodes}
     simulated={snapshot.origin !== "HARDWARE"} />;
@@ -101,7 +101,7 @@ export function DabChainDiagram({ language, text, snapshot, old, transmitter }: 
       id: "modulator", glyph: "modulator", name: words.modulator, figure: write(snapshot.block), state: flag(believed, snapshot.on_air),
       rows: [[own.block, write(snapshot.block)], [own.frequency, write(mhz, "MHz")], [own.onAir, write(snapshot.on_air)]],
     },
-    transmitterNode(text, language, transmitter),
+    ...airNodes(text, language, transmitter),
   ];
   return <ChainDiagram language={language} title={`${words.chainDab} · ${fill(own.channel, snapshot.channel)}`} nodes={nodes}
     simulated={snapshot.origin !== "HARDWARE"} />;
