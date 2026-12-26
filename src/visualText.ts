@@ -9,7 +9,7 @@ import type { Language } from "./i18n";
 const english = {
   about: "What is this", more: "Details", chains: "Signal chain", chainFm: "FM chain", chainDab: "DAB chain",
   chainTime: "Time reference", chainNet: "Connections", chainArm: "Emission steps", pick: "Choose a block to see its figures.",
-  source: "Source", processing: "Processing", rds: "RDS", encoder: "Encoder", multiplex: "Multiplex", modulator: "Modulator", transmitter: "Transmitter",
+  source: "Source", processing: "Processing", rds: "RDS", encoder: "Encoder", multiplex: "Multiplex", modulator: "Modulator", amplifier: "Amplifier", output: "Output",
   reference: "Reference", browser: "This browser", server: "Server", stations: "Stations", reception: "Reception", phones: "Phones",
   ok: "Working", off: "Off", warn: "Attention", alarm: "Fault", none: "No data",
   stepDisarmed: "Disarmed", stepArmed: "Armed", stepOnAir: "On air",
@@ -24,7 +24,7 @@ export const VISUAL_TEXT: Record<Language, VisualTexts> = {
   es: {
     about: "Qué es esto", more: "Detalles", chains: "Cadena de señal", chainFm: "Cadena FM", chainDab: "Cadena DAB",
     chainTime: "Referencia de tiempo", chainNet: "Conexiones", chainArm: "Pasos de emisión", pick: "Elige un bloque para ver sus cifras.",
-    source: "Fuente", processing: "Proceso", rds: "RDS", encoder: "Codificador", multiplex: "Múltiplex", modulator: "Modulador", transmitter: "Transmisor",
+    source: "Fuente", processing: "Proceso", rds: "RDS", encoder: "Codificador", multiplex: "Múltiplex", modulator: "Modulador", amplifier: "Amplificador", output: "Salida",
     reference: "Referencia", browser: "Este navegador", server: "Servidor", stations: "Emisoras", reception: "Recepción", phones: "Teléfonos",
     ok: "Funcionando", off: "Apagado", warn: "Atención", alarm: "Fallo", none: "Sin datos",
     stepDisarmed: "Desarmado", stepArmed: "Armado", stepOnAir: "En antena",
@@ -34,7 +34,7 @@ export const VISUAL_TEXT: Record<Language, VisualTexts> = {
   de: {
     about: "Was ist das", more: "Details", chains: "Signalkette", chainFm: "FM-Kette", chainDab: "DAB-Kette",
     chainTime: "Zeitreferenz", chainNet: "Verbindungen", chainArm: "Schritte der Aussendung", pick: "Einen Block wählen, um seine Werte zu sehen.",
-    source: "Quelle", processing: "Aufbereitung", rds: "RDS", encoder: "Encoder", multiplex: "Multiplex", modulator: "Modulator", transmitter: "Sender",
+    source: "Quelle", processing: "Aufbereitung", rds: "RDS", encoder: "Encoder", multiplex: "Multiplex", modulator: "Modulator", amplifier: "Verstärker", output: "Ausgang",
     reference: "Referenz", browser: "Dieser Browser", server: "Server", stations: "Programme", reception: "Empfang", phones: "Telefone",
     ok: "In Betrieb", off: "Aus", warn: "Achtung", alarm: "Fehler", none: "Keine Daten",
     stepDisarmed: "Unscharf", stepArmed: "Scharf", stepOnAir: "Auf Sendung",
@@ -44,7 +44,7 @@ export const VISUAL_TEXT: Record<Language, VisualTexts> = {
   fr: {
     about: "Qu'est-ce que c'est", more: "Détails", chains: "Chaîne du signal", chainFm: "Chaîne FM", chainDab: "Chaîne DAB",
     chainTime: "Référence de temps", chainNet: "Connexions", chainArm: "Étapes de l'émission", pick: "Choisissez un bloc pour voir ses chiffres.",
-    source: "Source", processing: "Traitement", rds: "RDS", encoder: "Encodeur", multiplex: "Multiplex", modulator: "Modulateur", transmitter: "Émetteur",
+    source: "Source", processing: "Traitement", rds: "RDS", encoder: "Encodeur", multiplex: "Multiplex", modulator: "Modulateur", amplifier: "Amplificateur", output: "Sortie",
     reference: "Référence", browser: "Ce navigateur", server: "Serveur", stations: "Stations", reception: "Réception", phones: "Téléphones",
     ok: "En marche", off: "Arrêté", warn: "Attention", alarm: "Défaut", none: "Pas de données",
     stepDisarmed: "Désarmé", stepArmed: "Armé", stepOnAir: "À l'antenne",
@@ -54,7 +54,7 @@ export const VISUAL_TEXT: Record<Language, VisualTexts> = {
   it: {
     about: "Che cos'è", more: "Dettagli", chains: "Catena del segnale", chainFm: "Catena FM", chainDab: "Catena DAB",
     chainTime: "Riferimento orario", chainNet: "Collegamenti", chainArm: "Passi dell'emissione", pick: "Scegli un blocco per vederne i valori.",
-    source: "Sorgente", processing: "Elaborazione", rds: "RDS", encoder: "Codificatore", multiplex: "Multiplex", modulator: "Modulatore", transmitter: "Trasmettitore",
+    source: "Sorgente", processing: "Elaborazione", rds: "RDS", encoder: "Codificatore", multiplex: "Multiplex", modulator: "Modulatore", amplifier: "Amplificatore", output: "Uscita",
     reference: "Riferimento", browser: "Questo browser", server: "Server", stations: "Emittenti", reception: "Ricezione", phones: "Telefoni",
     ok: "In funzione", off: "Spento", warn: "Attenzione", alarm: "Guasto", none: "Nessun dato",
     stepDisarmed: "Disarmato", stepArmed: "Armato", stepOnAir: "In onda",
@@ -64,7 +64,7 @@ export const VISUAL_TEXT: Record<Language, VisualTexts> = {
   ja: {
     about: "この画面について", more: "詳細", chains: "信号の流れ", chainFm: "FM の信号経路", chainDab: "DAB の信号経路",
     chainTime: "時刻基準", chainNet: "接続", chainArm: "送信の手順", pick: "ブロックを選ぶと数値を表示します。",
-    source: "音源", processing: "処理", rds: "RDS", encoder: "エンコーダー", multiplex: "多重化", modulator: "変調器", transmitter: "送信機",
+    source: "音源", processing: "処理", rds: "RDS", encoder: "エンコーダー", multiplex: "多重化", modulator: "変調器", amplifier: "増幅器", output: "出力",
     reference: "基準", browser: "このブラウザー", server: "サーバー", stations: "放送局", reception: "受信", phones: "電話",
     ok: "動作中", off: "停止", warn: "注意", alarm: "故障", none: "データなし",
     stepDisarmed: "非待機", stepArmed: "送信待機", stepOnAir: "送信中",
@@ -74,7 +74,7 @@ export const VISUAL_TEXT: Record<Language, VisualTexts> = {
   zh: {
     about: "这是什么", more: "详情", chains: "信号链路", chainFm: "FM 链路", chainDab: "DAB 链路",
     chainTime: "时间基准", chainNet: "连接", chainArm: "发射步骤", pick: "选择一个模块查看其数值。",
-    source: "音源", processing: "处理", rds: "RDS", encoder: "编码器", multiplex: "复用", modulator: "调制器", transmitter: "发射机",
+    source: "音源", processing: "处理", rds: "RDS", encoder: "编码器", multiplex: "复用", modulator: "调制器", amplifier: "功放", output: "输出",
     reference: "基准", browser: "本浏览器", server: "服务器", stations: "电台", reception: "接收", phones: "手机",
     ok: "运行中", off: "关闭", warn: "注意", alarm: "故障", none: "无数据",
     stepDisarmed: "未待发", stepArmed: "已待发", stepOnAir: "播出中",
@@ -84,7 +84,7 @@ export const VISUAL_TEXT: Record<Language, VisualTexts> = {
   pt: {
     about: "O que é isto", more: "Detalhes", chains: "Cadeia de sinal", chainFm: "Cadeia FM", chainDab: "Cadeia DAB",
     chainTime: "Referência de tempo", chainNet: "Ligações", chainArm: "Passos da emissão", pick: "Escolha um bloco para ver os seus valores.",
-    source: "Fonte", processing: "Processamento", rds: "RDS", encoder: "Codificador", multiplex: "Multiplex", modulator: "Modulador", transmitter: "Emissor",
+    source: "Fonte", processing: "Processamento", rds: "RDS", encoder: "Codificador", multiplex: "Multiplex", modulator: "Modulador", amplifier: "Amplificador", output: "Saída",
     reference: "Referência", browser: "Este navegador", server: "Servidor", stations: "Estações", reception: "Receção", phones: "Telemóveis",
     ok: "A funcionar", off: "Desligado", warn: "Atenção", alarm: "Avaria", none: "Sem dados",
     stepDisarmed: "Desarmado", stepArmed: "Armado", stepOnAir: "No ar",

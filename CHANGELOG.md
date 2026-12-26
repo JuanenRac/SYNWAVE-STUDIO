@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Signal chains: the block after the modulator is the amplifier, followed by its output; the stereo multiplex and RDS are one block, MUX Stereo + RDS, or RDS/RDS2 when the RDS2 carriers are on, with the RDS symbol, also on the RDS page (RDS symbol © EBU and BBC).
 - Clock of the screens: the source of the time is chosen here, internet (NTP) or the time of the computer, which is marked when the computer has not synchronised it.
 - Maintenance: the clock of the screens (time zone, internet time and time server) is shown and set here, on a server that has it.
 
