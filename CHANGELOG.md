@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.1.5] - Visual cards, continuity, recorder, roles and RDS2
+
 - Configuration of the server: names and help in eight languages for the settings of continuity, recorder, black box, role editing, multiplexer remote control and the area and restart of a warning, which showed their raw keys.
 - Continuity screen: the offers to resume after a mains cut and to stand in for another unit, with where each one stands, the reason of the supervisor and the two units as a diagram. An offer is only taken on the emission screen; the screen is off while the server has it off.
 - Recorder screen: the state of the recorder, its files and marks on one time line, download, marks added by hand and a copy of a period after a confirmation.
