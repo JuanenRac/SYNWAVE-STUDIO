@@ -1,0 +1,140 @@
+/* SYNWAVE-STUDIO - src/visual.css
+   Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+   GPL-3.0-or-later - see LICENSE */
+/* The drawings that stand for text: figure tiles, chain diagrams, rings, folded help and tables as cards. Every colour comes
+   from the tokens of the theme (src/themes.css). Read after design.css. */
+.glyph { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+/* ---- folded help ------------------------------------------------------------------------------------------------------ */
+.intro { margin: 0 0 0.8rem; }
+.intro summary, details.fold > summary { display: inline-flex; align-items: center; gap: 0.4rem; cursor: pointer; color: var(--muted); font-size: 0.82rem; font-weight: 600; list-style: none; padding: 0.2rem 0.7rem; border: 1px solid color-mix(in srgb, var(--line) 60%, transparent); border-radius: 999px; }
+.intro summary::-webkit-details-marker, details.fold > summary::-webkit-details-marker { display: none; }
+.intro[open] summary, details.fold[open] > summary { color: var(--strong); border-color: var(--accent); }
+.intro p { max-width: 70ch; margin: 0.5rem 0 0; padding-left: 0.8rem; border-left: 3px solid var(--accent); }
+
+/* ---- facts as tiles ----------------------------------------------------------------------------------------------------- */
+main dl.facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(9.5rem, 100%), 1fr)); gap: 0.5rem; margin: 0 0 0.9rem; padding: 0; background: none; border: 0; }
+main dl.facts > div { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; padding: 0.55rem 0.7rem; background: color-mix(in srgb, var(--strong) 4%, var(--surface)); border: 1px solid color-mix(in srgb, var(--line) 45%, transparent); border-left: 3px solid var(--accent); border-radius: 10px; overflow-wrap: anywhere; }
+main dl.facts dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+main dl.facts dd { margin: 0; font-size: 1.12rem; font-weight: 700; color: var(--strong); font-variant-numeric: tabular-nums; }
+main dl.facts > div[data-missing] { border-left-color: color-mix(in srgb, var(--line) 60%, transparent); }
+main dl.facts > div[data-missing] dd { color: var(--muted); }
+main dl.facts dd ul { font-size: 0.9rem; }
+
+main dl.facts > div.wide { grid-column: 1 / -1; }
+main dl.facts dd .codes li { font-size: 0.82rem; font-weight: 500; padding: 0.1rem 0.5rem; border: 1px solid color-mix(in srgb, var(--line) 60%, transparent); border-radius: 999px; }
+.ring-beside { flex: 1 1 14rem; min-width: 0; }
+
+ul.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 0.9rem; padding: 0; list-style: none; }
+ul.chips li { padding: 0.2rem 0.7rem; border: 1px solid color-mix(in srgb, var(--line) 60%, transparent); border-radius: 999px; background: var(--surface); }
+.kind { display: inline-flex; align-items: center; gap: 0.5rem; }
+
+/* ---- steps --------------------------------------------------------------------------------------------------------------- */
+.steps { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0 0 1rem; padding: 0; list-style: none; }
+.steps li { display: flex; flex: 1 1 8rem; flex-direction: column; align-items: center; gap: 0.3rem; padding: 0.7rem 0.5rem; text-align: center; color: var(--muted); border: 2px dashed color-mix(in srgb, var(--line) 60%, transparent); border-radius: 12px; }
+.steps li[aria-current="step"] { color: var(--strong); font-weight: 700; border: 2px solid var(--accent); border-bottom-width: 5px; background: var(--surface); }
+
+/* ---- chain diagrams ----------------------------------------------------------------------------------------------------- */
+.chain { margin: 0 0 1rem; padding: 0.9rem 1rem; background: var(--surface); border: 1px solid color-mix(in srgb, var(--line) 60%, transparent); border-radius: 14px; }
+.chain header { position: static; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.9rem; padding: 0 0 0.6rem; border: 0; background: none; }
+.chain h3 { margin: 0; font-size: 0.95rem; }
+.chain-sim { padding: 0 0.5rem; border: 1px dashed var(--strong); border-radius: 4px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; }
+.chain-note { color: var(--muted); font-size: 0.85rem; }
+.chain ol { display: flex; flex-wrap: wrap; gap: 0.6rem 1.2rem; margin: 0; padding: 0; list-style: none; }
+.chain li { position: relative; display: flex; flex: 1 1 6.8rem; min-width: 0; }
+.chain li + li::before { content: ""; position: absolute; left: -1.05rem; top: calc(50% - 0.35rem); width: 0.55rem; height: 0.55rem; border-top: 2px solid var(--accent); border-right: 2px solid var(--accent); transform: rotate(45deg); }
+.chain li[data-state="ok"] + li::before { animation: chain-flow 1.4s ease-in-out infinite; }
+@keyframes chain-flow { 0%, 100% { opacity: 0.35; translate: -0.15rem 0; } 50% { opacity: 1; translate: 0.15rem 0; } }
+.chain li button { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; width: 100%; margin: 0; padding: 0.7rem 0.5rem; text-align: center; background: color-mix(in srgb, var(--strong) 4%, var(--surface)); border: 2px solid color-mix(in srgb, var(--line) 60%, transparent); border-radius: 12px; overflow-wrap: anywhere; }
+.chain li button:hover, .chain li button[aria-expanded="true"] { border-color: var(--strong); }
+.chain li button .glyph { color: var(--strong); }
+.chain li[data-state="ok"] button { border-bottom: 4px solid var(--accent); }
+.chain li[data-state="alarm"] button { border: 3px double var(--alarm); }
+.chain li[data-state="warn"] button { border: 2px solid var(--strong); }
+.chain li[data-state="off"] button, .chain li[data-state="none"] button { border-style: dashed; }
+.chain-name { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.chain button strong { font-size: 1.02rem; color: var(--strong); }
+.chain-state { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.78rem; color: var(--text); }
+.chain-state i { display: inline-grid; place-items: center; width: 1.05rem; height: 1.05rem; border: 1px solid currentColor; border-radius: 50%; font-style: normal; font-weight: 700; font-size: 0.72rem; }
+.chain-detail > .hint { margin: 0.6rem 0 0; font-size: 0.82rem; }
+.chain-detail dl.facts { margin: 0.7rem 0 0; }
+@media (max-width: 40rem) {
+  .chain ol { flex-direction: column; gap: 1.3rem; }
+  .chain li { flex-basis: auto; }
+  .chain li + li::before { left: calc(50% - 0.35rem); top: -1.05rem; transform: rotate(135deg); animation: none; }
+}
+
+/* ---- rings -------------------------------------------------------------------------------------------------------------- */
+.rings { display: flex; flex-wrap: wrap; gap: 1rem; margin: 0 0 0.9rem; }
+.ring { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; margin: 0; }
+.ring svg { width: 6.5rem; height: 6.5rem; }
+.ring circle { fill: none; stroke-width: 7; }
+.ring-track { stroke: color-mix(in srgb, var(--line) 45%, transparent); }
+.ring-part { stroke: var(--accent); stroke-linecap: round; transition: stroke-dasharray 0.5s ease; }
+.ring[data-tone="alarm"] .ring-part { stroke: var(--alarm); }
+.ring[data-tone="plain"] .ring-part { stroke: var(--text); }
+.ring text { fill: var(--strong); font-size: 12px; font-weight: 700; }
+.ring figcaption { color: var(--muted); font-size: 0.82rem; text-align: center; max-width: 11rem; }
+
+/* ---- dashboard ----------------------------------------------------------------------------------------------------------- */
+.metric svg.spark { width: 100%; height: 1.8rem; }
+.metric svg.spark polyline { fill: none; stroke: var(--accent); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+details.all-readings { margin-top: 1rem; }
+details.all-readings > .telemetry { margin-top: 0.8rem; }
+
+/* ---- outputs ------------------------------------------------------------------------------------------------------------- */
+.outputs .channels { grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr)); }
+.outputs .channel { padding: 0.8rem 1rem 1rem; border-radius: 14px; }
+.outputs .channel[data-enabled="true"] { border: 2px solid var(--accent); }
+.outputs .output-head { display: flex; align-items: center; gap: 0.6rem; }
+.outputs .output-head h3 { flex: 1; margin: 0; font-size: 1rem; }
+.outputs .lamp { display: inline-flex; align-items: center; gap: 0.35rem; margin: 0; padding: 0.1rem 0.6rem; border: 1px dashed var(--line); border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
+.outputs .lamp::before { content: "○"; }
+.outputs .channel[data-enabled="true"] .lamp { border-style: solid; border-color: var(--accent); color: var(--strong); }
+.outputs .channel[data-enabled="true"] .lamp::before { content: "●"; color: var(--accent); }
+.outputs .big { margin: 0.5rem 0; font-size: 1.7rem; font-weight: 800; color: var(--strong); font-variant-numeric: tabular-nums; }
+main .outputs dl.facts { grid-template-columns: repeat(auto-fill, minmax(min(6.5rem, 100%), 1fr)); }
+.outputs .rings .ring svg { width: 5rem; height: 5rem; }
+
+/* ---- validation as a grid of checks ---------------------------------------------------------------------------------------- */
+.checks-table, .checks-table tbody { display: block; width: 100%; }
+.checks-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.checks-table tbody { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); gap: 0.5rem; }
+.checks-table tr { display: flex; flex-direction: column; gap: 0.35rem; padding: 0.6rem 0.8rem; background: var(--surface); border: 1px solid color-mix(in srgb, var(--line) 55%, transparent); border-left: 4px solid var(--accent); border-radius: 10px; }
+.checks-table tr[data-result="NOT_EVALUATED"], .checks-table tr[data-result="NOT_APPLICABLE"] { border-left: 4px dashed var(--line); }
+.checks-table tr[data-result="WARNING"] { border-left: 4px double var(--strong); }
+.checks-table tr[data-result="BLOCK"] { border: 2px solid var(--alarm); }
+.checks-table th, .checks-table td { display: block; padding: 0; border: 0; }
+
+/* ---- alarms, timeline, help --------------------------------------------------------------------------------------------------- */
+.severity-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: 0.6rem; margin: 0 0 1rem; }
+.severity-tiles > div { display: flex; flex-direction: column; gap: 0.2rem; padding: 0.6rem 0.8rem; background: var(--surface); border: 1px solid color-mix(in srgb, var(--line) 55%, transparent); border-radius: 12px; }
+.severity-tiles > div[data-any="true"] { border: 2px solid var(--alarm); }
+.severity-tiles strong { font-size: 1.8rem; color: var(--strong); }
+.help-topic { margin: 0 0 0.5rem; background: var(--surface); border: 1px solid color-mix(in srgb, var(--line) 55%, transparent); border-radius: 12px; }
+.help-topic > summary { display: flex; align-items: center; gap: 0.7rem; padding: 0.6rem 0.9rem; cursor: pointer; }
+.help-topic > summary h2 { margin: 0; font-size: 1rem; }
+.help-topic[open] { border-color: var(--accent); }
+.help-topic > div { padding: 0 0.9rem 0.6rem; }
+.help-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr)); gap: 0 0.6rem; align-items: start; }
+
+/* ---- settings: the explanation of each one folded ------------------------------------------------------------------------ */
+.field-more > summary { display: inline-flex; align-items: center; gap: 0.3rem; cursor: pointer; color: var(--muted); font-size: 0.8rem; list-style: none; }
+.field-more > summary::-webkit-details-marker { display: none; }
+
+nav.server-index { flex-direction: row; flex-wrap: wrap; gap: 0.4rem; padding: 0; margin: 0 0 1rem; border: 0; }
+nav.server-index button { width: auto; border: 1px solid color-mix(in srgb, var(--line) 60%, transparent); border-radius: 999px; }
+.field-more { margin: 0.3rem 0; }
+.field-more p { margin: 0.3rem 0; }
+
+/* ---- tables drawn as cards on a narrow screen (the head of each column written in its cell) ------------------------------ */
+@media (max-width: 40rem) {
+  main .scroll table:not(.checks-table), main table:not(.checks-table) { display: block; width: 100%; }
+  main table:not(.checks-table) thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  main table:not(.checks-table) tbody { display: grid; gap: 0.5rem; }
+  main table:not(.checks-table) tr { display: block; padding: 0.4rem 0.7rem; background: var(--surface); border: 1px solid color-mix(in srgb, var(--line) 55%, transparent); border-radius: 10px; }
+  main table:not(.checks-table) th, main table:not(.checks-table) td { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.2rem 0.8rem; padding: 0.2rem 0; border: 0; white-space: normal; overflow-wrap: anywhere; min-width: 0; }
+  main table td[data-label]:not([data-label=""])::before { content: attr(data-label); color: var(--muted); font-size: 0.78rem; font-weight: 600; }
+}
+@media (prefers-reduced-motion: reduce) { .chain li::before { animation: none !important; } .ring-part { transition: none; } }
+@media (forced-colors: active) { .ring-part { stroke: Highlight; } .ring-track { stroke: CanvasText; } }

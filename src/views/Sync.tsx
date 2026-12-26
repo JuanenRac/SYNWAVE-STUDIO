@@ -12,6 +12,8 @@ import { LINK_TEXT } from "../linkText";
 import { may } from "../model";
 import type { StudioState } from "../useStudio";
 import { SeverityMark } from "./Marks";
+import { VISUAL_TEXT } from "../visualText";
+import { ChainDiagram } from "./visual/ChainDiagram";
 
 const clock = (seconds: number) => `${Math.floor(seconds / 3600)}:${String(Math.floor(seconds / 60) % 60).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
 
@@ -38,6 +40,16 @@ export function Sync({ language, text, client, state, onChanged }: { language: L
       <h1>{text.sync}</h1>
       {state.system?.simulated && <p className="hint">{own.simulated}</p>}
       <h2>{own.reference}</h2>
+      {reference && (
+        <ChainDiagram language={language} title={VISUAL_TEXT[language].chainTime} nodes={[
+          { id: "reference", glyph: "reference", name: VISUAL_TEXT[language].reference, figure: label(text, "ref", reference.source ?? "UNKNOWN"),
+            state: reference.lost_at === null ? "ok" : "alarm", rows: [[text.referenceTitle, label(text, "ref", reference.source ?? "UNKNOWN")]] },
+          { id: "fm", glyph: "modulator", name: "FM", figure: reference.lost_at === null ? label(text, "ref", reference.source ?? "UNKNOWN") : reference.remaining_s.fm === null ? "—" : clock(reference.remaining_s.fm),
+            state: reference.lost_at === null ? "ok" : "warn", rows: [[text.holdoverFm, reference.remaining_s.fm === null ? "—" : clock(reference.remaining_s.fm)]] },
+          { id: "dab", glyph: "multiplex", name: "DAB", figure: reference.lost_at === null ? label(text, "ref", reference.source ?? "UNKNOWN") : reference.remaining_s.dab === null ? "—" : clock(reference.remaining_s.dab),
+            state: reference.lost_at === null ? "ok" : "warn", rows: [[text.holdoverDab, reference.remaining_s.dab === null ? "—" : clock(reference.remaining_s.dab)]] },
+        ]} />
+      )}
       {!reference ? <p>{state.system ? own.noReference : own.loading}</p> : (
         <div className="status-cards">
           <div className="card" data-testid="sync-source">

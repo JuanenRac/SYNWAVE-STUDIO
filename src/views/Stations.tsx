@@ -32,6 +32,7 @@ import { SubchannelTable } from "./stations/SubchannelTable";
 import { SwitchesPanel } from "./stations/SwitchesPanel";
 import { TestPanel } from "./stations/TestPanel";
 import { VuMeter } from "./VuMeter";
+import { Intro } from "./visual/Intro";
 
 /** The form opens below the meters of its card: it is brought into view. */
 const showForm = (node: HTMLDivElement | null) => node?.scrollIntoView?.({ behavior: "smooth", block: "start" });
@@ -227,7 +228,7 @@ export function Stations({ language, text, client, me, onAvailable }: {
   return (
     <section className="stations" data-testid="stations">
       <h2>{own.title}</h2>
-      <p className="hint">{own.intro}</p>
+      <Intro language={language}>{own.intro}</Intro>
       {!view.enabled || report === null ? <p data-testid="stations-off">{own.off}</p> : (
         <>
           {stale && <p role="alert" className="problem">{own.noAnswer}</p>}

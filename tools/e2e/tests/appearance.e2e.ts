@@ -91,7 +91,10 @@ for (const [label, options] of [
         await page.locator(`nav button[data-area="${name}"]`).click();
         if (name === "security") await expect(page.getByTestId("audit")).toBeVisible();
         if (name === "maintenance") await expect(page.getByTestId("updates").locator("li").first()).toBeVisible();
-        if (name === "dashboard") await expect(page.locator("tbody tr").first()).toBeVisible();
+        if (name === "dashboard") {
+          await expect(page.getByTestId("chains")).toBeVisible();
+          await expect(page.getByTestId("all-readings")).toBeVisible();
+        }
         expect(await overflow(page), `${name}, ${language}`).toBe("");
       }
     }

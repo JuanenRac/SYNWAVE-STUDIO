@@ -15,6 +15,8 @@ import { isFresh, may, muteState, orderState, secondsLeft } from "../model";
 import type { StudioState } from "../useStudio";
 import { LevelCeilingPanel } from "./LevelCeilingPanel";
 import { MuteMark, OrderMark, RfMark } from "./Marks";
+import { VISUAL_TEXT } from "../visualText";
+import { Steps } from "./visual/Steps";
 
 /** Whether the server takes arm and activate. */
 type Switch = "ON" | "OFF" | "TOO_OLD" | "UNKNOWN";
@@ -100,15 +102,22 @@ export function Emission({ language, text, client, state, now, onChanged }: {
       {arming === "OFF" && <p role="status" data-testid="arming-off">{own.off}</p>}
       {arming === "TOO_OLD" && <p role="status">{own.tooOld}</p>}
       {arming === "UNKNOWN" && <p role="status">{own.unknownSwitch}</p>}
+      <Steps label={VISUAL_TEXT[language].chainArm}
+        at={transmitter === undefined ? null : transmitter.rf_condition === "ACTIVE" ? "onAir" : arm !== undefined ? "armed" : "disarmed"}
+        steps={[
+          { id: "disarmed", glyph: "check", name: VISUAL_TEXT[language].stepDisarmed },
+          { id: "armed", glyph: "power", name: VISUAL_TEXT[language].stepArmed },
+          { id: "onAir", glyph: "transmitter", name: VISUAL_TEXT[language].stepOnAir },
+        ]} />
       <dl className="facts">
-        <dt>{own.unit}</dt>
-        <dd data-testid="unit">{canonical === undefined ? "—" : <>{label(own, "canon", canonical) !== canonical && `${label(own, "canon", canonical)} `}<code>{canonical}</code></>}</dd>
-        <dt>{text.rfCondition}</dt>
-        <dd><RfMark condition={transmitter?.rf_condition ?? "UNKNOWN"} text={label(text, "rf", transmitter?.rf_condition ?? "UNKNOWN")} /></dd>
+        <div><dt>{own.unit}</dt>
+        <dd data-testid="unit">{canonical === undefined ? "—" : <>{label(own, "canon", canonical) !== canonical && `${label(own, "canon", canonical)} `}<code>{canonical}</code></>}</dd></div>
+        <div><dt>{text.rfCondition}</dt>
+        <dd><RfMark condition={transmitter?.rf_condition ?? "UNKNOWN"} text={label(text, "rf", transmitter?.rf_condition ?? "UNKNOWN")} /></dd></div>
         {mute !== "NO_REPORT" && mute !== "UNKNOWN" && (
           <>
-            <dt>{text.muteState}</dt>
-            <dd><MuteMark state={mute} text={label(text, "mute", mute)} /></dd>
+            <div><dt>{text.muteState}</dt>
+            <dd><MuteMark state={mute} text={label(text, "mute", mute)} /></dd></div>
           </>
         )}
         {status !== null && (
@@ -148,12 +157,12 @@ export function Emission({ language, text, client, state, now, onChanged }: {
         <>
           <h2>{own.summary}</h2>
           <dl className="facts" data-testid="arm-summary">
-            <dt>{own.mode}</dt><dd>{label(own, "mode", arm.summary.mode)}</dd>
-            <dt>{own.destination}</dt><dd>{label(own, "dest", arm.summary.destination)}</dd>
-            <dt>{own.generation}</dt><dd>{arm.summary.config_generation}</dd>
-            <dt>{own.warnings}</dt><dd>{arm.summary.warnings.length === 0 ? own.none : <code>{arm.summary.warnings.join(" ")}</code>}</dd>
-            <dt>{own.expires}</dt><dd data-testid="arm-expires">{arm.expires_at}{left !== null && ` (${left} ${own.left})`}</dd>
-            <dt>{own.digest}</dt><dd><code>{arm.summary_digest.slice(0, 19)}</code></dd>
+            <div><dt>{own.mode}</dt><dd>{label(own, "mode", arm.summary.mode)}</dd></div>
+            <div><dt>{own.destination}</dt><dd>{label(own, "dest", arm.summary.destination)}</dd></div>
+            <div><dt>{own.generation}</dt><dd>{arm.summary.config_generation}</dd></div>
+            <div><dt>{own.warnings}</dt><dd>{arm.summary.warnings.length === 0 ? own.none : <code>{arm.summary.warnings.join(" ")}</code>}</dd></div>
+            <div><dt>{own.expires}</dt><dd data-testid="arm-expires">{arm.expires_at}{left !== null && ` (${left} ${own.left})`}</dd></div>
+            <div><dt>{own.digest}</dt><dd><code>{arm.summary_digest.slice(0, 19)}</code></dd></div>
           </dl>
           {may(state.me, "transmit") ? (
             confirming?.kind === "activate" ? confirmation(confirming, own.activateConfirm) : (

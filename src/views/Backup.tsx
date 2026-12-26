@@ -12,6 +12,7 @@ import { BACKUP_TEXT } from "../backupText";
 import type { Language, Texts } from "../i18n";
 import { refusal } from "./refusal";
 import { SecretInput } from "./SecretInput";
+import { Intro } from "./visual/Intro";
 
 function save(document_: BackupDocument): void {
   const url = URL.createObjectURL(new Blob([JSON.stringify(document_)], { type: "application/json" }));
@@ -73,7 +74,7 @@ export function Backup({ language, text, client, onRestored }: { language: Langu
   return (
     <section data-testid="backup">
       <h2>{text.bakTitle}</h2>
-      <p className="hint">{text.bakIntro}</p>
+      <Intro language={language}>{text.bakIntro}</Intro>
       {error && <p role="alert" className="problem">{error}</p>}
       {done && restored === null && <p role="status">{text.doneNote}</p>}
       {checked && <p role="status" data-testid="backup-checked">{own.checked.replace("{0}", String(checked.users)).replace("{1}", String(checked.audit_entries)).replace("{2}", String(checked.server_settings ?? 0))}</p>}

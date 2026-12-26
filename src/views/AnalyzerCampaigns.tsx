@@ -12,6 +12,7 @@ import { label, type Language, type Texts } from "../i18n";
 import { Mark } from "./Marks";
 import { MISSING } from "./snapshotParts";
 import { usePolled } from "./usePolled";
+import { Intro } from "./visual/Intro";
 
 const object = (value: unknown): Record<string, unknown> => (typeof value === "object" && value !== null && !Array.isArray(value) ? (value as Record<string, unknown>) : {});
 const list = (value: unknown): Record<string, unknown>[] => (Array.isArray(value) ? value.map(object) : []);
@@ -73,7 +74,7 @@ export function AnalyzerCampaigns({ language, text, client, allowed }: { languag
   };
   return (
     <section data-testid="analyzer-campaigns">
-      <p className="hint">{own.campaignsHint}</p>
+      <Intro language={language}>{own.campaignsHint}</Intro>
       {error !== null && <p role="alert" className="problem">{error}</p>}
       {word(state.error) !== MISSING && <p role="alert" className="problem">{word(state.error)}</p>}
       {state.available === false && <p className="hint">{own.notTunable}</p>}

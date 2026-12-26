@@ -13,6 +13,9 @@ import { restartRefusal } from "../restart";
 import { AnalyzerSwitch } from "./AnalyzerSwitch";
 import { RestartState, useRestart } from "./Restart";
 import { SYSTEM_TEXT, type SystemTexts } from "../systemText";
+import { Intro } from "./visual/Intro";
+import { VISUAL_TEXT } from "../visualText";
+import { Ring } from "./visual/Ring";
 
 function save(name: string, content: string, type: string): void {
   const url = URL.createObjectURL(new Blob([content], { type }));
@@ -92,10 +95,21 @@ export function SystemPanel({ language, text, client, onRestarted }: {
   return (
     <section data-testid="server">
       <h2>{own.title}</h2>
-      <p className="hint">{own.intro}</p>
+      <Intro language={language}>{own.intro}</Intro>
       {error && <p role="alert" className="problem">{error}</p>}
       <RestartState own={own} text={text} restart={restart} />
-      <table>
+      {info && (
+        <div className="rings">
+          <Ring label={VISUAL_TEXT[language].memory} caption={`${VISUAL_TEXT[language].memory} · ${VISUAL_TEXT[language].used}`}
+            share={info.memory.total_bytes > 0 ? 1 - info.memory.free_bytes / info.memory.total_bytes : null}
+            figure={info.memory.total_bytes > 0 ? `${Math.round((1 - info.memory.free_bytes / info.memory.total_bytes) * 100)} %` : "—"} />
+          {info.data.disk !== null && info.data.disk.total_bytes > 0 && (
+            <Ring label={VISUAL_TEXT[language].disk} caption={`${VISUAL_TEXT[language].disk} · ${VISUAL_TEXT[language].used}`}
+              share={1 - info.data.disk.free_bytes / info.data.disk.total_bytes} figure={`${Math.round((1 - info.data.disk.free_bytes / info.data.disk.total_bytes) * 100)} %`} />
+          )}
+        </div>
+      )}
+      <table className="checks-table">
         <tbody>
           {rows.map(([name, value]) => <tr key={name}><th scope="row">{name}</th><td>{value}</td></tr>)}
         </tbody>
@@ -118,7 +132,7 @@ export function SystemPanel({ language, text, client, onRestarted }: {
           <button type="button" data-action="server-restart" disabled={busy || restart.waiting} onClick={() => setAsked(true)}>{own.restart}</button>
         ))}
       </p>
-      <p className="hint">{own.diagnosticsHint}</p>
+      <Intro language={language}>{own.diagnosticsHint}</Intro>
       {info && !info.restart_available && <p className="hint">{own.restartOff}</p>}
       {info?.analyzer_service && <AnalyzerSwitch own={own} text={text} service={info.analyzer_service} busy={busy}
         onSwitch={(on) => void order(async () => {

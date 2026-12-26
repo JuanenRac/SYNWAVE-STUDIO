@@ -89,6 +89,13 @@ and light ones, two of high contrast, and "Follow the system", which takes SYNWA
 browser. A theme only changes colour tokens (`src/themes.css`, catalogue in `src/themes.json`, shared with SYNWAVE-ANDROID): alarm, RF and data-quality states
 keep their shapes, signs, words and patterns in all of them.
 
+## Drawings and figures
+
+- **Signal chains.** The dashboard, FM and DAB draw the chain of the channel (source, processing or encoder, RDS or multiplex, modulator, transmitter) from the readings of the server. Each block says its state with a sign and a word; choosing it opens its figures, choosing it again closes them. Synchronisation and Network draw their links the same way.
+- **Cards, rings and steps.** Figures are shown as tiles, shares of a whole (capacity, memory, disk, checks passed) as rings, the outputs as cards and the order of the transmitter as steps. A ring with nothing read stays empty and shows a dash. Small lines on the dashboard tiles show the values received while the page is open.
+- **Folded text.** "What is this" opens the explanation of a panel, "Details" the notes of a server setting, "All readings" the full telemetry table of the dashboard; the Help topics open one by one and the search opens what it finds.
+- **Narrow screens.** Tables become one card for each row and the chains run from top to bottom. Animations follow the setting of the system that reduces motion.
+
 ## What is shown
 
 | Area | Content |

@@ -13,6 +13,22 @@ import { SHELL_TEXT } from "../shellText";
 import type { StudioState } from "../useStudio";
 import { AreaIcon } from "./AreaIcon";
 import { glanceFigure } from "./Glance";
+import { useTrend } from "../useTrend";
+import { readingKey } from "../quantities";
+import { VISUAL_TEXT } from "../visualText";
+
+/** The figures received while the page is open, as a line; fewer than two draw nothing. */
+function Spark({ points, label: name }: { points: number[]; label: string }) {
+  if (points.length < 2) return null;
+  const low = Math.min(...points);
+  const span = Math.max(...points) - low || 1;
+  return (
+    <svg className="spark" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <title>{name}</title>
+      <polyline points={points.map((point, at) => `${((at / (points.length - 1)) * 100).toFixed(1)},${(22 - ((point - low) / span) * 20).toFixed(1)}`).join(" ")} />
+    </svg>
+  );
+}
 
 export function Hero({ language, text, state, fresh, now, onOpen }: {
   language: Language;
@@ -33,13 +49,18 @@ export function Hero({ language, text, state, fresh, now, onOpen }: {
       ? { value: "—", note: "" }
       : { value: Object.values(glanceFigure(value, found.unit)).join(" "), note: isReal(found) ? "" : own.simulated };
   };
-  const tiles: { area: Area; name: string; value: string; note: string; alarm?: boolean }[] = [
+  const trend = useTrend(state.readings, state.readingsAt);
+  const history = (metric: string) => {
+    const found = state.readings.find((item) => item.metric_id === metric);
+    return found ? (trend.get(readingKey(found)) ?? []).filter((point): point is number => point !== null) : [];
+  };
+  const tiles: { area: Area; name: string; value: string; note: string; alarm?: boolean; metric?: string }[] = [
     { area: "alarms", name: text.alarms, value: String(active), note: active === 0 ? own.noAlarms : own.activeNow, alarm: active > 0 },
-    { area: "pa", name: own.forward, ...reading("pa.forward_power") },
-    { area: "fm", name: own.deviation, ...reading("fm.deviation_peak") },
-    { area: "dab", name: own.capacity, ...reading("dab.capacity_used") },
-    { area: "pa", name: own.temperature, ...reading("pa.module_temperature") },
-    { area: "power", name: own.consumption, ...reading("supply.total_power") },
+    { area: "pa", name: own.forward, metric: "pa.forward_power", ...reading("pa.forward_power") },
+    { area: "fm", name: own.deviation, metric: "fm.deviation_peak", ...reading("fm.deviation_peak") },
+    { area: "dab", name: own.capacity, metric: "dab.capacity_used", ...reading("dab.capacity_used") },
+    { area: "pa", name: own.temperature, metric: "pa.module_temperature", ...reading("pa.module_temperature") },
+    { area: "power", name: own.consumption, metric: "supply.total_power", ...reading("supply.total_power") },
   ];
   return (
     <>
@@ -60,6 +81,7 @@ export function Hero({ language, text, state, fresh, now, onOpen }: {
             <span className="metric-name"><AreaIcon area={tile.area} />{tile.name}</span>
             <strong>{tile.value}</strong>
             <small>{tile.note}</small>
+            {tile.metric && <Spark points={history(tile.metric)} label={VISUAL_TEXT[language].trend} />}
           </button>
         ))}
       </div>

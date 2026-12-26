@@ -14,6 +14,9 @@ import { isFresh, shownReading, shownValue } from "../model";
 import type { StudioState } from "../useStudio";
 import { isReal, readingKey } from "../quantities";
 import { Mark, QualityMark } from "./Marks";
+import { VISUAL_TEXT } from "../visualText";
+import { DashboardChains } from "./visual/DashboardChains";
+import { Glyph } from "./visual/Glyph";
 
 export function Dashboard({ language, text, client, state, now, onChanged, onOpen }: {
   language: Language;
@@ -32,22 +35,25 @@ export function Dashboard({ language, text, client, state, now, onChanged, onOpe
     <>
       <h1>{text.dashboard}</h1>
       <Hero language={language} text={text} state={state} fresh={fresh} now={now} onOpen={onOpen} />
+      <DashboardChains language={language} text={text} client={client} transmitter={fresh ? system?.transmitter : undefined} />
       <LevelsConsole language={language} client={client} />
       <StatusPanel text={text} client={client} state={state} now={now} onChanged={onChanged} />
       {!fresh && <p role="alert" className="problem">{text.notFresh}</p>}
       <Glance language={language} text={text} readings={state.readings} since={state.offline ? Number.POSITIVE_INFINITY : since} />
       <dl className="facts">
-        <dt>{text.health}</dt>
-        <dd data-testid="health">{label(text, "health", fresh && system ? system.health : "UNKNOWN")}</dd>
-        <dt>{text.generation}</dt>
-        <dd>{system ? system.config_generation : "—"}</dd>
-        <dt>{text.blockers}</dt>
+        <div><dt>{text.health}</dt>
+        <dd data-testid="health">{label(text, "health", fresh && system ? system.health : "UNKNOWN")}</dd></div>
+        <div><dt>{text.generation}</dt>
+        <dd>{system ? system.config_generation : "—"}</dd></div>
+        <div className="wide"><dt>{text.blockers}</dt>
         <dd>
           {!fresh || !system ? "—" : system.transmitter.blockers.length === 0 ? text.noBlockers : (
             <ul className="codes">{system.transmitter.blockers.map((blocker) => <li key={blocker}>{label(text, "cond", blocker) !== blocker && `${label(text, "cond", blocker)} `}<code>{blocker}</code></li>)}</ul>
           )}
-        </dd>
+        </dd></div>
       </dl>
+      <details className="fold all-readings" data-testid="all-readings">
+      <summary><Glyph name="gauge" size={16} />{VISUAL_TEXT[language].allReadings} ({state.readings.length})</summary>
       <h2>{text.telemetry}</h2>
       <div className="telemetry">
       <table>
@@ -70,6 +76,7 @@ export function Dashboard({ language, text, client, state, now, onChanged, onOpe
         </tbody>
       </table>
       </div>
+      </details>
     </>
   );
 }

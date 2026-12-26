@@ -14,6 +14,8 @@ import { LINK_TEXT } from "../linkText";
 import { may } from "../model";
 import { QrCode } from "./QrCode";
 import { useAsked, type Problem } from "./useAsked";
+import { VISUAL_TEXT } from "../visualText";
+import { ChainDiagram } from "./visual/ChainDiagram";
 
 const fill = (template: string, ...values: (string | number)[]) => values.reduce<string>((out, value, at) => out.replace(`{${at}}`, String(value)), template);
 const bytes = (value: number) => (value >= 1e9 ? `${(value / 1e9).toFixed(1)} GB` : value >= 1e6 ? `${(value / 1e6).toFixed(1)} MB` : `${Math.round(value / 1e3)} kB`);
@@ -83,12 +85,20 @@ function Links({ language, client, me }: { language: Language; client: Client; m
   return (
     <div data-testid="network-links">
       <p><button type="button" data-action="links-refresh" onClick={() => void read()}>{own.refresh}</button></p>
-      <dl>
-        <dt>{own.stations}</dt>
-        <dd>{word(own, `link_${data.stations.link}`)}{data.stations.link === "ok" ? ` · ${fill(own.withSound, data.stations.with_sound, data.stations.total)}` : ""}</dd>
-        {system && <><dt>{own.mqtt}</dt><dd>{!system.mqtt.configured ? own.link_off : system.mqtt.connected ? own.connected : own.disconnected}</dd></>}
-        <dt>{own.computer}</dt>
-        <dd>{own.memory}: {bytes(data.host.memory_free_bytes)} / {bytes(data.host.memory_total_bytes)} · {own.load}: {data.host.load_1m} ({data.host.cpus} CPU)</dd>
+      <ChainDiagram language={language} title={VISUAL_TEXT[language].chainNet} nodes={[
+        { id: "browser", glyph: "browser", name: VISUAL_TEXT[language].browser, figure: globalThis.location?.host || "—", state: "ok", rows: [[own.computer, globalThis.location?.origin ?? "—"]] },
+        { id: "server", glyph: "server", name: VISUAL_TEXT[language].server, figure: `${data.host.cpus} CPU`, state: "ok",
+          rows: [[own.memory, `${bytes(data.host.memory_free_bytes)} / ${bytes(data.host.memory_total_bytes)}`], [own.load, String(data.host.load_1m)]] },
+        { id: "stations", glyph: "stations", name: VISUAL_TEXT[language].stations, figure: word(own, `link_${data.stations.link}`),
+          state: data.stations.link === "ok" ? "ok" : data.stations.link === "off" ? "off" : "warn",
+          rows: [[own.stations, data.stations.link === "ok" ? fill(own.withSound, data.stations.with_sound, data.stations.total) : word(own, `link_${data.stations.link}`)]] },
+      ]} />
+      <dl className="facts">
+        <div><dt>{own.stations}</dt>
+        <dd>{word(own, `link_${data.stations.link}`)}{data.stations.link === "ok" ? ` · ${fill(own.withSound, data.stations.with_sound, data.stations.total)}` : ""}</dd></div>
+        {system && <div><dt>{own.mqtt}</dt><dd>{!system.mqtt.configured ? own.link_off : system.mqtt.connected ? own.connected : own.disconnected}</dd></div>}
+        <div><dt>{own.computer}</dt>
+        <dd>{own.memory}: {bytes(data.host.memory_free_bytes)} / {bytes(data.host.memory_total_bytes)} · {own.load}: {data.host.load_1m} ({data.host.cpus} CPU)</dd></div>
       </dl>
       {edi.length > 0 && (
         <>

@@ -12,6 +12,7 @@ import type { Language, Texts } from "../i18n";
 import { Mark } from "./Marks";
 import { Facts, Level, MISSING } from "./snapshotParts";
 import { NETWORK_TEXT } from "../networkText";
+import { Intro } from "./visual/Intro";
 
 const LINKS = ["ok", "stale", "unreadable", "invalid"] as const;
 
@@ -37,7 +38,7 @@ export function DabChainCard({ language, text, chain, old }: { language: Languag
         <strong>{own.title}</strong>
         <span data-testid="simulated"><Mark shape="triangle" sign="!" tone="attention" text={text.simulatedReading} /></span>
       </p>
-      <p className="hint">{own.intro}</p>
+      <Intro language={language}>{own.intro}</Intro>
       <Facts name="chain" rows={[
         [own.link, own[`link_${old ? "old" : link}`]], [own.age, age], [own.state, current ? named(own, chain.state) : MISSING],
         [own.ensemble, write(chain.ensemble?.label)], [own.shortLabel, write(chain.ensemble?.short_label)], ["EId", write(chain.ensemble?.eid)],

@@ -7,15 +7,19 @@
 import { useEffect, useState } from "react";
 import studio from "../../package.json";
 import type { Client } from "../api/client";
-import type { Language, Texts } from "../i18n";
+import { AREAS, type Area, type Language, type Texts } from "../i18n";
 import { HELP_TEXT, helpTitle, searchHelp, type HelpTopic } from "../helpText";
 import { SYSTEM_TEXT } from "../systemText";
+import { Intro } from "./visual/Intro";
+import { AreaIcon } from "./AreaIcon";
 
-function Topic({ language, topic }: { language: Language; topic: HelpTopic }) {
+function Topic({ language, topic, open }: { language: Language; topic: HelpTopic; open?: boolean }) {
   return (
     <article data-topic={topic}>
-      <h2>{helpTitle(language, topic)}</h2>
-      {HELP_TEXT[language].topics[topic].map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+      <details className="help-topic" open={open}>
+        <summary><AreaIcon area={(AREAS as readonly string[]).includes(topic) ? topic as Area : "help"} /><h2>{helpTitle(language, topic)}</h2></summary>
+        <div>{HELP_TEXT[language].topics[topic].map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
+      </details>
     </article>
   );
 }
@@ -26,7 +30,7 @@ export function ScreenHelp({ language, topic }: { language: Language; topic: Hel
   return (
     <div className="screen-help">
       <button type="button" data-action="screen-help" aria-expanded={open} onClick={() => setOpen((old) => !old)}>{HELP_TEXT[language].forScreen}</button>
-      {open && <Topic language={language} topic={topic} />}
+      {open && <Topic language={language} topic={topic} open />}
     </div>
   );
 }
@@ -49,17 +53,17 @@ export function Help({ language, text, client }: { language: Language; text: Tex
     <section data-testid="help">
       <h1>{text.help}</h1>
       <p>{own.helpSafety}</p>
-      <p className="hint">{own.helpIntro}</p>
+      <Intro language={language}>{own.helpIntro}</Intro>
       <label>{HELP_TEXT[language].search}<input type="search" name="help-search" value={search} onChange={(event) => setSearch(event.target.value)} /></label>
       {found.length === 0 && <p role="status">{HELP_TEXT[language].noMatch}</p>}
-      {found.map((topic) => <Topic key={topic} language={language} topic={topic} />)}
+      <div className="help-grid">{found.map((topic) => <Topic key={topic} language={language} topic={topic} open={search !== ""} />)}</div>
       <h2>{own.about}</h2>
-      <dl>
-        <dt>{own.studioVersion}</dt><dd data-testid="studio-version">{studio.version}</dd>
-        <dt>{own.serverVersion}</dt><dd data-testid="server-version">{server ?? "—"}</dd>
-        <dt>{own.author}</dt><dd>JuanenRac (Electro Hobby 3D)</dd>
-        <dt>{own.license}</dt><dd>GPL-3.0-or-later</dd>
-        <dt>{own.source}</dt><dd><a href="https://github.com/JuanenRac/SYNWAVE-STUDIO" target="_blank" rel="noreferrer">github.com/JuanenRac/SYNWAVE-STUDIO</a></dd>
+      <dl className="facts">
+        <div><dt>{own.studioVersion}</dt><dd data-testid="studio-version">{studio.version}</dd></div>
+        <div><dt>{own.serverVersion}</dt><dd data-testid="server-version">{server ?? "—"}</dd></div>
+        <div><dt>{own.author}</dt><dd>JuanenRac (Electro Hobby 3D)</dd></div>
+        <div><dt>{own.license}</dt><dd>GPL-3.0-or-later</dd></div>
+        <div><dt>{own.source}</dt><dd><a href="https://github.com/JuanenRac/SYNWAVE-STUDIO" target="_blank" rel="noreferrer">github.com/JuanenRac/SYNWAVE-STUDIO</a></dd></div>
       </dl>
     </section>
   );

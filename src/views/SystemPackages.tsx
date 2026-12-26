@@ -11,6 +11,7 @@ import { ApiFailure, type Client } from "../api/client";
 import type { SystemPackagesView } from "../api/types";
 import { label, type Language, type Texts } from "../i18n";
 import { SYSTEM_PACKAGES_TEXT } from "../systemPackagesText";
+import { Intro } from "./visual/Intro";
 
 export function SystemPackages({ language, text, client }: { language: Language; text: Texts; client: Client }) {
   const own = SYSTEM_PACKAGES_TEXT[language];
@@ -55,7 +56,7 @@ export function SystemPackages({ language, text, client }: { language: Language;
   return (
     <section data-testid="system-packages">
       <h2>{own.title}</h2>
-      <p className="hint">{own.intro}</p>
+      <Intro language={language}>{own.intro}</Intro>
       {!view.enabled && <p data-testid="system-off">{own.off}</p>}
       {view.enabled && !view.available && <p className="problem">{own.unavailable}</p>}
       {error && <p role="alert" className="problem">{error}</p>}

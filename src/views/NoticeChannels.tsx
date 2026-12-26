@@ -14,6 +14,7 @@ import { label, type Language, type Texts } from "../i18n";
 import { may } from "../model";
 import { Mark } from "./Marks";
 import { MISSING } from "./snapshotParts";
+import { Intro } from "./visual/Intro";
 
 export const CHANNELS_POLL_MS = 5000;
 
@@ -62,7 +63,7 @@ export function NoticeChannels({ language, text, client, me }: { language: Langu
   return (
     <section data-testid="channels">
       <h2>{own.title}</h2>
-      <p className="hint">{own.intro}</p>
+      <Intro language={language}>{own.intro}</Intro>
       {problem !== null && <p role="alert" className="problem">{own[problem]}</p>}
       {problem !== null && view !== null && <p role="alert" className="problem">{text.notFresh}</p>}
       {view === null && problem === null && <p>{own.loading}</p>}

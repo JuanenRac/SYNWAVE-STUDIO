@@ -12,6 +12,7 @@ import type { Settings, Transaction } from "../api/types";
 import { label, type Texts } from "../i18n";
 import { isFresh, may, settingsFrom, stepsFor, type SettingRow, type SettingType } from "../model";
 import type { StudioState } from "../useStudio";
+import { Intro } from "./visual/Intro";
 
 const NEW_ROW: SettingRow = { name: "", type: "number", value: "" };
 
@@ -97,7 +98,7 @@ export function Configuration({ text, language, client, state, now, onChanged }:
     <>
       <h1>{text.configTitle}</h1>
       <p>{text.configIntro}</p>
-      <p className="hint">{text.roleNote}</p>
+      <Intro language={language}>{text.roleNote}</Intro>
       {!fresh && <p role="alert" className="problem">{text.notFresh}</p>}
       <h2>{text.currentSettings}</h2>
       {entries.length === 0 ? <p>{text.noSettings}</p> : (
@@ -155,16 +156,16 @@ export function Configuration({ text, language, client, state, now, onChanged }:
         <section>
           <h2>{text.transaction} <code>{txn.txn_id}</code></h2>
           <dl className="facts">
-            <dt>{text.state}</dt>
-            <dd data-testid="txn-state" data-state={txn.state}>{label(text, "cfg", txn.state)}</dd>
-            <dt>{text.baseGeneration}</dt>
-            <dd>{txn.base_generation}</dd>
-            <dt>{text.targetGeneration}</dt>
-            <dd>{txn.target_generation}</dd>
+            <div><dt>{text.state}</dt>
+            <dd data-testid="txn-state" data-state={txn.state}>{label(text, "cfg", txn.state)}</dd></div>
+            <div><dt>{text.baseGeneration}</dt>
+            <dd>{txn.base_generation}</dd></div>
+            <div><dt>{text.targetGeneration}</dt>
+            <dd>{txn.target_generation}</dd></div>
             {txn.deadline !== undefined && stepsFor(txn.state).length > 0 && (
               <>
-                <dt>{text.deadline}</dt>
-                <dd>{new Date(txn.deadline).toLocaleTimeString(language)}</dd>
+                <div><dt>{text.deadline}</dt>
+                <dd>{new Date(txn.deadline).toLocaleTimeString(language)}</dd></div>
               </>
             )}
           </dl>

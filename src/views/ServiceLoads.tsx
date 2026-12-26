@@ -11,6 +11,7 @@ import type { SupervisorService } from "../api/types";
 import type { Language, Texts } from "../i18n";
 import { SERVICE_TEXT } from "../serviceText";
 import { Mark } from "./Marks";
+import { Intro } from "./visual/Intro";
 
 const POLL_MS = 2000;
 const UNKNOWN: SupervisorService = { origin: null, service_usb: null, front_leds: null, fan_test: null, fans_saved: null, alarms: null };
@@ -46,7 +47,7 @@ export function ServiceLoads({ language, text, client, offline }: { language: La
   return (
     <div data-testid="service-loads">
       <h2>{own.title}</h2>
-      <p className="hint">{own.intro}</p>
+      <Intro language={language}>{own.intro}</Intro>
       {shown.origin === "SIMULATED" && <p><Mark shape="triangle" sign="!" tone="attention" text={text.simulatedReading} /></p>}
       <div className="status-cards">
         {rows.map(([key, name, value]) => (

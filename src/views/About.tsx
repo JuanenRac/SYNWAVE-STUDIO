@@ -47,43 +47,42 @@ export function About({ language, text, client }: { language: Language; text: Te
       <p>{own.intro}</p>
       {capabilities?.simulated && <p role="status">{own.simulated}</p>}
       <h2>{own.versions}</h2>
-      <dl>
-        <dt>Studio</dt><dd data-testid="about-studio">{studio.version}</dd>
-        <dt>{own.server}</dt><dd data-testid="about-server">{server ?? "—"}</dd>
-        {components.filter((component) => component.installed !== null).map((component) => [
-          <dt key={`${component.id}-name`}>{component.id}</dt>,
-          <dd key={component.id}>{own.installed.replace("{0}", component.installed!)}</dd>,
-        ])}
+      <dl className="facts">
+        <div><dt>Studio</dt><dd data-testid="about-studio">{studio.version}</dd></div>
+        <div><dt>{own.server}</dt><dd data-testid="about-server">{server ?? "—"}</dd></div>
+        {components.filter((component) => component.installed !== null).map((component) => (
+          <div key={component.id}><dt>{component.id}</dt><dd>{own.installed.replace("{0}", component.installed!)}</dd></div>
+        ))}
       </dl>
       {capabilities?.services && (
         <>
           <h2>{own.services}</h2>
-          {capabilities.services.length === 0 ? <p>{own.none}</p> : <ul>{capabilities.services.map((service) => <li key={service}>{service}</li>)}</ul>}
+          {capabilities.services.length === 0 ? <p>{own.none}</p> : <ul className="chips">{capabilities.services.map((service) => <li key={service}>{service}</li>)}</ul>}
           <h3>{own.functions}</h3>
-          <dl>
-            <dt>{own.analyzer}</dt><dd>{capabilities.analyzer ? own.yes : own.no}</dd>
-            <dt>{own.pa}</dt><dd>{capabilities.pa ? own.yes : own.no}</dd>
+          <dl className="facts">
+            <div><dt>{own.analyzer}</dt><dd>{capabilities.analyzer ? own.yes : own.no}</dd></div>
+            <div><dt>{own.pa}</dt><dd>{capabilities.pa ? own.yes : own.no}</dd></div>
           </dl>
         </>
       )}
       {units.length > 0 && (
         <>
           <h2>{own.computer}</h2>
-          <dl>
-            {units.map((item) => [<dt key={`${item.unit}-name`}>{item.unit}</dt>, <dd key={item.unit}>{state(item.state)}</dd>])}
+          <dl className="facts">
+            {units.map((item) => <div key={item.unit}><dt>{item.unit}</dt><dd>{state(item.state)}</dd></div>)}
           </dl>
         </>
       )}
       <h2>{own.authorship}</h2>
-      <dl>
-        <dt>{own.author}</dt><dd>JuanenRac (Electro Hobby 3D)</dd>
-        <dt>{own.license}</dt><dd>GPL-3.0-or-later</dd>
-        <dt>{own.code}</dt>
+      <dl className="facts">
+        <div><dt>{own.author}</dt><dd>JuanenRac (Electro Hobby 3D)</dd></div>
+        <div><dt>{own.license}</dt><dd>GPL-3.0-or-later</dd></div>
+        <div className="wide"><dt>{own.code}</dt>
         <dd>
-          <ul>
+          <ul className="codes">
             {REPOSITORIES.map((name) => <li key={name}><a href={`https://github.com/JuanenRac/${name}`} target="_blank" rel="noreferrer">{name}</a></li>)}
           </ul>
-        </dd>
+        </dd></div>
       </dl>
     </section>
   );

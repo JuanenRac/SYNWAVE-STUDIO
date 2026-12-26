@@ -10,6 +10,7 @@ import type { Language } from "../i18n";
 import { Mark } from "./Marks";
 import { MISSING } from "./snapshotParts";
 import { usePolled } from "./usePolled";
+import { Intro } from "./visual/Intro";
 
 const object = (value: unknown): Record<string, unknown> => (typeof value === "object" && value !== null && !Array.isArray(value) ? (value as Record<string, unknown>) : {});
 const shown = (value: unknown, decimals: number): string =>
@@ -35,7 +36,7 @@ export function AnalyzerCompare({ language, client, fm }: { language: Language; 
   return (
     <section data-testid="analyzer-compare">
       <h2>{own.compare}</h2>
-      <p className="hint">{own.compareHint}</p>
+      <Intro language={language}>{own.compareHint}</Intro>
       {data.enabled !== true ? <p className="hint" data-testid="compare-off">{own.compareOff}</p> : (
         <>
           {data.link === "stale" && <p><Mark shape="dashed" sign="…" tone="attention" text={own.compareStale} /></p>}

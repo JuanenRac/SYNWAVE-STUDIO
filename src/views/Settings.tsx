@@ -15,6 +15,8 @@ import { alarmKey, CHANGES_MAX, changesOf, edit, keyOf, searchSettings, writtenV
 import { BROADCAST_TEXT } from "../broadcastText";
 import { SETTINGS_TEXT, type SettingsTexts } from "../settingsText";
 import { unitText } from "../quantities";
+import { VISUAL_TEXT } from "../visualText";
+import { Glyph } from "./visual/Glyph";
 
 const fill = (template: string, value: string | number) => template.replace("{0}", String(value));
 const word = (own: SettingsTexts, key: string) => (own as Record<string, string>)[key] ?? key;
@@ -203,10 +205,13 @@ export function SettingsPanel({ language, text, client, me, generation, onChange
                   <Control spec={spec} name={key} written={written} value={draft.values[key] ?? writtenValue(view, key)} disabled={!allowed || blocked || busy}
                     onChange={(value) => type(key, value)} />
                 </label>
-                <small className="hint">
-                  <code>{key}</code> · {word(own, `apply_${spec.apply}`)} · {fill(own.factory, written(String(spec.default)) || "—")}
-                  {!allowed && ` · ${own.locked}`}
-                </small>
+                <details className="field-more">
+                  <summary><Glyph name="info" size={14} />{VISUAL_TEXT[language].more}</summary>
+                  <small className="hint">
+                    <code>{key}</code> · {word(own, `apply_${spec.apply}`)} · {fill(own.factory, written(String(spec.default)) || "—")}
+                  </small>
+                </details>
+                {!allowed && <small className="hint">{own.locked}</small>}
                 {key === "system.history_days" && typeof view.history_space?.days_max === "number" && (
                   <small className="hint" data-testid="history-space">{fill(own.historyRoom, view.history_space.days_max)}</small>
                 )}

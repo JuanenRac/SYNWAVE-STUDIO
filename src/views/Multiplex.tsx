@@ -23,6 +23,7 @@ import { CapacityBar } from "./CapacityBar";
 import { ChainNetworkPanel } from "./ChainNetworkPanel";
 import { ChainSourcesPanel } from "./ChainSourcesPanel";
 import { LanguageCodeSelect } from "./LanguageCodeSelect";
+import { Intro } from "./visual/Intro";
 
 const fill = (template: string, ...values: (string | number)[]) =>
   values.reduce<string>((done, value, index) => done.replace(`{${index}}`, String(value)), template);
@@ -128,7 +129,7 @@ export function Multiplex({ language, client, me = null }: { language: Language;
   return (
     <section className="multiplex">
       <h2>{own.title}</h2>
-      <p className="hint">{own.intro}</p>
+      <Intro language={language}>{own.intro}</Intro>
       <div className="row">
         {asked ? (
           <span className="confirm" role="alert">

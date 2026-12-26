@@ -4,6 +4,15 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Signal chains drawn on the dashboard, FM and DAB (source, processing or encoder, RDS or multiplex, modulator, transmitter): each block tells its state with a sign and a word and opens its figures when chosen. Synchronisation and Network draw their links the same way.
+- Readings are shown as tiles across the screens instead of lines of text; a figure that was not read keeps its dash and simulated ones keep their mark.
+- Dashboard: small lines of the values received on the metric tiles, and the full telemetry table folded under "All readings".
+- All outputs: one card for each FM station and DAB multiplex, with its frequency large, its state and, when the server gives it, the capacity ring.
+- Rings for DAB capacity, memory, disk and the checks passed by Validation; alarm counts as tiles by severity.
+- Emission screen: the order disarmed, armed, on air drawn as steps with the present one marked. Nodes and equipment cards carry an icon for their kind.
+- Explanations are folded under "What is this", the notes of each server setting under "Details", and the Help topics open one by one with their icon.
+- Narrow screens: tables become one card for each row and the chains run from top to bottom; reduced motion and forced colours are respected.
+
 - Emergency warning: it can now be launched and ended from the RDS page too, as from the screen of the equipment. Off as shipped: a switch kept in the browser, its technician code (4 to 12 digits, with an eye to show it, five wrong tries make it wait fifteen minutes) and a confirmation to launch; the server checks the permission and audits every order. The page says when the role lacks the permission `programme` (an administrator does not have it by default) or the server has the warning switched off.
 
 ## [0.1.3] - Updates of every part from the browser, FM history and campaigns, and emergency warning state
