@@ -20,7 +20,7 @@ import {
   type AnalyzerAnswer, type AnalyzerCheck, type AnalyzerDocument, type AnalyzerSummary, type NotificationsView, type SupervisorService,
   type ChosenSource, type ServerSettingValue, type ServerSettingsView,
   type BackupCheck, type BackupRestored,
-  type MuxLinks, type PairingCode, type PairingView, type Preflight, type ReceptionView, type Leveller, type StationFields, type StationSwitches, type StationsView, type StationLevelsView, type Ensemble,
+  type MuxControlView, type MuxLinks, type MuxOrder, type PairingCode, type PairingView, type Preflight, type ReceptionView, type Leveller, type StationFields, type StationSwitches, type StationsView, type StationLevelsView, type Ensemble,
   type BroadcastStatus, type EwsView,
   type EquipmentView, type GridData, type GridPreview, type GridProposal, type GridView,
 } from "./types";
@@ -219,6 +219,16 @@ export class Client {
   /** What SYNWAVE-BROADCAST says it is generating, from its status file on the server. */
   broadcast() {
     return this.request<BroadcastStatus>("GET", "/api/broadcast");
+  }
+
+  /** What the multiplexer of one channel says it holds, when the server controls it. */
+  muxControl(channel: number) {
+    return this.request<MuxControlView>("GET", channel === 1 ? "/api/multiplex/control" : `/api/multiplex/control?channel=${channel}`);
+  }
+
+  /** One order of a person, once confirmed, to the multiplexer. */
+  muxOrder(body: MuxOrder & { confirm: true; channel: number }) {
+    return this.request<{ channel: number; updated?: boolean; reconfiguring?: boolean }>("POST", "/api/multiplex/control", body);
   }
 
   /** The campaigns and runs the analyzer keeps. */

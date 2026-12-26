@@ -18,6 +18,8 @@ import { RDS_TEXT } from "../rdsText";
 import { SCREENS_TEXT } from "../screensText";
 import { Mark } from "./Marks";
 import { Panel } from "./visual/Panel";
+import { Glyph } from "./visual/Glyph";
+import { Intro } from "./visual/Intro";
 import { OtherStations, Rds2, Sequence, Switches, Unavailable } from "./rds/Extras";
 import { fromForm, toForm, type Form } from "./rds/form";
 import { NameModes } from "./rds/NameModes";
@@ -132,7 +134,7 @@ export function Rds({ text, language, client, me }: { text: Texts; language: Lan
     <section data-testid="rds" className="programme">
       <h1>{text.rds}</h1>
       <EwsPanel language={language} text={text} client={client} allowed={may(me, "programme")} />
-      <p>{own.intro}</p>
+      <Intro language={language}>{own.intro}</Intro>
       <p className="hint">{own.notLinked}</p>
       {error && <p role="alert" className="problem">{error}</p>}
       {view && (
@@ -163,12 +165,12 @@ export function Rds({ text, language, client, me }: { text: Texts; language: Lan
           {carriers.length === 0 ? <p>{own.noCarriers}</p> : (
             <>
               {may(me, "programme") && <label>{own.minutes}<input name="minutes" type="number" min={1} max={60} value={minutes} onChange={(event) => setMinutes(event.target.value)} /></label>}
-              <ul data-testid="announcements">
+              <ul data-testid="announcements" className="event-cards">
                 {carriers.map((item) => {
                   const running = view.announcements.find((found) => found.station === item.pi);
                   return (
                     <li key={item.pi ?? "own"} data-station={item.pi ?? "own"}>
-                      <strong>{item.name}</strong>: {running ? `${own.yes}, ${own.until} ${new Date(running.until).toLocaleTimeString(language)}` : own.no}
+                      <Glyph name="bell" size={18} /><strong>{item.name}</strong> {running ? `${own.yes}, ${own.until} ${new Date(running.until).toLocaleTimeString(language)}` : own.no}
                       {may(me, "programme") && (running
                         ? <button type="button" data-action="stop" disabled={busy} onClick={() => void order(() => client.announceTraffic(false, undefined, item.pi))}>{own.stop}</button>
                         : <button type="button" data-action="announce" disabled={busy || minutes === ""} onClick={() => void order(() => client.announceTraffic(true, Number(minutes), item.pi))}>{own.announce}</button>)}

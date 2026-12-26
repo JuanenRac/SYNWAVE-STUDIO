@@ -10,6 +10,7 @@ import { useState, type FormEvent } from "react";
 import { ApiFailure, type Client } from "../api/client";
 import type { AnalyzerDocument } from "../api/types";
 import type { Language } from "../i18n";
+import { useProfile } from "../profile";
 import { DAB_BLOCKS } from "../spectrumMath";
 import { TUNING_TEXT } from "../tuningText";
 
@@ -28,6 +29,7 @@ const number = (value: unknown): number | null => (typeof value === "number" && 
 
 export function AnalyzerTuner({ language, client, tuning, allowed }: { language: Language; client: Client; tuning: AnalyzerDocument; allowed: boolean }) {
   const own = TUNING_TEXT[language];
+  const has = useProfile();
   const [draft, setDraft] = useState<Draft>({});
   const [said, setSaid] = useState<"sent" | "invalid" | "refused" | null>(null);
   const [busy, setBusy] = useState(false);
@@ -92,13 +94,13 @@ export function AnalyzerTuner({ language, client, tuning, allowed }: { language:
           {STEPS_MHZ.slice(2).map(stepButton)}
         </div>
         <div className="tuner-fields">
-          <label>
+          {has("dab") && <label>
             {own.preset}
             <select name="tuner-block" disabled={locked} value="" onChange={(event) => edit({ frequency: event.target.value })}>
               <option value="">{own.choose}</option>
               {DAB_BLOCKS.map(([name, khz]) => <option key={name} value={String(khz / 1000)}>{name} · {(khz / 1000).toFixed(3)}</option>)}
             </select>
-          </label>
+          </label>}
           <label>
             {own.width}
             <select name="tuner-width" disabled={locked} value={shown.width} onChange={(event) => edit({ width: event.target.value })}>

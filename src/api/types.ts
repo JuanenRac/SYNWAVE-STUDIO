@@ -692,6 +692,8 @@ export interface DabMultiplexView {
   takes_network?: boolean;
   /** The same for audio sources, and the switch of the server that allows choosing them. */
   takes_sources?: boolean;
+  /** Optional fields of a source the chain service takes; absent: none. */
+  source_fields?: string[];
   sources_on?: boolean;
 }
 
@@ -712,6 +714,10 @@ export interface ChosenSource {
   sbr?: boolean;
   silence_after_s?: number;
   tls_verify?: boolean;
+  /** Sent only with a chain service that lists them in `source_fields`. */
+  psy_model?: PsyModel;
+  resample?: boolean;
+  input_rate?: number;
 }
 
 /** A source as the chain service has it; `input` is null for who may only read. */
@@ -723,6 +729,9 @@ export interface ChainAudioSetting {
   sbr: boolean;
   silence_after_s: number | null;
   tls_verify: boolean;
+  psy_model?: PsyModel;
+  resample?: boolean;
+  input_rate?: number;
   chosen: boolean;
 }
 
@@ -1217,7 +1226,42 @@ export interface BroadcastStatus {
   rds_set: Record<string, unknown> | null;
   uecp: Record<string, unknown> | null;
   ews: Record<string, unknown> | null;
+  /** The report of synwave-broadcastd; absent in servers that do not read it. */
+  supervision?: SupervisionStatus;
 }
+
+/** The supervision of the primary and the backup input. */
+export interface SupervisionStatus {
+  enabled: boolean;
+  link: "off" | "ok" | "stale" | "unreadable";
+  age_ms: number | null;
+  state: Record<string, number | string | boolean | null> | null;
+  inputs: (Record<string, number | string | boolean | null> & { open: boolean; connected: boolean | null })[];
+}
+
+/** GET /api/multiplex/control: the remote control of the DAB multiplexer. */
+export interface MuxControlView {
+  enabled: boolean;
+  channel: number;
+  channels?: { channel: number; configured: boolean }[];
+  link: "off" | "ok" | "unreachable" | "not_authorised";
+  ensemble: { label: string; mode: number | null } | null;
+  subchannels: { id: number; bitrate_kbps: number | null }[];
+  services: { sid: number; label: string }[];
+  reconfiguring: boolean | null;
+  reconfigurations: number | null;
+  multiplex_updates: number | null;
+  multiplex_refused: string | null;
+}
+
+/** The orders the server passes to the multiplexer, each with only its own fields. */
+export type MuxOrder =
+  | { order: "label"; label: string; short_label?: string; sid?: string }
+  | { order: "programme_type"; sid: string; code: number | null }
+  | { order: "announcement"; cluster: number; on: boolean; types?: readonly string[]; subchannel?: number }
+  | { order: "input"; subchannel: number; on: boolean }
+  | { order: "destination"; destination: number; on: boolean }
+  | { order: "reload" | "reconfigure" };
 
 export interface EwsView {
   enabled: boolean;

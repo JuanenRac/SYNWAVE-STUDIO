@@ -19,8 +19,10 @@ import { VuMeter } from "./VuMeter";
 import { Intro } from "./visual/Intro";
 
 const POLL_MS = 2000;
+const PSY_MODELS = ["improved", "classic", "tuned"] as const;
 const MISSING = "\u2014";
 const overHttp = (input: string) => /^https?:/.test(input);
+const overFile = (input: string) => input.startsWith("file:");
 const hlsOverHttps = (input: string) => /^https:.*\.m3u8($|[?#])/i.test(input.trim());
 
 /** A source of the chain as a row of the list, with nothing it does not say. */
@@ -28,6 +30,7 @@ export function chosenOf(item: ChainAudioSetting): ChosenSource {
   return tidy({
     subchannel: item.subchannel, codec: item.codec, input: item.input ?? "", channel_mode: item.channel_mode ?? undefined,
     sbr: item.sbr, silence_after_s: item.silence_after_s ?? undefined, tls_verify: item.tls_verify,
+    psy_model: item.psy_model, resample: item.resample, input_rate: item.input_rate,
   });
 }
 
@@ -40,6 +43,9 @@ export function tidy(source: ChosenSource): ChosenSource {
     ...(source.codec === "aac" && source.sbr === true ? { sbr: true } : {}),
     ...(source.silence_after_s === undefined ? {} : { silence_after_s: source.silence_after_s }),
     ...(overHttp(source.input.trim()) ? { tls_verify: source.tls_verify !== false } : {}),
+    ...(source.psy_model === undefined ? {} : { psy_model: source.psy_model }),
+    ...(source.resample === true && overFile(source.input.trim())
+      ? { resample: true, ...(source.input_rate === undefined ? {} : { input_rate: source.input_rate }) } : {}),
   };
 }
 
@@ -104,6 +110,7 @@ export function ChainSourcesPanel({ language, subchannels, client, me = null }: 
   const taken = list.some((item, at) => list.findIndex((other) => other.subchannel === item.subchannel) !== at);
   const complete = !taken && list.every((item) => item.input.trim() !== "");
   const why = !view?.enabled ? own.notSetUp : !allowed ? said.noRole : !view.takes_sources ? own.notTaken : view.sources_on === false && list.length > 0 ? own.off : null;
+  const takes = (field: string) => view?.source_fields?.includes(field) === true;
   const inUse = chain?.link === "ok" ? chain.audio_settings ?? [] : [];
 
   return (
@@ -113,6 +120,7 @@ export function ChainSourcesPanel({ language, subchannels, client, me = null }: 
         <div className="mux-panel">
           <Intro language={language}>{own.intro}</Intro>
           <p className="hint">{own.licence}</p>
+          <p className="hint">{own.packets}</p>
           {view?.sources_on !== undefined && (
             <label className="check">
               <input type="checkbox" name="sources-allowed" checked={view.sources_on} disabled={!allowed || busy || !client}
@@ -153,6 +161,23 @@ export function ChainSourcesPanel({ language, subchannels, client, me = null }: 
                     <input type="number" name={`silence-${index}`} min={0} max={3600} value={item.silence_after_s ?? ""}
                       onChange={(event) => change(index, { silence_after_s: event.target.value === "" ? undefined : Math.max(0, Math.min(3600, Math.round(Number(event.target.value)))) })} />
                   </label>
+                  {takes("psy_model") && (
+                    <label>{own.psyModel}
+                      <select name={`psy-${index}`} value={item.psy_model ?? ""} onChange={(event) => change(index, { psy_model: (event.target.value || undefined) as ChosenSource["psy_model"] })}>
+                        <option value="">{own.general}</option>
+                        {PSY_MODELS.map((model) => <option key={model} value={model}>{model}</option>)}
+                      </select>
+                    </label>
+                  )}
+                  {takes("resample") && overFile(item.input.trim()) && (
+                    <label className="check"><input type="checkbox" name={`resample-${index}`} checked={item.resample === true} onChange={(event) => change(index, { resample: event.target.checked })} />{own.resample}</label>
+                  )}
+                  {takes("input_rate") && item.resample === true && overFile(item.input.trim()) && (
+                    <label>{own.inputRate}
+                      <input type="number" name={`rate-${index}`} min={8000} max={192000} value={item.input_rate ?? ""}
+                        onChange={(event) => change(index, { input_rate: event.target.value === "" ? undefined : Math.round(Number(event.target.value)) })} />
+                    </label>
+                  )}
                   {overHttp(item.input) && (
                     <>
                       <label className="check"><input type="checkbox" name={`tls-${index}`} checked={item.tls_verify !== false} onChange={(event) => change(index, { tls_verify: event.target.checked })} />{own.tls}</label>

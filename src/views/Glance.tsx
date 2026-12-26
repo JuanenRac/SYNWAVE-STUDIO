@@ -53,7 +53,7 @@ export function Glance({ language, text, readings, since }: {
       <div className="glance-groups">
         {groups.map((group) => (
           <div key={group.id} className="glance-group" data-group={group.id}>
-            <h3>{own[group.id]}</h3>
+            <h3>{own[group.id === "signal" && !has("fm") ? "signalNoFm" : group.id]}</h3>
             <div className="tiles">
               {group.tiles.map(({ name, reading }) => {
                 const shown = shownReading(reading, since);

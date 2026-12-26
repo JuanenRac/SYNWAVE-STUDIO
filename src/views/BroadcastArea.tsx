@@ -12,6 +12,7 @@ import type { Identity } from "../api/types";
 import type { Language, Texts } from "../i18n";
 import { EDITOR_TEXT } from "../multiplexEditorText";
 import { Multiplex } from "./Multiplex";
+import { MuxControl } from "./MuxControl";
 import { Stations } from "./Stations";
 
 export function BroadcastArea({ language, text, client, me }: { language: Language; text: Texts; client: Client; me: Identity | null }) {
@@ -28,6 +29,7 @@ export function BroadcastArea({ language, text, client, me }: { language: Langua
       {/* Both stay mounted: listening goes on and the draft is not lost. */}
       <div hidden={live && tab !== "live"}><Stations language={language} text={text} client={client} me={me} onAvailable={setLive} /></div>
       <div hidden={live && tab !== "file"}><Multiplex language={language} client={client} me={me} /></div>
+      <MuxControl language={language} text={text} client={client} me={me} />
     </>
   );
 }

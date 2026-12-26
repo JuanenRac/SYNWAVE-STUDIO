@@ -15,10 +15,12 @@ import { ApiFailure, type Client } from "../api/client";
 import type { AnalyzerAnswer, AnalyzerDocument, AnalyzerMask, AnalyzerSummary, Identity } from "../api/types";
 import type { Language, Texts } from "../i18n";
 import { may, STATE_STALE_MS } from "../model";
+import { useProfile } from "../profile";
 import { EXTRA_TEXT } from "../broadcastAnalyzerText";
 import { AnalyzerCampaigns } from "./AnalyzerCampaigns";
 import { SessionTrend, SignalBars } from "./AnalyzerCharts";
 import { Panel } from "./visual/Panel";
+import { Meter, Meters } from "./visual/Meter";
 import { AnalyzerCompare } from "./AnalyzerCompare";
 import { AnalyzerHistory } from "./AnalyzerHistory";
 import { AnalyzerLimits } from "./AnalyzerLimits";
@@ -171,8 +173,7 @@ function Origin({ own, simulated }: { own: AnalyzerTexts; simulated: unknown }) 
 function MaskVerdict({ own, mask, language }: { own: AnalyzerTexts; mask: AnalyzerMask; language: Language }) {
   const write = writer(own);
   return (
-    <>
-      <h2>{own.maskAlarm}</h2>
+    <Panel name="mask" title={own.maskAlarm} glyph="shield">
       <p data-testid="mask-verdict" data-exceeded={String(mask.exceeded)}>
         {mask.exceeded === true ? <Mark shape="octagon" sign="×" tone="alarm" text={own.maskExceeded} />
           : mask.exceeded === false ? <Mark shape="circle" sign="✓" text={own.maskWithin} />
@@ -184,7 +185,7 @@ function MaskVerdict({ own, mask, language }: { own: AnalyzerTexts; mask: Analyz
         [own.margin, write(number(mask.worst_margin_db), "dB")], [own.atOffset, write(number(mask.worst_offset_hz), "Hz")],
         [own.measuredAt, write(mask.measured_at === null ? null : new Date(mask.measured_at).toLocaleString(language))],
       ]} />
-    </>
+    </Panel>
   );
 }
 
@@ -195,6 +196,11 @@ function Channel({ own, reading }: { own: AnalyzerTexts; reading: AnalyzerDocume
   const clipped = number(reading.clipped_fraction);
   return (
     <Panel name="channel" title={own.channel} glyph="modulator">
+      <Meters>
+        <Meter name={own.power} value={number(channel.power_dbfs)} min={-90} max={0} unit="dBFS" />
+        <Meter name={own.peak} value={number(channel.peak_dbfs)} min={-90} max={0} unit="dBFS" />
+        <Meter name={own.snr} value={number(channel.snr_estimate_db)} min={0} max={60} unit="dB" />
+      </Meters>
       <Facts name="channel" rows={[
         [own.frequency, write(frequency === null ? null : frequency / 1e6, "MHz", 3)],
         [own.power, write(number(channel.power_dbfs), "dBFS", 1)], [own.peak, write(number(channel.peak_dbfs), "dBFS", 1)],
@@ -272,9 +278,14 @@ function Fm({ own, limits, reading }: { own: AnalyzerTexts; limits: AnalyzerLimi
   const trace = traceOf(fm.mask);
   return (
     <section data-testid="analyzer-fm">
-      <h2>{own.fm}</h2>
+      <Panel name="analyzer-fm" title={own.fm} glyph="modulator">
       {status !== "ok" ? <p data-testid="fm-status">{why(own, status)}</p> : (
         <>
+          <Meters>
+            <Meter name={own.deviation} value={number(fm.peak_deviation_hz) === null ? null : number(fm.peak_deviation_hz)! / 1000} min={0} max={100} unit="kHz"
+              tone={fm.over_deviation === true ? "alarm" : undefined} />
+            <Meter name={own.pilotDeviation} value={number(fm.pilot_deviation_hz) === null ? null : number(fm.pilot_deviation_hz)! / 1000} min={0} max={10} unit="kHz" decimals={2} />
+          </Meters>
           <Facts name="analyzer-fm" rows={[
             [own.carrierOffset, write(number(fm.carrier_offset_hz), "Hz", 0)], [own.deviation, write(number(fm.peak_deviation_hz), "Hz", 0)],
             [own.overDeviation, write(typeof fm.over_deviation === "boolean" ? fm.over_deviation : null)],
@@ -301,6 +312,7 @@ function Fm({ own, limits, reading }: { own: AnalyzerTexts; limits: AnalyzerLimi
           ]} />
         </>
       )}
+      </Panel>
     </section>
   );
 }
@@ -329,9 +341,14 @@ function Dab({ own, limits, reading }: { own: AnalyzerTexts; limits: AnalyzerLim
   const trace = traceOf(dab.mask);
   return (
     <section data-testid="analyzer-dab">
-      <h2>{own.dab}</h2>
+      <Panel name="analyzer-dab" title={own.dab} glyph="multiplex">
       {status !== "ok" ? <p data-testid="dab-status">{why(own, status)}</p> : (
         <>
+          <Meters>
+            <Meter name={own.mer} value={number(dab.mer_db)} min={0} max={40} unit="dB" />
+            <Meter name={own.snr} value={number(dab.snr_db)} min={0} max={60} unit="dB" />
+            {used !== null && number(capacity.total_cu) !== null && <Meter name={own.capacity} value={used} min={0} max={number(capacity.total_cu)!} unit="CU" decimals={0} />}
+          </Meters>
           <Facts name="analyzer-dab" rows={[
             [own.mer, write(number(dab.mer_db), "dB", 1)], [own.snr, write(number(dab.snr_db), "dB", 1)], [own.frequencyError, write(number(sync.frequency_offset_hz), "Hz", 0)],
             [own.frames, write(number(sync.frames_analysed))], [own.bandwidth, write(number(occupancy.occupied_bandwidth_hz), "Hz", 0)],
@@ -397,6 +414,7 @@ function Dab({ own, limits, reading }: { own: AnalyzerTexts; limits: AnalyzerLim
           )}
         </>
       )}
+      </Panel>
     </section>
   );
 }
@@ -406,7 +424,11 @@ export function Analyzer({ language, text, client, me = null }: { language: Lang
   const limits = ANALYZER_LIMITS_TEXT[language];
   const write = writer(own);
   const extra = EXTRA_TEXT[language];
-  const [tab, setTab] = useState<"measure" | "campaigns" | "history">("measure");
+  const [chosen, setTab] = useState<"measure" | "campaigns" | "history">("measure");
+  const has = useProfile();
+  // The history is that of the FM figures.
+  const tab = chosen === "history" && !has("fm") ? "measure" : chosen;
+  const tabs = [["measure", extra.tabMeasure], ["campaigns", extra.tabCampaigns], ["history", extra.tabHistory]] as const;
   const orders = may(me, "configure") || may(me, "administer") || me?.role === "service";
   const { summary, parts, at, now, problem } = useAnalyzer(client);
   const late = summary !== null && (problem !== null || now - at > STATE_STALE_MS);
@@ -418,14 +440,14 @@ export function Analyzer({ language, text, client, me = null }: { language: Lang
       <h1>{text.analyzer}</h1>
       <Intro language={language}>{own.intro}</Intro>
       <div className="tabs" role="group" aria-label={extra.tabs}>
-        {([["measure", extra.tabMeasure], ["campaigns", extra.tabCampaigns], ["history", extra.tabHistory]] as const).map(([id, words]) => (
+        {tabs.filter(([id]) => id !== "history" || has("fm")).map(([id, words]) => (
           <button key={id} type="button" data-action={`analyzer-tab-${id}`} aria-pressed={tab === id} onClick={() => setTab(id)}>{words}</button>
         ))}
       </div>
       {tab === "campaigns" && <AnalyzerCampaigns language={language} text={text} client={client} allowed={orders} />}
       {tab === "history" && <AnalyzerHistory language={language} text={text} client={client} allowed={orders} />}
       <div hidden={tab !== "measure"}>
-      <AnalyzerCompare language={language} client={client} fm={parts === null ? null : object(parts.fm.reading).fm} />
+      {has("fm") && <AnalyzerCompare language={language} client={client} fm={parts === null ? null : object(parts.fm.reading).fm} />}
       {problem !== null && <p role="alert" className="problem">{own[problem]}</p>}
       {late && <p role="alert" className="problem">{text.notFresh}</p>}
       {summary === null && problem === null && <p>{own.loading}</p>}
@@ -435,7 +457,7 @@ export function Analyzer({ language, text, client, me = null }: { language: Lang
             {own.link}: <Mark shape={summary.link === "ok" && !late ? "circle" : "dashed"} sign={summary.link === "ok" && !late ? "✓" : "…"}
               tone={summary.link === "ok" || summary.link === "off" ? "plain" : "attention"} text={(own as Record<string, string>)[`link_${summary.link}`] ?? summary.link} />
           </p>
-          {summary.enabled && <MaskVerdict own={own} mask={summary.mask} language={language} />}
+          {summary.enabled && has("dab") && <MaskVerdict own={own} mask={summary.mask} language={language} />}
           {summary.enabled && (
             <AnalyzerLimits own={limits} client={client} options={object(summary.reading).options}
               allowed={may(me, "configure") || may(me, "administer") || me?.role === "service"} />
@@ -444,7 +466,7 @@ export function Analyzer({ language, text, client, me = null }: { language: Lang
       )}
       {reading !== null && (
         <div data-testid="analyzer-reading" data-old={old}>
-          <h2>{own.receiver}</h2>
+          <Panel name="receiver" title={own.receiver} glyph="reception">
           <p className="row">
             <Origin own={own} simulated={reading.simulated} />
             {old && <Mark shape="dashed" sign="…" tone="attention" text={own.old} />}
@@ -453,6 +475,7 @@ export function Analyzer({ language, text, client, me = null }: { language: Lang
             [own.state, (own as Record<string, string>)[`state_${String(reading.state)}`] ?? write(word(reading.state))],
             [own.age, write(age, "s", 0)],
           ]} />
+          </Panel>
           {word(reading.error) !== null && <p role="alert" className="problem">{word(reading.error)}</p>}
           {typeof reading.tuning === "object" && reading.tuning !== null && (
             <AnalyzerTuner language={language} client={client} tuning={object(reading.tuning)} allowed={may(me, "configure") || may(me, "administer") || me?.role === "service"} />
@@ -463,8 +486,8 @@ export function Analyzer({ language, text, client, me = null }: { language: Lang
           <Signals language={language} own={own} signals={reading.signals} />
           {parts !== null && (
             <>
-              <Fm own={own} limits={limits} reading={object(parts.fm.reading)} />
-              <Dab own={own} limits={limits} reading={object(parts.dab.reading)} />
+              {has("fm") && <Fm own={own} limits={limits} reading={object(parts.fm.reading)} />}
+              {has("dab") && <Dab own={own} limits={limits} reading={object(parts.dab.reading)} />}
             </>
           )}
         </div>

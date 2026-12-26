@@ -27,8 +27,9 @@ const GROUP_FEATURES: Partial<Record<string, string>> = { fm: "fm", rds: "rds", 
 
 export const areaFeature = (area: string): string | undefined => AREA_FEATURES[area];
 export const groupFeature = (group: string): string | undefined => GROUP_FEATURES[group];
-/** A quantity belongs to the band its identifier starts with. */
-export const metricFeature = (metric: string): string | undefined => (/^(fm|dab)\./.exec(metric)?.[1]);
+/** A quantity belongs to the band its identifier starts with; the carrier of the unit is the FM one. */
+export const metricFeature = (metric: string): string | undefined =>
+  metric === "frequency.carrier" || metric === "frequency.carrier_error" ? "fm" : /^(fm|dab)\./.exec(metric)?.[1];
 
 const Context = createContext<EquipmentView | null>(null);
 

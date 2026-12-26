@@ -16,6 +16,7 @@ import { RestartState, useRestart } from "./Restart";
 import { SERVER_SETTINGS_TEXT, type ServerSettingsTexts } from "../serverSettingsText";
 import "../server-settings.css";
 import { Intro } from "./visual/Intro";
+import { Tile, Tiles } from "./visual/Tile";
 import { VISUAL_TEXT } from "../visualText";
 import { Glyph } from "./visual/Glyph";
 import { groupGlyph } from "./visual/groupGlyph";
@@ -211,6 +212,12 @@ export function ServerSettings({ language, text, client, onRestarted }: {
         </p>
       )}
       <RestartState own={SYSTEM_TEXT[language]} text={text} restart={restart} />
+      <Tiles name="server-settings">
+        <Tile glyph="sliders" name={own.title} value={items.length} />
+        <Tile glyph="list" name={own.groupsCount} value={view.groups.length} />
+        <Tile glyph="restart" name={own.restartWaits} value={view.restart_pending ? own.yesWord : own.noWord} tone={view.restart_pending ? "warn" : undefined} />
+        <Tile glyph="file" name={own.unsavedCount} value={changed.length} tone={changed.length > 0 ? "warn" : undefined} />
+      </Tiles>
       <nav className="server-index" aria-label={own.title}>
         {view.groups.map((group) => (
           <button key={group.id} type="button" data-jump={group.id} onClick={() => {

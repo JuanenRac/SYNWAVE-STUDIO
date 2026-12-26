@@ -52,7 +52,7 @@ function OwnAccount({ text, client, account, run, reload }: { text: Texts; clien
   const [codes, setCodes] = useState<string[] | null>(null);
   if (account.kind === "token") return <p data-testid="account-token">{text.accTokenOnly}</p>;
   return (
-    <>
+    <div className="card-grid">
       <form onSubmit={(event) => {
         const fields = taken(event);
         void run(() => client.changePassword(fields.current ?? "", fields.password ?? ""));
@@ -122,7 +122,7 @@ function OwnAccount({ text, client, account, run, reload }: { text: Texts; clien
           <button type="button" onClick={() => setSecret(null)}>{text.cancel}</button>
         </form>
       )}
-    </>
+    </div>
   );
 }
 
@@ -140,6 +140,10 @@ function Users({ text, client, me, run }: { text: Texts; client: Client; me: str
   const roles = ROLES.map((role) => <option key={role} value={role}>{label(text, "role", role)}</option>);
   return (
     <>
+      <Tiles name="users">
+        <Tile glyph="user" name={text.usersTitle} value={list.users.length} />
+        <Tile glyph="key" name={text.twoFactor} value={list.users.filter((user) => user.two_factor).length} />
+      </Tiles>
       <ul className="user-cards">
         {list.users.map((user) => (
           <li key={user.name} data-user={user.name} data-disabled={user.disabled || undefined}>
@@ -229,7 +233,7 @@ function Audit({ text, client, run, language }: { text: Texts; client: Client; r
       {check !== null && check !== "none" && (
         <div data-testid="audit-check">
           {check.intact
-            ? <p role="status">{text.auditIntact}</p>
+            ? <p role="status" className="ews-state"><Glyph name="shield" size={28} />{text.auditIntact}</p>
             : <p role="alert" className="problem">{text.auditBroken}: {check.broken_at === null ? "—" : check.broken_at + 1}</p>}
           <p>{text.auditEntries}: {check.entries} · {text.auditUnsealed}: {check.unsealed}</p>
           <p className="hint">{text.auditLimit}</p>

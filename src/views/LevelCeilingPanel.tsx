@@ -13,6 +13,8 @@ import type { EmissionTexts } from "../emissionText";
 import { label, type Texts } from "../i18n";
 import { may } from "../model";
 import type { StudioState } from "../useStudio";
+import { Meter, Meters } from "./visual/Meter";
+import { Panel } from "./visual/Panel";
 
 export const CEILING_MIN_DBM = -100;
 export const CEILING_MAX_DBM = 40;
@@ -83,9 +85,10 @@ export function LevelCeilingPanel({ own, text, client, state, fresh, onChanged }
 
   return (
     <div data-testid="level-ceiling">
-      <h2>{own.ceilingTitle}</h2>
-      <p>{own.ceilingIntro}</p>
+      <Panel name="ceiling" title={own.ceilingTitle} glyph="gauge">
+      <p className="hint">{own.ceilingIntro}</p>
       {unread !== null && <p role="status">{unread === "NOT_FOUND" ? own.ceilingTooOld : label(text, "err", unread)}</p>}
+      <Meters><Meter name={own.ceilingTitle} value={current} min={CEILING_MIN_DBM} max={CEILING_MAX_DBM} unit="dBm" /></Meters>
       <dl className="facts">
         <div><dt>{own.ceilingNow}</dt>
         <dd data-testid="ceiling-now">{current === null ? own.ceilingNone : `${current} dBm`}</dd></div>
@@ -117,6 +120,7 @@ export function LevelCeilingPanel({ own, text, client, state, fresh, onChanged }
       ) : <p>{own.ceilingNoChange}</p>}
       {sent !== null && <p role="status" data-testid="ceiling-sent">{sent === current ? own.ceilingDone : own.ceilingPending}</p>}
       {problem !== null && <p role="alert" className="problem" data-testid="ceiling-error">{problem}</p>}
+      </Panel>
     </div>
   );
 }
