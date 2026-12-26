@@ -5,6 +5,12 @@ All notable changes to this project are documented here.
 ## [Unreleased]
 
 - Project manifest: maturity `functional` and evidence `bench`. The notes and the README files say what has been seen on real hardware and what is still simulated.
+- Signal chains: the block after the modulator is the amplifier, followed by its output; the stereo multiplex and RDS are one block, MUX Stereo + RDS, or RDS/RDS2 when the RDS2 carriers are on, with the RDS symbol, also on the RDS page (RDS symbol © EBU and BBC).
+- Clock of the screens: the source of the time is chosen here, internet (NTP) or the time of the computer, which is marked when the computer has not synchronised it.
+- Maintenance: the clock of the screens (time zone, internet time and time server) is shown and set here, on a server that has it.
+
+- Audio processor page: a listen and meters card with the levels at the stream, encoder and processor points, and listening to one point at a time in the browser (off as shipped; who may configure switches it). Input, output or both chosen with icons; power, bypass, save and delete are icon buttons with their names in eight languages.
+- Signs in place of words on the everyday buttons (save, cancel, confirm, refresh, add, remove, edit, download, undo, zoom and more) and in the header state chips. The words remain the name of each button and show as its tooltip on hover, keyboard focus or a long press, in the eight languages. Orders that change or stop what goes on air, restart or replace something keep their words next to the sign and keep their confirmation.
 - Audio processor page, FM and DAB apart, one unit for each channel: which processor is controlled, switch, bypass and presets, input and output meters, loudness, gain of each stage, spectrum, deviation and MPX power, and a card for each stage. Needs a server with `/api/processor`; off as shipped and over a simulated signal.
 
 ## [0.1.6] - Station grid, multiplexer control, encoder source cards and RDS2 profile

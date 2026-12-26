@@ -85,7 +85,7 @@ export function SystemPackages({ language, text, client }: { language: Language;
               <span>{own.again}</span>
               <button type="button" data-action="system-apply-confirm" disabled={off}
                 onClick={() => void order(() => client.systemPackagesApply(second.digest, second.id))}>{text.confirm}</button>
-              <button type="button" onClick={() => setSecond(null)}>{text.cancel}</button>
+              <button data-icon="x" type="button" onClick={() => setSecond(null)}>{text.cancel}</button>
             </span>
           )}
         </>

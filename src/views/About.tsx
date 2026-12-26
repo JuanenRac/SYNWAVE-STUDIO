@@ -78,6 +78,7 @@ export function About({ language, text, client }: { language: Language; text: Te
       <dl className="facts">
         <div><dt>{own.author}</dt><dd>JuanenRac (Electro Hobby 3D)</dd></div>
         <div><dt>{own.license}</dt><dd>GPL-3.0-or-later</dd></div>
+          <div><dt>RDS</dt><dd>RDS symbol © EBU and BBC</dd></div>
         <div className="wide"><dt>{own.code}</dt>
         <dd>
           <ul className="codes">

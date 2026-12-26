@@ -10,6 +10,7 @@ import { AREAS, label, LANGUAGE_NAMES, savedLanguage, saveLanguage, TEXT, type A
 import { auditOnly, isFresh, may, muteState } from "./model";
 import { useNotices } from "./notices";
 import { AudioProcessor } from "./views/AudioProcessor";
+import { ClockPanel } from "./views/ClockPanel";
 import { forget, keep, remembered } from "./session";
 import { useTheme } from "./theme";
 import { useStudio } from "./useStudio";
@@ -163,17 +164,17 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected, on
           <div className="top-status">
             {!closed && (
               <>
-                <span className="chip" role="status" data-testid="connection">
+                <span className="chip" role="status" data-testid="connection" data-icon={!state.offline && state.live ? "own" : undefined}>
                   {state.offline ? <Mark shape="octagon" sign="×" tone="alarm" text={text.offline} />
                     : state.live ? <Mark shape="circle" sign="✓" text={text.connected} />
                       : <Mark shape="dashed" sign="…" tone="attention" text={text.reconnecting} />}
                 </span>
-                <span className="chip" data-testid="transmitter">{text.transmitterState}: {transmitter ? label(text, "tx", transmitter.state) : "—"}</span>
-                <span className="chip" data-testid="rf" data-condition={condition}>{text.rfCondition}: <RfMark condition={condition} text={label(text, "rf", condition)} /></span>
+                <span className="chip" data-testid="transmitter"><span data-icon="tower">{text.transmitterState}: </span>{transmitter ? label(text, "tx", transmitter.state) : "—"}</span>
+                <span className="chip" data-testid="rf" data-condition={condition}><span data-icon="antenna">{text.rfCondition}: </span><RfMark condition={condition} text={label(text, "rf", condition)} /></span>
               </>
             )}
             {mute !== "NO_REPORT" && mute !== "UNKNOWN" && (
-              <span className="chip" data-testid="mute-state" data-mute={mute}>{text.muteState}: <MuteMark state={mute} text={label(text, "mute", mute)} /></span>
+              <span className="chip" data-testid="mute-state" data-mute={mute}><span data-icon="mute">{text.muteState}: </span><MuteMark state={mute} text={label(text, "mute", mute)} /></span>
             )}
             {critical > 0 && <span className="chip chip-alarm"><SeverityMark severity="CRITICAL" text={`${text.criticalAlarms}: ${critical}`} /></span>}
             {equipment?.source === "unreadable" && <span className="chip chip-alarm" data-testid="profile"><Mark shape="octagon" sign="×" tone="alarm" text={PROFILE_TEXT[language].unreadable} /></span>}
@@ -242,6 +243,7 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected, on
           {area === "maintenance" && (
             <>
               <h1>{text.maintenance}</h1>
+              <ClockPanel language={language} text={text} client={client} may={may(state.me, "programme")} />
               {state.me?.role === "administrator" ? (
                 <>
                   <SystemPanel language={language} text={text} client={client} onRestarted={() => onRejected("restarted")} />
@@ -264,8 +266,8 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected, on
           )}
         </main>
         <StatusBar language={language} client={client} linked={!state.offline && state.systemAt !== null}>
-          {state.me && <span className="user" data-testid="user">{text.user}: {state.me.actor} ({label(text, "role", state.me.role)})</span>}
-          <button type="button" data-testid="sign-out" onClick={onSignOut}>{text.signOut}</button>
+          {state.me && <span className="user" data-testid="user"><span data-icon="user">{text.user}: </span>{state.me.actor} ({label(text, "role", state.me.role)})</span>}
+          <button data-icon="logout" type="button" data-testid="sign-out" onClick={onSignOut}>{text.signOut}</button>
         </StatusBar>
       </div>
     </SimulationScope>

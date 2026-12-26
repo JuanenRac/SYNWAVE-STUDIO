@@ -132,7 +132,7 @@ export function Rds({ text, language, client, me }: { text: Texts; language: Lan
 
   return (
     <section data-testid="rds" className="programme">
-      <h1>{text.rds}</h1>
+      <h1><img src="/rds.gif" alt="" width="40" height="40" /> {text.rds}</h1>
       <EwsPanel language={language} text={text} client={client} allowed={may(me, "programme")} />
       <Intro language={language}>{own.intro}</Intro>
       <p className="hint">{own.notLinked}</p>

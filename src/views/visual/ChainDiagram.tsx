@@ -16,6 +16,8 @@ export type NodeState = "ok" | "off" | "warn" | "alarm" | "none";
 export interface ChainNode {
   id: string;
   glyph: GlyphName;
+  /** A symbol of its own, drawn in place of the glyph. */
+  picture?: string;
   name: string;
   /** The one figure written on the block itself. */
   figure: string;
@@ -48,7 +50,7 @@ export function ChainDiagram({ language, title, nodes, simulated, note }: {
         {nodes.map((node) => (
           <li key={node.id} data-state={node.state}>
             <button type="button" data-block={node.id} aria-expanded={open === node.id} aria-controls={panel} onClick={() => setOpen(open === node.id ? null : node.id)}>
-              <Glyph name={node.glyph} size={26} />
+              {node.picture ? <img src={node.picture} alt="" width="26" height="26" /> : <Glyph name={node.glyph} size={26} />}
               <span className="chain-name">{node.name}</span>
               <strong>{node.figure}</strong>
               <span className="chain-state"><i aria-hidden="true">{SIGN[node.state]}</i>{own[node.state]}</span>

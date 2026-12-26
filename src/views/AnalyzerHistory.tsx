@@ -91,7 +91,7 @@ export function AnalyzerHistory({ language, text, client, allowed }: { language:
         <span className="confirm" role="alertdialog" aria-label={own.resetAsk}>
           <span>{own.resetAsk}</span>
           <button type="button" data-action="history-reset-confirm" onClick={() => void reset()}>{text.confirm}</button>
-          <button type="button" onClick={() => setAsked(false)}>{text.cancel}</button>
+          <button data-icon="x" type="button" onClick={() => setAsked(false)}>{text.cancel}</button>
         </span>
       ) : <button type="button" data-action="history-reset" onClick={() => setAsked(true)}>{own.reset}</button>)}
     </section>

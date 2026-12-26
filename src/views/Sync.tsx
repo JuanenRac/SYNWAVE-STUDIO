@@ -69,7 +69,7 @@ export function Sync({ language, text, client, state, onChanged }: { language: L
                 <span className="confirm" role="alertdialog" aria-label={text.holdoverRenewConfirm}>
                   <span>{text.holdoverRenewConfirm}</span>
                   <button type="button" data-action="sync-renew-confirm" onClick={() => void renew()}>{text.confirm}</button>
-                  <button type="button" onClick={() => setAsking(false)}>{text.cancel}</button>
+                  <button data-icon="x" type="button" onClick={() => setAsking(false)}>{text.cancel}</button>
                 </span>
               ) : <button type="button" data-action="sync-renew" onClick={() => setAsking(true)}>{text.holdoverRenew}</button>)}
             </div>

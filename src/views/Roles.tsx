@@ -164,7 +164,7 @@ export function Roles({ language, text, client }: { language: Language; text: Te
             <div className="confirm" role="alertdialog" aria-label={own.rolesAsk}>
               <p>{own.rolesAsk}</p>
               <button type="button" data-action="roles-confirm" disabled={busy} onClick={() => void save()}>{own.confirm}</button>
-              <button type="button" onClick={() => setAsking(false)}>{own.cancel}</button>
+              <button data-icon="x" type="button" onClick={() => setAsking(false)}>{own.cancel}</button>
             </div>
           ) : (
             <>

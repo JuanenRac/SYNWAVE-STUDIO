@@ -44,7 +44,7 @@ export function NameModes({ form, edit, t, when }: EditorProps & { when: When })
               <Field name={`frame-${index}-repeats`} label={t.repeats} type="number" min={1} max={16} value={frame.repeats} onChange={(value) => edit({ ps_frames: changed(frames, index, { repeats: Number(value) }) })} />
               <button type="button" title={t.up} disabled={index === 0} onClick={() => edit({ ps_frames: moved(frames, index, -1) })}>↑</button>
               <button type="button" title={t.down} disabled={index === frames.length - 1} onClick={() => edit({ ps_frames: moved(frames, index, 1) })}>↓</button>
-              <button type="button" onClick={() => edit({ ps_frames: changed(frames, index, null) })}>{t.delete}</button>
+              <button data-icon="trash" type="button" onClick={() => edit({ ps_frames: changed(frames, index, null) })}>{t.delete}</button>
             </div>
           ))}
           <p>

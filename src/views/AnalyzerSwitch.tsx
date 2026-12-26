@@ -26,7 +26,7 @@ export function AnalyzerSwitch({ own, text, service, busy, onSwitch }: { own: Sy
         <span className="confirm" role="alertdialog" aria-label={next ? own.anAskOn : own.anAskOff}>
           <span>{next ? own.anAskOn : own.anAskOff}</span>
           <button type="button" data-action="analyzer-confirm" disabled={busy} onClick={() => { setAsked(false); onSwitch(next); }}>{text.confirm}</button>
-          <button type="button" onClick={() => setAsked(false)}>{text.cancel}</button>
+          <button data-icon="x" type="button" onClick={() => setAsked(false)}>{text.cancel}</button>
         </span>
       ) : (
         <button type="button" data-action="analyzer-switch" disabled={busy || service.pending === true} onClick={() => setAsked(true)}>{next ? own.anSwitchOn : own.anSwitchOff}</button>
