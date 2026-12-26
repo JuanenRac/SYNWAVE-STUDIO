@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- The validation page counts what blocks, warns and passes and marks every check with its own shape as well as its word; the alarms of the synchronisation page carry the same severity marks as the rest.
+- RF analyzer: what SYNWAVE-BROADCAST generates is shown beside what the analyzer receives (deviation, MPX power, pilot, RDS deviation and RDS texts), with a mark when its status is old or cannot be read.
+- RF analyzer: a page of measurement campaigns (switch, campaigns, runs, reports in CSV and PDF and the comparison of two runs) and a page of FM history with its statistics and verdicts of ITU-R SM.1268.
+- Emergency warning: the RDS page shows whether it is switched on and the one in force, which can be ended after a confirmation; its switches are in the settings of the server. It is launched only from the screen of the equipment.
 - RF analyzer: the FM figures, the FM ITU mask and the deviation history are named among the parts that can be switched, and figures switched off are shown as switched off instead of `off`.
 - RDS: day and month names in ten more European languages.
 

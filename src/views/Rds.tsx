@@ -13,6 +13,7 @@ import { label, type Language, type Texts } from "../i18n";
 import { may } from "../model";
 import { localText, PROFILES, shows, type Profile, type When } from "../rds/model";
 import { editorTexts } from "../rds/texts";
+import { EwsPanel } from "./EwsPanel";
 import { RDS_TEXT } from "../rdsText";
 import { OtherStations, Sequence, Switches, Unavailable } from "./rds/Extras";
 import { fromForm, toForm, type Form } from "./rds/form";
@@ -126,6 +127,7 @@ export function Rds({ text, language, client, me }: { text: Texts; language: Lan
   return (
     <section data-testid="rds" className="programme">
       <h1>{text.rds}</h1>
+      <EwsPanel language={language} text={text} client={client} allowed={may(me, "programme")} />
       <p>{own.intro}</p>
       <p className="hint">{own.notLinked}</p>
       {error && <p role="alert" className="problem">{error}</p>}

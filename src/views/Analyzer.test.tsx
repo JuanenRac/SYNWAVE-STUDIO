@@ -120,9 +120,10 @@ describe("the panel of the RF analyzer", () => {
     vi.useFakeTimers();
     const data = answers();
     const { asked, fail } = await render(analyzer(), data);
-    expect(asked).toHaveLength(5);
+    const measured = () => asked.filter((item) => item.path.startsWith("/api/v1/analyzer"));
+    expect(measured()).toHaveLength(5);
     await act(async () => { await vi.advanceTimersByTimeAsync(LIVE_POLL_MS); });
-    expect(asked).toHaveLength(6);
+    expect(measured()).toHaveLength(6);
     fail(500);
     await act(async () => { await vi.advanceTimersByTimeAsync(8000); });
     expect(box.querySelector('[data-testid="analyzer-reading"]')!.getAttribute("data-old")).toBe("true");

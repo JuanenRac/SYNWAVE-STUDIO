@@ -15,6 +15,10 @@ import { ApiFailure, type Client } from "../api/client";
 import type { AnalyzerAnswer, AnalyzerDocument, AnalyzerMask, AnalyzerSummary, Identity } from "../api/types";
 import type { Language, Texts } from "../i18n";
 import { may, STATE_STALE_MS } from "../model";
+import { EXTRA_TEXT } from "../broadcastAnalyzerText";
+import { AnalyzerCampaigns } from "./AnalyzerCampaigns";
+import { AnalyzerCompare } from "./AnalyzerCompare";
+import { AnalyzerHistory } from "./AnalyzerHistory";
 import { AnalyzerLimits } from "./AnalyzerLimits";
 import { dabLimits, fmLimits, MaskPlot, traceOf, Transmitters } from "./AnalyzerPlots";
 import { AnalyzerTuner } from "./AnalyzerTuner";
@@ -388,6 +392,9 @@ export function Analyzer({ language, text, client, me = null }: { language: Lang
   const own = ANALYZER_TEXT[language];
   const limits = ANALYZER_LIMITS_TEXT[language];
   const write = writer(own);
+  const extra = EXTRA_TEXT[language];
+  const [tab, setTab] = useState<"measure" | "campaigns" | "history">("measure");
+  const orders = may(me, "configure") || may(me, "administer") || me?.role === "service";
   const { summary, parts, at, now, problem } = useAnalyzer(client);
   const late = summary !== null && (problem !== null || now - at > STATE_STALE_MS);
   const reading = summary?.reading ?? null;
@@ -397,6 +404,15 @@ export function Analyzer({ language, text, client, me = null }: { language: Lang
     <section className="analyzer" data-testid="analyzer">
       <h1>{text.analyzer}</h1>
       <p className="hint">{own.intro}</p>
+      <div className="tabs" role="group" aria-label={extra.tabs}>
+        {([["measure", extra.tabMeasure], ["campaigns", extra.tabCampaigns], ["history", extra.tabHistory]] as const).map(([id, words]) => (
+          <button key={id} type="button" data-action={`analyzer-tab-${id}`} aria-pressed={tab === id} onClick={() => setTab(id)}>{words}</button>
+        ))}
+      </div>
+      {tab === "campaigns" && <AnalyzerCampaigns language={language} text={text} client={client} allowed={orders} />}
+      {tab === "history" && <AnalyzerHistory language={language} text={text} client={client} allowed={orders} />}
+      <div hidden={tab !== "measure"}>
+      <AnalyzerCompare language={language} client={client} fm={parts === null ? null : object(parts.fm.reading).fm} />
       {problem !== null && <p role="alert" className="problem">{own[problem]}</p>}
       {late && <p role="alert" className="problem">{text.notFresh}</p>}
       {summary === null && problem === null && <p>{own.loading}</p>}
@@ -439,6 +455,7 @@ export function Analyzer({ language, text, client, me = null }: { language: Lang
           )}
         </div>
       )}
+      </div>
     </section>
   );
 }

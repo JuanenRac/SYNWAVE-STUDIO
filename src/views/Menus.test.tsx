@@ -50,6 +50,9 @@ describe("validation", () => {
     answers["/api/v1/preflight"] = { ready: false, can_arm: false, simulated: true, checks: [{ id: "STATE_SAVED", group: "server", result: "PASS" }] };
     await render(<Validation language="en" text={TEXT.en} client={client()} />);
     expect(host.querySelector('tr[data-result="PASS"]')!.textContent).toContain(LINK_TEXT.en.c_STATE_SAVED);
+    expect(host.querySelector('tr[data-result="PASS"] .mark')!.getAttribute("data-shape")).toBe("circle");
+    expect(host.querySelector('[data-summary="PASS"] strong')!.textContent).toBe("1");
+    expect(host.querySelector('[data-summary="BLOCK"] strong')!.textContent).toBe("0");
     expect(host.textContent).toContain(LINK_TEXT.en.notReady);
   });
 
