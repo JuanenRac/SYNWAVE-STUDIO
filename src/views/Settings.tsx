@@ -11,6 +11,7 @@ import { ApiFailure, type Client } from "../api/client";
 import type { Identity, QuantityCatalog, SettingError, SettingSpec, SettingsCatalog, SettingsView } from "../api/types";
 import { label, type Language, type Texts } from "../i18n";
 import { may } from "../model";
+import { groupFeature, metricFeature, useProfile } from "../profile";
 import { alarmKey, CHANGES_MAX, changesOf, edit, keyOf, searchSettings, writtenValue, type Draft } from "../settingsForm";
 import { BROADCAST_TEXT } from "../broadcastText";
 import { SETTINGS_TEXT, type SettingsTexts } from "../settingsText";
@@ -50,6 +51,7 @@ export function SettingsPanel({ language, text, client, me, generation, onChange
   onChanged: () => void;
 }) {
   const own = SETTINGS_TEXT[language];
+  const has = useProfile();
   const [catalog, setCatalog] = useState<SettingsCatalog | null>(null);
   const [quantities, setQuantities] = useState<QuantityCatalog | null>(null);
   const [view, setView] = useState<SettingsView | null>(null);
@@ -162,11 +164,12 @@ export function SettingsPanel({ language, text, client, me, generation, onChange
     else void send(() => client.writeSettings(draft.base, changes, confirm), true);
   };
 
-  const found = searchSettings(catalog, search, language);
+  const found = searchSettings(catalog, search, language).filter((spec) => has(groupFeature(spec.group)));
   const groups = Object.keys(catalog.groups).map((id) => ({ id, specs: found.filter((spec) => spec.group === id) })).filter((group) => group.specs.length > 0);
   const channels = Math.max(1, ...catalog.settings.map((spec) => spec.instance?.max ?? 1));
   const words = search.toLocaleLowerCase().split(/\s+/).filter(Boolean);
   const measured = (quantities?.quantities ?? []).filter((spec) => {
+    if (!has(metricFeature(spec.id))) return false;
     const all = `alarm ${own.alarmLimits} ${spec.id} ${spec.names[language]} ${spec.names.en}`.toLocaleLowerCase();
     return words.every((part) => all.includes(part));
   });

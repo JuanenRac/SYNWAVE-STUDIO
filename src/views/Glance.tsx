@@ -11,6 +11,7 @@ import type { Reading } from "../api/types";
 import { GLANCE_TEXT, type GlanceKey } from "../glanceText";
 import { label, type Language, type Texts } from "../i18n";
 import { shownReading, shownValue } from "../model";
+import { metricFeature, useProfile } from "../profile";
 import { isReal, readingKey, unitText } from "../quantities";
 import { QualityMark } from "./Marks";
 import { Simulated } from "./Simulated";
@@ -40,9 +41,10 @@ export function Glance({ language, text, readings, since }: {
   since: number;
 }) {
   const own = GLANCE_TEXT[language];
+  const has = useProfile();
   const groups = GLANCE_GROUPS.map((group) => ({
     id: group.id,
-    tiles: group.tiles.flatMap(([metric, name]) => readings.filter((reading) => reading.metric_id === metric).map((reading) => ({ name, reading }))),
+    tiles: group.tiles.filter(([metric]) => has(metricFeature(metric))).flatMap(([metric, name]) => readings.filter((reading) => reading.metric_id === metric).map((reading) => ({ name, reading }))),
   })).filter((group) => group.tiles.length > 0);
   if (groups.length === 0) return null;
   return (

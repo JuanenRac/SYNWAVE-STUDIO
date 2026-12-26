@@ -7,7 +7,7 @@ import type { Texts } from "./en";
 export const de: Texts = {
   fm: "UKW", dab: "DAB", settings: "Konfiguration", about: "Über",
   outputs: "Alle Ausgänge",
-  dashboard: "Übersicht", continuity: "Sendefortführung", recorder: "Rekorder",broadcast: "Ausstrahlung", programme: "Programmplan", rds: "RDS", nodes: "Knoten", profiles: "Profile", validation: "Prüfung", rf: "HF", analyzer: "Analysator",
+  dashboard: "Übersicht", continuity: "Sendefortführung", recorder: "Rekorder",broadcast: "Ausstrahlung", grid: "Programmraster", programme: "Programmplan", rds: "RDS", nodes: "Knoten", profiles: "Profile", validation: "Prüfung", rf: "HF", analyzer: "Analysator",
   pa: "Endstufe", sync: "Synchronisation", power: "Stromversorgung", network: "Netzwerk", alarms: "Alarme", maintenance: "Wartung", help: "Hilfe",
   security: "Sicherheit", language: "Sprache",
 
@@ -89,7 +89,7 @@ export const de: Texts = {
   err_ID_CONFLICT: "Diese Kennung wurde schon verwendet.", err_INVALID_STATE: "Der aktuelle Zustand erlaubt das nicht.",
   err_INCOMPATIBLE_HARDWARE: "Die Prüfung wurde nicht bestanden.", err_INTERLOCK_OPEN: "Eine Sicherheitsbedingung ist nicht erfüllt.",
   err_RESOURCE_EXHAUSTED: "Der Server nimmt derzeit nichts mehr an.", err_RATE_LIMITED: "Zu viele Fehlversuche. Eine Minute warten.",
-  err_BUSY: "Das Teilsystem antwortet nicht.", err_INTERNAL_FAULT: "Interner Fehler des Servers.",
+  err_BUSY: "Das Teilsystem antwortet nicht.", err_MODE_NOT_SUPPORTED: "Das Geräteprofil enthält dies nicht.", err_INTERNAL_FAULT: "Interner Fehler des Servers.",
   err_NETWORK: "Keine Antwort vom Server. Ob der Befehl ausgeführt wurde, ist unbekannt; Zustand prüfen.",
 
   updTitle: "Programm-Aktualisierungen",

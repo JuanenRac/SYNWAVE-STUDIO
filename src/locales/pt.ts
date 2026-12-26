@@ -7,7 +7,7 @@ import type { Texts } from "./en";
 export const pt: Texts = {
   fm: "FM", dab: "DAB", settings: "Configuração", about: "Acerca de",
   outputs: "Todas as saídas",
-  dashboard: "Painel", continuity: "Continuidade", recorder: "Gravador",broadcast: "Emissão", programme: "Programação", rds: "RDS", nodes: "Nós", profiles: "Perfis", validation: "Validação", rf: "RF", analyzer: "Analisador",
+  dashboard: "Painel", continuity: "Continuidade", recorder: "Gravador",broadcast: "Emissão", grid: "Grelha", programme: "Programação", rds: "RDS", nodes: "Nós", profiles: "Perfis", validation: "Validação", rf: "RF", analyzer: "Analisador",
   pa: "Amplificador", sync: "Sincronização", power: "Alimentação", network: "Rede", alarms: "Alarmes", maintenance: "Manutenção", help: "Ajuda",
   security: "Segurança", language: "Idioma",
 
@@ -86,7 +86,7 @@ export const pt: Texts = {
   err_INVALID_STATE: "O estado atual não o permite.", err_INCOMPATIBLE_HARDWARE: "A validação não passou.",
   err_INTERLOCK_OPEN: "Não se cumpre uma condição de segurança.", err_RESOURCE_EXHAUSTED: "O servidor não aceita mais de momento.",
   err_RATE_LIMITED: "Demasiadas tentativas falhadas. Aguarde um minuto.", err_BUSY: "O subsistema não responde.",
-  err_INTERNAL_FAULT: "Avaria interna do servidor.",
+  err_MODE_NOT_SUPPORTED: "O perfil deste equipamento não o inclui.", err_INTERNAL_FAULT: "Avaria interna do servidor.",
   err_NETWORK: "O servidor não responde. Não se sabe se a ordem foi aplicada; verifique o estado.",
 
   updTitle: "Atualização dos programas",

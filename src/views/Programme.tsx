@@ -147,7 +147,7 @@ export function Programme({ text, language, client, me }: { text: Texts; languag
     edit({ [list]: entries });
   };
   const nameOf = (source: string | undefined) =>
-    source === "default" ? own.fromDefault : source === "override" ? own.fromOverride : view?.entries.find((entry) => entry.id === source)?.name ?? source ?? "—";
+    source === "grid:default" ? text.grid : source === "default" ? own.fromDefault : source === "override" ? own.fromOverride : view?.entries.find((entry) => entry.id === source)?.name ?? source ?? "—";
   const editing = may(me, "configure");
 
   return (

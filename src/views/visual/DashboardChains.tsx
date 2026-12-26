@@ -9,6 +9,7 @@ import { useCallback } from "react";
 import type { Client } from "../../api/client";
 import type { DabSnapshot, FmSnapshot, Transmitter } from "../../api/types";
 import type { Language, Texts } from "../../i18n";
+import { useProfile } from "../../profile";
 import { VISUAL_TEXT } from "../../visualText";
 import { useSnapshots } from "../useSnapshots";
 import { DabChainDiagram, FmChainDiagram } from "./SignalChains";
@@ -18,8 +19,9 @@ export function DashboardChains({ language, text, client, transmitter }: {
 }) {
   const fm = useSnapshots<FmSnapshot>(useCallback(() => client.fm(), [client]));
   const dab = useSnapshots<DabSnapshot>(useCallback(() => client.dab(), [client]));
-  const first = fm.channels?.[0];
-  const multiplex = dab.channels?.[0];
+  const has = useProfile();
+  const first = has("fm") ? fm.channels?.[0] : undefined;
+  const multiplex = has("dab") ? dab.channels?.[0] : undefined;
   if (!first && !multiplex) return null;
   return (
     <div className="chains" data-testid="chains">

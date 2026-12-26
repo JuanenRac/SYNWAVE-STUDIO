@@ -7,7 +7,7 @@ import type { Texts } from "./en";
 export const fr: Texts = {
   fm: "FM", dab: "DAB", settings: "Configuration", about: "À propos",
   outputs: "Toutes les sorties",
-  dashboard: "Tableau de bord", continuity: "Continuité", recorder: "Enregistreur",broadcast: "Diffusion", programme: "Programmation", rds: "RDS", nodes: "Nœuds", profiles: "Profils", validation: "Validation", rf: "RF", analyzer: "Analyseur",
+  dashboard: "Tableau de bord", continuity: "Continuité", recorder: "Enregistreur",broadcast: "Diffusion", grid: "Grille", programme: "Programmation", rds: "RDS", nodes: "Nœuds", profiles: "Profils", validation: "Validation", rf: "RF", analyzer: "Analyseur",
   pa: "Amplificateur", sync: "Synchronisation", power: "Alimentation", network: "Réseau", alarms: "Alarmes", maintenance: "Maintenance", help: "Aide",
   security: "Sécurité", language: "Langue",
 
@@ -91,7 +91,7 @@ export const fr: Texts = {
   err_INCOMPATIBLE_HARDWARE: "La validation n'est pas passée.", err_INTERLOCK_OPEN: "Une condition de sécurité n'est pas remplie.",
   err_RESOURCE_EXHAUSTED: "Le serveur ne peut pas en prendre davantage pour l'instant.",
   err_RATE_LIMITED: "Trop d'essais ratés. Patientez une minute.", err_BUSY: "Le sous-système ne répond pas.",
-  err_INTERNAL_FAULT: "Défaut interne du serveur.",
+  err_MODE_NOT_SUPPORTED: "Le profil de cet équipement ne l'inclut pas.", err_INTERNAL_FAULT: "Défaut interne du serveur.",
   err_NETWORK: "Le serveur ne répond pas. On ignore si l'ordre a été appliqué ; vérifiez l'état.",
 
   updTitle: "Mise à jour des programmes",

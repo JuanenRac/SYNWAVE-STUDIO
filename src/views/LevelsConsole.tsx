@@ -13,6 +13,7 @@ import { Gauge, type GaugeScale } from "../instruments/Gauge";
 import { LevelMeter } from "../instruments/LevelMeter";
 import { LEVELS_TEXT } from "../levelsText";
 import type { Language } from "../i18n";
+import { useProfile } from "../profile";
 import "../meters.css";
 
 export const CONSOLE_KEY = "synwave.studio.levels";
@@ -54,6 +55,7 @@ function Card({ meter, mpx, language, seq }: { meter: Meter | null; mpx: Meter |
 
 export function LevelsConsole({ language, client }: { language: Language; client: Client }) {
   const own = LEVELS_TEXT[language];
+  const has = useProfile();
   const [open, setOpen] = useState(shown);
   const [frame, setFrame] = useState<LevelFrame | null>(null);
   // Once a frame has come the console stays, also while the link is down.
@@ -78,7 +80,10 @@ export function LevelsConsole({ language, client }: { language: Language; client
   };
 
   if (seen.length === 0 && open) return null;
-  const meters = frame?.meters ?? seen.map((meter) => ({ ...meter, peak_dbfs: [null, null], rms_dbfs: [null, null], clip: [false, false], silent: false, deviation_peak_hz: null, power_dbr: null }));
+  const all = frame?.meters ?? seen.map((meter) => ({ ...meter, peak_dbfs: [null, null], rms_dbfs: [null, null], clip: [false, false], silent: false, deviation_peak_hz: null, power_dbr: null }));
+  // Only the meters of a band the equipment profile gives.
+  const meters = all.filter((meter) => has(meter.kind === "fm_audio" || meter.kind === "mpx" ? "fm" : "dab"));
+  if (open && meters.length === 0) return null;
   const multiplex = (meter: Meter) => meters.find((other) => other.kind === "mpx" && meter.kind === "fm_audio" && other.id === meter.id.replace(/:audio$/, ":mpx")) ?? null;
   const paired = new Set(meters.map((meter) => multiplex(meter)?.id).filter(Boolean));
   return (

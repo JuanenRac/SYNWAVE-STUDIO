@@ -8,6 +8,7 @@
 import type { Area, Language, Texts } from "../i18n";
 import { label } from "../i18n";
 import { shownReading, shownValue } from "../model";
+import { areaFeature, useProfile } from "../profile";
 import { isReal } from "../quantities";
 import { SHELL_TEXT } from "../shellText";
 import type { StudioState } from "../useStudio";
@@ -40,6 +41,7 @@ export function Hero({ language, text, state, fresh, now, onOpen }: {
   onOpen?: (area: Area) => void;
 }) {
   const own = SHELL_TEXT[language];
+  const has = useProfile();
   const since = state.readingsAt === null || state.offline ? Number.POSITIVE_INFINITY : now - state.readingsAt;
   const active = state.alarms.filter((alarm) => alarm.active).length;
   const transmitter = fresh ? state.system?.transmitter : undefined;
@@ -55,7 +57,7 @@ export function Hero({ language, text, state, fresh, now, onOpen }: {
     const found = state.readings.find((item) => item.metric_id === metric);
     return found ? (trend.get(readingKey(found)) ?? []).filter((point): point is number => point !== null) : [];
   };
-  const tiles: { area: Area; name: string; value: string; note: string; simulated?: boolean; alarm?: boolean; metric?: string }[] = [
+  const all: { area: Area; name: string; value: string; note: string; simulated?: boolean; alarm?: boolean; metric?: string }[] = [
     { area: "alarms", name: text.alarms, value: String(active), note: active === 0 ? own.noAlarms : own.activeNow, alarm: active > 0 },
     { area: "pa", name: own.forward, metric: "pa.forward_power", ...reading("pa.forward_power") },
     { area: "fm", name: own.deviation, metric: "fm.deviation_peak", ...reading("fm.deviation_peak") },
@@ -63,6 +65,7 @@ export function Hero({ language, text, state, fresh, now, onOpen }: {
     { area: "pa", name: own.temperature, metric: "pa.module_temperature", ...reading("pa.module_temperature") },
     { area: "power", name: own.consumption, metric: "supply.total_power", ...reading("supply.total_power") },
   ];
+  const tiles = all.filter((tile) => has(areaFeature(tile.area)));
   return (
     <>
       <section className="hero">

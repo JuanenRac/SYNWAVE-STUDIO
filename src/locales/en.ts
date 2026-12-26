@@ -5,7 +5,7 @@
 export const en = {
   fm: "FM", dab: "DAB", settings: "Configuration", about: "About",
   outputs: "All outputs",
-  dashboard: "Dashboard", continuity: "Continuity", recorder: "Recorder",broadcast: "Broadcast", programme: "Programme", rds: "RDS", nodes: "Nodes", profiles: "Profiles", validation: "Validation", rf: "RF", analyzer: "Analyzer",
+  dashboard: "Dashboard", continuity: "Continuity", recorder: "Recorder",broadcast: "Broadcast", grid: "Schedule grid", programme: "Programme", rds: "RDS", nodes: "Nodes", profiles: "Profiles", validation: "Validation", rf: "RF", analyzer: "Analyzer",
   pa: "Power amplifier", sync: "Synchronisation", power: "Power supply", network: "Network", alarms: "Alarms", maintenance: "Maintenance", help: "Help",
   security: "Security", language: "Language",
 
@@ -79,7 +79,7 @@ export const en = {
   err_INVALID_STATE: "The current state does not allow it.", err_INCOMPATIBLE_HARDWARE: "The validation did not pass.",
   err_INTERLOCK_OPEN: "A safety condition does not hold.", err_RESOURCE_EXHAUSTED: "The server cannot take more of these now.",
   err_RATE_LIMITED: "Too many failed attempts. Wait a minute.", err_BUSY: "The subsystem is not answering.",
-  err_INTERNAL_FAULT: "Internal fault of the server.",
+  err_MODE_NOT_SUPPORTED: "This equipment profile does not include it.", err_INTERNAL_FAULT: "Internal fault of the server.",
   err_NETWORK: "No answer from the server. It is not known whether the order was applied; check the state.",
 
   updTitle: "Program updates",

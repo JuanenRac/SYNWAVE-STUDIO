@@ -10,6 +10,7 @@ import { ApiFailure, type Client } from "../api/client";
 import type { DabOutput, FmOutput, Identity, Outputs as OutputList } from "../api/types";
 import { label, type Language, type Texts } from "../i18n";
 import { may } from "../model";
+import { useProfile } from "../profile";
 import { OUTPUTS_TEXT, type OutputsTexts } from "../outputsText";
 import { Intro } from "./visual/Intro";
 import { Glyph } from "./visual/Glyph";
@@ -51,6 +52,7 @@ function Card({ big, share, ringName, own, title, enabled, rows, allowed, busy, 
 
 export function Outputs({ language, text, client, me, onChanged }: { language: Language; text: Texts; client: Client; me: Identity | null; onChanged: () => void }) {
   const own = OUTPUTS_TEXT[language];
+  const has = useProfile();
   const [list, setList] = useState<OutputList | null>(null);
   const [problem, setProblem] = useState<"tooOld" | "old" | null>(null);
   const [asked, setAsked] = useState<string | null>(null);
@@ -84,7 +86,7 @@ export function Outputs({ language, text, client, me, onChanged }: { language: L
     } catch (failure) {
       const known = failure instanceof ApiFailure ? failure : new ApiFailure("INTERNAL_FAULT");
       const errors = Array.isArray(known.details.errors) ? (known.details.errors as { setting: string; reason: string }[]) : [];
-      setRefused([label(text, "err", known.code), ...errors.map((item) => `${item.setting}: ${item.reason}`)].join(" "));
+      setRefused([label(text, "err", known.code), ...errors.map((item) => `${item.setting}: ${(item as { code?: string }).code === "MODE_NOT_SUPPORTED" ? text.err_MODE_NOT_SUPPORTED : item.reason}`)].join(" "));
     }
     await read();
     setBusy(false);
@@ -106,12 +108,15 @@ export function Outputs({ language, text, client, me, onChanged }: { language: L
       {refused !== null && <p role="alert" className="problem">{own.refused}: {refused}</p>}
       {list !== null && (
         <>
+          {has("fm") && <>
           <h2>{own.fm} · {fill(own.inUse, `${list.fm.filter((item) => item.enabled).length}/${list.fm.length}`)}</h2>
           <div className="channels">
             {list.fm.map((item) => card("fm", item, fill(own.station, item.channel), [
               [own.name, shown(item.name)], [own.deviation, shown(item.deviation_peak_hz, "Hz")],
             ]))}
           </div>
+          </>}
+          {has("dab") && <>
           <h2>{own.dab} · {fill(own.inUse, `${list.dab.filter((item) => item.enabled).length}/${list.dab.length}`)}</h2>
           <div className="channels">
             {list.dab.map((item) => card("dab", item, fill(own.multiplexN, item.channel), [
@@ -120,6 +125,7 @@ export function Outputs({ language, text, client, me, onChanged }: { language: L
               [own.chain, item.chain === null ? own.none : `${item.chain.link} / ${item.chain.state ?? "—"}`],
             ]))}
           </div>
+          </>}
         </>
       )}
     </section>

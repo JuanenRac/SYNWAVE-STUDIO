@@ -22,6 +22,7 @@ import {
   type BackupCheck, type BackupRestored,
   type MuxLinks, type PairingCode, type PairingView, type Preflight, type ReceptionView, type Leveller, type StationFields, type StationSwitches, type StationsView, type StationLevelsView, type Ensemble,
   type BroadcastStatus, type EwsView,
+  type EquipmentView, type GridData, type GridPreview, type GridProposal, type GridView,
 } from "./types";
 import type { BlackBoxView, ContinuityView, RecorderMark, RecorderView, RolesView, Segment } from "./equipment";
 
@@ -688,6 +689,29 @@ export class Client {
   /** Closes a latched alarm; the server does it only when the cause is verified gone. */
   clearFault(alarmId: string) {
     return this.order<Alarm>("/api/v1/maintenance/clear-fault", "fault.clear", alarmId, { alarm_id: alarmId });
+  }
+
+  /** What the factory fixed the unit for; an older server does not have the route. */
+  equipment() {
+    return this.request<EquipmentView>("GET", "/api/v1/equipment");
+  }
+
+  grid() {
+    return this.request<GridView>("GET", "/api/grid");
+  }
+
+  gridPreview(days: number) {
+    return this.request<GridPreview>("GET", `/api/grid/preview?days=${days}`);
+  }
+
+  /** A grid proposed from the earlier timetables; the server changes nothing. */
+  gridProposal() {
+    return this.request<GridProposal>("GET", "/api/grid/import");
+  }
+
+  /** The whole grid, on the revision it was made on. Nothing here arms or transmits. */
+  setGrid(baseRevision: number, grid: GridData) {
+    return this.request<GridView>("POST", "/api/grid", { base_revision: baseRevision, grid });
   }
 
   programme() {

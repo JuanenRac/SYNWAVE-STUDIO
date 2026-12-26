@@ -33,6 +33,10 @@ import { Dab } from "./views/Dab";
 import { Fm } from "./views/Fm";
 import { SettingsPanel } from "./views/Settings";
 import { useTrend } from "./useTrend";
+import { areaFeature, hasOf, ProfileScope, useEquipment } from "./profile";
+import { PROFILE_TEXT } from "./profileText";
+import { Grid } from "./views/Grid";
+import { ProfileCard } from "./views/ProfileCard";
 import { Programme } from "./views/Programme";
 import { PowerTimetable } from "./views/power/PowerTimetable";
 import { Rds } from "./views/Rds";
@@ -108,10 +112,15 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected, on
 }) {
   const text = TEXT[language];
   const closed = auditOnly(client.identity);
-  const areas: readonly Area[] = closed ? ["security", "help", "about"] : AREAS;
-  const [area, setArea] = useState<Area>(closed ? "security" : "dashboard");
+  const equipment = useEquipment(client, closed);
+  const has = hasOf(equipment);
+  const areas: readonly Area[] = closed ? ["security", "help", "about"] : AREAS.filter((id) => has(areaFeature(id)));
+  const [chosen, setArea] = useState<Area>(closed ? "security" : "dashboard");
+  // A page the profile took away while it was open gives way to the dashboard.
+  const area: Area = areas.includes(chosen) ? chosen : "dashboard";
   // Once opened, the programme stays mounted, so that leaving the area does not lose a timetable being edited.
   const [programmeOpened, setProgrammeOpened] = useState(false);
+  const [gridOpened, setGridOpened] = useState(false);
   const [rdsOpened, setRdsOpened] = useState(false);
   const [settingsOpened, setSettingsOpened] = useState(false);
   const { state, now, refresh } = useStudio(client, onRejected, socket);
@@ -139,11 +148,13 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected, on
   const choose = (id: Area) => {
     setArea(id);
     if (id === "programme") setProgrammeOpened(true);
+    if (id === "grid") setGridOpened(true);
     if (id === "rds") setRdsOpened(true);
     if (id === "settings") setSettingsOpened(true);
   };
 
   return (
+    <ProfileScope view={equipment}>
     <SimulationScope language={language} always={state.system?.simulated === true}>
       <div className="shell" data-menu={collapsed ? "collapsed" : undefined}>
         <header>
@@ -164,6 +175,10 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected, on
               <span className="chip" data-testid="mute-state" data-mute={mute}>{text.muteState}: <MuteMark state={mute} text={label(text, "mute", mute)} /></span>
             )}
             {critical > 0 && <span className="chip chip-alarm"><SeverityMark severity="CRITICAL" text={`${text.criticalAlarms}: ${critical}`} /></span>}
+            {equipment?.source === "unreadable" && <span className="chip chip-alarm" data-testid="profile"><Mark shape="octagon" sign="×" tone="alarm" text={PROFILE_TEXT[language].unreadable} /></span>}
+            {equipment?.source !== "unreadable" && (equipment?.purpose === "FM" || equipment?.purpose === "DAB") && (
+              <span className="chip" data-testid="profile">{PROFILE_TEXT[language].chip}: {PROFILE_TEXT[language][equipment.purpose]}</span>
+            )}
           </div>
           {/* The requests that only take RF away, apart from everything else. */}
           {may(state.me, "inhibit") && (
@@ -218,7 +233,8 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected, on
           )}
           {area === "broadcast" && <BroadcastArea language={language} text={text} client={client} me={state.me} />}
           {programmeOpened && <div hidden={area !== "programme"}><Programme text={text} language={language} client={client} me={state.me} /></div>}
-          {rdsOpened && <div hidden={area !== "rds"}><Rds text={text} language={language} client={client} me={state.me} /></div>}
+          {gridOpened && <div hidden={area !== "grid"}><Grid text={text} language={language} client={client} me={state.me} /></div>}
+          {rdsOpened && has("rds") && <div hidden={area !== "rds"}><Rds text={text} language={language} client={client} me={state.me} /></div>}
           {/* Stays mounted, so that leaving the area does not lose an open transaction. */}
           {!closed && <div hidden={area !== "profiles"}><Configuration {...views} /></div>}
           {area === "maintenance" && (
@@ -238,7 +254,12 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected, on
           {area === "continuity" && <Continuity language={language} text={text} client={client} me={state.me} onOpen={() => choose("rf")} />}
           {area === "recorder" && <Recorder language={language} text={text} client={client} me={state.me} />}
           {area === "help" && <Help language={language} text={text} client={client} />}
-          {area === "about" && <About language={language} text={text} client={client} />}
+          {area === "about" && (
+            <>
+              <About language={language} text={text} client={client} />
+              <ProfileCard language={language} />
+            </>
+          )}
         </main>
         <StatusBar language={language} client={client} linked={!state.offline && state.systemAt !== null}>
           {state.me && <span className="user" data-testid="user">{text.user}: {state.me.actor} ({label(text, "role", state.me.role)})</span>}
@@ -246,6 +267,7 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected, on
         </StatusBar>
       </div>
     </SimulationScope>
+    </ProfileScope>
   );
 }
 
