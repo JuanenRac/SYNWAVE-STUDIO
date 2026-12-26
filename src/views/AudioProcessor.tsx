@@ -12,14 +12,18 @@ import { useEffect, useState, type FormEvent } from "react";
 import { ApiFailure, type Client } from "../api/client";
 import { watchProcessor, type Band, type ProcessorFrame, type ProcessorParam, type ProcessorStage, type ProcessorUnit, type ProcessorView, type Value } from "../api/processor";
 import type { Identity } from "../api/types";
+import { AUDIO_TEXT } from "../audioText";
 import { label, type Language, type Texts } from "../i18n";
 import { Gauge } from "../instruments/Gauge";
 import { LevelMeter } from "../instruments/LevelMeter";
 import { may } from "../model";
 import { PROCESSOR_TEXT, type ProcessorTexts } from "../processorText";
 import { useProfile } from "../profile";
+import { AudioPoints } from "./AudioPoints";
+import { Icon } from "./Icon";
 import { DEVIATION_SCALE, POWER_SCALE } from "./LevelsConsole";
 import { Simulated } from "./Simulated";
+import { ViewSwitch, type Sides } from "./ViewSwitch";
 import "../processor.css";
 
 const METER_MS = 100;
@@ -140,6 +144,7 @@ export function AudioProcessor({ language, text, client, me, watch = watchProces
   const [presetName, setPresetName] = useState("");
   const [chosenPreset, setChosenPreset] = useState("");
   const [version, setVersion] = useState(0);
+  const [sides, setSides] = useState<Sides>("both");
   const bands = (["fm", "dab"] as const).filter((one) => has(one));
   const band: Band = bands.includes(chosenBand) ? chosenBand : bands[0] ?? "fm";
   const id = `${band}:${channel}`;
@@ -214,10 +219,12 @@ export function AudioProcessor({ language, text, client, me, watch = watchProces
         <p className="proc-which" data-testid="processor-which">{own.controlling}: <strong>{catalog.names[language]}</strong> · {band.toUpperCase()} {channel}</p>
         <p className="hint">{own.notSent}{band === "fm" ? ` ${own.other}` : ""}</p>
         <div className="proc-front">
-          <button type="button" role="switch" className="proc-power" aria-checked={unit.on} disabled={!editable}
-            onClick={() => void send(() => client.processorChange(id, { on: !unit.on }))}>{unit.on ? own.on : own.off}</button>
-          <button type="button" className="proc-bypass" aria-pressed={unit.bypass} disabled={!editable}
-            onClick={() => void send(() => client.processorChange(id, { bypass: !unit.bypass }))}>{unit.bypass ? own.bypassed : own.bypass}</button>
+          <button type="button" role="switch" className="proc-power icon-button" aria-checked={unit.on} disabled={!editable}
+            aria-label={unit.on ? own.on : own.off} title={unit.on ? own.on : own.off}
+            onClick={() => void send(() => client.processorChange(id, { on: !unit.on }))}><Icon name="power" /></button>
+          <button type="button" className="proc-bypass icon-button" aria-pressed={unit.bypass} disabled={!editable}
+            aria-label={unit.bypass ? own.bypassed : own.bypass} title={unit.bypass ? own.bypassed : own.bypass}
+            onClick={() => void send(() => client.processorChange(id, { bypass: !unit.bypass }))}><Icon name="bypass" /></button>
           <label>{own.preset}
             <select value={chosenPreset} disabled={!editable} onChange={(event) => {
               const preset = event.target.value;
@@ -229,7 +236,8 @@ export function AudioProcessor({ language, text, client, me, watch = watchProces
             </select>
           </label>
           {chosenPreset.startsWith("user:") && editable && (
-            <button type="button" onClick={() => void send(async () => { await client.deleteProcessorPreset(chosenPreset); setChosenPreset(""); })}>{own.remove}</button>
+            <button type="button" className="icon-button" aria-label={own.remove} title={own.remove}
+              onClick={() => void send(async () => { await client.deleteProcessorPreset(chosenPreset); setChosenPreset(""); })}><Icon name="remove" /></button>
           )}
         </div>
         {editable && (
@@ -238,7 +246,7 @@ export function AudioProcessor({ language, text, client, me, watch = watchProces
             if (presetName.trim()) void send(async () => { await client.saveProcessorPreset(band, presetName.trim(), unit.values); setPresetName(""); });
           }}>
             <input value={presetName} maxLength={view.catalog.preset_name_max} aria-label={own.name} placeholder={own.name} onChange={(event) => setPresetName(event.target.value)} />
-            <button type="submit">{own.save}</button>
+            <button type="submit" className="icon-button" aria-label={own.save} title={own.save}><Icon name="save" /></button>
           </form>
         )}
         {!editable && <p className="hint">{own.readOnly}</p>}
@@ -247,10 +255,12 @@ export function AudioProcessor({ language, text, client, me, watch = watchProces
       </section>
 
       {!fresh && <p className="hint">{own.noMeters}</p>}
+      <div className="proc-io-switch"><ViewSwitch value={sides} own={AUDIO_TEXT[language]} onChange={setSides} /></div>
       <div className="proc-meters">
-        {meter("input", own.input)}
-        {meter("output", own.output)}
+        {sides !== "output" && meter("input", own.input)}
+        {sides !== "input" && meter("output", own.output)}
       </div>
+      <AudioPoints language={language} client={client} me={me} />
       <div className="proc-row">
         <section className="proc-box">
           <h2>{own.loudness}</h2>

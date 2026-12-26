@@ -52,3 +52,14 @@
 .proc-setting input, .proc-setting select { margin: 0; min-width: 0; width: 100%; }
 .proc-many { display: grid; grid-template-columns: repeat(auto-fit, minmax(3.6rem, 1fr)); gap: 0.3rem; }
 .proc-config pre { overflow: auto; }
+.icon-button { display: inline-flex; align-items: center; justify-content: center; width: auto; min-width: 2.8rem; margin: 0; }
+.proc-view { display: inline-flex; gap: 0.3rem; }
+.proc-view [aria-pressed="true"], .proc-io .icon-button[aria-pressed="true"] { border: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 18%, transparent); }
+.proc-points { margin-bottom: 1rem; }
+.proc-points-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; margin-bottom: 0.6rem; }
+.proc-points-bar label { display: flex; align-items: center; gap: 0.4rem; margin: 0; }
+.proc-points-bar select, .proc-points-bar input { width: auto; margin: 0; }
+.proc-io header { display: flex; align-items: center; gap: 0.5rem; padding: 0; border: 0; background: none; }
+.proc-io header h3 { flex: 1; margin: 0; }
+.proc-simulated { color: var(--strong); }
+.proc-io-switch { display: flex; justify-content: flex-end; margin-bottom: 0.4rem; }

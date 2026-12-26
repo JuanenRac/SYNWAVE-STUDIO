@@ -61,7 +61,7 @@ const FRAME: ProcessorFrame = {
 
 async function show(permissions: string[]) {
   const processorChange = vi.fn(async () => ({ data: VIEW.units[0] }));
-  const client = { session: { token: "t" }, processor: vi.fn(async () => ({ data: VIEW })), processorChange } as unknown as Client;
+  const client = { session: { token: "t" }, processor: vi.fn(async () => ({ data: VIEW })), processorChange, audio: vi.fn(async () => ({ data: { listen: false, sources: [] } })) } as unknown as Client;
   const watch: typeof watchProcessor = (_token, unit, onFrame) => {
     if (unit === "fm:1") onFrame(FRAME);
     return () => {};
