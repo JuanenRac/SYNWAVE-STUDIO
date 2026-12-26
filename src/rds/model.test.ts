@@ -4,7 +4,7 @@
 // GPL-3.0-or-later - see LICENSE
 // =============================================================================
 import { describe, expect, it } from "vitest";
-import { activeAt, at, conflicts, dayParts, EMPTY_TIMETABLE, fill, nextChange, psScreens, rtRound, shows, type When } from "./model";
+import { activeAt, at, conflicts, dayParts, EMPTY_TIMETABLE, fill, nextChange, PROFILES, psScreens, RDS_PROFILES, rtRound, shows, type When } from "./model";
 import { ORDER, ROWS } from "./texts";
 
 const when: When = { station: "RADIO", language: "es", local: "2030-01-07T08:05", synced: true, frequency: 101.5 };
@@ -14,6 +14,10 @@ describe("profiles", () => {
   it("each profile holds the ones below", () => {
     expect(shows("complete", "basic")).toBe(true);
     expect(shows("intermediate", "advanced")).toBe(false);
+    expect(shows("rds2", "complete")).toBe(true);
+    expect(shows("complete", "rds2")).toBe(false);
+    expect(PROFILES).not.toContain("rds2");
+    expect(RDS_PROFILES).toEqual([...PROFILES, "rds2"]);
   });
 });
 

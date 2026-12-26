@@ -11,7 +11,11 @@ import type { Language } from "../i18n";
 
 export const PROFILES = ["basic", "intermediate", "advanced", "complete"] as const;
 export type Profile = (typeof PROFILES)[number];
-export const shows = (chosen: Profile, needed: Profile): boolean => PROFILES.indexOf(chosen) >= PROFILES.indexOf(needed);
+// The RDS editor has one more: what "complete" shows and the RDS2 part, which the other four hide.
+// A profile only chooses what is shown: it grants nothing and switches nothing on.
+export const RDS_PROFILES = [...PROFILES, "rds2"] as const;
+export type RdsProfile = (typeof RDS_PROFILES)[number];
+export const shows = (chosen: RdsProfile, needed: RdsProfile): boolean => RDS_PROFILES.indexOf(chosen) >= RDS_PROFILES.indexOf(needed);
 
 export const PS_MODES = ["static", "frames", "scroll", "words", "blocks"] as const;
 export const PS_ALIGNS = ["left", "center", "right"] as const;
