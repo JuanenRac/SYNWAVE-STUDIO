@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Emergency warning: it can now be launched and ended from the RDS page too, as from the screen of the equipment. Off as shipped: a switch kept in the browser, its technician code (4 to 12 digits, with an eye to show it, five wrong tries make it wait fifteen minutes) and a confirmation to launch; the server checks the permission and audits every order. The page says when the role lacks the permission `programme` (an administrator does not have it by default) or the server has the warning switched off.
+
 ## [0.1.3] - Updates of every part from the browser, FM history and campaigns, and emergency warning state
 
 - The validation page counts what blocks, warns and passes and marks every check with its own shape as well as its word; the alarms of the synchronisation page carry the same severity marks as the rest.

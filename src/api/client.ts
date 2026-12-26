@@ -242,9 +242,13 @@ export class Client {
     return this.request<AnalyzerDocument>("POST", "/api/analyzer/fm/history", { action: "reset" });
   }
 
-  /** The emergency warning. It is launched from the screen of the equipment; from here it can only be ended. */
+  /** The emergency warning, launched and ended by a person; the server checks the permission and audits the order. */
   ews() {
     return this.request<EwsView>("GET", "/api/v1/ews");
+  }
+
+  startEws() {
+    return this.order<EwsView>("/api/v1/ews", "ews.start", "ews", { confirm: true });
   }
 
   endEws() {

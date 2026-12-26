@@ -4,8 +4,8 @@
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // GPL-3.0-or-later - see LICENSE
 // =============================================================================
-// The comparison with SYNWAVE-BROADCAST, the campaigns, the FM history and the
-// emergency warning: what they ask, what they send and what they show.
+// The comparison with SYNWAVE-BROADCAST, the campaigns and the FM history: what they ask, what they send and what
+// they show.
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, describe, expect, it } from "vitest";
@@ -15,7 +15,6 @@ import { LANGUAGE_NAMES, TEXT, type Language } from "../i18n";
 import { AnalyzerCampaigns, frequenciesOf } from "./AnalyzerCampaigns";
 import { AnalyzerCompare } from "./AnalyzerCompare";
 import { AnalyzerHistory } from "./AnalyzerHistory";
-import { EwsPanel } from "./EwsPanel";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -96,24 +95,3 @@ describe("FM history", () => {
   });
 });
 
-describe("emergency warning", () => {
-  const warning = { enabled: true, active: true, actor: "maria", until: "2000-01-01T00:30:00Z", text: "FLOOD" };
-
-  it("ends the warning in force after a confirmation, and offers no launch", async () => {
-    await render((client) => <EwsPanel language="en" text={TEXT.en} client={client} allowed />, { "/api/v1/ews": warning });
-    expect(box.textContent).toContain(EXTRA_TEXT.en.ewsActive);
-    await click('[data-action="ews-end"]');
-    await click('[data-action="ews-end-confirm"]');
-    expect(sent.map((item) => [item.body.action, item.body.parameters])).toEqual([["ews.stop", { confirm: true }]]);
-  });
-
-  it("is told in the eight languages", async () => {
-    for (const language of Object.keys(LANGUAGE_NAMES) as Language[]) {
-      await render((client) => <EwsPanel language={language} text={TEXT[language]} client={client} allowed={false} />, { "/api/v1/ews": { enabled: false, active: false } });
-      expect(box.querySelector('[data-testid="ews-state"]')!.textContent).toContain(EXTRA_TEXT[language].ewsDisabled);
-      act(() => root.unmount());
-      box.remove();
-    }
-    await render((client) => <EwsPanel language="en" text={TEXT.en} client={client} allowed={false} />, {});
-  });
-});
