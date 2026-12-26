@@ -27,12 +27,12 @@ GPL-3.0-or-later - see LICENSE
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-D90429.svg" alt="GPL-3.0-or-later">
   <img src="https://img.shields.io/badge/Language-React-5E656E.svg" alt="Language: React">
   <img src="https://img.shields.io/badge/Version-0.1.6-D90429.svg" alt="Version: 0.1.6">
-  <img src="https://img.shields.io/badge/Maturity-scaffolding-0B0B0D.svg" alt="Maturity: scaffolding">
+  <img src="https://img.shields.io/badge/Maturity-functional-0B0B0D.svg" alt="Maturity: functional">
 </p>
 
 ---
 
-**Ehrlicher Stand:** Dieses Repository ist in einer frühen Phase. Umgesetzt ist nur, was unten aufgeführt ist, und nichts lief auf echter SYNWAVE-Hardware.
+**Ehrlicher Stand:** Dieses Repository ist in einer frühen Phase. Am Prüftisch läuft es auf einem Raspberry Pi Compute Module 5 neben SYNWAVE-SERVER. Der Funkteil ist simuliert: Es gibt weder FPGA noch HF-Stufe noch Sender, und nichts wird gesendet.
 
 ---
 
@@ -41,7 +41,7 @@ GPL-3.0-or-later - see LICENSE
 | | |
 |---|---|
 | Version | `0.1.6` |
-| Reifegrad | Frühe Phase |
+| Reifegrad | Funktionsfähig |
 | Technik | React 19, TypeScript, Vite |
 | Ziel | Webbrowser |
 | Lizenz | GPL-3.0-or-later |
@@ -267,7 +267,7 @@ Aufgenommen aus dem laufenden Studio gegen SYNWAVE-SERVER mit seinem simulierten
 |---|---|
 | Struktur, Tests und CI | 🟡 |
 | Funktionen | 🟡 |
-| Prüfung auf echter Hardware | 🔴 |
+| Prüfung auf echter Hardware | 🟡 |
 
 🟡 begonnen, 💡 geplant, 🔴 nicht erfolgt.
 

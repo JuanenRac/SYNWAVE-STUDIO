@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Project manifest: maturity `functional` and evidence `bench`. The notes and the README files say what has been seen on real hardware and what is still simulated.
 - Audio processor page, FM and DAB apart, one unit for each channel: which processor is controlled, switch, bypass and presets, input and output meters, loudness, gain of each stage, spectrum, deviation and MPX power, and a card for each stage. Needs a server with `/api/processor`; off as shipped and over a simulated signal.
 
 ## [0.1.6] - Station grid, multiplexer control, encoder source cards and RDS2 profile
