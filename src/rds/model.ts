@@ -16,13 +16,19 @@ export const shows = (chosen: Profile, needed: Profile): boolean => PROFILES.ind
 export const PS_MODES = ["static", "frames", "scroll", "words", "blocks"] as const;
 export const PS_ALIGNS = ["left", "center", "right"] as const;
 export const SWITCHES = ["af", "other_stations", "ps_modes", "rt_messages", "placeholders", "sequence", "schedule", "timetable", "sources"] as const;
-export const STATION_LANGUAGES = ["en", "es", "de", "fr", "it", "pt"] as const;
+export const STATION_LANGUAGES = ["en", "es", "de", "fr", "it", "pt", "nl", "da", "sv", "no", "fi", "ca", "pl", "cs", "ro", "hu"] as const;
 export const DAYS = [1, 2, 3, 4, 5, 6, 7] as const;
 export const PLACEHOLDERS = ["{station}", "{time}", "{date}", "{weekday}", "{wd}", "{day_month}", "{freq}", "{freq_fm}", "{freqfm}", "{fm_freq}", "{freq_mhz}"] as const;
 
 export const EMPTY_TIMETABLE: RdsTimetable = { week: [], dates: [], default_preset: "", override_preset: "", override_until: "", change_pi: false };
 
 // ---------------------------------------------------------------- placeholders
+
+/** The names of the languages of the day and month names, each in itself. */
+export const STATION_LANGUAGE_NAMES: Record<(typeof STATION_LANGUAGES)[number], string> = {
+  en: "English", es: "Español", de: "Deutsch", fr: "Français", it: "Italiano", pt: "Português", nl: "Nederlands", da: "Dansk",
+  sv: "Svenska", no: "Norsk", fi: "Suomi", ca: "Català", pl: "Polski", cs: "Čeština", ro: "Română", hu: "Magyar",
+};
 
 const words = (text: string) => text.split(" ");
 /** The same names as SYNWAVE-SERVER: days from Sunday, short forms and months, without accents. */
@@ -33,6 +39,16 @@ const NAMES: Record<string, [string[], string[], string[]]> = {
   fr: [words("DIMANCHE LUNDI MARDI MERCREDI JEUDI VENDREDI SAMEDI"), words("DIM LUN MAR MER JEU VEN SAM"), words("JAN FEV MAR AVR MAI JUN JUL AOU SEP OCT NOV DEC")],
   it: [words("DOMENICA LUNEDI MARTEDI MERCOLEDI GIOVEDI VENERDI SABATO"), words("DOM LUN MAR MER GIO VEN SAB"), words("GEN FEB MAR APR MAG GIU LUG AGO SET OTT NOV DIC")],
   pt: [words("DOMINGO SEGUNDA TERCA QUARTA QUINTA SEXTA SABADO"), words("DOM SEG TER QUA QUI SEX SAB"), words("JAN FEV MAR ABR MAI JUN JUL AGO SET OUT NOV DEZ")],
+  nl: [words("ZONDAG MAANDAG DINSDAG WOENSDAG DONDERDAG VRIJDAG ZATERDAG"), words("ZO MA DI WO DO VR ZA"), words("JAN FEB MRT APR MEI JUN JUL AUG SEP OKT NOV DEC")],
+  da: [words("SONDAG MANDAG TIRSDAG ONSDAG TORSDAG FREDAG LORDAG"), words("SON MAN TIR ONS TOR FRE LOR"), words("JAN FEB MAR APR MAJ JUN JUL AUG SEP OKT NOV DEC")],
+  sv: [words("SONDAG MANDAG TISDAG ONSDAG TORSDAG FREDAG LORDAG"), words("SON MAN TIS ONS TOR FRE LOR"), words("JAN FEB MAR APR MAJ JUN JUL AUG SEP OKT NOV DEC")],
+  no: [words("SONDAG MANDAG TIRSDAG ONSDAG TORSDAG FREDAG LORDAG"), words("SON MAN TIR ONS TOR FRE LOR"), words("JAN FEB MAR APR MAI JUN JUL AUG SEP OKT NOV DES")],
+  fi: [words("SUNNUNTAI MAANANTAI TIISTAI KESKIVIIKKO TORSTAI PERJANTAI LAUANTAI"), words("SU MA TI KE TO PE LA"), words("TAMMI HELMI MAALIS HUHTI TOUKO KESA HEINA ELO SYYS LOKA MARRAS JOULU")],
+  ca: [words("DIUMENGE DILLUNS DIMARTS DIMECRES DIJOUS DIVENDRES DISSABTE"), words("DG DL DT DC DJ DV DS"), words("GEN FEB MAR ABR MAI JUN JUL AGO SET OCT NOV DES")],
+  pl: [words("NIEDZIELA PONIEDZIALEK WTOREK SRODA CZWARTEK PIATEK SOBOTA"), words("NIE PON WTO SRO CZW PIA SOB"), words("STY LUT MAR KWI MAJ CZE LIP SIE WRZ PAZ LIS GRU")],
+  cs: [words("NEDELE PONDELI UTERY STREDA CTVRTEK PATEK SOBOTA"), words("NE PO UT ST CT PA SO"), words("LED UNO BRE DUB KVE CVN CVC SRP ZAR RIJ LIS PRO")],
+  ro: [words("DUMINICA LUNI MARTI MIERCURI JOI VINERI SAMBATA"), words("DUM LUN MAR MIE JOI VIN SAM"), words("IAN FEB MAR APR MAI IUN IUL AUG SEP OCT NOI DEC")],
+  hu: [words("VASARNAP HETFO KEDD SZERDA CSUTORTOK PENTEK SZOMBAT"), words("V H K SZE CS P SZO"), words("JAN FEB MAR APR MAJ JUN JUL AUG SZEP OKT NOV DEC")],
 };
 
 /** "YYYY-MM-DDTHH:MM" of a time zone at an instant. */

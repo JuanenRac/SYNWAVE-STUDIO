@@ -5,6 +5,7 @@ All notable changes to this project are documented here.
 ## [Unreleased]
 
 - RF analyzer: the FM figures, the FM ITU mask and the deviation history are named among the parts that can be switched, and figures switched off are shown as switched off instead of `off`.
+- RDS: day and month names in ten more European languages.
 
 - Operating system packages (Debian), for an administrator: check, the list of what would change, upgrade in two steps with a warning that the programme may be cut, restart pending and the log of apt.
 
