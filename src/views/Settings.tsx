@@ -16,7 +16,10 @@ import { BROADCAST_TEXT } from "../broadcastText";
 import { SETTINGS_TEXT, type SettingsTexts } from "../settingsText";
 import { unitText } from "../quantities";
 import { VISUAL_TEXT } from "../visualText";
+import { SCREENS_TEXT } from "../screensText";
+import { Mark } from "./Marks";
 import { Glyph } from "./visual/Glyph";
+import { groupGlyph } from "./visual/groupGlyph";
 
 const fill = (template: string, value: string | number) => template.replace("{0}", String(value));
 const word = (own: SettingsTexts, key: string) => (own as Record<string, string>)[key] ?? key;
@@ -60,6 +63,9 @@ export function SettingsPanel({ language, text, client, me, generation, onChange
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
   const [notice, setNotice] = useState<{ message: string; errors: SettingError[]; limit?: number | null } | null>(null);
+  /** Groups folded by the person; a search opens them all. */
+  const [closed, setClosed] = useState<string[]>([]);
+  const shown = SCREENS_TEXT[language];
 
   const readView = useCallback(async () => {
     const { data } = await client.settings();
@@ -191,9 +197,33 @@ export function SettingsPanel({ language, text, client, me, generation, onChange
         </label>
       </div>
       {groups.length === 0 && measured.length === 0 && <p>{own.noMatch}</p>}
-      {groups.map((group) => (
-        <fieldset key={group.id} data-group={group.id}>
-          <legend>{catalog.groups[group.id]?.[language] ?? group.id}</legend>
+      {groups.length > 1 && (
+        <nav className="group-index" aria-label={shown.groups}>
+          {groups.map((group) => {
+            const touched = group.specs.filter((spec) => keyOf(spec, channel) in draft.values).length;
+            return (
+              <button key={group.id} type="button" data-jump={group.id} onClick={() => {
+                setClosed((old) => old.filter((id) => id !== group.id));
+                document.getElementById(`setting-group-${group.id}`)?.scrollIntoView?.({ behavior: "smooth" });
+              }}>
+                <Glyph name={groupGlyph(group.id)} size={26} />
+                <span>{catalog.groups[group.id]?.[language] ?? group.id}</span>
+                <small>{group.specs.length}{touched > 0 && ` · ${touched} ${shown.changed}`}</small>
+              </button>
+            );
+          })}
+        </nav>
+      )}
+      {groups.map((group) => {
+        const open = words.length > 0 || !closed.includes(group.id);
+        return (
+        <fieldset key={group.id} id={`setting-group-${group.id}`} data-group={group.id}>
+          <legend>
+            <button type="button" className="panel-toggle" aria-expanded={open} onClick={() => setClosed((old) => (open ? [...old, group.id] : old.filter((id) => id !== group.id)))}>
+              <Glyph name={groupGlyph(group.id)} size={20} /><span>{catalog.groups[group.id]?.[language] ?? group.id}</span>
+            </button>
+          </legend>
+          <div className="setting-grid" hidden={!open}>
           {group.specs.map((spec) => {
             const key = keyOf(spec, channel);
             const allowed = writer && may(me, spec.permission);
@@ -205,6 +235,9 @@ export function SettingsPanel({ language, text, client, me, generation, onChange
                   <Control spec={spec} name={key} written={written} value={draft.values[key] ?? writtenValue(view, key)} disabled={!allowed || blocked || busy}
                     onChange={(value) => type(key, value)} />
                 </label>
+                {spec.type === "boolean" && ((draft.values[key] ?? writtenValue(view, key)) === "true"
+                  ? <Mark shape="circle" sign="✓" text={shown.switchOn} />
+                  : <Mark shape="dashed" sign="–" text={shown.switchOff} />)}
                 <details className="field-more">
                   <summary><Glyph name="info" size={14} />{VISUAL_TEXT[language].more}</summary>
                   <small className="hint">
@@ -218,8 +251,10 @@ export function SettingsPanel({ language, text, client, me, generation, onChange
               </div>
             );
           })}
+          </div>
         </fieldset>
-      ))}
+        );
+      })}
       {measure && (
         <fieldset data-group="alarm">
           <legend>{own.alarmLimits}</legend>

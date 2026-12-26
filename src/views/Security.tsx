@@ -8,10 +8,24 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { ApiFailure, type Client } from "../api/client";
 import { ROLES, type Account, type AuditCheck, type AuditEntry, type Identity, type UserList } from "../api/types";
-import { label, type Texts } from "../i18n";
+import { isLanguage, label, type Language, type Texts } from "../i18n";
+import { SCREENS_TEXT } from "../screensText";
+import { EQUIPMENT_TEXT } from "../equipmentText";
+import { AuditChart } from "./AuditChart";
+import { Mark } from "./Marks";
 import { QrCode } from "./QrCode";
 import { refusal } from "./refusal";
+import { Roles } from "./Roles";
 import { SecretInput } from "./SecretInput";
+import { Glyph } from "./visual/Glyph";
+import { Panel } from "./visual/Panel";
+import { Tile, Tiles } from "./visual/Tile";
+
+/** The language given, or the one the page says it is written in. */
+function spoken(language: Language | undefined): Language {
+  const said = language ?? globalThis.document?.documentElement.lang;
+  return isLanguage(said) ? said : "en";
+}
 
 type Run = (order: () => Promise<unknown>) => Promise<boolean>;
 
@@ -126,9 +140,10 @@ function Users({ text, client, me, run }: { text: Texts; client: Client; me: str
   const roles = ROLES.map((role) => <option key={role} value={role}>{label(text, "role", role)}</option>);
   return (
     <>
-      <ul>
+      <ul className="user-cards">
         {list.users.map((user) => (
-          <li key={user.name} data-user={user.name}>
+          <li key={user.name} data-user={user.name} data-disabled={user.disabled || undefined}>
+            <Glyph name="user" size={28} />
             <strong>{user.name}</strong>
             <select aria-label={`${text.role}: ${user.name}`} value={user.role} disabled={user.name === me}
               onChange={(event) => void order(() => client.changeUser(user.name, { role: event.target.value }))}>
@@ -184,7 +199,7 @@ function Users({ text, client, me, run }: { text: Texts; client: Client; me: str
   );
 }
 
-function Audit({ text, client, run }: { text: Texts; client: Client; run: Run }) {
+function Audit({ text, client, run, language }: { text: Texts; client: Client; run: Run; language: Language }) {
   const [entries, setEntries] = useState<AuditEntry[] | null>(null);
   const read = useCallback(() => run(async () => {
     const list = (await client.audit()).data?.entries;
@@ -221,6 +236,7 @@ function Audit({ text, client, run }: { text: Texts; client: Client; run: Run })
         </div>
       )}
       {entries !== null && entries.length === 0 && <p>{text.noAudit}</p>}
+      {entries !== null && entries.length > 0 && <AuditChart language={language} entries={entries.slice(-200)} />}
       {entries !== null && entries.length > 0 && (
         <div style={{ overflowX: "auto" }}>
           <table data-testid="audit">
@@ -242,7 +258,9 @@ function Audit({ text, client, run }: { text: Texts; client: Client; run: Run })
   );
 }
 
-export function Security({ text, client, me }: { text: Texts; client: Client; me: Identity | null }) {
+export function Security({ text, client, me, language: asked }: { text: Texts; client: Client; me: Identity | null; language?: Language }) {
+  const language = spoken(asked);
+  const own_ = SCREENS_TEXT[language];
   const [account, setAccount] = useState<Account | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
@@ -283,23 +301,31 @@ export function Security({ text, client, me }: { text: Texts; client: Client; me
       {error && <p role="alert" className="problem">{error}</p>}
       {done && <p role="status">{text.doneNote}</p>}
       {account && (
-        <>
-          <h2>{text.myAccount}</h2>
+        <Panel name="account" title={text.myAccount} glyph="user"
+          badge={<Mark shape={account.two_factor ? "circle" : "dashed"} sign={account.two_factor ? "✓" : "–"} text={account.two_factor ? text.switchedOn : text.switchedOff} />}>
+          <Tiles name="account">
+            <Tile glyph="user" name={own_.account} value={account.actor} />
+            <Tile glyph="shield" name={text.role} value={label(text, "role", account.role)} />
+            <Tile glyph="key" name={own_.twoStep} value={account.two_factor ? text.switchedOn : text.switchedOff} />
+          </Tiles>
           <OwnAccount text={text} client={client} account={account} run={own} reload={reload} />
-        </>
+        </Panel>
       )}
       {me?.role === "administrator" && (
         <>
-          <h2>{text.usersTitle}</h2>
-          <Users text={text} client={client} me={me.actor} run={run} />
+          <Panel name="users" title={text.usersTitle} glyph="list">
+            <Users text={text} client={client} me={me.actor} run={run} />
+          </Panel>
+          <Panel name="roles" title={EQUIPMENT_TEXT[language].rolesTitle} glyph="lock">
+            <Roles language={language} text={text} client={client} />
+          </Panel>
         </>
       )}
       {me?.permissions.includes("audit") && (
-        <>
-          <h2>{text.auditTitle}</h2>
+        <Panel name="audit" title={text.auditTitle} glyph="shield">
           {!me.permissions.includes("read") && <p className="hint">{text.auditorNote}</p>}
-          <Audit text={text} client={client} run={run} />
-        </>
+          <Audit text={text} client={client} run={run} language={language} />
+        </Panel>
       )}
     </section>
   );

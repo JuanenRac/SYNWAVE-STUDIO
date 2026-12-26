@@ -10,7 +10,7 @@ import type { Area, Language } from "./i18n";
 export type GroupId = "station" | "signal" | "rf" | "links" | "system";
 
 export const NAV_GROUPS: readonly { id: GroupId; areas: readonly Area[] }[] = [
-  { id: "station", areas: ["dashboard", "outputs", "alarms"] },
+  { id: "station", areas: ["dashboard", "outputs", "alarms", "continuity", "recorder"] },
   { id: "signal", areas: ["broadcast", "fm", "dab", "programme", "rds"] },
   { id: "rf", areas: ["rf", "analyzer", "pa", "power", "sync"] },
   { id: "links", areas: ["network", "nodes"] },

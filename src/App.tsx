@@ -38,6 +38,8 @@ import { PowerTimetable } from "./views/power/PowerTimetable";
 import { Rds } from "./views/Rds";
 import { Backup } from "./views/Backup";
 import { Security } from "./views/Security";
+import { Continuity } from "./views/Continuity";
+import { Recorder } from "./views/Recorder";
 import { Mark, MuteMark, RfMark, SeverityMark } from "./views/Marks";
 import { RfMute } from "./views/RfMute";
 import { Emission } from "./views/Emission";
@@ -231,7 +233,9 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected, on
             ) : state.me?.role === "service" ? <Updates text={text} client={client} /> : <p>{text.updAdminOnly}</p>}
           </>
         )}
-        {area === "security" && <Security text={text} client={client} me={state.me} />}
+        {area === "security" && <Security text={text} client={client} me={state.me} language={language} />}
+        {area === "continuity" && <Continuity language={language} text={text} client={client} me={state.me} onOpen={() => choose("rf")} />}
+        {area === "recorder" && <Recorder language={language} text={text} client={client} me={state.me} />}
         {area === "help" && <Help language={language} text={text} client={client} />}
         {area === "about" && <About language={language} text={text} client={client} />}
       </main>

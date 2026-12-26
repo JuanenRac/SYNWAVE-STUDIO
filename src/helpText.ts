@@ -118,7 +118,16 @@ const en: HelpTexts = {
       "For an administrator: server information, log, a diagnostics file without passwords or keys, restart (when the server allows it), updates and an encrypted backup with a passphrase of at least 12 characters. Restoring ends every session. The RF analyzer service of the computer can be switched on or off, with a confirmation. A backup file can be checked without restoring it.",
       "Updates come from GitHub or from a signed package, are confirmed twice, can be scheduled or undone; checking a package installs nothing. A service user sees only the updates.",
     ],
+    continuity: [
+      "The offers of the supervisor to resume after a mains cut or to stand in for another unit, with their state and reason and what the two units tell each other. Off as shipped on the server.",
+      "This screen gives no order: an offer is taken on the emission screen, where you arm, read the summary and activate. Everything is simulated.",
+    ],
+    recorder: [
+      "The recorder of what goes on the air: its state, the files and marks of a period drawn over time, adding a mark, asking for a copy and downloading files where your role may. Below, the captures of the black box, which can be kept or downloaded.",
+      "Both are off as shipped on the server. What is recorded is set on the recorder itself.",
+    ],
     security: [
+      "An administrator sees what each role may do in a grid of actions and roles and, where the server has it switched on, changes it after a confirmation; some permissions are locked.",
       "Your password (at least 10 characters) and two-step verification with a QR code and recovery codes; a token of the security file has no password here.",
       "An administrator manages users and reads the audit; the auditor role reads only the audit. “Check the chain” asks the server whether the audit is intact: it detects changes, it stops nothing.",
     ],
@@ -225,7 +234,16 @@ const es: HelpTexts = {
       "Para un administrador: información del servidor, registro, un fichero de diagnóstico sin contraseñas ni claves, reinicio (si el servidor lo permite), actualizaciones y una copia cifrada con una frase de al menos 12 caracteres. Restaurar cierra todas las sesiones. El servicio del analizador de RF del equipo se puede encender o apagar, con confirmación. Una copia se puede comprobar sin restaurarla.",
       "Las actualizaciones vienen de GitHub o de un paquete firmado, se confirman dos veces y se pueden programar o deshacer; comprobar un paquete no instala nada. Un usuario de servicio solo ve las actualizaciones.",
     ],
+    continuity: [
+      "Las ofertas del supervisor para reanudar tras un corte de luz o relevar a otro equipo, con su estado y su motivo y lo que se dicen los dos equipos. Desactivado de fábrica en el servidor.",
+      "Esta pantalla no da ninguna orden: la oferta se acepta en la pantalla de emisión, donde se arma, se lee el resumen y se activa. Todo es simulado.",
+    ],
+    recorder: [
+      "El grabador de lo que sale al aire: su estado, los ficheros y marcas de un periodo dibujados en el tiempo, añadir una marca, pedir una copia y descargar ficheros si tu rol puede. Debajo, las capturas de la caja negra, que se pueden conservar o descargar.",
+      "Ambos vienen desactivados en el servidor. Lo que se graba se ajusta en el propio grabador.",
+    ],
     security: [
+      "Un administrador ve lo que puede hacer cada rol en una rejilla de acciones y roles y, si el servidor lo tiene activado, lo cambia tras confirmarlo; algunos permisos están bloqueados.",
       "Su contraseña (10 caracteres como mínimo) y la verificación en dos pasos con código QR y códigos de recuperación; un token del fichero de seguridad no tiene contraseña aquí.",
       "Un administrador gestiona usuarios y lee la auditoría; el perfil auditor solo lee la auditoría. «Comprobar la cadena» pregunta al servidor si la auditoría está íntegra: detecta cambios, no detiene nada.",
     ],
@@ -332,7 +350,16 @@ const de: HelpTexts = {
       "Für Administratoren: Serverinformationen, Protokoll, eine Diagnosedatei ohne Passwörter oder Schlüssel, Neustart (wenn der Server es erlaubt), Aktualisierungen und eine verschlüsselte Sicherung mit einer Kennwortphrase von mindestens 12 Zeichen. Eine Wiederherstellung beendet alle Sitzungen. Der Dienst des HF-Analysators des Rechners lässt sich nach Bestätigung ein- oder ausschalten. Eine Sicherungsdatei lässt sich prüfen, ohne sie wiederherzustellen.",
       "Aktualisierungen kommen von GitHub oder aus einem signierten Paket, werden zweimal bestätigt und lassen sich planen oder zurücknehmen; das Prüfen eines Pakets installiert nichts. Ein Servicebenutzer sieht nur die Aktualisierungen.",
     ],
+    continuity: [
+      "Die Angebote des Supervisors, nach einem Stromausfall fortzusetzen oder für ein anderes Gerät einzuspringen, mit Zustand, Grund und den Meldungen der beiden Geräte. Auf dem Server ab Werk ausgeschaltet.",
+      "Dieser Bildschirm gibt keinen Befehl: Ein Angebot wird auf dem Sendebildschirm angenommen, wo man scharf schaltet, die Zusammenfassung liest und aktiviert. Alles ist simuliert.",
+    ],
+    recorder: [
+      "Der Rekorder dessen, was auf Sendung geht: sein Zustand, Dateien und Marken eines Zeitraums im Zeitverlauf, eine Marke setzen, eine Kopie anfordern und, wenn die Rolle es erlaubt, Dateien herunterladen. Darunter die Aufzeichnungen des Flugschreibers, die man behalten oder herunterladen kann.",
+      "Beides ist auf dem Server ab Werk ausgeschaltet. Was aufgezeichnet wird, stellt man am Rekorder selbst ein.",
+    ],
     security: [
+      "Ein Administrator sieht in einem Raster aus Aktionen und Rollen, was jede Rolle darf, und ändert es nach Bestätigung, wenn der Server das eingeschaltet hat; manche Rechte sind gesperrt.",
       "Ihr Passwort (mindestens 10 Zeichen) und die Bestätigung in zwei Schritten mit QR-Code und Wiederherstellungscodes; ein Token aus der Sicherheitsdatei hat hier kein Passwort.",
       "Ein Administrator verwaltet Benutzer und liest das Audit; die Rolle Auditor liest nur das Audit. „Kette prüfen“ fragt den Server, ob das Audit unversehrt ist: Es erkennt Änderungen, es verhindert nichts.",
     ],
@@ -439,7 +466,16 @@ const fr: HelpTexts = {
       "Pour un administrateur : informations du serveur, journal, un fichier de diagnostic sans mots de passe ni clés, redémarrage (si le serveur le permet), mises à jour et sauvegarde chiffrée avec une phrase secrète d'au moins 12 caractères. Restaurer met fin à toutes les sessions. Le service de l'analyseur RF de la machine peut être mis en marche ou arrêté, avec confirmation. Une sauvegarde peut être vérifiée sans la restaurer.",
       "Les mises à jour viennent de GitHub ou d'un paquet signé, sont confirmées deux fois et peuvent être programmées ou annulées ; vérifier un paquet n'installe rien. Un utilisateur de service ne voit que les mises à jour.",
     ],
+    continuity: [
+      "Les offres du superviseur pour reprendre après une coupure de courant ou relayer un autre appareil, avec leur état, leur raison et ce que les deux appareils se disent. Désactivé par défaut sur le serveur.",
+      "Cet écran ne donne aucun ordre : une offre s'accepte sur l'écran d'émission, où l'on arme, lit le résumé et active. Tout est simulé.",
+    ],
+    recorder: [
+      "L'enregistreur de ce qui passe à l'antenne : son état, les fichiers et repères d'une période dessinés dans le temps, l'ajout d'un repère, la demande d'une copie et le téléchargement des fichiers si le rôle le permet. En dessous, les captures de la boîte noire, à conserver ou télécharger.",
+      "Les deux sont désactivés par défaut sur le serveur. Ce qui est enregistré se règle sur l'enregistreur lui-même.",
+    ],
     security: [
+      "Un administrateur voit ce que chaque rôle peut faire dans une grille d'actions et de rôles et, si le serveur l'autorise, le modifie après confirmation ; certains droits sont verrouillés.",
       "Votre mot de passe (10 caractères au minimum) et la vérification en deux étapes avec code QR et codes de récupération ; un jeton du fichier de sécurité n'a pas de mot de passe ici.",
       "Un administrateur gère les utilisateurs et lit l'audit ; le rôle auditeur ne lit que l'audit. « Vérifier la chaîne » demande au serveur si l'audit est intact : cela détecte les changements, cela n'empêche rien.",
     ],
@@ -546,7 +582,16 @@ const it: HelpTexts = {
       "Per un amministratore: informazioni del server, registro, un file di diagnostica senza password né chiavi, riavvio (se il server lo consente), aggiornamenti e una copia cifrata con una frase segreta di almeno 12 caratteri. Il ripristino chiude tutte le sessioni. Il servizio dell'analizzatore RF del computer si può accendere o spegnere, con conferma. Una copia si può controllare senza ripristinarla.",
       "Gli aggiornamenti vengono da GitHub o da un pacchetto firmato, si confermano due volte e si possono programmare o annullare; il controllo di un pacchetto non installa nulla. Un utente di servizio vede solo gli aggiornamenti.",
     ],
+    continuity: [
+      "Le proposte del supervisore di riprendere dopo un'interruzione di corrente o di sostituire un altro apparato, con stato, motivo e ciò che i due apparati si dicono. Disattivato di fabbrica sul server.",
+      "Questa schermata non dà ordini: una proposta si accetta nella schermata di emissione, dove si arma, si legge il riepilogo e si attiva. Tutto è simulato.",
+    ],
+    recorder: [
+      "Il registratore di ciò che va in onda: il suo stato, i file e i segni di un periodo disegnati nel tempo, l'aggiunta di un segno, la richiesta di una copia e lo scaricamento dei file se il ruolo lo consente. Sotto, le catture della scatola nera, da conservare o scaricare.",
+      "Entrambi sono disattivati di fabbrica sul server. Che cosa registrare si imposta sul registratore stesso.",
+    ],
     security: [
+      "Un amministratore vede che cosa può fare ogni ruolo in una griglia di azioni e ruoli e, se il server lo ha attivato, lo cambia dopo conferma; alcuni permessi sono bloccati.",
       "La propria password (almeno 10 caratteri) e la verifica in due passaggi con codice QR e codici di recupero; un token del file di sicurezza qui non ha password.",
       "Un amministratore gestisce gli utenti e legge l'audit; il ruolo auditor legge solo l'audit. «Controlla la catena» chiede al server se l'audit è integro: rileva le modifiche, non ferma nulla.",
     ],
@@ -653,7 +698,16 @@ const ja: HelpTexts = {
       "管理者向け：サーバー情報、ログ、パスワードや鍵を含まない診断ファイル、再起動（サーバーが許可する場合）、更新、12 文字以上のパスフレーズによる暗号化バックアップ。復元するとすべてのセッションが終了します。コンピューターの RF アナライザーのサービスは確認のうえで起動・停止できます。バックアップは復元せずに確認できます。",
       "更新は GitHub か署名付きパッケージから行い、2 回確認し、予約や取り消しができます。パッケージの検査では何もインストールされません。保守ユーザーには更新だけが表示されます。",
     ],
+    continuity: [
+      "停電後の再開や他の装置の代替についてのスーパーバイザーの提案と、その状態と理由、2 台の装置のやり取りを表示します。サーバーでは初期状態で無効です。",
+      "この画面は指令を出しません。提案は送信画面で受けます。そこで送信待機し、要約を読んで開始します。すべてシミュレーションです。",
+    ],
+    recorder: [
+      "放送に出る内容の録音機です。状態、期間内のファイルと目印の時間軸表示、目印の追加、コピーの依頼、役割に応じたファイルのダウンロードができます。下にはブラックボックスの記録があり、保持やダウンロードができます。",
+      "どちらもサーバーでは初期状態で無効です。何を録るかは録音機側で設定します。",
+    ],
     security: [
+      "管理者は操作と役割の表で各役割ができることを確認し、サーバーで有効な場合は確認のうえで変更できます。一部の権限は固定されています。",
       "自分のパスワード（10 文字以上）と、QR コードと回復コードによる二段階認証です。セキュリティファイルのトークンにはここでのパスワードはありません。",
       "管理者はユーザーを管理し監査記録を読みます。監査担当の役割は監査記録だけを読みます。「チェーンを確認」は監査記録が無傷かをサーバーに尋ねます。変更を検出するだけで、何かを止めることはありません。",
     ],
@@ -760,7 +814,16 @@ const zh: HelpTexts = {
       "面向管理员：服务器信息、日志、不含密码和密钥的诊断文件、重启（服务器允许时）、更新，以及使用至少 12 个字符口令的加密备份。恢复会结束所有会话。可在确认后开启或关闭计算机的射频分析仪服务。备份文件可在不恢复的情况下检查。",
       "更新来自 GitHub 或签名软件包，需确认两次，可定时或撤销；检查软件包不会安装任何内容。维护用户只能看到更新。",
     ],
+    continuity: [
+      "监控程序提出的停电后恢复播出或接替另一台设备的提议，包括状态、原因以及两台设备之间的报告。服务器出厂默认关闭。",
+      "本页面不发出任何指令：提议要在发射页面接受，在那里待发、阅读摘要并启动。全部为模拟。",
+    ],
+    recorder: [
+      "播出内容的录音机：状态、按时间绘制的文件和标记、添加标记、请求副本，以及在角色允许时下载文件。下方是黑匣子记录，可保留或下载。",
+      "两者在服务器上出厂默认关闭。录什么在录音机本身设置。",
+    ],
     security: [
+      "管理员在操作与角色的表格中查看各角色可以做什么，若服务器已开启，可在确认后更改；部分权限已锁定。",
       "您的密码（至少 10 个字符）以及带二维码和恢复码的两步验证；安全文件中的令牌在此没有密码。",
       "管理员管理用户并查看审计记录；审计员角色只能查看审计记录。“检查链”询问服务器审计记录是否完整：只能发现改动，不会阻止任何操作。",
     ],
@@ -867,7 +930,16 @@ const pt: HelpTexts = {
       "Para um administrador: informações do servidor, registo, um ficheiro de diagnóstico sem palavras-passe nem chaves, reinício (se o servidor o permitir), atualizações e uma cópia cifrada com uma frase-passe de pelo menos 12 caracteres. Restaurar termina todas as sessões. O serviço do analisador de RF do computador pode ser ligado ou desligado, com confirmação. Uma cópia de segurança pode ser verificada sem a repor.",
       "As atualizações vêm do GitHub ou de um pacote assinado, são confirmadas duas vezes e podem ser agendadas ou anuladas; verificar um pacote não instala nada. Um utilizador de serviço só vê as atualizações.",
     ],
+    continuity: [
+      "As propostas do supervisor para retomar após um corte de energia ou substituir outro equipamento, com o estado, o motivo e o que os dois equipamentos comunicam. Desligado de origem no servidor.",
+      "Este ecrã não dá ordens: uma proposta aceita-se no ecrã de emissão, onde se arma, se lê o resumo e se ativa. Tudo é simulado.",
+    ],
+    recorder: [
+      "O gravador do que vai para o ar: o seu estado, os ficheiros e marcas de um período desenhados no tempo, acrescentar uma marca, pedir uma cópia e transferir ficheiros se a sua função o permitir. Abaixo, as capturas da caixa negra, para conservar ou transferir.",
+      "Ambos vêm desligados no servidor. O que se grava define-se no próprio gravador.",
+    ],
     security: [
+      "Um administrador vê o que cada função pode fazer numa grelha de ações e funções e, se o servidor o tiver ligado, altera-o após confirmação; algumas permissões estão bloqueadas.",
       "A sua palavra-passe (pelo menos 10 caracteres) e a verificação em dois passos com código QR e códigos de recuperação; um token do ficheiro de segurança não tem palavra-passe aqui.",
       "Um administrador gere os utilizadores e lê a auditoria; o perfil auditor só lê a auditoria. «Verificar a cadeia» pergunta ao servidor se a auditoria está íntegra: deteta alterações, não impede nada.",
     ],

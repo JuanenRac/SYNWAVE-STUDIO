@@ -4,6 +4,18 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Configuration of the server: names and help in eight languages for the settings of continuity, recorder, black box, role editing, multiplexer remote control and the area and restart of a warning, which showed their raw keys.
+- Continuity screen: the offers to resume after a mains cut and to stand in for another unit, with where each one stands, the reason of the supervisor and the two units as a diagram. An offer is only taken on the emission screen; the screen is off while the server has it off.
+- Recorder screen: the state of the recorder, its files and marks on one time line, download, marks added by hand and a copy of a period after a confirmation.
+- Black box on the recorder screen: the captures with their cause and size, to download or to keep.
+- Security: the roles and permissions of the server as a grid of actions and roles, editable where the server allows it, with a confirmation and the way back to the security file.
+- Programme: the week is drawn as a strip of 24 hours for each day with the present time marked, and choosing a block opens the entry.
+- Security: account figures, a card for each user and the audit entries drawn over time.
+- RF analyzer: the received signals as bars and the values of the channel drawn since the page was opened.
+- Settings and server settings: an index of groups as tiles, groups that fold, and switches that show on or off with their own mark.
+- Configuration: the life of a profile drawn as steps, what is in use as a card and the results of the checks as marks.
+- RDS: what the encoder would take is shown as a receiver display, with announcements, editor and encoder settings in cards that fold.
+- Emission screen: the path browser, server, unit and destination as a diagram, and the time left of an arming as a ring.
 - Signal chains drawn on the dashboard, FM and DAB (source, processing or encoder, RDS or multiplex, modulator, transmitter): each block tells its state with a sign and a word and opens its figures when chosen. Synchronisation and Network draw their links the same way.
 - Readings are shown as tiles across the screens instead of lines of text; a figure that was not read keeps its dash and simulated ones keep their mark.
 - Dashboard: small lines of the values received on the metric tiles, and the full telemetry table folded under "All readings".

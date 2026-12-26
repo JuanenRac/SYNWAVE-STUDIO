@@ -6,7 +6,10 @@
 // Arm, read the summary, activate, stop. Simulation only: nothing is transmitted.
 // Each order is sent once, after the person confirms it; nothing here sends one by
 // itself. What became of it is what the server reads, never what was asked.
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { SCREENS_TEXT } from "../screensText";
+import { ChainDiagram } from "./visual/ChainDiagram";
+import { Ring } from "./visual/Ring";
 import { ApiFailure, type Client, type FailureCode } from "../api/client";
 import { DESTINATIONS, type Destination } from "../api/types";
 import { EMISSION_TEXT } from "../emissionText";
@@ -39,6 +42,7 @@ export function Emission({ language, text, client, state, now, onChanged }: {
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState<FailureCode | null>(null);
   const [noCeiling, setNoCeiling] = useState(false);
+  const seen = useRef({ id: "", most: 0 });
 
   useEffect(() => {
     let shown = true;
@@ -93,6 +97,8 @@ export function Emission({ language, text, client, state, now, onChanged }: {
   );
 
   const left = arm ? secondsLeft(arm.expires_at, state.serverAt, state.systemAt, now) : null;
+  if (arm !== undefined && left !== null && (seen.current.id !== arm.arm_id || left > seen.current.most)) seen.current = { id: arm.arm_id, most: left };
+  const longest = seen.current.most;
 
   return (
     <section data-testid="emission">
@@ -109,6 +115,20 @@ export function Emission({ language, text, client, state, now, onChanged }: {
           { id: "armed", glyph: "power", name: VISUAL_TEXT[language].stepArmed },
           { id: "onAir", glyph: "transmitter", name: VISUAL_TEXT[language].stepOnAir },
         ]} />
+      <ChainDiagram language={language} title={SCREENS_TEXT[language].path} simulated={text.simulatedReading} nodes={[
+        { id: "browser", glyph: "browser", name: VISUAL_TEXT[language].browser, figure: may(state.me, "arm") ? own.arm : "—", state: state.offline ? "warn" : "ok", rows: [[text.role, state.me ? label(text, "role", state.me.role) : "—"]] },
+        { id: "server", glyph: "server", name: VISUAL_TEXT[language].server, figure: fresh ? VISUAL_TEXT[language].ok : "—", state: fresh ? "ok" : "none", rows: [[own.generation, fresh && state.system ? String(state.system.config_generation) : "—"]] },
+        {
+          id: "unit", glyph: "transmitter", name: SCREENS_TEXT[language].unitWord, figure: canonical ?? "—",
+          state: transmitter === undefined ? "none" : transmitter.rf_condition === "FAULT-MUTED" ? "alarm" : transmitter.rf_condition === "ACTIVE" ? "warn" : "ok",
+          rows: [[text.rfCondition, label(text, "rf", transmitter?.rf_condition ?? "UNKNOWN")]],
+        },
+        {
+          id: "destination", glyph: "reception", name: SCREENS_TEXT[language].destination,
+          figure: label(own, "dest", arm?.summary.destination ?? destination), state: arm === undefined ? "off" : "warn",
+          rows: [[own.destination, label(own, "dest", arm?.summary.destination ?? destination)]],
+        },
+      ]} />
       <dl className="facts">
         <div><dt>{own.unit}</dt>
         <dd data-testid="unit">{canonical === undefined ? "—" : <>{label(own, "canon", canonical) !== canonical && `${label(own, "canon", canonical)} `}<code>{canonical}</code></>}</dd></div>
@@ -156,6 +176,10 @@ export function Emission({ language, text, client, state, now, onChanged }: {
       ) : (
         <>
           <h2>{own.summary}</h2>
+          {left !== null && (
+            // The full circle is the longest time left seen for this arming.
+            <Ring share={longest > 0 ? left / longest : null} figure={String(left)} label={`${SCREENS_TEXT[language].left}: ${left}`} caption={SCREENS_TEXT[language].left} />
+          )}
           <dl className="facts" data-testid="arm-summary">
             <div><dt>{own.mode}</dt><dd>{label(own, "mode", arm.summary.mode)}</dd></div>
             <div><dt>{own.destination}</dt><dd>{label(own, "dest", arm.summary.destination)}</dd></div>
