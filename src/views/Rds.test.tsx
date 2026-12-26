@@ -238,3 +238,26 @@ describe("the RDS area", () => {
     expect(frequencies("")).toEqual([]);
   });
 });
+
+describe("RDS2 and the TCP source", () => {
+  it("sets the RDS2 plan in the complete profile and saves it", async () => {
+    preference = "complete";
+    served = {
+      ...view, settings: { ...view.settings, rds2: { on: false, levels_khz: [0, 0, 0] } },
+      rds2: { simulated: true, applied: false, capability: "rds2.apply", total_khz: 2, order: "rds2.on=0\n",
+        carriers: [{ number: 1, khz: 66.5, level_khz: 0 }, { number: 2, khz: 71.25, level_khz: 0 }, { number: 3, khz: 76, level_khz: 0 }] },
+    };
+    await start();
+    expect(find("[data-testid=rds2-order]").textContent).toContain("rds2.on=0");
+    await click("input[name=rds2-on]");
+    type("input[name=rds2-level-1]", "2.5");
+    await click("[data-action=save]");
+    expect(orders().at(-1)?.body.parameters.settings.rds2).toEqual({ on: true, levels_khz: [2.5, 0, 0] });
+  });
+
+  it("shows no RDS2 panel with a server without the plan", async () => {
+    preference = "complete";
+    await start();
+    expect(host.querySelector("[data-panel=rds2]")).toBeNull();
+  });
+});

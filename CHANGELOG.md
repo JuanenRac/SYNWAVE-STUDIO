@@ -16,6 +16,8 @@ All notable changes to this project are documented here.
 - Configuration: the life of a profile drawn as steps, what is in use as a card and the results of the checks as marks.
 - RDS: what the encoder would take is shown as a receiver display, with announcements, editor and encoder settings in cards that fold.
 - Emission screen: the path browser, server, unit and destination as a diagram, and the time left of an arming as a ring.
+- RDS: the plan of the additional carriers of RDS2 is set and shown in the complete profile, with the order text an encoder would be given. Off as shipped, simulation only; shown when the server has it.
+- RDS data sources: a TCP line source and the filters that remove text in brackets, ignore short items and hide an item by a word. Shown when the server has them.
 
 ## [0.1.4] - Visual pages and emergency warning from the browser
 

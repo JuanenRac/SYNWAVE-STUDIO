@@ -18,7 +18,7 @@ import { RDS_TEXT } from "../rdsText";
 import { SCREENS_TEXT } from "../screensText";
 import { Mark } from "./Marks";
 import { Panel } from "./visual/Panel";
-import { OtherStations, Sequence, Switches, Unavailable } from "./rds/Extras";
+import { OtherStations, Rds2, Sequence, Switches, Unavailable } from "./rds/Extras";
 import { fromForm, toForm, type Form } from "./rds/form";
 import { NameModes } from "./rds/NameModes";
 import { Preview } from "./rds/Preview";
@@ -205,6 +205,7 @@ export function Rds({ text, language, client, me }: { text: Texts; language: Lan
                   {on("intermediate") && <RadioText {...parts} when={when} />}
                   {(!modern || shows(profile, "advanced")) && <OtherStations {...parts} language={language} />}
                   {on("advanced") && <Sequence {...parts} />}
+                  {form.rds2 && shows(profile, "complete") && <Rds2 {...parts} view={view.rds2} />}
                   {on("advanced") && <Timed {...parts} language={language} />}
                   {on("advanced") && <Presets {...parts} />}
                   {on("advanced") && <Timetable {...parts} language={language} when={when} />}

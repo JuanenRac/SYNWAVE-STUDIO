@@ -288,9 +288,9 @@ export function conflicts(table: RdsTimetable): { layer: "week" | "dates"; first
   return found;
 }
 
-/** What a preset keeps of the settings: everything but the switches, the presets and the timetable. */
+/** What a preset keeps of the settings: everything but the switches, the presets, the timetable and the RDS2 plan. */
 export function presetOf(settings: RdsSettings): RdsPresetSettings {
-  const { enabled: _enabled, presets: _presets, timetable: _timetable, switches: _switches, ...kept } = settings;
+  const { enabled: _enabled, presets: _presets, timetable: _timetable, switches: _switches, rds2: _rds2, ...kept } = settings;
   return structuredClone(kept) as RdsPresetSettings;
 }
 

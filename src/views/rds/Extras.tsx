@@ -5,6 +5,7 @@
 // =============================================================================
 // Other stations, group sequence, injection level, the switches of the features
 // and what cannot be sent yet.
+import type { Rds2View } from "../../api/types";
 import type { Language } from "../../i18n";
 import { shows, SWITCHES } from "../../rds/model";
 import { changed, Check, Field, Panel, Select } from "./Fields";
@@ -52,6 +53,22 @@ export function Sequence({ form, edit, t, profile }: EditorProps) {
         <Field name="rds_level" label={t.level} help={t.levelHelp} type="number" min={1} max={6} step={0.5}
           value={Math.round((form.rds_level ?? 0.03) * 1000) / 10} onChange={(value) => edit({ rds_level: Math.round(Number(value) * 10) / 1000 })} />
       )}
+    </Panel>
+  );
+}
+
+/** The plan of the additional carriers of RDS2: set and shown, sent nowhere. The server holds the limits. */
+export function Rds2({ form, edit, t, view }: EditorProps & { view?: Rds2View }) {
+  const plan = form.rds2!;
+  return (
+    <Panel title={t.rds2} help={t.rds2Help} name="rds2">
+      <Check name="rds2-on" text={t.rds2On} checked={plan.on} onChange={(on) => edit({ rds2: { ...plan, on } })} />
+      {plan.levels_khz.map((level, index) => (
+        <Field key={index} name={`rds2-level-${index + 1}`} label={`${t.rds2Level} ${view?.carriers[index]?.khz ?? index + 1}${view?.carriers[index] ? " kHz" : ""}`}
+          type="number" min={0} max={3.5} step={0.1} value={level}
+          onChange={(value) => edit({ rds2: { ...plan, levels_khz: plan.levels_khz.map((item, at) => (at === index ? Number(value) : item)) } })} />
+      ))}
+      {view && <><p className="hint">{t.rds2Order} ({view.total_khz} kHz)</p><pre data-testid="rds2-order">{view.order}</pre></>}
     </Panel>
   );
 }

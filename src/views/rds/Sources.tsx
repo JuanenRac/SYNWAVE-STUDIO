@@ -12,12 +12,13 @@ import { label, type Texts } from "../../i18n";
 import type { EditorTexts } from "../../rds/texts";
 import { Area, changed, Check, Field, lines, Panel, Select } from "./Fields";
 
-const TYPES = ["mqtt", "http", "stream", "file"] as const;
+const TYPES = ["mqtt", "http", "stream", "tcp", "file"] as const;
 
-export const newSource = (index: number): RdsSource => ({
+/** `filters`: whether the server has the newer filters; an older one refuses settings it does not know. */
+export const newSource = (index: number, filters = false): RdsSource => ({
   id: `source-${index}`, name: "", type: "http", enabled: false, url: "", topic: "", path: "", file: "", username: "", password: "", insecure: false,
   ps_template: "", rt_template: "{artist} - {title}", priority: 1, refresh_s: 10, max_age_s: 60, fallback_ps: "", fallback_rt: "", blocked_words: [],
-  replacements: [], title_case: false,
+  replacements: [], title_case: false, ...(filters ? { strip_brackets: false, min_chars: 0, hide_words: [] } : {}),
 });
 
 const editable = (view: RdsSourcesView): RdsSource[] =>
@@ -52,6 +53,9 @@ export function Sources({ client, text, t, mayChange }: { client: Client; text: 
 
   if (view === null) return null;
   const list = draft ?? editable(view);
+  // A server that takes TCP also has the newer filters.
+  const offered = TYPES.filter((key) => key !== "tcp" || (view.types ?? []).includes("tcp"));
+  const newer = (view.types ?? []).includes("tcp");
   const patch = (index: number, change: Partial<RdsSource> | null) => setDraft(changed(list, index, change));
   const run = async (work: () => Promise<void>) => {
     setBusy(true);
@@ -71,7 +75,7 @@ export function Sources({ client, text, t, mayChange }: { client: Client; text: 
         const state = view.sources.find((item) => item.id === source.id);
         const tried = tests[index];
         const field = (key: keyof RdsSource, title: string, extra?: { type?: string; secret?: boolean; max?: number; min?: number; help?: string }) => (
-          <Field name={`source-${index}-${key}`} label={title} value={String(source[key])} {...extra}
+          <Field name={`source-${index}-${key}`} label={title} value={String(source[key] ?? "")} {...extra}
             onChange={(value) => patch(index, { [key]: extra?.type === "number" ? Number(value) : value })} />
         );
         return (
@@ -81,11 +85,12 @@ export function Sources({ client, text, t, mayChange }: { client: Client; text: 
             <div className="rds-row">
               <Check name={`source-${index}-enabled`} text={t.on} checked={source.enabled} disabled={!mayChange} onChange={(enabled) => patch(index, { enabled })} />
               {field("id", t.id, { max: 32 })}
-              <Select name={`source-${index}-type`} label={t.type} value={source.type} options={TYPES.map((key) => [key, t[`type_${key}`]])} onChange={(type) => patch(index, { type: type as RdsSource["type"] })} />
+              <Select name={`source-${index}-type`} label={t.type} value={source.type} options={offered.map((key) => [key, t[`type_${key}`]])} onChange={(type) => patch(index, { type: type as RdsSource["type"] })} />
               {source.type === "file" ? field("file", t.file) : field("url", t.url)}
               {source.type === "mqtt" && field("topic", t.topic)}
               {source.type !== "stream" && field("path", t.path)}
-              {source.type !== "file" && (
+              {source.type === "tcp" && <Check name={`source-${index}-insecure`} text={t.insecure} checked={source.insecure} onChange={(insecure) => patch(index, { insecure })} />}
+              {source.type !== "file" && source.type !== "tcp" && (
                 <>
                   {field("username", t.username)}
                   {field("password", t.password, { secret: true, help: state?.has_password ? t.passwordKept : undefined })}
@@ -103,6 +108,13 @@ export function Sources({ client, text, t, mayChange }: { client: Client; text: 
               <Area name={`source-${index}-replacements`} label={t.replacements} value={source.replacements.map((item) => `${item.from}=${item.to}`).join("\n")}
                 onChange={(value) => patch(index, { replacements: lines(value).map((line) => ({ from: line.split("=")[0]!, to: line.split("=").slice(1).join("=") })) })} />
               <Check name={`source-${index}-title_case`} text={t.titleCase} checked={source.title_case} onChange={(title_case) => patch(index, { title_case })} />
+              {newer && (
+                <>
+                  <Check name={`source-${index}-strip_brackets`} text={t.stripBrackets} checked={source.strip_brackets === true} onChange={(strip_brackets) => patch(index, { strip_brackets })} />
+                  {field("min_chars", t.minChars, { type: "number", min: 0, max: 64 })}
+                  <Area name={`source-${index}-hide`} label={t.hideWords} value={(source.hide_words ?? []).join("\n")} onChange={(value) => patch(index, { hide_words: lines(value) })} />
+                </>
+              )}
             </div>
             {mayChange && (
               <p>
@@ -123,10 +135,11 @@ export function Sources({ client, text, t, mayChange }: { client: Client; text: 
       })}
       {mayChange && (
         <p>
-          <button type="button" data-action="add-source" disabled={list.length >= 8} onClick={() => setDraft([...list, newSource(list.length + 1)])}>{t.addSource}</button>
+          <button type="button" data-action="add-source" disabled={list.length >= 8} onClick={() => setDraft([...list, newSource(list.length + 1, newer)])}>{t.addSource}</button>
           <button type="button" data-action="save-sources" disabled={busy || draft === null} onClick={() => void run(async () => {
             const clean = draft!.map((source) => ({
               ...source, blocked_words: source.blocked_words.filter((word) => word.trim() !== ""), replacements: source.replacements.filter((item) => item.from !== ""),
+              ...(source.hide_words ? { hide_words: source.hide_words.filter((word) => word.trim() !== "") } : {}),
             }));
             setView((await client.setRdsSources(view.revision, clean)).data);
             setDraft(null);
