@@ -218,6 +218,11 @@ try {
     await page.locator(".broadcast .channel").first().waitFor();
     await shot(`panel-${panel}`);
   }
+  // The audio processor, with the meters and listening at the points of the path.
+  await area("processor");
+  await page.locator('[data-testid="processor-which"]').waitFor();
+  await page.waitForTimeout(2000);
+  await shot("audio-processor");
   await area("settings");
   await page.locator(".settings [data-setting]").first().waitFor();
   // The top of the page only: with every setting it is several screens long.
