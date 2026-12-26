@@ -54,7 +54,9 @@ export function ClockPanel({ language, text, client, may }: { language: Language
     event.preventDefault();
     if (server.trim() !== "") void change({ ntp_server: server.trim() });
   };
-  const now = view.utc_ms === null ? own.unsynced : new Intl.DateTimeFormat(language, { timeZone: view.zone, dateStyle: "medium", timeStyle: "short" }).format(view.utc_ms);
+  const read = view.utc_ms === null ? null : new Intl.DateTimeFormat(language, { timeZone: view.zone, dateStyle: "medium", timeStyle: "short" }).format(view.utc_ms);
+  // a time of the computer that is not synchronised is shown, and said to be so
+  const now = read === null ? own.unsynced : view.synced ? read : `${read} (${own.unsynced})`;
 
   return (
     <section data-testid="clock">
@@ -70,8 +72,11 @@ export function ClockPanel({ language, text, client, may }: { language: Language
         </label>
       </p>
       <p>
-        <label>
-          <input type="checkbox" checked={view.internet} disabled={!may || busy} onChange={(event) => void change({ internet: event.target.checked })} /> {own.internet}
+        <label>{own.source}{" "}
+          <select name="source" value={view.internet ? "internet" : "computer"} disabled={!may || busy} onChange={(event) => void change({ internet: event.target.value === "internet" })}>
+            <option value="internet">{own.internet}</option>
+            <option value="computer">{own.computerTime}</option>
+          </select>
         </label>
       </p>
       {view.internet && (

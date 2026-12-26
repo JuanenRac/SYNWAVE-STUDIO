@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Clock of the screens: the source of the time is chosen here, internet (NTP) or the time of the computer, which is marked when the computer has not synchronised it.
 - Maintenance: the clock of the screens (time zone, internet time and time server) is shown and set here, on a server that has it.
 
 - Audio processor page: a listen and meters card with the levels at the stream, encoder and processor points, and listening to one point at a time in the browser (off as shipped; who may configure switches it). Input, output or both chosen with icons; power, bypass, save and delete are icon buttons with their names in eight languages.
