@@ -34,9 +34,19 @@ export function Roles({ language, text, client }: { language: Language; text: Te
   const [done, setDone] = useState(false);
   const [chosen, setChosen] = useState<Role | null>(null);
 
+  /** A server that only reads the roles sends the two lists alone: then nothing can be changed. */
+  const [readOnlyServer, setReadOnlyServer] = useState(false);
   const take = (data: RolesView) => {
     if (!Array.isArray(data?.actions) || !Array.isArray(data.roles)) throw new ApiFailure("INTERNAL_FAULT");
-    setView(data);
+    setReadOnlyServer(typeof data.editable !== "boolean");
+    setView({
+      ...data,
+      editable: data.editable === true,
+      air_editable: data.air_editable === true,
+      locked: data.locked ?? [],
+      changed: data.changed ?? [],
+      security_file: data.security_file ?? {},
+    });
   };
   const load = useCallback(async () => {
     try {
@@ -98,7 +108,7 @@ export function Roles({ language, text, client }: { language: Language; text: Te
   return (
     <div className="roles" data-testid="roles">
       <p className="hint">{own.rolesIntro}</p>
-      {!view.editable && <p role="status" data-testid="roles-off">{own.rolesOff}</p>}
+      {!view.editable && <p role="status" data-testid="roles-off">{readOnlyServer ? own.tooOld : own.rolesOff}</p>}
       {view.editable && !view.air_editable && <p className="hint">{own.airNote}</p>}
       <ul className="role-chips">
         {view.roles.map((row) => (

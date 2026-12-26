@@ -185,6 +185,13 @@ describe("roles", () => {
     expect(page.querySelector('[data-testid="roles-off"]')).not.toBeNull();
     expect([...page.querySelectorAll<HTMLInputElement>("input[type=checkbox]")].every((box) => box.disabled)).toBe(true);
   });
+
+  it("shows the list of an older server that only reads it", async () => {
+    const { client } = server({ "/api/admin/roles": { actions: roles.actions, roles: roles.roles } });
+    const page = await draw(<Roles language="en" text={TEXT.en} client={client} />);
+    expect(page.querySelector('[data-testid="roles-off"]')!.textContent).toBe(EQUIPMENT_TEXT.en.tooOld);
+    expect([...page.querySelectorAll<HTMLInputElement>("input[type=checkbox]")].every((box) => box.disabled)).toBe(true);
+  });
 });
 
 describe("folding cards", () => {
