@@ -70,6 +70,10 @@ const en: HelpTexts = {
       "What is in force and where each field comes from (service names, texts, audio source and announcements), the next changes, the weekly grid and one-off events.",
       "A role that may change the programme can override it for a time or until released; a role that may configure edits the timetable, and the server lists the conflicts it finds. It never starts transmission. The server does not send the programme to an encoder yet.",
     ],
+    processor: [
+      "The audio processor of each programme, FM and DAB apart, one unit for each channel: switch, bypass, presets, input and output meters, loudness, gain of each stage, spectrum, and deviation and MPX power in FM.",
+      "Every unit is off as shipped. A change needs the permission of the programme. Simulation: the settings are not sent to synwave-fm nor to the multiplexer yet.",
+    ],
     rds: [
       "The values the encoder would take, traffic announcements with a time limit and the RDS settings in five profiles (basic, intermediate, advanced, complete, RDS2) that you choose for yourself, with help by each field and an animated receiver preview.",
       "What you may save depends on your role; a lower profile deletes nothing. Name modes, radio texts in turns, presets, a timetable and data sources can be switched off. The server does not send these settings to an encoder and they have not been checked on any receiver.",
@@ -190,6 +194,10 @@ const es: HelpTexts = {
     programme: [
       "Lo que está en vigor y de dónde viene cada campo (nombres de servicio, textos, fuente de audio y avisos), los próximos cambios, la parrilla semanal y los eventos puntuales.",
       "Un perfil que puede cambiar la programación puede anularla durante un tiempo o hasta liberarla; un perfil que puede configurar edita la parrilla, y el servidor enumera los conflictos que encuentra. Nunca inicia la emisión. El servidor aún no envía la programación a un codificador.",
+    ],
+    processor: [
+      "El procesador de audio de cada programa, FM y DAB por separado, una unidad por canal: encendido, puente, preajustes, vúmetros de entrada y salida, sonoridad, ganancia de cada etapa, espectro y, en FM, desviación y potencia MPX.",
+      "Todas las unidades vienen apagadas. Cambiar pide el permiso de programación. Simulación: los ajustes todavía no se envían a synwave-fm ni al multiplexor.",
     ],
     rds: [
       "Los valores que tomaría el codificador, los avisos de tráfico con límite de tiempo y los ajustes RDS en cinco perfiles (básico, intermedio, avanzado, completo, RDS2) que elige cada usuario, con ayuda en cada campo y vista animada del receptor.",
@@ -312,6 +320,10 @@ const de: HelpTexts = {
       "Was gerade gilt und woher jedes Feld kommt (Dienstnamen, Texte, Audioquelle und Durchsagen), die nächsten Änderungen, das Wochenraster und die einmaligen Ereignisse.",
       "Eine Rolle, die das Programm ändern darf, kann es befristet oder bis zur Freigabe übersteuern; eine Rolle mit Konfigurationsrecht bearbeitet den Zeitplan, und der Server nennt die gefundenen Konflikte. Er startet nie die Aussendung. Der Server sendet das Programm noch an keinen Encoder.",
     ],
+    processor: [
+      "Der Audioprozessor jedes Programms, FM und DAB getrennt, eine Einheit je Kanal: Ein/Aus, Bypass, Voreinstellungen, Ein- und Ausgangsanzeigen, Lautheit, Verstärkung je Stufe, Spektrum sowie Hub und MPX-Leistung bei FM.",
+      "Jede Einheit ist ab Werk ausgeschaltet. Änderungen brauchen das Recht für das Programm. Simulation: Die Einstellungen werden noch nicht an synwave-fm oder den Multiplexer gesendet.",
+    ],
     rds: [
       "Die Werte, die der Encoder übernehmen würde, befristete Verkehrsdurchsagen und die RDS-Einstellungen in fünf Profilen (Basis, Mittel, Erweitert, Vollständig, RDS2), die jeder selbst wählt, mit Hilfe an jedem Feld und bewegter Empfängervorschau.",
       "Was Sie speichern dürfen, hängt von Ihrer Rolle ab; ein kleineres Profil löscht nichts. Namensmodi, wechselnde RadioTexte, Voreinstellungen, Zeitplan und Datenquellen sind abschaltbar. Der Server sendet diese Einstellungen an keinen Encoder, und sie wurden an keinem Empfänger geprüft.",
@@ -432,6 +444,10 @@ const fr: HelpTexts = {
     programme: [
       "Ce qui est en vigueur et d'où vient chaque champ (noms de service, textes, source audio et annonces), les prochains changements, la grille hebdomadaire et les événements ponctuels.",
       "Un rôle qui peut modifier la programmation peut la forcer pour une durée ou jusqu'à libération ; un rôle qui peut configurer modifie la grille, et le serveur liste les conflits trouvés. Elle ne démarre jamais l'émission. Le serveur n'envoie pas encore la programmation à un codeur.",
+    ],
+    processor: [
+      "Le processeur audio de chaque programme, FM et DAB séparément, une unité par canal : marche, contournement, préréglages, vumètres d'entrée et de sortie, sonie, gain de chaque étage, spectre et, en FM, excursion et puissance MPX.",
+      "Chaque unité est à l'arrêt en sortie d'usine. Modifier demande le droit sur le programme. Simulation : les réglages ne sont pas encore envoyés à synwave-fm ni au multiplexeur.",
     ],
     rds: [
       "Les valeurs que le codeur prendrait, les annonces de circulation à durée limitée et les réglages RDS en cinq profils (basique, intermédiaire, avancé, complet, RDS2) choisis par chacun, avec une aide à chaque champ et un aperçu animé du récepteur.",
@@ -554,6 +570,10 @@ const it: HelpTexts = {
       "Ciò che è in vigore e da dove viene ogni campo (nomi del servizio, testi, sorgente audio e annunci), i prossimi cambi, la griglia settimanale e gli eventi singoli.",
       "Un ruolo che può cambiare il palinsesto può forzarlo per un tempo o fino al rilascio; un ruolo che può configurare modifica l'orario, e il server elenca i conflitti trovati. Non avvia mai la trasmissione. Il server non invia ancora il palinsesto a un codificatore.",
     ],
+    processor: [
+      "Il processore audio di ogni programma, FM e DAB separati, un'unità per canale: accensione, bypass, preimpostazioni, indicatori di ingresso e uscita, sonorità, guadagno di ogni stadio, spettro e, in FM, deviazione e potenza MPX.",
+      "Ogni unità è spenta di fabbrica. Modificare richiede il permesso sul programma. Simulazione: le impostazioni non vengono ancora inviate a synwave-fm né al multiplexer.",
+    ],
     rds: [
       "I valori che il codificatore prenderebbe, gli annunci sul traffico a tempo e le impostazioni RDS in cinque profili (base, intermedio, avanzato, completo, RDS2) scelti da ciascuno, con aiuto a ogni campo e anteprima animata del ricevitore.",
       "Cosa si può salvare dipende dal ruolo; un profilo inferiore non cancella nulla. Modi del nome, RadioText a turni, preset, palinsesto e fonti di dati si possono disattivare. Il server non invia queste impostazioni a un codificatore e non sono state verificate su alcun ricevitore.",
@@ -674,6 +694,10 @@ const ja: HelpTexts = {
     programme: [
       "現在有効な内容と各項目の出どころ（サービス名、テキスト、音声ソース、告知）、次の変更、週間の枠、単発イベントを表示します。",
       "番組を変更できる役割は、一定時間または解除するまで上書きできます。設定できる役割は時間表を編集し、サーバーは見つけた競合を一覧表示します。送信を開始することはありません。サーバーはまだ番組を符号化器へ送りません。",
+    ],
+    processor: [
+      "各番組の音声プロセッサー。FM と DAB は別々で、チャンネルごとに 1 台です。オン／オフ、バイパス、プリセット、入出力メーター、ラウドネス、各段の利得、スペクトル、FM では周波数偏移と MPX 電力を表示します。",
+      "出荷時はすべてオフです。変更には番組の権限が必要です。シミュレーションであり、設定はまだ synwave-fm やマルチプレクサーに送られません。",
     ],
     rds: [
       "符号化器が受け取る値、時間制限付きの交通情報、そして各自が選ぶ5つのプロファイル（基本・中級・上級・完全・RDS2）のRDS設定です。各項目の説明と動く受信機プレビューがあります。",
@@ -796,6 +820,10 @@ const zh: HelpTexts = {
       "当前生效内容及各字段来源（业务名称、文本、音频源和通告）、下一次变更、每周节目表和一次性事件。",
       "可更改节目的角色能限时或直到解除地手动覆盖；可配置的角色可编辑时间表，服务器列出发现的冲突。它从不启动发射。服务器尚未将节目发送给编码器。",
     ],
+    processor: [
+      "每个节目的音频处理器，FM 与 DAB 分开，每个通道一台：开关、旁路、预设、输入输出电平表、响度、各级增益、频谱，FM 还显示频偏和 MPX 功率。",
+      "出厂时全部关闭。修改需要节目权限。模拟：设置尚未发送给 synwave-fm 或复用器。",
+    ],
     rds: [
       "编码器将采用的值、限时的交通通告，以及由每位用户自选的五种配置档（基础、中级、高级、完整、RDS2）的RDS设置，各字段附说明并有动态接收机预览。",
       "可保存的内容取决于您的角色；切换到较低配置档不会删除任何内容。台名模式、轮换RadioText、预设、时间表和数据源均可关闭。服务器不会将这些设置发送给编码器，也未在任何接收机上验证过。",
@@ -916,6 +944,10 @@ const pt: HelpTexts = {
     programme: [
       "O que está em vigor e de onde vem cada campo (nomes de serviço, textos, fonte de áudio e avisos), as próximas alterações, a grelha semanal e os eventos pontuais.",
       "Um perfil que pode alterar a programação pode sobrepô-la durante um tempo ou até a libertar; um perfil que pode configurar edita o horário, e o servidor enumera os conflitos que encontra. Nunca inicia a emissão. O servidor ainda não envia a programação a um codificador.",
+    ],
+    processor: [
+      "O processador de áudio de cada programa, FM e DAB em separado, uma unidade por canal: ligar, desvio, predefinições, medidores de entrada e saída, sonoridade, ganho de cada andar, espetro e, em FM, desvio e potência MPX.",
+      "Todas as unidades vêm desligadas de fábrica. Alterar exige a permissão da programação. Simulação: os ajustes ainda não são enviados para o synwave-fm nem para o multiplexador.",
     ],
     rds: [
       "Os valores que o codificador assumiria, os avisos de trânsito com limite de tempo e as definições RDS em cinco perfis (básico, intermédio, avançado, completo, RDS2) que cada utilizador escolhe, com ajuda em cada campo e pré-visualização animada do recetor.",

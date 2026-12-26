@@ -5,6 +5,7 @@ All notable changes to this project are documented here.
 ## [Unreleased]
 
 - Signs in place of words on the everyday buttons (save, cancel, confirm, refresh, add, remove, edit, download, undo, zoom and more) and in the header state chips. The words remain the name of each button and show as its tooltip on hover, keyboard focus or a long press, in the eight languages. Orders that change or stop what goes on air, restart or replace something keep their words next to the sign and keep their confirmation.
+- Audio processor page, FM and DAB apart, one unit for each channel: which processor is controlled, switch, bypass and presets, input and output meters, loudness, gain of each stage, spectrum, deviation and MPX power, and a card for each stage. Needs a server with `/api/processor`; off as shipped and over a simulated signal.
 
 ## [0.1.6] - Station grid, multiplexer control, encoder source cards and RDS2 profile
 

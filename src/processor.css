@@ -1,0 +1,54 @@
+/* SYNWAVE-STUDIO - src/processor.css
+   Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+   GPL-3.0-or-later - see LICENSE */
+/* The audio processor, as the front of a rack unit; everything takes the tokens of the theme. */
+.proc-bands, .proc-tabs, .proc-channels, .proc-front, .proc-save { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.proc-bands { justify-content: space-between; margin-bottom: 0.8rem; }
+.proc-bands button, .proc-front button { margin: 0; }
+.proc-bands [aria-selected="true"], .proc-channels [aria-pressed="true"] { border: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 18%, transparent); }
+.proc-channels button { min-width: 2.4rem; }
+.proc-channels button[data-on]::after { content: "\25CF"; margin-left: 0.25rem; color: var(--accent); font-size: 0.6rem; }
+.proc-unit { padding: 0.9rem 1.2rem; margin-bottom: 1rem; background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--line); border-radius: 14px; }
+.proc-unit[data-on] { border-top-color: var(--accent); }
+.proc-unit[data-bypass] { border-top-style: dashed; }
+.proc-which { margin: 0; font-size: 1.1rem; }
+.proc-power { min-width: 8rem; font-weight: 700; }
+.proc-power[aria-checked="true"] { background: var(--accent); color: var(--on-accent); }
+.proc-bypass[aria-pressed="true"] { border: 2px dashed var(--strong); font-weight: 700; }
+.proc-front label { display: flex; align-items: center; gap: 0.4rem; margin: 0; }
+.proc-save { margin-top: 0.6rem; }
+.proc-save input, .proc-save button { width: auto; margin: 0; }
+.proc-note { font-weight: 700; }
+.proc-meters, .proc-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr)); gap: 1rem; margin-bottom: 1rem; }
+.proc-io, .proc-box, .proc-stage { min-width: 0; padding: 0.8rem; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.proc-io h3, .proc-box h2 { margin: 0 0 0.5rem; font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.proc-lufs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin: 0; }
+.proc-lufs div { padding: 0.5rem; background: var(--bg); border-radius: 10px; text-align: center; }
+.proc-lufs dt { font-size: 0.75rem; color: var(--muted); }
+.proc-lufs dd { margin: 0; font-size: 1.6rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.proc-lufs small { font-size: 0.7rem; font-weight: 400; }
+.proc-gain { display: grid; grid-template-columns: minmax(6rem, 9rem) 1fr 5rem; align-items: center; gap: 0.5rem; font-size: 0.82rem; }
+.proc-gain[data-idle] { opacity: 0.55; }
+.proc-gain output { text-align: right; font-variant-numeric: tabular-nums; }
+.proc-gain-track { position: relative; height: 0.6rem; background: var(--bg); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+.proc-gain-track::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--muted); }
+.proc-gain-track i { position: absolute; top: 0; bottom: 0; background: var(--accent); }
+.proc-gain-track i[data-sign="down"] { background: var(--strong); }
+.proc-spectrum { margin: 0; }
+.proc-spectrum svg { display: block; width: 100%; height: 9rem; background: var(--bg); border-radius: 8px; }
+.proc-out { fill: var(--accent); }
+.proc-in { fill: none; stroke: var(--strong); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.proc-spectrum figcaption { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; text-align: center; font-size: 0.68rem; color: var(--muted); }
+.proc-stages { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: 1rem; margin-bottom: 1rem; align-items: start; }
+.proc-stage header { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding: 0; margin-bottom: 0.4rem; border: 0; background: none; }
+.proc-stage h3 { flex: 1 1 10rem; margin: 0; font-size: 1rem; }
+.proc-stage header small { color: var(--muted); }
+.proc-stage header button { margin: 0; width: auto; }
+.proc-stage button[aria-checked="true"] { background: var(--accent); color: var(--on-accent); }
+.proc-lamp { width: 0.7rem; height: 0.7rem; flex: none; border: 1px solid var(--muted); border-radius: 50%; }
+.proc-stage[data-active] { border-color: var(--accent); }
+.proc-stage[data-active] .proc-lamp { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 6px var(--accent); }
+.proc-setting { display: grid; gap: 0.2rem; margin-top: 0.5rem; font-size: 0.85rem; }
+.proc-setting input, .proc-setting select { margin: 0; min-width: 0; width: 100%; }
+.proc-many { display: grid; grid-template-columns: repeat(auto-fit, minmax(3.6rem, 1fr)); gap: 0.3rem; }
+.proc-config pre { overflow: auto; }

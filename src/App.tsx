@@ -9,6 +9,7 @@ import type { SocketFactory } from "./api/live";
 import { AREAS, label, LANGUAGE_NAMES, savedLanguage, saveLanguage, TEXT, type Area, type Language, type Texts } from "./i18n";
 import { auditOnly, isFresh, may, muteState } from "./model";
 import { useNotices } from "./notices";
+import { AudioProcessor } from "./views/AudioProcessor";
 import { forget, keep, remembered } from "./session";
 import { useTheme } from "./theme";
 import { useStudio } from "./useStudio";
@@ -214,6 +215,7 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected, on
           {area === "rf" && <Emission language={language} text={text} client={client} state={state} now={now} onChanged={changed} />}
           {area === "fm" && <Fm language={language} text={text} client={client} transmitter={transmitter} />}
           {area === "dab" && <Dab language={language} text={text} client={client} transmitter={transmitter} />}
+          {area === "processor" && <AudioProcessor language={language} text={text} client={client} me={state.me} />}
           {/* Stays mounted once opened, so that leaving the area does not lose changes not yet applied. */}
           {settingsOpened && (
             <div hidden={area !== "settings"}>
