@@ -704,12 +704,20 @@ export const CHAIN_CODEC_MODES = {
 } as const;
 export type ChainCodec = keyof typeof CHAIN_CODEC_MODES;
 export type ChainChannelMode = (typeof CHAIN_CODEC_MODES)[ChainCodec][number];
+/** Audio, coded by the chain, or packet data, which only names where its data groups come from. */
+export type SourceCodec = ChainCodec | "packets";
+export interface PacketAddress {
+  address: number;
+  /** dir:FOLDER or udp:ADDRESS:PORT; null for who may only read. */
+  input: string | null;
+}
 
 /** A source of the chain as it is chosen here (the parameters of multiplex.apply). */
 export interface ChosenSource {
   subchannel: number;
-  codec: ChainCodec;
-  input: string;
+  codec: SourceCodec;
+  /** Left out for packet data. */
+  input?: string;
   channel_mode?: ChainChannelMode;
   sbr?: boolean;
   silence_after_s?: number;
@@ -718,12 +726,18 @@ export interface ChosenSource {
   psy_model?: PsyModel;
   resample?: boolean;
   input_rate?: number;
+  input_backup?: string;
+  backup_after_s?: number;
+  backup_return_s?: number;
+  /** 0 or left out: off. */
+  stereo_alarm_after_s?: number;
+  packets?: PacketAddress[];
 }
 
 /** A source as the chain service has it; `input` is null for who may only read. */
 export interface ChainAudioSetting {
   subchannel: number;
-  codec: ChainCodec;
+  codec: SourceCodec;
   input: string | null;
   channel_mode: ChainChannelMode | null;
   sbr: boolean;
@@ -732,6 +746,11 @@ export interface ChainAudioSetting {
   psy_model?: PsyModel;
   resample?: boolean;
   input_rate?: number;
+  input_backup?: string | null;
+  backup_after_s?: number;
+  backup_return_s?: number;
+  stereo_alarm_after_s?: number;
+  packets?: PacketAddress[];
   chosen: boolean;
 }
 
@@ -784,10 +803,15 @@ export interface DabChain {
     /** Highest sample of each channel, 0 to 32767, as a ZeroMQ encoder reports it. */
     level_left?: number | null; level_right?: number | null;
     /** Only for audio that the chain service codes itself. */
-    codec?: ChainCodec; input_kind?: "file" | "sdp" | "http" | "https" | "alsa" | "rtp"; channel_mode?: ChainChannelMode | null;
+    codec?: ChainCodec; input_kind?: "file" | "sdp" | "http" | "https" | "alsa" | "rtp" | "test"; channel_mode?: ChainChannelMode | null;
     audio?: {
       state: "waiting" | "starting" | "ok" | "silent" | "no_audio"; restarts: number | null; starved_frames: number | null;
-      level: { peak_dbfs: number[]; rms_dbfs: number[]; hold_dbfs: number[]; clip: boolean[]; silent: boolean; silent_s: number } | null;
+      level: {
+        peak_dbfs: number[]; rms_dbfs: number[]; hold_dbfs: number[]; clip: boolean[]; silent: boolean; silent_s: number;
+        /** Only while the stereo alarm of the source is set. */
+        stereo_fault?: "left_silent" | "right_silent" | "out_of_phase" | null;
+      } | null;
+      backup?: { active: boolean; switches: number | null };
     };
   }[];
   audio_settings?: ChainAudioSetting[];

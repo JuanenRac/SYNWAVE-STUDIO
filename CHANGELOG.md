@@ -4,6 +4,9 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Audio sources of the DAB chain: a card for each source, with a backup input and its times, a test signal (tone, sweep, noise, left and right) and a stereo alarm, each off until chosen and offered only when the chain service takes it; a test signal is warned of before applying.
+- Packet data sources can be chosen and edited by address, and the sources in use show the backup state and the stereo fault. Eight languages and tests.
+
 - RDS editor: a fifth profile, RDS2, shows everything of Complete and the plan of the RDS2 additional carriers; Basic, Intermediate, Advanced and Complete now hide that plan. It is a view only: it grants nothing and switches nothing on, and with a server that does not keep it the choice holds for the session. Eight languages, help and tests.
 - Multiplexer remote control on the broadcast page, for who may configure or administer: what the multiplexer says it holds, one card for each service and sub-channel, and the orders the server passes on (names, programme type, announcements, inputs, output destinations, reading the file again and reconfiguring), each confirmed first. Off as shipped; shown when the server has it.
 - Input supervision on the FM page: the source in use, the counters of the output and one card for the primary and the backup input with its health. Shown when the server gives it.
