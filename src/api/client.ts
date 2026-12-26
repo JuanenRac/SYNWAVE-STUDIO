@@ -63,6 +63,19 @@ interface Envelope {
   error?: { code?: string; message?: string; key?: string; details?: Record<string, unknown> };
 }
 
+export interface ClockView {
+  synced: boolean;
+  source: "internet" | "system" | null;
+  utc_ms: number | null;
+  zone: string;
+  /** Empty: the zone of the computer. */
+  zone_chosen: string;
+  machine_zone: string;
+  offset_minutes: number;
+  internet: boolean;
+  ntp_server: string;
+}
+
 export class Client {
   readonly session: Session;
   /** What the server last said about the token, and the start of the server that said it. */
@@ -396,6 +409,19 @@ export class Client {
 
   switchReception(name: "multicast" | "announce" | "read_labels", value: boolean) {
     return this.request<ReceptionView>("POST", "/api/reception/switch", { name, value });
+  }
+
+  clock() {
+    return this.request<ClockView>("GET", "/api/v1/time");
+  }
+
+  clockZones() {
+    return this.request<{ zones: string[] }>("GET", "/api/v1/time/zones");
+  }
+
+  /** The clock of the screens; the clock of the computer is not set. */
+  setClock(parameters: Record<string, unknown>) {
+    return this.order<ClockView>("/api/v1/time", "time.write", "time", parameters);
   }
 
   systemInfo() {

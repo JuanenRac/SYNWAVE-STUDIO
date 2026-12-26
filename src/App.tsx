@@ -10,6 +10,7 @@ import { AREAS, label, LANGUAGE_NAMES, savedLanguage, saveLanguage, TEXT, type A
 import { auditOnly, isFresh, may, muteState } from "./model";
 import { useNotices } from "./notices";
 import { AudioProcessor } from "./views/AudioProcessor";
+import { ClockPanel } from "./views/ClockPanel";
 import { forget, keep, remembered } from "./session";
 import { useTheme } from "./theme";
 import { useStudio } from "./useStudio";
@@ -242,6 +243,7 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected, on
           {area === "maintenance" && (
             <>
               <h1>{text.maintenance}</h1>
+              <ClockPanel language={language} text={text} client={client} may={may(state.me, "programme")} />
               {state.me?.role === "administrator" ? (
                 <>
                   <SystemPanel language={language} text={text} client={client} onRestarted={() => onRejected("restarted")} />
