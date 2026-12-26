@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.1.4] - Visual pages and emergency warning from the browser
+
 - Signal chains drawn on the dashboard, FM and DAB (source, processing or encoder, RDS or multiplex, modulator, transmitter): each block tells its state with a sign and a word and opens its figures when chosen. Synchronisation and Network draw their links the same way.
 - Readings are shown as tiles across the screens instead of lines of text; a figure that was not read keeps its dash and simulated ones keep their mark.
 - Dashboard: small lines of the values received on the metric tiles, and the full telemetry table folded under "All readings".
