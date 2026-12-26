@@ -25,8 +25,10 @@ div.shell > footer.statusbar { grid-column: 2; position: sticky; bottom: 0; z-in
 .statusbar-host { padding: 0.15rem 0.6rem; border: 1px solid color-mix(in srgb, var(--line) 70%, transparent); border-radius: 5px; text-transform: none; }
 .statusbar-link::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 0.4rem; border-radius: 50%; background: #2ecc71; box-shadow: 0 0 8px #2ecc71; }
 .statusbar-link[data-linked="false"]::before { background: var(--alarm); box-shadow: 0 0 8px var(--alarm); }
-/* The one notice of something simulated, in a corner above the foot of the console. */
-.simulation-notice { position: fixed; right: 0.75rem; bottom: 3rem; z-index: 6; margin: 0; padding: 0.1rem 0.6rem; border: 1px dashed #ffb000; border-radius: 6px; background: var(--surface); color: var(--strong); font-size: 0.75rem; }
+/* The one notice of something simulated: a yellow S in the top bar. */
+div.shell .simulation-notice, .simulation-notice { flex: none; width: 2rem; height: 2rem; min-width: 2rem; min-height: 2rem; margin: 0; padding: 0; border: 0; border-radius: 50%; background: #ffb000; color: #000; font-size: 1rem !important; font-weight: 800; line-height: 1; cursor: help; }
+.simulation-corner { position: fixed; right: 0.75rem; bottom: 3rem; z-index: 6; }
+.simulation-slot { display: contents; }
 .statusbar-space { flex: 1 1 auto; }
 .statusbar .user { text-transform: none; }
 div.shell .statusbar button { margin: 0; min-height: 1.6rem; font-size: 0.72rem; }

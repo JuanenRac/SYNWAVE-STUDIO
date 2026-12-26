@@ -35,7 +35,7 @@ const en: HelpTexts = {
     header: [
       "Always visible: the link with the server (live, asking every 2 s or no answer), the state of the transmitter, the RF condition, the mute request, the number of critical alarms, your user and role, the theme and the language.",
       "Stop is one press without confirmation and only asks to take RF away. “Request RF mute” asks for confirmation. Both are offered to the roles that may use them. Trust the RF condition, not the request.",
-      "When something is simulated, a single notice in a corner of the page says so.",
+      "When something is simulated, a yellow S in the top bar says so; holding or hovering it shows the words.",
     ],
     dashboard: [
       "The state of the transmitter, the RF condition, the mute request, the telemetry and the first active alarms, which can be acknowledged here; then subsystem health, configuration generation, transmit conditions not met and the table of readings.",
@@ -161,7 +161,7 @@ const es: HelpTexts = {
     header: [
       "Siempre visible: el enlace con el servidor (en directo, preguntando cada 2 s o sin respuesta), el estado del transmisor, la condición de RF, la petición de silencio, el número de alarmas críticas, su usuario y perfil, el tema y el idioma.",
       "Parar es una sola pulsación sin confirmación y solo pide quitar la RF. «Solicitar silencio de RF» pide confirmación. Ambos se ofrecen a los perfiles que pueden usarlos. Fíese de la condición de RF, no de la petición.",
-      "Cuando algo es simulado, un único aviso en una esquina de la página lo dice.",
+      "Cuando algo es simulado, una S amarilla en la barra superior lo dice; al mantener el dedo o pasar el puntero salen las palabras.",
     ],
     dashboard: [
       "El estado del transmisor, la condición de RF, la petición de silencio, la telemetría y las primeras alarmas activas, que se pueden reconocer aquí; después la salud de los subsistemas, la generación de configuración, las condiciones de emisión sin cumplir y la tabla de lecturas.",
@@ -287,7 +287,7 @@ const de: HelpTexts = {
     header: [
       "Immer sichtbar: die Verbindung zum Server (live, Abfrage alle 2 s oder keine Antwort), der Zustand des Senders, der HF-Zustand, die Stummschaltanforderung, die Zahl der kritischen Alarme, Benutzer und Rolle, Farbschema und Sprache.",
       "„Stopp“ wirkt mit einem Druck ohne Rückfrage und verlangt nur, die HF wegzunehmen. „HF-Stummschaltung anfordern“ fragt nach. Beides wird Rollen angeboten, die es dürfen. Verlassen Sie sich auf den HF-Zustand, nicht auf die Anforderung.",
-      "Ist etwas simuliert, sagt das ein einziger Hinweis in einer Ecke der Seite.",
+      "Ist etwas simuliert, zeigt ein gelbes S in der oberen Leiste das an; Gedrückthalten oder Darüberfahren zeigt die Worte.",
     ],
     dashboard: [
       "Zustand des Senders, HF-Zustand, Stummschaltanforderung, Telemetrie und die ersten aktiven Alarme, die hier quittiert werden können; dann Zustand der Teilsysteme, Konfigurationsstand, nicht erfüllte Sendebedingungen und die Messwerttabelle.",
@@ -413,7 +413,7 @@ const fr: HelpTexts = {
     header: [
       "Toujours visibles : la liaison avec le serveur (en direct, interrogation toutes les 2 s ou pas de réponse), l'état de l'émetteur, la condition RF, la demande de coupure, le nombre d'alarmes critiques, votre utilisateur et rôle, le thème et la langue.",
       "« Arrêter » agit d'une seule pression sans confirmation et demande seulement de retirer la RF. « Demander la coupure RF » demande confirmation. Les deux sont proposés aux rôles autorisés. Fiez-vous à la condition RF, pas à la demande.",
-      "Quand quelque chose est simulé, un seul avis dans un coin de la page le dit.",
+      "Quand quelque chose est simulé, un S jaune dans la barre du haut le signale ; un appui prolongé ou le survol affiche les mots.",
     ],
     dashboard: [
       "L'état de l'émetteur, la condition RF, la demande de coupure, la télémesure et les premières alarmes actives, que l'on peut acquitter ici ; puis la santé des sous-systèmes, la génération de configuration, les conditions d'émission non remplies et le tableau des mesures.",
@@ -539,7 +539,7 @@ const it: HelpTexts = {
     header: [
       "Sempre visibili: il collegamento con il server (in diretta, richiesta ogni 2 s o nessuna risposta), lo stato del trasmettitore, la condizione RF, la richiesta di silenziamento, il numero di allarmi critici, utente e ruolo, il tema e la lingua.",
       "«Ferma» agisce con un solo tocco senza conferma e chiede solo di togliere la RF. «Richiedi silenziamento RF» chiede conferma. Entrambi sono offerti ai ruoli che possono usarli. Fidarsi della condizione RF, non della richiesta.",
-      "Quando qualcosa è simulato, lo dice un unico avviso in un angolo della pagina.",
+      "Quando qualcosa è simulato, una S gialla nella barra in alto lo segnala; tenendo premuto o passando il puntatore compaiono le parole.",
     ],
     dashboard: [
       "Stato del trasmettitore, condizione RF, richiesta di silenziamento, telemetria e i primi allarmi attivi, di cui si può prendere visione qui; poi salute dei sottosistemi, generazione della configurazione, condizioni di trasmissione non soddisfatte e la tabella delle letture.",
@@ -665,7 +665,7 @@ const ja: HelpTexts = {
     header: [
       "常に表示されるもの：サーバーとの接続（ライブ、2 秒ごとの問い合わせ、応答なし）、送信機の状態、RF の状態、ミュート要求、重大アラームの件数、ユーザーと役割、テーマと言語。",
       "「停止」は確認なしの 1 回の操作で、RF を止めるよう求めるだけです。「RF ミュートを要求」は確認を求めます。どちらも使える役割にだけ表示されます。要求ではなく RF の状態を信頼してください。",
-      "模擬の内容がある場合は、ページの隅の表示一つで知らせます。そこにあるものは実際のハードウェアではありません。",
+      "シミュレーションがある場合は、上部バーの黄色い S で示されます。長押しするかポインターを重ねると文言が表示されます。",
     ],
     dashboard: [
       "送信機の状態、RF の状態、ミュート要求、テレメトリと、ここで確認できる有効なアラーム。続いて各サブシステムの状態、設定の世代、満たされていない送信条件、測定値の表です。",
@@ -791,7 +791,7 @@ const zh: HelpTexts = {
     header: [
       "始终显示：与服务器的连接（实时、每 2 秒轮询或无应答）、发射机状态、射频状况、静默请求、严重告警数量、您的用户和角色、主题和语言。",
       "“停止”一按即生效，无需确认，且只请求撤除射频。“请求射频静默”需要确认。两者只提供给有权限的角色。请以射频状况为准，而不是请求。",
-      "当有内容为模拟时，页面角落的唯一提示会说明。",
+      "有模拟内容时，顶部栏中的黄色 S 会提示；长按或悬停即可显示文字。",
     ],
     dashboard: [
       "发射机状态、射频状况、静默请求、遥测以及前几条活动告警（可在此确认）；其后为子系统健康、配置代次、未满足的发射条件和读数表。",
@@ -917,7 +917,7 @@ const pt: HelpTexts = {
     header: [
       "Sempre visíveis: a ligação ao servidor (em direto, a perguntar a cada 2 s ou sem resposta), o estado do emissor, a condição de RF, o pedido de silêncio, o número de alarmes críticos, o utilizador e o perfil, o tema e o idioma.",
       "«Parar» atua com um único toque, sem confirmação, e apenas pede para retirar a RF. «Pedir silêncio de RF» pede confirmação. Ambos são oferecidos aos perfis que os podem usar. Confie na condição de RF, não no pedido.",
-      "Quando algo é simulado, um único aviso num canto da página di-lo.",
+      "Quando algo é simulado, um S amarelo na barra superior assinala-o; ao manter o dedo ou passar o ponteiro surgem as palavras.",
     ],
     dashboard: [
       "O estado do emissor, a condição de RF, o pedido de silêncio, a telemetria e os primeiros alarmes ativos, que se podem reconhecer aqui; depois a saúde dos subsistemas, a geração da configuração, as condições de emissão por cumprir e a tabela de leituras.",
