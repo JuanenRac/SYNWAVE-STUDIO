@@ -11,6 +11,7 @@ import { label, type Language, type Texts } from "../i18n";
 import { Mark } from "./Marks";
 import { Facts, MISSING } from "./snapshotParts";
 import { usePolled } from "./usePolled";
+import { Intro } from "./visual/Intro";
 
 /** The most lines drawn and listed: the newest ones. */
 const LINES = 240;
@@ -61,7 +62,7 @@ export function AnalyzerHistory({ language, text, client, allowed }: { language:
   const peaks = series.map((line) => number(line.peak_deviation_hz)).filter((value): value is number => value !== null);
   return (
     <section data-testid="analyzer-history">
-      <p className="hint">{own.historyHint}</p>
+      <Intro language={language}>{own.historyHint}</Intro>
       {history.enabled === false && <p data-testid="history-off">{own.historyOff}</p>}
       {error !== null && <p role="alert" className="problem">{error}</p>}
       <p className="row">{own.deviationVerdict}: {verdict(statistics.deviation_passed)} {own.powerVerdict}: {verdict(statistics.mpx_passed)}</p>

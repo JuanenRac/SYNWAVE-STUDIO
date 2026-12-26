@@ -12,6 +12,7 @@ import { ApiFailure, type Client } from "../api/client";
 import type { DabMultiplexView, Identity } from "../api/types";
 import type { Language, Texts } from "../i18n";
 import { may } from "../model";
+import { Intro } from "./visual/Intro";
 
 const POLL_MS = 2000;
 
@@ -61,7 +62,7 @@ export function ApplyMultiplex({ language, text, client, me, conf }: {
   return (
     <section className="apply-multiplex" data-testid="apply-multiplex">
       <h3>{own.title}</h3>
-      <p className="hint">{own.intro}</p>
+      <Intro language={language}>{own.intro}</Intro>
       {!view.enabled ? <p data-testid="apply-off">{own.off}</p> : (
         <>
           <p data-testid="apply-state" data-state={view.state ?? "unknown"} role="status">{own.state}: {own[`s_${view.state ?? "unknown"}`]}</p>

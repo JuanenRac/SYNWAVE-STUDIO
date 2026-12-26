@@ -54,6 +54,7 @@ import type { BackupRestored } from "./api/types";
 import { RestoredNotice } from "./views/Backup";
 import { SHELL_TEXT } from "./shellText";
 import "./shell.css";
+import { useTableLabels } from "./views/visual/labelTables";
 
 interface Connections {
   base?: string;
@@ -122,6 +123,8 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected, on
   const views = { text, language, client, state, now, onChanged: changed };
   const shell = SHELL_TEXT[language];
   const [collapsed, setCollapsed] = useState(menuSaved);
+  const page = useRef<HTMLElement>(null);
+  useTableLabels(page);
   const collapse = () => {
     try {
       globalThis.localStorage?.setItem(MENU_KEY, collapsed ? "open" : "collapsed");
@@ -174,7 +177,7 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected, on
         <span>{text.noTransmit}</span>
       </p>
       <Sidebar brand={<Brand console={shell.console} />} toggle={{ collapsed, label: collapsed ? shell.expand : shell.collapse, onToggle: collapse }} language={language} text={text} areas={areas} area={area} onChoose={choose} />
-      <main>
+      <main ref={page}>
         {area !== "help" && <ScreenHelp key={`help-${area}`} language={language} topic={area} />}
         {area === "dashboard" && <Dashboard language={language} text={text} client={client} state={state} now={now} onChanged={changed} onOpen={choose} />}
         {area === "outputs" && <Outputs language={language} text={text} client={client} me={state.me} onChanged={changed} />}
@@ -191,8 +194,8 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected, on
         )}
         {area === "pa" && <PowerTimetable language={language} text={text} client={client} me={state.me} />}
         {area === "rf" && <Emission language={language} text={text} client={client} state={state} now={now} onChanged={changed} />}
-        {area === "fm" && <Fm language={language} text={text} client={client} />}
-        {area === "dab" && <Dab language={language} text={text} client={client} />}
+        {area === "fm" && <Fm language={language} text={text} client={client} transmitter={transmitter} />}
+        {area === "dab" && <Dab language={language} text={text} client={client} transmitter={transmitter} />}
         {/* Stays mounted once opened, so that leaving the area does not lose changes not yet applied. */}
         {settingsOpened && (
           <div hidden={area !== "settings"}>

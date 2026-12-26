@@ -11,6 +11,7 @@ import { label, type Language, type Texts } from "../i18n";
 import { LINK_TEXT } from "../linkText";
 import { Mark, type Shape } from "./Marks";
 import { useAsked } from "./useAsked";
+import { Ring } from "./visual/Ring";
 
 const RESULT: Record<RuleResult, { shape: Shape; sign: string; tone: "plain" | "attention" | "alarm" }> = {
   PASS: { shape: "circle", sign: "✓", tone: "plain" },
@@ -38,6 +39,11 @@ export function Validation({ language, text, client }: { language: Language; tex
         <>
           <p role="status"><strong>{data.ready ? own.ready : own.notReady}</strong>{data.can_arm ? ` · ${own.canArm}` : ""}</p>
           {data.simulated && <p className="hint">{own.simulated}</p>}
+          <div className="rings">
+            <Ring label={label(text, "result", "PASS")} caption={label(text, "result", "PASS")} tone={data.checks.some((check) => check.result === "BLOCK") ? "alarm" : "accent"}
+              share={data.checks.length === 0 ? null : data.checks.filter((check) => check.result === "PASS").length / data.checks.length}
+              figure={`${data.checks.filter((check) => check.result === "PASS").length}/${data.checks.length}`} />
+          </div>
           <div className="status-cards" data-testid="validation-summary">
             {SUMMARY.map((result) => (
               <div className="card" key={result} data-summary={result}>
@@ -49,7 +55,7 @@ export function Validation({ language, text, client }: { language: Language; tex
           {(["transmitter", "server"] as const).map((group) => (
             <div key={group} data-group={group}>
               <h2>{group === "transmitter" ? own.transmitterChecks : own.serverChecks}</h2>
-              <table>
+              <table className="checks-table">
                 <thead><tr><th scope="col">{own.check}</th><th scope="col">{own.result}</th></tr></thead>
                 <tbody>
                   {data.checks.filter((check) => check.group === group).map((check) => (

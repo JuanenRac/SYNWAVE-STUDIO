@@ -87,12 +87,12 @@ export function LevelCeilingPanel({ own, text, client, state, fresh, onChanged }
       <p>{own.ceilingIntro}</p>
       {unread !== null && <p role="status">{unread === "NOT_FOUND" ? own.ceilingTooOld : label(text, "err", unread)}</p>}
       <dl className="facts">
-        <dt>{own.ceilingNow}</dt>
-        <dd data-testid="ceiling-now">{current === null ? own.ceilingNone : `${current} dBm`}</dd>
+        <div><dt>{own.ceilingNow}</dt>
+        <dd data-testid="ceiling-now">{current === null ? own.ceilingNone : `${current} dBm`}</dd></div>
         {current !== null && ceiling?.set_by && (
           <>
-            <dt>{own.ceilingBy}</dt>
-            <dd>{ceiling.set_by} {ceiling.set_at}</dd>
+            <div><dt>{own.ceilingBy}</dt>
+            <dd>{ceiling.set_by} {ceiling.set_at}</dd></div>
           </>
         )}
       </dl>

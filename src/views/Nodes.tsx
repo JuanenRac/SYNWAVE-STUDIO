@@ -12,6 +12,8 @@ import type { Identity, NodeList, NodeStatus, NodeView } from "../api/types";
 import { label, type Language, type Texts } from "../i18n";
 import { NODE_TEXT, type NodeTexts } from "../nodeText";
 import { Mark } from "./Marks";
+import { Intro } from "./visual/Intro";
+import { Glyph } from "./visual/Glyph";
 
 export const NODES_POLL_MS = 3000;
 
@@ -90,7 +92,7 @@ export function Nodes({ language, text, client, me }: { language: Language; text
   return (
     <section data-testid="nodes">
       <h1>{text.nodes}</h1>
-      <p className="hint">{own.intro}</p>
+      <Intro language={language}>{own.intro}</Intro>
       {missing && <p role="alert" className="problem">{own.tooOld}</p>}
       {old && <p role="status">{text.notFresh}</p>}
       {error && <p role="alert" className="problem">{error}</p>}
@@ -114,7 +116,7 @@ export function Nodes({ language, text, client, me }: { language: Language; text
             {nodes.map((node) => (
               <tr key={node.node_id} data-node={node.node_id} data-status={node.status}>
                 <th scope="row">{node.node_id}</th>
-                <td>{word(own, "kind", node.kind)}</td>
+                <td><span className="kind"><Glyph name={node.kind.includes("fan") ? "fan" : node.kind.includes("supply") || node.kind.includes("psu") ? "power" : node.kind.includes("pa") ? "transmitter" : "server"} />{word(own, "kind", node.kind)}</span></td>
                 <td>
                   <StatusMark own={own} status={node.status} />
                   {node.answering && <div className="hint">{fill(own.answering, node.answering.join(", "))}</div>}

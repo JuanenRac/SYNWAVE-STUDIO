@@ -25,6 +25,7 @@ import { AnalyzerTuner } from "./AnalyzerTuner";
 import { LiveSpectrum } from "./LiveSpectrum";
 import { Mark } from "./Marks";
 import { Facts, MISSING } from "./snapshotParts";
+import { Intro } from "./visual/Intro";
 
 /** How often the server is asked: the spectrum is shown as soon as the server has a new one. */
 export const LIVE_POLL_MS = 500;
@@ -403,7 +404,7 @@ export function Analyzer({ language, text, client, me = null }: { language: Lang
   return (
     <section className="analyzer" data-testid="analyzer">
       <h1>{text.analyzer}</h1>
-      <p className="hint">{own.intro}</p>
+      <Intro language={language}>{own.intro}</Intro>
       <div className="tabs" role="group" aria-label={extra.tabs}>
         {([["measure", extra.tabMeasure], ["campaigns", extra.tabCampaigns], ["history", extra.tabHistory]] as const).map(([id, words]) => (
           <button key={id} type="button" data-action={`analyzer-tab-${id}`} aria-pressed={tab === id} onClick={() => setTab(id)}>{words}</button>

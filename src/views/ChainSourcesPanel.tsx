@@ -16,6 +16,7 @@ import { may } from "../model";
 import { EDITOR_TEXT } from "../multiplexEditorText";
 import { SOURCE_TEXT } from "../sourceText";
 import { VuMeter } from "./VuMeter";
+import { Intro } from "./visual/Intro";
 
 const POLL_MS = 2000;
 const MISSING = "\u2014";
@@ -110,7 +111,7 @@ export function ChainSourcesPanel({ language, subchannels, client, me = null }: 
       <button type="button" data-action="sources-open" aria-expanded={open} onClick={() => setOpen(!open)}>{own.show}</button>
       {open && (
         <div className="mux-panel">
-          <p className="hint">{own.intro}</p>
+          <Intro language={language}>{own.intro}</Intro>
           <p className="hint">{own.licence}</p>
           {view?.sources_on !== undefined && (
             <label className="check">

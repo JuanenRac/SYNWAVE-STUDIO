@@ -17,6 +17,8 @@ import type { StudioState } from "../useStudio";
 import { History } from "./History";
 import { ServiceLoads } from "./ServiceLoads";
 import { Mark, QualityMark } from "./Marks";
+import { Intro } from "./visual/Intro";
+import { Glyph, type GlyphName } from "./visual/Glyph";
 
 const fill = (template: string, ...values: (string | number)[]) =>
   values.reduce<string>((done, value, index) => done.replace(`{${index}}`, String(value)), template);
@@ -44,6 +46,10 @@ function Sparkline({ points, label: name }: { points: (number | null)[]; label: 
     </svg>
   );
 }
+
+/** The drawing of a quantity, by the part of the unit it belongs to. */
+const glyphOf = (id: string): GlyphName =>
+  (id.includes("temperature") || id.startsWith("thermal") ? "temperature" : id.startsWith("fan") ? "fan" : id.startsWith("pa.") ? "transmitter" : "power");
 
 /** The name of a quantity and, when there are several, which one. */
 function instanceName(own: PanelTexts, spec: QuantitySpec, reading: Reading, language: Language): string {
@@ -80,7 +86,7 @@ function Card({ own, text, language, spec, reading, since, points }: {
   return (
     <div className="card" data-key={readingKey(reading)} data-quality={shown.quality} data-level={level ?? undefined}
       data-old={shown.quality === "STALE" || undefined}>
-      <span>{name}</span>
+      <span className="kind"><Glyph name={glyphOf(spec.id)} />{name}</span>
       <strong data-testid="value">{value}</strong>
       <span><QualityMark quality={shown.quality} text={label(text, "q", shown.quality)} /></span>
       {!isReal(reading) && <span data-testid="simulated"><Mark shape="triangle" sign="!" tone="attention" text={text.simulatedReading} /></span>}
@@ -138,8 +144,7 @@ export function Equipment({ language, text, client, state, now, trend, title, gr
   return (
     <section className="equipment">
       <h1>{title}</h1>
-      <p className="hint">{own.intro}</p>
-      <p className="hint">{own.limits}</p>
+      <Intro language={language}>{own.intro} {own.limits}</Intro>
       {catalog === null && problem === null && <p>{own.loading}</p>}
       {problem !== null && (
         <p role="alert" className="problem">{own[problem]} <button type="button" data-action="retry" onClick={() => void read()}>{own.retry}</button></p>

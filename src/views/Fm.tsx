@@ -7,7 +7,7 @@
 // multiplex, pilot, deviation and the RDS data. It only reads.
 import { useCallback } from "react";
 import type { Client } from "../api/client";
-import type { FmSnapshot } from "../api/types";
+import type { FmSnapshot, Transmitter } from "../api/types";
 import { BROADCAST_TEXT, type BroadcastTexts } from "../broadcastText";
 import type { Language, Texts } from "../i18n";
 import { Gauge, type GaugeScale } from "../instruments/Gauge";
@@ -15,6 +15,8 @@ import { LevelMeter } from "../instruments/LevelMeter";
 import { DEVIATION_SCALE, POWER_SCALE } from "./LevelsConsole";
 import { Facts, MISSING, Problem, SnapshotHead, writer } from "./snapshotParts";
 import { hasFigures, shownQuality, useSnapshots } from "./useSnapshots";
+import { Intro } from "./visual/Intro";
+import { FmChainDiagram } from "./visual/SignalChains";
 
 const fill = (template: string, value: string | number) => template.replace("{0}", String(value));
 /** The levels drawn, in dB: what is below or above stays at the edge. */
@@ -44,7 +46,7 @@ function Spectrum({ spectrum, name }: { spectrum: NonNullable<FmSnapshot["mpx"][
   );
 }
 
-function Channel({ own, text, snapshot, old }: { own: BroadcastTexts; text: Texts; snapshot: FmSnapshot; old: boolean }) {
+function Channel({ language, own, text, snapshot, old, transmitter }: { language: Language; own: BroadcastTexts; text: Texts; snapshot: FmSnapshot; old: boolean; transmitter: Transmitter | undefined }) {
   const quality = shownQuality(snapshot.quality, old);
   const believed = hasFigures(quality);
   const write = writer(own, believed);
@@ -57,6 +59,7 @@ function Channel({ own, text, snapshot, old }: { own: BroadcastTexts; text: Text
   return (
     <article className="channel" data-channel={snapshot.channel} data-quality={quality}>
       <SnapshotHead text={text} title={fill(own.channel, snapshot.channel)} quality={quality} origin={snapshot.origin} />
+      <FmChainDiagram language={language} text={text} snapshot={snapshot} old={old} transmitter={transmitter} />
       <Facts name="carrier" rows={[[own.frequency, write(mhz, "MHz")], [own.onAir, write(snapshot.on_air)]]} />
       <h3>{own.audio}</h3>
       <LevelMeter stamp={snapshot} simulated={simulated} silent={believed && input.silence === true} channels={[
@@ -96,17 +99,17 @@ function Channel({ own, text, snapshot, old }: { own: BroadcastTexts; text: Text
   );
 }
 
-export function Fm({ language, text, client }: { language: Language; text: Texts; client: Client }) {
+export function Fm({ language, text, client, transmitter }: { language: Language; text: Texts; client: Client; transmitter?: Transmitter }) {
   const own = BROADCAST_TEXT[language];
   const { channels, old, problem } = useSnapshots<FmSnapshot>(useCallback(() => client.fm(), [client]));
   return (
     <section className="broadcast" data-testid="fm">
       <h1>{text.fm}</h1>
-      <p className="hint">{own.fmIntro}</p>
+      <Intro language={language}>{own.fmIntro}</Intro>
       <Problem own={own} problem={problem} old={old} text={text} />
       {channels === null && problem === null && <p>{own.loading}</p>}
       {channels?.length === 0 && <p>{own.none}</p>}
-      <div className="channels">{channels?.map((snapshot) => <Channel key={snapshot.channel} own={own} text={text} snapshot={snapshot} old={old} />)}</div>
+      <div className="channels">{channels?.map((snapshot) => <Channel key={snapshot.channel} language={language} transmitter={transmitter} own={own} text={text} snapshot={snapshot} old={old} />)}</div>
     </section>
   );
 }

@@ -11,6 +11,7 @@ import { useCallback, useEffect, useState } from "react";
 import { ApiFailure, type Client } from "../api/client";
 import type { UpdateComponent, UpdateView } from "../api/types";
 import { label, type Texts } from "../i18n";
+import { Intro } from "./visual/Intro";
 
 /** The reason the server gives for a refusal, or the code when it gives none. */
 function problem(text: Texts, failure: unknown): string {
@@ -70,7 +71,7 @@ export function Updates({ text, client }: { text: Texts; client: Client }) {
   return (
     <section data-testid="updates">
       <h2>{text.updTitle}</h2>
-      <p className="hint">{text.updIntro}</p>
+      <Intro>{text.updIntro}</Intro>
       {error && <p role="alert" className="problem">{error}</p>}
       {view && (
         <>

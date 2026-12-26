@@ -25,7 +25,9 @@ export function writer(own: BroadcastTexts, believed: boolean) {
 export function Facts({ rows, name }: { rows: [string, ReactNode][]; name: string }) {
   return (
     <dl className="facts" data-facts={name}>
-      {rows.map(([term, value], index) => [<dt key={`t${index}`}>{term}</dt>, <dd key={`d${index}`} data-field={index}>{value}</dd>])}
+      {rows.map(([term, value], index) => (
+        <div key={index} data-missing={value === MISSING || undefined}><dt>{term}</dt><dd data-field={index}>{value}</dd></div>
+      ))}
     </dl>
   );
 }

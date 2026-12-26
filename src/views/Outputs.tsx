@@ -11,6 +11,9 @@ import type { DabOutput, FmOutput, Identity, Outputs as OutputList } from "../ap
 import { label, type Language, type Texts } from "../i18n";
 import { may } from "../model";
 import { OUTPUTS_TEXT, type OutputsTexts } from "../outputsText";
+import { Intro } from "./visual/Intro";
+import { Glyph } from "./visual/Glyph";
+import { Ring } from "./visual/Ring";
 
 export const OUTPUTS_POLL_MS = 2000;
 
@@ -20,15 +23,20 @@ const mhz = (hz: number | null) => (hz === null ? "—" : `${(hz / 1e6).toFixed(
 
 type Band = "fm" | "dab";
 
-function Card({ own, title, enabled, rows, allowed, busy, asked, confirmText, cancelText, onAsk, onSwitch, onCancel, id }: {
-  own: OutputsTexts; id: string; title: string; enabled: boolean; rows: [string, ReactNode][]; allowed: boolean; busy: boolean; asked: boolean;
+function Card({ big, share, ringName, own, title, enabled, rows, allowed, busy, asked, confirmText, cancelText, onAsk, onSwitch, onCancel, id }: {
+  big: string; share?: number; ringName: string; own: OutputsTexts; id: string; title: string; enabled: boolean; rows: [string, ReactNode][]; allowed: boolean; busy: boolean; asked: boolean;
   confirmText: string; cancelText: string; onAsk: () => void; onSwitch: () => void; onCancel: () => void;
 }) {
   return (
     <article className="channel" data-output={id} data-enabled={enabled}>
-      <h3>{title}</h3>
-      <p role="status">{enabled ? own.on : own.off}</p>
-      <dl className="facts">{rows.map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl>
+      <div className="output-head">
+        <Glyph name={id.startsWith("fm") ? "modulator" : "multiplex"} size={24} />
+        <h3>{title}</h3>
+        <p role="status" className="lamp">{enabled ? own.on : own.off}</p>
+      </div>
+      <p className="big">{big}</p>
+      {share !== undefined && <div className="rings"><Ring label={ringName} share={share} figure={`${Math.round(share * 100)} %`} /></div>}
+      <dl className="facts">{rows.map(([name, value]) => <div key={name} data-missing={value === "—" || undefined}><dt>{name}</dt><dd>{value}</dd></div>)}</dl>
       {allowed && !asked && <button type="button" data-action="switch" disabled={busy} onClick={onAsk}>{enabled ? own.switchOff : own.switchOn}</button>}
       {allowed && asked && (
         <span className="confirm" role="alertdialog" aria-label={title}>
@@ -84,7 +92,8 @@ export function Outputs({ language, text, client, me, onChanged }: { language: L
 
   const allowed = may(me, "configure") && problem === null;
   const card = (band: Band, output: FmOutput | DabOutput, title: string, rows: [string, ReactNode][]) => (
-    <Card key={output.channel} own={own} id={`${band}-${output.channel}`} title={title} enabled={output.enabled} rows={rows} allowed={allowed} busy={busy}
+    <Card key={output.channel} own={own} big={mhz(output.frequency_hz)} ringName={own.capacity}
+      share={"used_cu" in output && output.used_cu !== null ? output.used_cu / 864 : undefined} id={`${band}-${output.channel}`} title={title} enabled={output.enabled} rows={rows} allowed={allowed} busy={busy}
       asked={asked === `${band}-${output.channel}`} confirmText={text.confirm} cancelText={text.cancel}
       onAsk={() => setAsked(`${band}-${output.channel}`)} onSwitch={() => void toggle(band, output)} onCancel={() => setAsked(null)} />
   );
@@ -92,7 +101,7 @@ export function Outputs({ language, text, client, me, onChanged }: { language: L
   return (
     <section className="broadcast outputs" data-testid="outputs">
       <h1>{text.outputs}</h1>
-      <p className="hint">{own.intro}</p>
+      <Intro language={language}>{own.intro}</Intro>
       {problem !== null && <p role="alert" className="problem">{own[problem]}</p>}
       {refused !== null && <p role="alert" className="problem">{own.refused}: {refused}</p>}
       {list !== null && (
@@ -100,13 +109,13 @@ export function Outputs({ language, text, client, me, onChanged }: { language: L
           <h2>{own.fm} · {fill(own.inUse, `${list.fm.filter((item) => item.enabled).length}/${list.fm.length}`)}</h2>
           <div className="channels">
             {list.fm.map((item) => card("fm", item, fill(own.station, item.channel), [
-              [own.frequency, mhz(item.frequency_hz)], [own.name, shown(item.name)], [own.deviation, shown(item.deviation_peak_hz, "Hz")],
+              [own.name, shown(item.name)], [own.deviation, shown(item.deviation_peak_hz, "Hz")],
             ]))}
           </div>
           <h2>{own.dab} · {fill(own.inUse, `${list.dab.filter((item) => item.enabled).length}/${list.dab.length}`)}</h2>
           <div className="channels">
             {list.dab.map((item) => card("dab", item, fill(own.multiplexN, item.channel), [
-              [own.block, item.block], [own.frequency, mhz(item.frequency_hz)], [own.name, shown(item.label)],
+              [own.block, item.block], [own.name, shown(item.label)],
               [own.services, shown(item.services)], [own.capacity, item.used_cu === null ? "—" : `${item.used_cu}/864 CU`],
               [own.chain, item.chain === null ? own.none : `${item.chain.link} / ${item.chain.state ?? "—"}`],
             ]))}

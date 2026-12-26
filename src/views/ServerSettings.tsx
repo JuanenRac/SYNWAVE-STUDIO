@@ -15,6 +15,9 @@ import { SYSTEM_TEXT } from "../systemText";
 import { RestartState, useRestart } from "./Restart";
 import { SERVER_SETTINGS_TEXT, type ServerSettingsTexts } from "../serverSettingsText";
 import "../server-settings.css";
+import { Intro } from "./visual/Intro";
+import { VISUAL_TEXT } from "../visualText";
+import { Glyph } from "./visual/Glyph";
 
 /** What is typed; null asks for the factory value. */
 type Draft = Record<string, string | null>;
@@ -81,17 +84,20 @@ function Field({ language, own, item, typed, onType }: { language: Language; own
         {unit !== "" && <span className="server-unit">{unit}</span>}
         {unit === "s" && /^\d+$/.test(shown) && Number(shown) >= 60 && <span className="server-unit">= {span(Number(shown))}</span>}
       </div>
-      {help && <p className="hint">{help}</p>}
       {hidden && <p className="hint">{own.hidden}</p>}
       {hidden && item.editable && typed === undefined && <button type="button" data-action="switch-off" onClick={() => onType("")}>{own.switchOff}</button>}
       {hidden && typed === "" && <p role="status">{own.willOff}</p>}
-      <p className="server-facts">
-        <span data-source={item.source}>{item.source === "saved" ? own.saved : item.source === "environment" ? own.environment : own.factory}</span>
-        <span data-applies={item.applies}>{item.applies === "restart" ? own.restartNeeded : own.now}</span>
-        <span>{fill(own.defaultIs, say(item.default))}</span>
-        {item.min !== undefined && item.max !== undefined && <span>{fill(own.range, item.min, item.max)}</span>}
-        <code>{item.key}</code>
-      </p>
+      <details className="field-more">
+        <summary><Glyph name="info" size={14} />{VISUAL_TEXT[language].more}</summary>
+        {help && <p className="hint">{help}</p>}
+        <p className="server-facts">
+          <span data-source={item.source}>{item.source === "saved" ? own.saved : item.source === "environment" ? own.environment : own.factory}</span>
+          <span data-applies={item.applies}>{item.applies === "restart" ? own.restartNeeded : own.now}</span>
+          <span>{fill(own.defaultIs, say(item.default))}</span>
+          {item.min !== undefined && item.max !== undefined && <span>{fill(own.range, item.min, item.max)}</span>}
+          <code>{item.key}</code>
+        </p>
+      </details>
       {!item.editable && <p className="hint">{own.readOnly}</p>}
       {typed === null && <p role="status">{own.willFactory}</p>}
       {item.editable && typed === undefined && item.source === "saved" && <button type="button" data-action="factory" onClick={() => onType(null)}>{own.useFactory}</button>}
@@ -189,7 +195,7 @@ export function ServerSettings({ language, text, client, onRestarted }: {
   return (
     <section data-testid="server-settings" className="server-settings">
       <h2>{own.title}</h2>
-      <p className="hint">{own.intro}</p>
+      <Intro language={language}>{own.intro}</Intro>
       {view.restart_pending && (
         <p className="server-pending" role="status">
           {own.pending}{" "}

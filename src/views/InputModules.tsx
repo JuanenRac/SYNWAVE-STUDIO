@@ -14,6 +14,7 @@ import { label, type Language, type Texts } from "../i18n";
 import { may } from "../model";
 import { MODULE_TEXT, type ModuleTexts } from "../moduleText";
 import { Mark } from "./Marks";
+import { Intro } from "./visual/Intro";
 
 export const MODULES_POLL_MS = 3000;
 
@@ -84,7 +85,7 @@ export function InputModules({ language, text, client, me }: { language: Languag
   return (
     <section data-testid="input-modules">
       <h2>{own.title}</h2>
-      <p className="hint">{own.intro}</p>
+      <Intro language={language}>{own.intro}</Intro>
       {missing && <p role="alert" className="problem">{own.tooOld}</p>}
       {old && <p role="status">{text.notFresh}</p>}
       {error && <p role="alert" className="problem">{error}</p>}

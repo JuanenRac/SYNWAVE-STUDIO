@@ -11,6 +11,7 @@ import type { AnalyzerLimitsTexts } from "../analyzerLimitsText";
 import type { Client } from "../api/client";
 import type { AnalyzerCheck, AnalyzerDocument } from "../api/types";
 import { Mark } from "./Marks";
+import { Intro } from "./visual/Intro";
 
 const POLL_MS = 2000;
 const object = (value: unknown): AnalyzerDocument => (typeof value === "object" && value !== null && !Array.isArray(value) ? (value as AnalyzerDocument) : {});
@@ -119,7 +120,7 @@ export function AnalyzerLimits({ own, client, options, allowed }: { own: Analyze
       {problem && <p role="alert" className="problem">{own.failed}</p>}
       {open && checks !== null && (
         <>
-          <p className="hint">{own.intro}</p>
+          <Intro>{own.intro}</Intro>
           <div className="scroll">
             <table>
               <thead><tr><th>{own.check}</th><th>{own.state}</th><th>{own.value}</th><th>{own.limits}</th></tr></thead>

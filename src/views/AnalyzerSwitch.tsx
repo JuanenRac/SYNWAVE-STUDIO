@@ -9,6 +9,7 @@ import { useState } from "react";
 import type { AnalyzerService } from "../api/types";
 import type { Texts } from "../i18n";
 import type { SystemTexts } from "../systemText";
+import { Intro } from "./visual/Intro";
 
 export function AnalyzerSwitch({ own, text, service, busy, onSwitch }: { own: SystemTexts; text: Texts; service: AnalyzerService; busy: boolean; onSwitch: (on: boolean) => void }) {
   const [asked, setAsked] = useState(false);
@@ -17,7 +18,7 @@ export function AnalyzerSwitch({ own, text, service, busy, onSwitch }: { own: Sy
   return (
     <div data-testid="analyzer-service">
       <h3>{own.anTitle}</h3>
-      <p className="hint">{own.anIntro}</p>
+      <Intro>{own.anIntro}</Intro>
       <p data-testid="analyzer-state">{state}</p>
       {service.pending && <p role="status">{own.anPending}</p>}
       {service.last && !service.last.ok && !service.pending && <p role="alert" className="problem">{own.anFailed}</p>}

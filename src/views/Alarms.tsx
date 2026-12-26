@@ -6,12 +6,14 @@
 import { useState } from "react";
 import { ALARM_TEXT } from "../alarmText";
 import { ApiFailure, type Client, type FailureCode } from "../api/client";
-import type { Alarm } from "../api/types";
+import { SEVERITIES, type Alarm } from "../api/types";
 import { label, type Language, type Texts } from "../i18n";
 import { isFresh, may, openFor, sortAlarms } from "../model";
 import type { Notices } from "../notices";
 import type { StudioState } from "../useStudio";
 import { SeverityMark } from "./Marks";
+import { Intro } from "./visual/Intro";
+import { VISUAL_TEXT } from "../visualText";
 
 function time(value: string, language: string): string {
   return new Date(value).toLocaleTimeString(language);
@@ -91,7 +93,7 @@ export function Alarms({ text, language, client, state, now, onChanged, notices 
     <>
       <h1>{text.alarms}</h1>
       {!fresh && <p role="alert" className="problem">{text.notFresh}</p>}
-      <p className="hint">{text.roleNote}</p>
+      <Intro language={language}>{text.roleNote}</Intro>
       {error && <p role="alert" className="problem">{label(text, "err", error)}</p>}
       <p>
         <label>
@@ -100,6 +102,18 @@ export function Alarms({ text, language, client, state, now, onChanged, notices 
         </label>
         <span className="hint">{!notices.supported ? extra.unsupported : notices.refused ? extra.refused : extra.notifyHint}</span>
       </p>
+      <div className="severity-tiles">
+        {SEVERITIES.map((severity) => {
+          const count = alarms.filter((alarm) => alarm.active && alarm.severity === severity).length;
+          return (
+            <div key={severity} data-any={count > 0 && severity !== "INFO" && severity !== "WARNING"}>
+              <SeverityMark severity={severity} text={label(text, "sev", severity)} />
+              <strong>{count}</strong>
+              <span className="hint">{VISUAL_TEXT[language].active}</span>
+            </div>
+          );
+        })}
+      </div>
       {list(text.activeAlarms, alarms.filter((alarm) => alarm.active))}
       {list(text.closedAlarms, alarms.filter((alarm) => !alarm.active))}
       <h2>{text.events}</h2>

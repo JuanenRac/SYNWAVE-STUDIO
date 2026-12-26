@@ -15,6 +15,7 @@ import { TEXT, type Language } from "../i18n";
 import { may } from "../model";
 import { NETWORK_TEXT } from "../networkText";
 import { NetworkFields, NetworkProblems } from "./NetworkFields";
+import { Intro } from "./visual/Intro";
 
 const POLL_MS = 2000;
 
@@ -79,7 +80,7 @@ export function ChainNetworkPanel({ language, subchannels, client, me = null }: 
       <button type="button" data-action="network-open" aria-expanded={open} onClick={() => setOpen(!open)}>{own.show}</button>
       {open && (
         <div className="mux-panel">
-          <p className="hint">{own.intro}</p>
+          <Intro language={language}>{own.intro}</Intro>
           <NetworkFields own={own} network={network} onChange={setNetwork} inputs={subchannels} />
           <NetworkProblems own={own} found={found} />
           <h4>{own.lines}</h4>

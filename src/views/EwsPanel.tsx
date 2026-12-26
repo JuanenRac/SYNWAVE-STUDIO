@@ -15,6 +15,7 @@ import { Mark } from "./Marks";
 import { SecretInput } from "./SecretInput";
 import { Facts, MISSING } from "./snapshotParts";
 import { usePolled } from "./usePolled";
+import { Intro } from "./visual/Intro";
 
 /** What is being asked for: to switch this Studio on, to launch or to end. */
 type Question = "allow" | "start" | "stop";
@@ -82,7 +83,7 @@ export function EwsPanel({ language, text, client, allowed }: { language: Langua
   return (
     <section className="panel" data-testid="ews" data-active={active}>
       <h2>{own.ewsTitle}</h2>
-      <p className="hint">{own.ewsHint}</p>
+      <Intro language={language}>{own.ewsHint}</Intro>
       <p data-testid="ews-state">
         {active ? <Mark shape="octagon" sign="×" tone="alarm" text={own.ewsActive} />
           : <Mark shape={data.enabled ? "circle" : "dashed"} sign={data.enabled ? "✓" : "…"} text={data.enabled ? own.ewsIdle : own.ewsDisabled} />}
@@ -107,7 +108,7 @@ export function EwsPanel({ language, text, client, allowed }: { language: Langua
             }} />
             {own.ewsSwitch}
           </label>
-          <p className="hint">{own.ewsSwitchHint}</p>
+          <Intro language={language}>{own.ewsSwitchHint}</Intro>
         </>
       )}
       {allowed && asked === null && active && <button type="button" data-action="ews-end" onClick={() => ask("stop")}>{own.ewsEnd}</button>}

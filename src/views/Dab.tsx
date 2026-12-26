@@ -7,18 +7,23 @@
 // capacity, ETI frames, EDI packets and error counters. It only reads.
 import { useCallback } from "react";
 import type { Client } from "../api/client";
-import type { DabChain, DabSnapshot } from "../api/types";
+import type { DabChain, DabSnapshot, Transmitter } from "../api/types";
 import { OUTPUTS_TEXT } from "../outputsText";
 import { BROADCAST_TEXT, type BroadcastTexts } from "../broadcastText";
 import type { Language, Texts } from "../i18n";
 import { DabChainCard } from "./DabChain";
 import { Facts, MISSING, Problem, SnapshotHead, writer } from "./snapshotParts";
 import { hasFigures, shownQuality, useSnapshots } from "./useSnapshots";
+import { Intro } from "./visual/Intro";
+import { VISUAL_TEXT } from "../visualText";
+import { CapacityBar } from "./CapacityBar";
+import { Ring } from "./visual/Ring";
+import { DabChainDiagram } from "./visual/SignalChains";
 
 const fill = (template: string, value: string | number) => template.replace("{0}", String(value));
 const CODEC = { DAB_PLUS: "DAB+", DAB_MP2: "DAB (MP2)" } as const;
 
-function Ensemble({ own, text, snapshot, old }: { own: BroadcastTexts; text: Texts; snapshot: DabSnapshot; old: boolean }) {
+function Ensemble({ language, own, text, snapshot, old, transmitter }: { language: Language; own: BroadcastTexts; text: Texts; snapshot: DabSnapshot; old: boolean; transmitter: Transmitter | undefined }) {
   const quality = shownQuality(snapshot.quality, old);
   const believed = hasFigures(quality);
   const write = writer(own, believed);
@@ -27,15 +32,24 @@ function Ensemble({ own, text, snapshot, old }: { own: BroadcastTexts; text: Tex
   return (
     <article className="channel" data-channel={snapshot.channel} data-quality={quality}>
       <SnapshotHead text={text} title={fill(own.channel, snapshot.channel)} quality={quality} origin={snapshot.origin} />
+      <DabChainDiagram language={language} text={text} snapshot={snapshot} old={old} transmitter={transmitter} />
       <Facts name="ensemble" rows={[
         [own.block, write(snapshot.block)], [own.frequency, write(mhz, "MHz")], [own.onAir, write(snapshot.on_air)],
         [own.ensemble, write(ensemble.label)], [own.shortLabel, write(ensemble.short_label)], ["EId", write(ensemble.eid)], ["ECC", write(ensemble.ecc)],
       ]} />
       <h3>{own.capacity}</h3>
-      <p data-testid="capacity">
-        {believed && <meter min={0} max={capacity.total_cu} value={capacity.used_cu} aria-label={own.capacity} />}{" "}
-        {believed ? `${capacity.used_cu} / ${capacity.total_cu} CU` : MISSING}
-      </p>
+      <div className="rings">
+        <Ring label={own.capacity} share={believed ? capacity.used_cu / capacity.total_cu : null} figure={believed ? `${Math.round((capacity.used_cu / capacity.total_cu) * 100)} %` : MISSING}
+          tone={capacity.used_cu > capacity.total_cu ? "alarm" : "accent"} />
+        <div className="ring-beside">
+          <p data-testid="capacity">
+            {believed && <meter min={0} max={capacity.total_cu} value={capacity.used_cu} aria-label={own.capacity} />}{" "}
+            {believed ? `${capacity.used_cu} / ${capacity.total_cu} CU` : MISSING}
+          </p>
+          {believed && <CapacityBar label={own.services} legend={own.subchannels} free={VISUAL_TEXT[language].free} over={`+{over} CU`} total={capacity.total_cu}
+            parts={snapshot.subchannels.map((item) => ({ key: String(item.id), units: item.size_cu, label: snapshot.services.find((service) => service.subchannel_ids.includes(item.id))?.label ?? String(item.id) }))} />}
+        </div>
+      </div>
       <h3>{own.services}</h3>
       {believed && (
         <div className="scroll">
@@ -90,7 +104,7 @@ function Ensemble({ own, text, snapshot, old }: { own: BroadcastTexts; text: Tex
   );
 }
 
-export function Dab({ language, text, client }: { language: Language; text: Texts; client: Client }) {
+export function Dab({ language, text, client, transmitter }: { language: Language; text: Texts; client: Client; transmitter?: Transmitter }) {
   const own = BROADCAST_TEXT[language];
   const { channels, chain, old, problem } = useSnapshots<DabSnapshot, DabChain | (DabChain & { channel: number })[]>(useCallback(async () => {
     const { data } = await client.dab();
@@ -99,7 +113,7 @@ export function Dab({ language, text, client }: { language: Language; text: Text
   return (
     <section className="broadcast" data-testid="dab">
       <h1>{text.dab}</h1>
-      <p className="hint">{own.dabIntro}</p>
+      <Intro language={language}>{own.dabIntro}</Intro>
       <Problem own={own} problem={problem} old={old} text={text} />
       {channels === null && problem === null && <p>{own.loading}</p>}
       {channels?.length === 0 && <p>{own.none}</p>}
@@ -109,7 +123,7 @@ export function Dab({ language, text, client }: { language: Language; text: Text
           <DabChainCard language={language} text={text} chain={item} old={old} />
         </div>
       )) : typeof chain === "object" && chain !== null && <DabChainCard language={language} text={text} chain={chain} old={old} />}
-      <div className="channels">{channels?.map((snapshot) => <Ensemble key={snapshot.channel} own={own} text={text} snapshot={snapshot} old={old} />)}</div>
+      <div className="channels">{channels?.map((snapshot) => <Ensemble key={snapshot.channel} language={language} transmitter={transmitter} own={own} text={text} snapshot={snapshot} old={old} />)}</div>
     </section>
   );
 }
