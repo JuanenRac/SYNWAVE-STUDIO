@@ -5,7 +5,7 @@
 // =============================================================================
 // The settings as they are typed (the frequencies are one text) and back.
 import type { RdsSettings } from "../../api/types";
-import type { Profile } from "../../rds/model";
+import type { RdsProfile } from "../../rds/model";
 import type { EditorTexts } from "../../rds/texts";
 import type { RdsTexts } from "../../rdsText";
 
@@ -18,7 +18,7 @@ export interface EditorProps {
   edit: (patch: Partial<Form>) => void;
   t: EditorTexts;
   own: RdsTexts;
-  profile: Profile;
+  profile: RdsProfile;
 }
 
 export const toForm = (settings: RdsSettings): Form => ({

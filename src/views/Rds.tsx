@@ -11,7 +11,7 @@ import { ApiFailure, type Client } from "../api/client";
 import type { Identity, RdsView } from "../api/types";
 import { label, type Language, type Texts } from "../i18n";
 import { may } from "../model";
-import { localText, PROFILES, shows, type Profile, type When } from "../rds/model";
+import { localText, RDS_PROFILES, shows, type RdsProfile, type When } from "../rds/model";
 import { editorTexts } from "../rds/texts";
 import { EwsPanel } from "./EwsPanel";
 import { RDS_TEXT } from "../rdsText";
@@ -42,7 +42,7 @@ export function Rds({ text, language, client, me }: { text: Texts; language: Lan
   const words = SCREENS_TEXT[language];
   const [view, setView] = useState<RdsView | null>(null);
   const [draft, setDraft] = useState<{ base: number; form: Form } | null>(null);
-  const [profile, setProfile] = useState<Profile>("basic");
+  const [profile, setProfile] = useState<RdsProfile>("basic");
   const [minutes, setMinutes] = useState("5");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -77,12 +77,12 @@ export function Rds({ text, language, client, me }: { text: Texts; language: Lan
   // The profile of this user; a server that does not keep it leaves the choice for this visit.
   useEffect(() => {
     client.preferences().then((answer) => {
-      const kept = answer.data.preferences?.rds_profile as Profile | undefined;
-      if (kept && PROFILES.includes(kept)) setProfile(kept);
+      const kept = answer.data.preferences?.rds_profile as RdsProfile | undefined;
+      if (kept && RDS_PROFILES.includes(kept)) setProfile(kept);
     }).catch(() => {});
   }, [client]);
 
-  const choose = (next: Profile) => {
+  const choose = (next: RdsProfile) => {
     setProfile(next);
     client.setPreferences({ rds_profile: next }).catch(() => {});
   };
@@ -127,7 +127,7 @@ export function Rds({ text, language, client, me }: { text: Texts; language: Lan
     local: localText(timeZone, view?.clock ? Date.parse(view.clock.now) : Date.now()),
     synced: view?.clock?.synchronised ?? true, frequency: form?.frequency_mhz || view?.frequency_mhz || null,
   };
-  const on = (needed: Profile) => modern && shows(profile, needed);
+  const on = (needed: RdsProfile) => modern && shows(profile, needed);
   const parts = form === null ? null : { form, edit, t, own, profile };
 
   return (
@@ -188,7 +188,7 @@ export function Rds({ text, language, client, me }: { text: Texts; language: Lan
         <Panel name="editor" title={own.edit} glyph="sliders">
           <div className="rds-profiles" role="group" aria-label={t.profile}>
             <strong>{t.profile}: </strong>
-            {PROFILES.map((key) => <button type="button" key={key} data-profile={key} aria-pressed={profile === key} onClick={() => choose(key)}>{t[key]}</button>)}
+            {RDS_PROFILES.map((key) => <button type="button" key={key} data-profile={key} aria-pressed={profile === key} onClick={() => choose(key)}>{key === "rds2" ? "RDS2" : t[key]}</button>)}
             <p className="hint">{t.profileHelp}</p>
           </div>
           {!modern && <p className="hint">{t.updateServer}</p>}
@@ -207,7 +207,7 @@ export function Rds({ text, language, client, me }: { text: Texts; language: Lan
                   {on("intermediate") && <RadioText {...parts} when={when} />}
                   {(!modern || shows(profile, "advanced")) && <OtherStations {...parts} language={language} />}
                   {on("advanced") && <Sequence {...parts} />}
-                  {form.rds2 && shows(profile, "complete") && <Rds2 {...parts} view={view.rds2} />}
+                  {form.rds2 && shows(profile, "rds2") && <Rds2 {...parts} view={view.rds2} />}
                   {on("advanced") && <Timed {...parts} language={language} />}
                   {on("advanced") && <Presets {...parts} />}
                   {on("advanced") && <Timetable {...parts} language={language} when={when} />}

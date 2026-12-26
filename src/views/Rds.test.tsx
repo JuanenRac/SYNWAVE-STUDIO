@@ -240,8 +240,8 @@ describe("the RDS area", () => {
 });
 
 describe("RDS2 and the TCP source", () => {
-  it("sets the RDS2 plan in the complete profile and saves it", async () => {
-    preference = "complete";
+  it("sets the RDS2 plan in the RDS2 profile and saves it", async () => {
+    preference = "rds2";
     served = {
       ...view, settings: { ...view.settings, rds2: { on: false, levels_khz: [0, 0, 0] } },
       rds2: { simulated: true, applied: false, capability: "rds2.apply", total_khz: 2, order: "rds2.on=0\n",
@@ -256,8 +256,33 @@ describe("RDS2 and the TCP source", () => {
   });
 
   it("shows no RDS2 panel with a server without the plan", async () => {
-    preference = "complete";
+    preference = "rds2";
     await start();
     expect(host.querySelector("[data-panel=rds2]")).toBeNull();
+    expect(host.querySelector("input[name=u_tmc]")).toBeNull();
+  });
+
+  it("hides RDS2 in the other four profiles and shows everything of complete with it", async () => {
+    served = { ...modern, settings: { ...modern.settings, rds2: { on: false, levels_khz: [0, 0, 0] } } };
+    await start();
+    for (const profile of ["basic", "intermediate", "advanced", "complete"]) {
+      await click(`[data-profile=${profile}]`);
+      expect(host.querySelector("[data-panel=rds2]"), profile).toBeNull();
+    }
+    await click("[data-profile=rds2]");
+    expect(host.querySelector("[data-panel=rds2]")).not.toBeNull();
+    expect(host.querySelector("input[name=rds_level]")).not.toBeNull();
+    expect(host.querySelector<HTMLInputElement>("input[name=u_tmc]")?.disabled).toBe(true);
+    expect(find<HTMLInputElement>("input[name=rds2-on]").checked).toBe(false);
+    expect(orders()).toEqual([]);
+  });
+
+  it("keeps RDS2 for the visit when the server does not take that preference", async () => {
+    served = modern;
+    await start();
+    refuse = { status: 400, error: { code: "INVALID_SCHEMA", details: {} } };
+    await click("[data-profile=rds2]");
+    expect(find("[data-profile=rds2]").getAttribute("aria-pressed")).toBe("true");
+    expect(host.querySelector("[role=alert]")).toBeNull();
   });
 });
