@@ -146,3 +146,9 @@ figure.timeline, figure.bars, figure.trend, figure.signal-bars, figure.receiver 
 .user-cards li[data-mux] fieldset { min-width: 0; max-width: 100%; }
 main .user-cards li > dl.facts { grid-template-columns: repeat(auto-fill, minmax(min(7rem, 100%), 1fr)); }
 main dl.facts dd code { font-size: 0.8rem; }
+
+/* The cards of the audio sources of the DAB chain. */
+.source-cards fieldset { display: flex; flex-direction: column; align-items: stretch; gap: 0.45rem; }
+.card-grid.source-cards { grid-template-columns: repeat(auto-fill, minmax(min(24rem, 100%), 1fr)); }
+.source-head { display: flex; align-items: center; gap: 0.5rem; margin: 0; }
+.source-part { display: flex; flex-direction: column; gap: 0.35rem; padding-top: 0.45rem; border-top: 1px solid color-mix(in srgb, var(--line) 45%, transparent); }

@@ -14,6 +14,7 @@ import type { Identity } from "../api/types";
 import { LANGUAGE_NAMES, type Language } from "../i18n";
 import { SOURCE_TEXT } from "../sourceText";
 import { ChainSourcesPanel, tidy } from "./ChainSourcesPanel";
+import { completeSource } from "./SourceFields";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -31,17 +32,22 @@ afterEach(() => {
 
 const one = <T extends Element>(selector: string) => box.querySelector<T>(selector)!;
 const press = (selector: string) => act(async () => one<HTMLElement>(selector).click());
+const choose = (selector: string, value: string) => act(async () => {
+  const select = one<HTMLSelectElement>(selector);
+  Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value")!.set!.call(select, value);
+  select.dispatchEvent(new Event("change", { bubbles: true }));
+});
 
 const view = { enabled: true, origin: "SIMULATED", link: "ok", state: "idle", action: null, request_id: null, detail: null, revision: null, can_apply: true, can_revert: false, takes_sources: true, sources_on: true };
 const setting = { subchannel: 1, codec: "aac", input: "https://radio.example/live", channel_mode: "mono", sbr: false, silence_after_s: 30, tls_verify: true, chosen: true };
 const audio = { state: "ok", restarts: 2, starved_frames: 0, level: { peak_dbfs: [-6, -7], rms_dbfs: [-9, -10], hold_dbfs: [-6, -7], clip: [false, false], silent: false, silent_s: 0 } };
 
-async function show(permissions: string[] = ["read", "configure"], over: Record<string, unknown> = {}, input: string | null = setting.input) {
+async function show(permissions: string[] = ["read", "configure"], over: Record<string, unknown> = {}, input: string | null = setting.input, more: object[] = []) {
   const client = {
     dabMultiplex: vi.fn(async () => ({ data: { ...view, ...over } })),
     dab: vi.fn(async () => ({ data: { channels: [], chain: {
       link: "ok", subchannels: [{ id: 1, codec: "aac", input_kind: "https", channel_mode: "mono", audio }, { id: 5 }],
-      audio_settings: [{ ...setting, input }],
+      audio_settings: [{ ...setting, input }, ...more],
     } } })),
     applyDabSources: vi.fn(async () => ({ ...view, state: "pending" })),
     setStationSwitches: vi.fn(async () => ({})),
@@ -98,6 +104,51 @@ describe("the audio sources of the DAB chain", () => {
   it("keeps only what goes with the codec and the input", () => {
     expect(tidy({ subchannel: 1, codec: "mp2", input: " alsa:default ", channel_mode: "parametric_stereo", sbr: true, tls_verify: false }))
       .toEqual({ subchannel: 1, codec: "mp2", input: "alsa:default" });
+  });
+
+  it("offers the further things only when the chain lists them, all off", async () => {
+    await show();
+    await press('[data-action="add-source"]');
+    for (const name of ["backup-on-0", "stereo-on-0", "input-0-signal"]) expect(box.querySelector(`[name="${name}"]`)).toBeNull();
+    expect(box.querySelector('select[name="codec-0"] option[value="packets"]')).toBeNull();
+    await show(["read", "configure"], { source_fields: ["test_input", "input_backup", "stereo_alarm_after_s", "packets"] });
+    expect(one<HTMLInputElement>('[name="backup-on-0"]').checked).toBe(false);
+    expect(one<HTMLInputElement>('[name="stereo-on-0"]').checked).toBe(false);
+    expect(box.querySelector('select[name="codec-0"] option[value="packets"]')).not.toBeNull();
+  });
+
+  it("sends a backup, a test signal and the stereo alarm, and warns of the test", async () => {
+    const client = await show(["read", "configure"], { source_fields: ["test_input", "input_backup", "stereo_alarm_after_s"] });
+    await press('[name="backup-on-0"]');
+    expect(one<HTMLButtonElement>('[data-action="apply-sources"]').disabled).toBe(true);
+    await choose('[name="backup-0-signal"]', "noise");
+    await press('[name="stereo-on-0"]');
+    await press('[data-action="apply-sources"]');
+    expect(one('[data-testid="test-warning"]').textContent).toBe(SOURCE_TEXT.en.testWarning);
+    await press('[data-action="sources-confirm"]');
+    expect(client.applyDabSources).toHaveBeenCalledExactlyOnceWith([expect.objectContaining({
+      input: setting.input, input_backup: "test:noise", stereo_alarm_after_s: 10,
+    })]);
+  });
+
+  it("writes a packet data source by its addresses", async () => {
+    const client = await show(["read", "configure"], { source_fields: ["packets"] });
+    await choose('[name="codec-0"]', "packets");
+    expect(one<HTMLButtonElement>('[data-action="apply-sources"]').disabled).toBe(true);
+    expect(completeSource({ subchannel: 7, codec: "packets", packets: [{ address: 1, input: "dir:epg" }, { address: 1, input: "dir:b" }] })).toBe(false);
+    expect(tidy({ subchannel: 7, codec: "packets", packets: [{ address: 2, input: " udp:127.0.0.1:9310 " }] }))
+      .toEqual({ subchannel: 7, codec: "packets", packets: [{ address: 2, input: "udp:127.0.0.1:9310" }] });
+    await press('[data-action="add-address"]');
+    expect(box.querySelectorAll("[data-packet]")).toHaveLength(2);
+    expect(client.applyDabSources).not.toHaveBeenCalled();
+  });
+
+  it("keeps a packet data source chosen before when the list is applied again", async () => {
+    const chosen = { subchannel: 7, codec: "packets", input: null, channel_mode: null, sbr: false, silence_after_s: null, tls_verify: false, chosen: true, packets: [{ address: 1, input: "dir:epg" }] };
+    const client = await show(["read", "configure"], { source_fields: ["packets"] }, setting.input, [chosen]);
+    await press('[data-action="apply-sources"]');
+    await press('[data-action="sources-confirm"]');
+    expect(client.applyDabSources).toHaveBeenCalledExactlyOnceWith([expect.objectContaining({ subchannel: 1 }), { subchannel: 7, codec: "packets", packets: chosen.packets }]);
   });
 
   it("is written in the eight languages without an empty text", () => {
