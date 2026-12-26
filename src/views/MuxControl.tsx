@@ -183,8 +183,8 @@ export function MuxControl({ language, text, client, me }: { language: Language;
                 ask(`${own.destination} ${destination}: ${on ? own.start : own.stop}`, { order: "destination", destination, on });
               }}>
                 <label>{own.number}<input name="destination" type="number" min={1} max={16} step={1} defaultValue={1} required /></label>
-                <button type="submit" value="on">{own.start}</button>
-                <button type="submit" value="off">{own.stop}</button>
+                <button data-icon="play+" type="submit" value="on">{own.start}</button>
+                <button data-icon="stop+" type="submit" value="off">{own.stop}</button>
               </form>
             ))}
             {card("announcement", "bell", own.announcement, (
@@ -209,8 +209,8 @@ export function MuxControl({ language, text, client, me }: { language: Language;
                   <legend>{own.kinds}</legend>
                   {KINDS.map((kind) => <label key={kind} className="check"><input type="checkbox" name={kind} />{own[kind]}</label>)}
                 </fieldset>
-                <button type="submit" value="on">{own.start}</button>
-                <button type="submit" value="off">{own.stop}</button>
+                <button data-icon="play+" type="submit" value="on">{own.start}</button>
+                <button data-icon="stop+" type="submit" value="off">{own.stop}</button>
               </form>
             ))}
             {card("file", "file", own.files, (

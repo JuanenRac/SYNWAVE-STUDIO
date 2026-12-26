@@ -213,7 +213,7 @@ function Files({ own, language, text, client, view, me }: { own: EquipmentTexts;
             });
           }}>
             <label>{own.markText}<input name="mark" maxLength={80} required /></label>
-            <button type="submit" disabled={busy}>{own.addMark}</button>
+            <button data-icon="marker" type="submit" disabled={busy}>{own.addMark}</button>
           </form>
         )}
       </Panel>
@@ -231,7 +231,7 @@ function Files({ own, language, text, client, view, me }: { own: EquipmentTexts;
             <p className="hint">{own.exportHint}</p>
             <label>{own.from}<input name="from" type="datetime-local" required /></label>
             <label>{own.to}<input name="to" type="datetime-local" required /></label>
-            <button type="submit" disabled={busy}>{own.export}</button>
+            <button data-icon="download" type="submit" disabled={busy}>{own.export}</button>
           </form>
           {copy !== null && (
             <div className="confirm" role="alertdialog" aria-label={own.exportAsk}>
@@ -240,7 +240,7 @@ function Files({ own, language, text, client, view, me }: { own: EquipmentTexts;
                 setCopy(null);
                 void run(async () => setNote(`${own.exportDone} ${(await client.recorderExport(copy.name, copy.from, copy.to, stream)).data.folder}`));
               }}>{own.confirm}</button>
-              <button type="button" onClick={() => setCopy(null)}>{own.cancel}</button>
+              <button data-icon="x" type="button" onClick={() => setCopy(null)}>{own.cancel}</button>
             </div>
           )}
         </Panel>

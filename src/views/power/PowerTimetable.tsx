@@ -113,7 +113,7 @@ export function PowerTimetable({ text, language, client, me }: { text: Texts; la
         <Field name={`${id}-from`} label={t.from} type="time" value={item.from} onChange={(from) => patch({ from })} />
         <Field name={`${id}-to`} label={t.to} type="time" value={item.to} onChange={(to) => patch({ to })} />
         <Field name={`${id}-priority`} label={t.priority} type="number" min={0} max={9} value={item.priority} onChange={(value) => patch({ priority: Number(value) })} />
-        <button type="button" onClick={() => patch(null)}>{t.delete}</button>
+        <button data-icon="trash" type="button" onClick={() => patch(null)}>{t.delete}</button>
       </div>
     );
   };

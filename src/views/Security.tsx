@@ -119,7 +119,7 @@ function OwnAccount({ text, client, account, run, reload }: { text: Texts; clien
           <p className="hint"><a href={secret.uri}>{secret.uri}</a></p>
           <label>{text.oneTimeCode}<input name="code" inputMode="numeric" autoComplete="one-time-code" required /></label>
           <button type="submit">{text.confirm}</button>
-          <button type="button" onClick={() => setSecret(null)}>{text.cancel}</button>
+          <button data-icon="x" type="button" onClick={() => setSecret(null)}>{text.cancel}</button>
         </form>
       )}
     </div>
@@ -178,7 +178,7 @@ function Users({ text, client, me, run }: { text: Texts; client: Client; me: str
                       setAsked(null);
                       void order(() => client.deleteUser(user.name));
                     }}>{text.confirm}</button>
-                    <button type="button" onClick={() => setAsked(null)}>{text.cancel}</button>
+                    <button data-icon="x" type="button" onClick={() => setAsked(null)}>{text.cancel}</button>
                   </span>
                 ) : (
                   <button type="button" data-action="user-delete" onClick={() => setAsked(user.name)}>{text.deleteUser}</button>

@@ -114,8 +114,8 @@ export function AnalyzerTuner({ language, client, tuning, allowed }: { language:
           </label>
         </div>
         <div className="tuner-actions">
-          <button type="submit" disabled={locked || Object.keys(draft).length === 0}>{own.apply}</button>
-          <button type="button" disabled={locked || Object.keys(draft).length === 0} onClick={() => { setDraft({}); setSaid(null); }}>{own.undo}</button>
+          <button data-icon="check+" type="submit" disabled={locked || Object.keys(draft).length === 0}>{own.apply}</button>
+          <button data-icon="undo" type="button" disabled={locked || Object.keys(draft).length === 0} onClick={() => { setDraft({}); setSaid(null); }}>{own.undo}</button>
           {said !== null && <p role={said === "sent" ? "status" : "alert"} className={said === "sent" ? "hint" : "problem"}>{own[said]}</p>}
         </div>
       </form>
