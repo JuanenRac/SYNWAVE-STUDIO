@@ -15,6 +15,9 @@ import {
 import { label, type Language, type Texts } from "../i18n";
 import { may } from "../model";
 import { PROGRAMME_TEXT, type ProgrammeTexts } from "../programmeText";
+import { Mark } from "./Marks";
+import { Panel } from "./visual/Panel";
+import { WeekTimeline } from "./WeekTimeline";
 
 export const PROGRAMME_POLL_MS = 5000;
 
@@ -64,28 +67,6 @@ function Fields({ own, value, onChange, prefix }: {
           </label>
         ))}
       </fieldset>
-    </div>
-  );
-}
-
-function Grid({ own, language, table }: { own: ProgrammeTexts; language: Language; table: Timetable }) {
-  return (
-    <div className="week" data-testid="week">
-      {[1, 2, 3, 4, 5, 6, 7].map((day) => {
-        const entries = table.weekly.filter((entry) => entry.days.includes(day)).sort((a, b) => a.start.localeCompare(b.start));
-        return (
-          <div key={day} data-day={day}>
-            <h3>{weekday(language, day)}</h3>
-            {entries.length === 0 ? <p className="hint">{own.emptyDay}</p> : (
-              <ul>
-                {entries.map((entry) => (
-                  <li key={entry.id} title={summary(own, entry.changes)}><time>{entry.start}–{entry.end}</time> {entry.name}</li>
-                ))}
-              </ul>
-            )}
-          </div>
-        );
-      })}
     </div>
   );
 }
@@ -176,8 +157,7 @@ export function Programme({ text, language, client, me }: { text: Texts; languag
       <p className="hint">{own.notLinked}</p>
       {error && <p role="alert" className="problem">{error}</p>}
       {view && (
-        <>
-          <h2>{own.now}</h2>
+        <Panel name="now" title={own.now} glyph="clock" badge={view.override ? <Mark shape="triangle" sign="!" tone="attention" text={own.active} /> : undefined}>
           <p>{own.localTime}: <span data-testid="local-time">{localShown(view.now_local)}</span> · {own.zone}: {view.time_zone}</p>
           {Object.keys(view.programme).length === 0 ? <p data-testid="in-force">{own.nothing}</p> : (
             <table data-testid="in-force">
@@ -195,23 +175,31 @@ export function Programme({ text, language, client, me }: { text: Texts; languag
               {may(me, "programme") && <button type="button" data-action="release" disabled={busy} onClick={() => void order(() => client.releaseProgramme())}>{own.release}</button>}
             </p>
           )}
-        </>
+        </Panel>
+      )}
+
+      {table && (
+        <Panel name="week" title={own.grid} glyph="calendar">
+          <WeekTimeline language={language} table={table} now={view?.now_local} weekday={weekday} empty={own.emptyDay}
+            summary={(entry) => summary(own, entry.changes)} />
+        </Panel>
       )}
 
       {may(me, "programme") && (
-        <form data-testid="override" onSubmit={(event) => {
-          event.preventDefault();
-          void order(() => client.overrideProgramme(override, minutes === "" ? undefined : Number(minutes)), () => setOverride({}));
-        }}>
-          <h2>{own.override}</h2>
-          <p className="hint">{own.overrideHint}</p>
-          <Fields own={own} value={override} onChange={setOverride} prefix="override" />
-          <label>{own.minutes}<input name="minutes" type="number" min={1} max={10080} value={minutes} onChange={(event) => setMinutes(event.target.value)} /></label>
-          <button type="submit" data-action="override" disabled={busy || Object.keys(override).length === 0}>{own.apply}</button>
-        </form>
+        <Panel name="override" title={own.override} glyph="sliders">
+          <form data-testid="override" onSubmit={(event) => {
+            event.preventDefault();
+            void order(() => client.overrideProgramme(override, minutes === "" ? undefined : Number(minutes)), () => setOverride({}));
+          }}>
+            <p className="hint">{own.overrideHint}</p>
+            <Fields own={own} value={override} onChange={setOverride} prefix="override" />
+            <label>{own.minutes}<input name="minutes" type="number" min={1} max={10080} value={minutes} onChange={(event) => setMinutes(event.target.value)} /></label>
+            <button type="submit" data-action="override" disabled={busy || Object.keys(override).length === 0}>{own.apply}</button>
+          </form>
+        </Panel>
       )}
 
-      <h2>{own.preview}</h2>
+      <Panel name="preview" title={own.preview} glyph="list">
       <label>{own.days}
         <select name="days" value={days} onChange={(event) => setDays(Number(event.target.value))}>
           {[1, 7, 14, 31].map((value) => <option key={value} value={value}>{value}</option>)}
@@ -235,29 +223,27 @@ export function Programme({ text, language, client, me }: { text: Texts; languag
           ))}
         </>
       )}
+      </Panel>
 
       {table && (
-        <>
-          <h2>{own.grid}</h2>
-          <Grid own={own} language={language} table={table} />
-          <h2>{own.events}</h2>
+        <Panel name="events" title={own.events} glyph="flag" badge={<span className="count">{table.events.length}</span>}>
           {table.events.length === 0 ? <p>{own.none}</p> : (
-            <ul data-testid="events-list">
+            <ul data-testid="events-list" className="event-cards">
               {[...table.events].sort((a, b) => a.start.localeCompare(b.start)).map((entry) => (
                 <li key={entry.id}><time>{localShown(entry.start)} – {localShown(entry.end)}</time> <strong>{entry.name}</strong>: {summary(own, entry.changes)}</li>
               ))}
             </ul>
           )}
-        </>
+        </Panel>
       )}
 
       {editing && table && (
+        <Panel name="editor" title={own.edit} glyph="file">
         <form data-testid="editor" onSubmit={(event) => {
           event.preventDefault();
           if (draft === null) return;
           void order(() => client.setTimetable(draft.base, draft.table), () => { setDraft(null); setSaved(true); });
         }}>
-          <h2>{own.edit}</h2>
           {draft && <p role="status">{own.unsaved}</p>}
           {draft && stored && stored.revision !== draft.base && <p className="problem">{own.changedElsewhere}</p>}
           <label>{own.zone}<input name="time_zone" value={table.time_zone} onChange={(event) => edit({ time_zone: event.target.value })} /></label>
@@ -329,6 +315,7 @@ export function Programme({ text, language, client, me }: { text: Texts; languag
             </div>
           )}
         </form>
+        </Panel>
       )}
     </section>
   );

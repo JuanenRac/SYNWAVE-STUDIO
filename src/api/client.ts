@@ -23,6 +23,7 @@ import {
   type MuxLinks, type PairingCode, type PairingView, type Preflight, type ReceptionView, type Leveller, type StationFields, type StationSwitches, type StationsView, type StationLevelsView, type Ensemble,
   type BroadcastStatus, type EwsView,
 } from "./types";
+import type { BlackBoxView, ContinuityView, RecorderMark, RecorderView, RolesView, Segment } from "./equipment";
 
 export type FailureCode = ApiCode | "NETWORK";
 
@@ -758,6 +759,60 @@ export class Client {
     return this.order<RdsView>("/api/v1/rds/traffic", "rds.traffic", "rds", {
       on, ...(minutes === undefined ? {} : { minutes }), ...(station === null ? {} : { station }),
     });
+  }
+
+  /** What each role may do and who has it, for an administrator. */
+  roles() {
+    return this.request<RolesView>("GET", "/api/admin/roles");
+  }
+
+  /** The whole list of each named action, or null to go back to the security file; all or nothing. */
+  changeRoles(permissions: Record<string, string[] | null>) {
+    return this.request<RolesView>("POST", "/api/admin/roles", { confirm: true, permissions });
+  }
+
+  /** The offers of the supervisor. An offer is taken on the emission screen with the usual two orders; this route gives none. */
+  continuity() {
+    return this.request<ContinuityView>("GET", "/api/continuity");
+  }
+
+  recorder() {
+    return this.request<RecorderView>("GET", "/api/recorder");
+  }
+
+  recorderList(from: number, to: number, stream: string) {
+    const query = new URLSearchParams({ from_ms: String(from), to_ms: String(to), ...(stream === "" ? {} : { stream }) });
+    return this.request<{ items: Segment[]; next_from_ms: number | null }>("GET", `/api/recorder/list?${query.toString()}`);
+  }
+
+  recorderMarks(from: number, to: number) {
+    const query = new URLSearchParams({ from_ms: String(from), to_ms: String(to) });
+    return this.request<{ items: RecorderMark[]; next_from_ms: number | null }>("GET", `/api/recorder/marks?${query.toString()}`);
+  }
+
+  recorderMark(text: string, at: number) {
+    return this.request<unknown>("POST", "/api/recorder/mark", { text, t_ms: at });
+  }
+
+  recorderExport(name: string, from: number, to: number, stream: string) {
+    return this.request<{ folder: string }>("POST", "/api/recorder/export", { confirm: true, name, from_ms: from, to_ms: to, ...(stream === "" ? {} : { stream }) });
+  }
+
+  /** A file of the list; the token travels in the header, so it is fetched here and saved by the page. */
+  async recorderFile(name: string): Promise<Blob> {
+    return (await this.raw(`/api/recorder/file?name=${encodeURIComponent(name)}`, AbortSignal.timeout(300_000))).blob();
+  }
+
+  blackbox() {
+    return this.request<BlackBoxView>("GET", "/api/blackbox");
+  }
+
+  async blackboxFile(id: string): Promise<Blob> {
+    return (await this.raw(`/api/blackbox/${encodeURIComponent(id)}`, AbortSignal.timeout(60_000))).blob();
+  }
+
+  keepCapture(id: string, keep: boolean) {
+    return this.request<{ id: string; kept: boolean }>("POST", `/api/blackbox/${encodeURIComponent(id)}/keep`, { keep });
   }
 
   createTransaction(txnId: string, baseGeneration: number, settings: Settings) {

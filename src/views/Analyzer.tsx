@@ -17,6 +17,8 @@ import type { Language, Texts } from "../i18n";
 import { may, STATE_STALE_MS } from "../model";
 import { EXTRA_TEXT } from "../broadcastAnalyzerText";
 import { AnalyzerCampaigns } from "./AnalyzerCampaigns";
+import { SessionTrend, SignalBars } from "./AnalyzerCharts";
+import { Panel } from "./visual/Panel";
 import { AnalyzerCompare } from "./AnalyzerCompare";
 import { AnalyzerHistory } from "./AnalyzerHistory";
 import { AnalyzerLimits } from "./AnalyzerLimits";
@@ -190,8 +192,7 @@ function Channel({ own, reading }: { own: AnalyzerTexts; reading: AnalyzerDocume
   const frequency = number(reading.frequency_hz);
   const clipped = number(reading.clipped_fraction);
   return (
-    <>
-      <h2>{own.channel}</h2>
+    <Panel name="channel" title={own.channel} glyph="modulator">
       <Facts name="channel" rows={[
         [own.frequency, write(frequency === null ? null : frequency / 1e6, "MHz", 3)],
         [own.power, write(number(channel.power_dbfs), "dBFS", 1)], [own.peak, write(number(channel.peak_dbfs), "dBFS", 1)],
@@ -201,12 +202,12 @@ function Channel({ own, reading }: { own: AnalyzerTexts; reading: AnalyzerDocume
         [own.clipped, write(clipped === null ? null : clipped * 100, "%", 2)],
         [own.overload, write(typeof reading.overload === "boolean" ? reading.overload : null)],
       ]} />
-    </>
+    </Panel>
   );
 }
 
 /** What stands out of the floor. An analyzer that gives no list draws nothing; an empty list says there is nothing. */
-function Signals({ own, signals }: { own: AnalyzerTexts; signals: unknown }) {
+function Signals({ language, own, signals }: { language: Language; own: AnalyzerTexts; signals: unknown }) {
   const write = writer(own);
   if (!Array.isArray(signals)) return null;
   const rows = signals.map(object);
@@ -214,7 +215,15 @@ function Signals({ own, signals }: { own: AnalyzerTexts; signals: unknown }) {
   const offsets = rows.some((signal) => number(signal.frequency_hz) === null && number(signal.offset_hz) !== null);
   return (
     <section data-testid="analyzer-signals">
-      <h2>{own.signals}</h2>
+      <Panel name="signals" title={own.signals} glyph="chart" badge={<span className="count">{rows.length}</span>}>
+      <SignalBars language={language} signals={rows.map((signal) => {
+        const frequency = number(signal.frequency_hz);
+        return {
+          label: frequency === null ? write(number(signal.offset_hz), "Hz", 0) : write(frequency / 1e6, "MHz", 3),
+          power: number(signal.power_dbfs),
+          detail: `${write(number(signal.power_dbfs), "dBFS", 1)} · ${write(number(signal.snr_estimate_db), "dB", 1)}`,
+        };
+      })} />
       {rows.length === 0 ? <p className="hint">{own.noSignals}</p> : (
         <div className="scroll">
           <table>
@@ -240,6 +249,7 @@ function Signals({ own, signals }: { own: AnalyzerTexts; signals: unknown }) {
           </table>
         </div>
       )}
+      </Panel>
     </section>
   );
 }
@@ -447,7 +457,8 @@ export function Analyzer({ language, text, client, me = null }: { language: Lang
           )}
           {parts !== null && <LiveSpectrum language={language} spectrum={object(parts.spectrum.reading)} waterfall={object(parts.waterfall.reading)} />}
           <Channel own={own} reading={reading} />
-          <Signals own={own} signals={reading.signals} />
+          <SessionTrend language={language} sequence={old ? null : reading.sequence} power={number(object(reading.channel).power_dbfs)} snr={number(object(reading.channel).snr_estimate_db)} />
+          <Signals language={language} own={own} signals={reading.signals} />
           {parts !== null && (
             <>
               <Fm own={own} limits={limits} reading={object(parts.fm.reading)} />

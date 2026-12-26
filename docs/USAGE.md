@@ -95,6 +95,10 @@ keep their shapes, signs, words and patterns in all of them.
 - **Cards, rings and steps.** Figures are shown as tiles, shares of a whole (capacity, memory, disk, checks passed) as rings, the outputs as cards and the order of the transmitter as steps. A ring with nothing read stays empty and shows a dash. Small lines on the dashboard tiles show the values received while the page is open.
 - **Folded text.** "What is this" opens the explanation of a panel, "Details" the notes of a server setting, "All readings" the full telemetry table of the dashboard; the Help topics open one by one and the search opens what it finds.
 - **Narrow screens.** Tables become one card for each row and the chains run from top to bottom. Animations follow the setting of the system that reduces motion.
+- **Folding cards.** The panels of RDS, Programme, Security, Analyzer, Settings and Configuration are cards with an icon that fold by their title. The groups of the settings also have an index of tiles.
+- **Programme week.** The timetable is a strip of 24 hours for each day, with the present time marked. Choosing a block shows the entry.
+- **Histories and figures.** Security draws the audit entries over time, the Analyzer draws the received signals as bars and the values of the channel since the page was opened.
+- **Diagrams that are touched.** Emission draws the path browser, server, unit and destination, and counts down the arming on a ring; the RDS page shows what the encoder would take as a receiver display.
 
 ## What is shown
 
@@ -116,6 +120,9 @@ keep their shapes, signs, words and patterns in all of them.
 | Synchronisation | Time reference, time left without it with its confirmed renewal, and the alarms about it |
 | Network | Discovery and pairing of phones by QR (administrator), station service, EDI destinations, output files, MQTT and the EDI reception with its switches |
 | Configuration | For an administrator, every setting of the server in groups (session duration among them), and in a second tab the settings of the transmitter |
+| Continuity | The offers to resume after a mains cut and to stand in for the other unit, with their state, and the two units as a diagram (see below) |
+| Recorder | What the recorder of the computer keeps, over time, with its marks, a copy of a period, and the captures of the black box (see below) |
+| Security | The account, the users, the roles and permissions, and the audit drawn over time |
 | About | Versions, services the server declares, author, license and source code |
 | Help | The help of every screen (sign-in, header and each area), with search, safety notes and the versions of Studio and server. Each screen also has a "Help for this screen" button. |
 | Maintenance | For an administrator: server information, health, log and diagnostics to download, restart when switched on; program updates from GitHub or from a package with its signature, at once or at a set time, and the return to the previous version, each confirmed twice. A service user sees the updates only |
@@ -128,6 +135,15 @@ fault only when its cause is verified gone.
 
 Freshness is also judged in the browser: a reading that stops arriving is shown as stale after 3 s (or three sample periods), and state older than 6 s as
 unknown. These are display rules, not limits of the equipment.
+
+## Continuity, recorder and roles
+
+These screens use parts of SYNWAVE-SERVER that are off as shipped. While the server has one off, its screen says so and names what switches it on; with an older server it says that the server does not offer it. A value that was not read is a dash.
+
+- **Continuity** (`continuity.enabled`, with the supervisor). Each offer shows where it stands (waiting, offered, taken) with the reason the supervisor gives. It is never taken here: with an offer made, arming switched on and a role that may arm, the button opens the emission screen, where a person arms and activates with the usual confirmations. The two units are drawn with their last reports.
+- **Recorder.** State of the recorder, files and marks of the last hour, 6 hours, 24 hours or 7 days on one time line, download where the server hands files over, adding a mark (permission `acknowledge`) and asking for a copy of a period (permission `configure` or `administer`), after a confirmation.
+- **Black box**, on the same screen. The captures with their cause and the time each file was written, to download or to keep.
+- **Roles and permissions**, in Security, for an administrator. A grid of actions and roles with the users of each role. It can be changed only where the server has that switched on; locked rules cannot be ticked, a change is confirmed before it is sent and can be taken back to the security file.
 
 ## Test against the server
 

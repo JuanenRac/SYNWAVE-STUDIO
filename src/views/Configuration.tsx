@@ -8,13 +8,27 @@
 // parameters only and never arms or transmits.
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ApiFailure, newId, type Client, type TransactionStep } from "../api/client";
-import type { Settings, Transaction } from "../api/types";
-import { label, type Texts } from "../i18n";
+import type { RuleResult, Settings, Transaction } from "../api/types";
+import { isLanguage, label, type Texts } from "../i18n";
 import { isFresh, may, settingsFrom, stepsFor, type SettingRow, type SettingType } from "../model";
+import { SCREENS_TEXT } from "../screensText";
 import type { StudioState } from "../useStudio";
+import { Mark, type Shape } from "./Marks";
 import { Intro } from "./visual/Intro";
+import { Panel } from "./visual/Panel";
+import { Steps } from "./visual/Steps";
 
 const NEW_ROW: SettingRow = { name: "", type: "number", value: "" };
+
+const RESULT_MARK: Record<RuleResult, { shape: Shape; sign: string; tone: "plain" | "attention" | "alarm" }> = {
+  PASS: { shape: "circle", sign: "✓", tone: "plain" },
+  WARNING: { shape: "triangle", sign: "!", tone: "attention" },
+  BLOCK: { shape: "octagon", sign: "×", tone: "alarm" },
+  NOT_APPLICABLE: { shape: "dashed", sign: "–", tone: "plain" },
+  NOT_EVALUATED: { shape: "dashed", sign: "?", tone: "attention" },
+};
+/** The road of a change, as the states of the server are called. */
+const ROAD = ["CREATED", "STAGED", "VALIDATED", "PREPARED", "COMPLETE"] as const;
 
 export function Configuration({ text, language, client, state, now, onChanged }: {
   text: Texts;
@@ -93,6 +107,9 @@ export function Configuration({ text, language, client, state, now, onChanged }:
 
   const blockers = Array.isArray(error?.details.blockers) ? (error.details.blockers as string[]) : [];
   const entries = Object.entries(settings);
+  const words = SCREENS_TEXT[isLanguage(language) ? language : "en"];
+  // A committed change is on its way to complete; the other ends are told in words below.
+  const roadAt = txn === null ? null : txn.state === "COMMITTED" ? "COMPLETE" : (ROAD as readonly string[]).includes(txn.state) ? txn.state : null;
 
   return (
     <>
@@ -100,12 +117,15 @@ export function Configuration({ text, language, client, state, now, onChanged }:
       <p>{text.configIntro}</p>
       <Intro language={language}>{text.roleNote}</Intro>
       {!fresh && <p role="alert" className="problem">{text.notFresh}</p>}
-      <h2>{text.currentSettings}</h2>
-      {entries.length === 0 ? <p>{text.noSettings}</p> : (
-        <dl className="facts">
-          {entries.map(([name, value]) => [<dt key={`${name}-name`}><code>{name}</code></dt>, <dd key={`${name}-value`}>{String(value)}</dd>])}
-        </dl>
-      )}
+      <Steps label={words.lifecycle} at={roadAt}
+        steps={ROAD.map((id) => ({ id, glyph: id === "CREATED" ? "file" : id === "STAGED" ? "download" : id === "VALIDATED" ? "shield" : id === "PREPARED" ? "clock" : "check", name: label(text, "cfg", id) }))} />
+      <Panel name="current" title={text.currentSettings} glyph="sliders" badge={<span className="count">{entries.length}</span>}>
+        {entries.length === 0 ? <p>{text.noSettings}</p> : (
+          <dl className="facts">
+            {entries.map(([name, value]) => <div key={name}><dt><code>{name}</code></dt><dd>{String(value)}</dd></div>)}
+          </dl>
+        )}
+      </Panel>
       {error && (
         <div role="alert" className="problem">
           <p>{label(text, "err", error.code)}</p>
@@ -172,7 +192,11 @@ export function Configuration({ text, language, client, state, now, onChanged }:
           {txn.report.length > 0 && (
             <>
               <h3>{text.report}</h3>
-              <ul>{txn.report.map((line) => <li key={line.rule}><code>{line.rule}</code>: {label(text, "result", line.result)}</li>)}</ul>
+              <ul className="chips">
+                {txn.report.map((line) => (
+                  <li key={line.rule}><code>{line.rule}</code>: <Mark {...(RESULT_MARK[line.result] ?? RESULT_MARK.NOT_EVALUATED)} text={label(text, "result", line.result)} /></li>
+                ))}
+              </ul>
             </>
           )}
           {confirming ? (

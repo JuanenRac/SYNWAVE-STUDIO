@@ -15,6 +15,9 @@ import { localText, PROFILES, shows, type Profile, type When } from "../rds/mode
 import { editorTexts } from "../rds/texts";
 import { EwsPanel } from "./EwsPanel";
 import { RDS_TEXT } from "../rdsText";
+import { SCREENS_TEXT } from "../screensText";
+import { Mark } from "./Marks";
+import { Panel } from "./visual/Panel";
 import { OtherStations, Sequence, Switches, Unavailable } from "./rds/Extras";
 import { fromForm, toForm, type Form } from "./rds/form";
 import { NameModes } from "./rds/NameModes";
@@ -34,6 +37,7 @@ const COMPLETE_MISSING = ["u_free_groups", "u_oda", "u_tmc", "u_uecp"];
 export function Rds({ text, language, client, me }: { text: Texts; language: Language; client: Client; me: Identity | null }) {
   const own = RDS_TEXT[language];
   const t = editorTexts(language);
+  const words = SCREENS_TEXT[language];
   const [view, setView] = useState<RdsView | null>(null);
   const [draft, setDraft] = useState<{ base: number; form: Form } | null>(null);
   const [profile, setProfile] = useState<Profile>("basic");
@@ -133,19 +137,29 @@ export function Rds({ text, language, client, me }: { text: Texts; language: Lan
       {error && <p role="alert" className="problem">{error}</p>}
       {view && (
         <>
-          <h2>{own.onAir}</h2>
-          {!view.settings.enabled && <p data-testid="rds-off"><strong>{own.off}</strong></p>}
-          <table data-testid="rds-effective">
-            <tbody>
-              <tr data-field="pi"><th>PI</th><td>{view.settings.pi || "—"}</td></tr>
-              <tr data-field="ps"><th>{own.ps}</th><td>{view.effective.ps || "—"}</td></tr>
-              <tr data-field="radiotext"><th>{own.radiotext}</th><td>{view.effective.radiotext || "—"}</td></tr>
-              <tr data-field="ta"><th>{own.ta}</th><td>{view.effective.ta ? own.yes : own.no}{source}</td></tr>
-            </tbody>
-          </table>
-          {view.effective.altered.length > 0 && <p className="hint" data-testid="altered">{own.altered}</p>}
+          <Panel name="on-air" title={own.onAir} glyph="rds" badge={view.settings.enabled
+            ? <Mark shape="circle" sign="✓" text={words.switchOn} />
+            : <Mark shape="dashed" sign="–" text={words.switchOff} />}>
+            {!view.settings.enabled && <p data-testid="rds-off"><strong>{own.off}</strong></p>}
+            <figure className="receiver">
+              <figcaption>{words.onDisplay}</figcaption>
+              <table data-testid="rds-effective">
+                <tbody>
+                  <tr data-field="pi"><th>PI</th><td>{view.settings.pi || "—"}</td></tr>
+                  <tr data-field="ps"><th>{own.ps}</th><td>{view.effective.ps || "—"}</td></tr>
+                  <tr data-field="radiotext"><th>{own.radiotext}</th><td>{view.effective.radiotext || "—"}</td></tr>
+                  <tr data-field="ta"><th>{own.ta}</th><td>{view.effective.ta ? own.yes : own.no}{source}</td></tr>
+                </tbody>
+              </table>
+            </figure>
+            <p className="row">
+              <Mark shape={view.effective.ta ? "octagon" : "dashed"} sign={view.effective.ta ? "!" : "–"} tone={view.effective.ta ? "attention" : "plain"} text={`${words.trafficShort}: ${view.effective.ta ? own.yes : own.no}`} />
+              {view.settings.tp && <Mark shape="circle" sign="✓" text={words.programmeFlag} />}
+            </p>
+            {view.effective.altered.length > 0 && <p className="hint" data-testid="altered">{own.altered}</p>}
+          </Panel>
 
-          <h2>{own.announcements}</h2>
+          <Panel name="announcements" title={own.announcements} glyph="bell">
           {carriers.length === 0 ? <p>{own.noCarriers}</p> : (
             <>
               {may(me, "programme") && <label>{own.minutes}<input name="minutes" type="number" min={1} max={60} value={minutes} onChange={(event) => setMinutes(event.target.value)} /></label>}
@@ -164,12 +178,12 @@ export function Rds({ text, language, client, me }: { text: Texts; language: Lan
               </ul>
             </>
           )}
+          </Panel>
         </>
       )}
 
       {view && form && parts && (
-        <>
-          <h2>{own.edit}</h2>
+        <Panel name="editor" title={own.edit} glyph="sliders">
           <div className="rds-profiles" role="group" aria-label={t.profile}>
             <strong>{t.profile}: </strong>
             {PROFILES.map((key) => <button type="button" key={key} data-profile={key} aria-pressed={profile === key} onClick={() => choose(key)}>{t[key]}</button>)}
@@ -213,14 +227,13 @@ export function Rds({ text, language, client, me }: { text: Texts; language: Lan
             </div>
             <Preview settings={fromForm(form)} when={when} t={t} language={language} timeZone={timeZone} />
           </div>
-        </>
+        </Panel>
       )}
 
       {view && (
-        <>
-          <h2>{own.encoderText}</h2>
+        <Panel name="encoder" title={own.encoderText} glyph="encoder" startsOpen={false}>
           <pre data-testid="encoder-text">{view.encoder_settings}</pre>
-        </>
+        </Panel>
       )}
     </section>
   );

@@ -18,6 +18,7 @@ import "../server-settings.css";
 import { Intro } from "./visual/Intro";
 import { VISUAL_TEXT } from "../visualText";
 import { Glyph } from "./visual/Glyph";
+import { groupGlyph } from "./visual/groupGlyph";
 
 /** What is typed; null asks for the factory value. */
 type Draft = Record<string, string | null>;
@@ -119,6 +120,7 @@ export function ServerSettings({ language, text, client, onRestarted }: {
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<{ good: boolean; message: string } | null>(null);
   const restart = useRestart(client, onRestarted);
+  const [closed, setClosed] = useState<string[]>([]);
 
   const take = (data: ServerSettingsView) => {
     if (!Array.isArray(data?.groups)) throw new ApiFailure("INTERNAL_FAULT");
@@ -211,17 +213,27 @@ export function ServerSettings({ language, text, client, onRestarted }: {
       <RestartState own={SYSTEM_TEXT[language]} text={text} restart={restart} />
       <nav className="server-index" aria-label={own.title}>
         {view.groups.map((group) => (
-          <button key={group.id} type="button" data-jump={group.id} onClick={() => document.getElementById(`server-group-${group.id}`)?.scrollIntoView?.({ behavior: "smooth" })}>
-            {title(group.id)} <small>{group.items.length}</small>
+          <button key={group.id} type="button" data-jump={group.id} onClick={() => {
+            setClosed((old) => old.filter((id) => id !== group.id));
+            document.getElementById(`server-group-${group.id}`)?.scrollIntoView?.({ behavior: "smooth" });
+          }}>
+            <Glyph name={groupGlyph(group.id)} size={18} /> {title(group.id)} <small>{group.items.length}</small>
           </button>
         ))}
       </nav>
       <div className="server-groups">
         {view.groups.map((group) => (
           <fieldset key={group.id} id={`server-group-${group.id}`} data-group={group.id}>
-            <legend>{title(group.id)}</legend>
-            {word(own, "gh", group.id) && <p className="hint">{word(own, "gh", group.id)}</p>}
-            {group.items.map((item) => <Field key={item.key} language={language} own={own} item={item} typed={draft[item.key]} onType={(value) => type(item.key, value)} />)}
+            <legend>
+              <button type="button" className="panel-toggle" aria-expanded={!closed.includes(group.id)}
+                onClick={() => setClosed((old) => (old.includes(group.id) ? old.filter((id) => id !== group.id) : [...old, group.id]))}>
+                <Glyph name={groupGlyph(group.id)} size={20} /><span>{title(group.id)}</span>
+              </button>
+            </legend>
+            <div hidden={closed.includes(group.id)}>
+              {word(own, "gh", group.id) && <p className="hint">{word(own, "gh", group.id)}</p>}
+              {group.items.map((item) => <Field key={item.key} language={language} own={own} item={item} typed={draft[item.key]} onType={(value) => type(item.key, value)} />)}
+            </div>
           </fieldset>
         ))}
       </div>

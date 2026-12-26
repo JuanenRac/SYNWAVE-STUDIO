@@ -29,6 +29,23 @@ const PATHS = {
   user: "M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8 M4 21c1-5 4-7 8-7s7 2 8 7",
   bell: "M6 16V11a6 6 0 0 1 12 0v5l2 2H4Z M10 21h4",
   check: "M4 12l5 5L20 6",
+  shield: "M12 3 4 6v5c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6Z",
+  key: "M8 10a4 4 0 1 0 0.01 0Z M11 13l9 9 M16 18l3-3",
+  lock: "M6 11h12v10H6Z M9 11V7a3 3 0 0 1 6 0v4",
+  clock: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18 M12 7v5l4 2",
+  calendar: "M4 5h16v16H4Z M4 10h16 M8 3v4 M16 3v4",
+  list: "M9 6h11 M9 12h11 M9 18h11 M4 6h.01 M4 12h.01 M4 18h.01",
+  record: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18 M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6",
+  box: "M3 8l9-5 9 5v9l-9 5-9-5Z M3 8l9 5 9-5 M12 13v9",
+  download: "M12 4v11 M7 10l5 5 5-5 M4 20h16",
+  flag: "M5 21V4 M5 5h12l-3 4 3 4H5",
+  restart: "M20 7a9 9 0 1 0 1 8 M20 3v4h-4",
+  swap: "M4 8h14 M14 4l4 4-4 4 M20 16H6 M10 12l-4 4 4 4",
+  sliders: "M4 7h9 M17 7h3 M15 5v4 M4 17h3 M11 17h9 M9 15v4",
+  network: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18 M3 12h18 M12 3c3 3 3 15 0 18 M12 3c-3 3-3 15 0 18",
+  chart: "M3 3v18h18 M6 17l3-7 3 4 3-9 3 12",
+  play: "M7 4l13 8-13 8Z",
+  file: "M6 3h9l4 4v14H6Z M14 3v5h5",
 } as const;
 
 export type GlyphName = keyof typeof PATHS;
