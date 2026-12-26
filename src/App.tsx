@@ -62,7 +62,7 @@ import type { BackupRestored } from "./api/types";
 import { RestoredNotice } from "./views/Backup";
 import { SHELL_TEXT } from "./shellText";
 import "./shell.css";
-import { SimulationScope } from "./views/Simulated";
+import { SimulationScope, SimulationSlot } from "./views/Simulated";
 import { useTableLabels } from "./views/visual/labelTables";
 
 interface Connections {
@@ -189,6 +189,7 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected, on
               <RfMute text={text} client={client} onChanged={changed} />
             </div>
           )}
+          <SimulationSlot />
           <div className="top-tools">
             {picker}
           </div>
