@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Schedule grid: a new page for the single grid of the server, with the week and a holiday column as a board of blocks, what is in force and where it comes from, the next seven days, dated events, a year strip of holidays and the defaults. Turning it on or off, saving, discarding, deleting and taking a proposal from the earlier timetables are confirmed first; changing it needs the permission to configure. Shown when the server has it.
+- Equipment profile: on a unit fixed for FM only or DAB only the menu, pages, figures, outputs and settings of the other band are hidden, and a chip in the header says so; nothing is deleted. With no profile, or a mixed one, everything is shown. A profile the server cannot read is announced in the header. About shows the profile as a card.
+- The refusal MODE_NOT_SUPPORTED is told in words, and the permission factory is named in the roles.
+
 ## [0.1.5] - Visual cards, continuity, recorder, roles and RDS2
 
 - Configuration of the server: names and help in eight languages for the settings of continuity, recorder, black box, role editing, multiplexer remote control and the area and restart of a warning, which showed their raw keys.

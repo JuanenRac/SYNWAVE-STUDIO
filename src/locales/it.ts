@@ -7,7 +7,7 @@ import type { Texts } from "./en";
 export const it: Texts = {
   fm: "FM", dab: "DAB", settings: "Configurazione", about: "Informazioni",
   outputs: "Tutte le uscite",
-  dashboard: "Pannello", continuity: "Continuità", recorder: "Registratore",broadcast: "Trasmissione", programme: "Palinsesto", rds: "RDS", nodes: "Nodi", profiles: "Profili", validation: "Validazione", rf: "RF", analyzer: "Analizzatore",
+  dashboard: "Pannello", continuity: "Continuità", recorder: "Registratore",broadcast: "Trasmissione", grid: "Griglia", programme: "Palinsesto", rds: "RDS", nodes: "Nodi", profiles: "Profili", validation: "Validazione", rf: "RF", analyzer: "Analizzatore",
   pa: "Amplificatore", sync: "Sincronizzazione", power: "Alimentazione", network: "Rete", alarms: "Allarmi", maintenance: "Manutenzione", help: "Guida",
   security: "Sicurezza", language: "Lingua",
 
@@ -90,7 +90,7 @@ export const it: Texts = {
   err_ID_CONFLICT: "Quell'identificativo è già stato usato.", err_INVALID_STATE: "Lo stato attuale non lo consente.",
   err_INCOMPATIBLE_HARDWARE: "La validazione non è superata.", err_INTERLOCK_OPEN: "Una condizione di sicurezza non è soddisfatta.",
   err_RESOURCE_EXHAUSTED: "Il server ora non può accettarne altri.", err_RATE_LIMITED: "Troppi tentativi falliti. Attendi un minuto.",
-  err_BUSY: "Il sottosistema non risponde.", err_INTERNAL_FAULT: "Guasto interno del server.",
+  err_BUSY: "Il sottosistema non risponde.", err_MODE_NOT_SUPPORTED: "Il profilo di questo apparato non lo include.", err_INTERNAL_FAULT: "Guasto interno del server.",
   err_NETWORK: "Il server non risponde. Non si sa se l'ordine è stato applicato; controlla lo stato.",
 
   updTitle: "Aggiornamento dei programmi",

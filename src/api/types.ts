@@ -61,11 +61,11 @@ export type CommitGuard = (typeof COMMIT_GUARDS)[number];
 export const API_CODES = [
   "INVALID_SCHEMA", "PAYLOAD_TOO_LARGE", "UNAUTHENTICATED", "PERMISSION_DENIED", "NOT_FOUND", "STALE_REVISION", "STALE_COMMAND", "ID_CONFLICT",
   "INVALID_STATE", "INCOMPATIBLE_HARDWARE", "INTERLOCK_OPEN", "RESOURCE_EXHAUSTED", "RATE_LIMITED", "BUSY", "INTERNAL_FAULT",
-  "LOCAL_ONLY", "FAULT_LATCHED", "EXPIRED", "UNSUPPORTED_CAPABILITY",
+  "LOCAL_ONLY", "FAULT_LATCHED", "EXPIRED", "UNSUPPORTED_CAPABILITY", "MODE_NOT_SUPPORTED",
 ] as const;
 export type ApiCode = (typeof API_CODES)[number];
 
-export const ACTIONS = ["read", "acknowledge", "configure", "inhibit", "clear_fault", "audit", "simulate", "programme", "administer", "arm", "transmit", "level_ceiling"] as const;
+export const ACTIONS = ["read", "acknowledge", "configure", "inhibit", "clear_fault", "audit", "simulate", "programme", "administer", "arm", "transmit", "level_ceiling", "factory"] as const;
 export type Action = (typeof ACTIONS)[number];
 
 export const ANNOUNCEMENTS = [
@@ -1231,4 +1231,101 @@ export interface EwsView {
   broadcast: "ok" | "failed" | null;
   max_minutes: number;
   simulated: boolean;
+}
+
+/** What a slot of the single grid of GET /api/grid may set; a field that is absent is left to the earlier timetables. */
+export interface GridChanges extends ProgrammeFields {
+  rds_preset?: string;
+  rds_ps?: string;
+  rds_radiotext?: string;
+  level_db?: number;
+}
+
+export interface GridEntry {
+  id: string;
+  name: string;
+  enabled: boolean;
+  priority: number;
+  changes: GridChanges;
+}
+
+export interface GridSlot extends GridEntry {
+  /** 1 (Monday) to 7 (Sunday), 8 for holidays. */
+  days: number[];
+  start: string;
+  end: string;
+}
+
+export interface GridEvent extends GridEntry {
+  start: string;
+  end: string;
+}
+
+export interface GridHoliday {
+  /** "YYYY-MM-DD", or "MM-DD" for every year. */
+  date: string;
+  name: string;
+  /** The column of the week that day takes: 1 to 7, or 8 for the holiday slots. */
+  as: number;
+}
+
+export interface GridData {
+  enabled: boolean;
+  ramp_seconds: number;
+  holidays: GridHoliday[];
+  defaults: GridChanges;
+  week: GridSlot[];
+  events: GridEvent[];
+}
+
+export interface GridResolved {
+  changes: GridChanges;
+  sources: Partial<Record<keyof GridChanges, string>>;
+}
+
+export interface GridView {
+  revision: number;
+  grid: GridData;
+  time_zone: string;
+  now_utc: string;
+  now_local: string;
+  holiday: string | null;
+  in_force: GridResolved;
+  missing_presets: string[];
+  simulated: boolean;
+}
+
+export interface GridPreview {
+  time_zone: string;
+  from_utc: string;
+  days: number;
+  changes: (GridResolved & { at_utc: string; local: string; holiday: string | null })[];
+  truncated: boolean;
+  simulated: boolean;
+}
+
+export interface GridProposal {
+  revision: number;
+  grid: GridData;
+  left_out: { from: string; what: string }[];
+}
+
+export type Purpose = "FM" | "DAB" | "FM_DAB";
+
+/** GET /api/v1/equipment: what the factory fixed the unit for. A client hides what is not available and removes nothing. */
+export interface EquipmentView {
+  profile_version: string;
+  source: "default" | "factory" | "unreadable";
+  revision: number;
+  purpose: Purpose | null;
+  dac_module: "ECO" | "PRO" | null;
+  power_model: {
+    id: string | null;
+    pa_module_type: string | null;
+    pa_modules: number | null;
+    max_fm_w: number | null;
+    max_dab_w: number | null;
+    max_level_dbm: number | null;
+  };
+  features: Record<string, boolean>;
 }

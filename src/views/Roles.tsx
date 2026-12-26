@@ -17,7 +17,7 @@ import { Glyph, type GlyphName } from "./visual/Glyph";
 
 const ACTION_GLYPH: Record<Action, GlyphName> = {
   read: "info", acknowledge: "bell", configure: "sliders", inhibit: "power", clear_fault: "check", audit: "list", simulate: "modulator",
-  programme: "calendar", administer: "key", arm: "shield", transmit: "transmitter", level_ceiling: "gauge",
+  programme: "calendar", administer: "key", arm: "shield", transmit: "transmitter", level_ceiling: "gauge", factory: "box",
 };
 
 const actionName = (own: EquipmentTexts, action: Action) => (own as Record<string, string>)[`act_${action}`] ?? action;

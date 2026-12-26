@@ -5,6 +5,7 @@
 // =============================================================================
 // The time reference of the unit: what it is, whether it was lost, the time left
 // without it and the alarms about it. Renewing that time is asked twice.
+import { useProfile } from "../profile";
 import { useState } from "react";
 import { ApiFailure, type Client } from "../api/client";
 import { label, type Language, type Texts } from "../i18n";
@@ -13,7 +14,7 @@ import { may } from "../model";
 import type { StudioState } from "../useStudio";
 import { SeverityMark } from "./Marks";
 import { VISUAL_TEXT } from "../visualText";
-import { ChainDiagram } from "./visual/ChainDiagram";
+import { ChainDiagram, type ChainNode } from "./visual/ChainDiagram";
 import { Simulated } from "./Simulated";
 
 const clock = (seconds: number) => `${Math.floor(seconds / 3600)}:${String(Math.floor(seconds / 60) % 60).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
@@ -22,6 +23,7 @@ export function Sync({ language, text, client, state, onChanged }: { language: L
   const own = LINK_TEXT[language];
   const [asking, setAsking] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const has = useProfile();
   const reference = state.system?.transmitter.reference;
   const alarms = state.alarms.filter((alarm) => alarm.active && /REFERENCE|HOLDOVER|CLOCK|SYNC|GNSS|PPS/.test(alarm.code));
   const renew = async () => {
@@ -42,14 +44,14 @@ export function Sync({ language, text, client, state, onChanged }: { language: L
       <Simulated when={state.system?.simulated === true} />
       <h2>{own.reference}</h2>
       {reference && (
-        <ChainDiagram language={language} title={VISUAL_TEXT[language].chainTime} nodes={[
+        <ChainDiagram language={language} title={VISUAL_TEXT[language].chainTime} nodes={([
           { id: "reference", glyph: "reference", name: VISUAL_TEXT[language].reference, figure: label(text, "ref", reference.source ?? "UNKNOWN"),
             state: reference.lost_at === null ? "ok" : "alarm", rows: [[text.referenceTitle, label(text, "ref", reference.source ?? "UNKNOWN")]] },
-          { id: "fm", glyph: "modulator", name: "FM", figure: reference.lost_at === null ? label(text, "ref", reference.source ?? "UNKNOWN") : reference.remaining_s.fm === null ? "—" : clock(reference.remaining_s.fm),
+  { id: "fm", glyph: "modulator", name: "FM", figure: reference.lost_at === null ? label(text, "ref", reference.source ?? "UNKNOWN") : reference.remaining_s.fm === null ? "—" : clock(reference.remaining_s.fm),
             state: reference.lost_at === null ? "ok" : "warn", rows: [[text.holdoverFm, reference.remaining_s.fm === null ? "—" : clock(reference.remaining_s.fm)]] },
-          { id: "dab", glyph: "multiplex", name: "DAB", figure: reference.lost_at === null ? label(text, "ref", reference.source ?? "UNKNOWN") : reference.remaining_s.dab === null ? "—" : clock(reference.remaining_s.dab),
+            { id: "dab", glyph: "multiplex", name: "DAB", figure: reference.lost_at === null ? label(text, "ref", reference.source ?? "UNKNOWN") : reference.remaining_s.dab === null ? "—" : clock(reference.remaining_s.dab),
             state: reference.lost_at === null ? "ok" : "warn", rows: [[text.holdoverDab, reference.remaining_s.dab === null ? "—" : clock(reference.remaining_s.dab)]] },
-        ]} />
+        ] satisfies ChainNode[]).filter((node) => has(node.id))} />
       )}
       {!reference ? <p>{state.system ? own.noReference : own.loading}</p> : (
         <div className="status-cards">
@@ -61,8 +63,8 @@ export function Sync({ language, text, client, state, onChanged }: { language: L
           {reference.lost_at !== null && (
             <div className="card">
               <span className="hint">{text.holdoverLeft}</span>
-              <span>{text.holdoverFm}: {reference.remaining_s.fm === null ? "—" : clock(reference.remaining_s.fm)}</span>
-              <span>{text.holdoverDab}: {reference.remaining_s.dab === null ? "—" : clock(reference.remaining_s.dab)}</span>
+              {has("fm") && <span>{text.holdoverFm}: {reference.remaining_s.fm === null ? "—" : clock(reference.remaining_s.fm)}</span>}
+              {has("dab") && <span>{text.holdoverDab}: {reference.remaining_s.dab === null ? "—" : clock(reference.remaining_s.dab)}</span>}
               {may(state.me, "arm") && (asking ? (
                 <span className="confirm" role="alertdialog" aria-label={text.holdoverRenewConfirm}>
                   <span>{text.holdoverRenewConfirm}</span>

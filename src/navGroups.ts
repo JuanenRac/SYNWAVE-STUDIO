@@ -11,7 +11,7 @@ export type GroupId = "station" | "signal" | "rf" | "links" | "system";
 
 export const NAV_GROUPS: readonly { id: GroupId; areas: readonly Area[] }[] = [
   { id: "station", areas: ["dashboard", "outputs", "alarms", "continuity", "recorder"] },
-  { id: "signal", areas: ["broadcast", "fm", "dab", "programme", "rds"] },
+  { id: "signal", areas: ["broadcast", "fm", "dab", "grid", "programme", "rds"] },
   { id: "rf", areas: ["rf", "analyzer", "pa", "power", "sync"] },
   { id: "links", areas: ["network", "nodes"] },
   { id: "system", areas: ["profiles", "validation", "settings", "maintenance", "security", "help", "about"] },

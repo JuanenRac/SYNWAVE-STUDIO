@@ -7,7 +7,7 @@ import type { Texts } from "./en";
 export const zh: Texts = {
   fm: "FM", dab: "DAB", settings: "配置", about: "关于",
   outputs: "全部输出",
-  dashboard: "仪表板", continuity: "连续播出", recorder: "录音机",broadcast: "播出", programme: "节目单", rds: "RDS", nodes: "节点", profiles: "配置档", validation: "验证", rf: "射频", analyzer: "分析仪",
+  dashboard: "仪表板", continuity: "连续播出", recorder: "录音机",broadcast: "播出", grid: "编排表", programme: "节目单", rds: "RDS", nodes: "节点", profiles: "配置档", validation: "验证", rf: "射频", analyzer: "分析仪",
   pa: "功率放大器", sync: "同步", power: "电源", network: "网络", alarms: "告警", maintenance: "维护", help: "帮助",
   security: "安全", language: "语言",
 
@@ -76,7 +76,7 @@ export const zh: Texts = {
   err_STALE_COMMAND: "因时间不符被拒绝。请检查本机时钟。", err_ID_CONFLICT: "该标识符已被使用。",
   err_INVALID_STATE: "当前状态不允许此操作。", err_INCOMPATIBLE_HARDWARE: "验证未通过。", err_INTERLOCK_OPEN: "某项安全条件不成立。",
   err_RESOURCE_EXHAUSTED: "服务器目前无法接受更多请求。", err_RATE_LIMITED: "失败次数过多，请等待一分钟。",
-  err_BUSY: "子系统没有响应。", err_INTERNAL_FAULT: "服务器内部故障。",
+  err_BUSY: "子系统没有响应。", err_MODE_NOT_SUPPORTED: "本设备的配置不包含此功能。", err_INTERNAL_FAULT: "服务器内部故障。",
   err_NETWORK: "服务器没有响应。无法确定命令是否已执行，请检查状态。",
 
   updTitle: "程序更新",

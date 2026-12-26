@@ -137,6 +137,12 @@ fault only when its cause is verified gone.
 Freshness is also judged in the browser: a reading that stops arriving is shown as stale after 3 s (or three sample periods), and state older than 6 s as
 unknown. These are display rules, not limits of the equipment.
 
+## Schedule grid and equipment profile
+
+The **Schedule grid** page (group Signal) draws the grid of the server: the seven days and a column for holidays, one block for each slot, what is in force now and where each field comes from, the next seven days, the dated events, the holidays on a strip of the year and the defaults. It is off as shipped. Choose a block to open it, or the plus of a day to add one. Saving, turning the grid on or off, discarding, deleting and replacing it with a proposal from the earlier timetables are each confirmed. Changing it needs the permission `configure`.
+
+Studio follows the equipment profile of the server (`GET /api/v1/equipment`). On a unit fixed for FM only the DAB and Broadcast pages, the DAB outputs, meters, figures and settings are hidden; on a unit fixed for DAB only the same happens with FM and RDS. Nothing is deleted: hidden values stay in the grid and in the settings. With no profile fixed, a mixed one, or a server without the route, everything is shown. A profile the server cannot read is announced in the header. About shows the profile as a card. Studio does not fix the profile.
+
 ## Continuity, recorder and roles
 
 These screens use parts of SYNWAVE-SERVER that are off as shipped. While the server has one off, its screen says so and names what switches it on; with an older server it says that the server does not offer it. A value that was not read is a dash.

@@ -62,6 +62,10 @@ const en: HelpTexts = {
       "The DAB chain card (software encoder and multiplexer of the server computer) appears only when the server is set to read it; nothing of it is on air. A missing value is a dash.",
       "Where the chain reports them, the card also shows the levels of a ZeroMQ encoder, the further EDI destinations with their counters and the changes taken without stopping.",
     ],
+    grid: [
+      "One weekly calendar with holidays and dated events for names, texts, audio source, RDS and output level. It is off as shipped; while it is on, what it sets goes before the earlier timetables.",
+      "Choose a block to change it, or the plus of a day to add one. Nothing changes until you save and confirm; only a role that may configure can do it.",
+    ],
     programme: [
       "What is in force and where each field comes from (service names, texts, audio source and announcements), the next changes, the weekly grid and one-off events.",
       "A role that may change the programme can override it for a time or until released; a role that may configure edits the timetable, and the server lists the conflicts it finds. It never starts transmission. The server does not send the programme to an encoder yet.",
@@ -178,6 +182,10 @@ const es: HelpTexts = {
       "Por canal, tal como lo informa el servidor: ensemble, servicios, subcanales, capacidad en CU, ETI, EDI, marcas de tiempo y contadores de errores. Solo lee.",
       "La ficha de la cadena DAB (codificador y multiplexor por software del equipo del servidor) aparece solo si el servidor está configurado para leerla; nada de ella está en antena. Un valor que falta es un guion.",
       "Cuando la cadena los comunica, la ficha muestra además los niveles de un codificador ZeroMQ, los destinos EDI añadidos con sus contadores y los cambios aceptados sin parar.",
+    ],
+    grid: [
+      "Un solo calendario semanal con festivos y eventos con fecha para nombres, textos, fuente de audio, RDS y nivel de salida. Viene apagado de fábrica; encendido, lo que fija va por delante de los horarios anteriores.",
+      "Elija un bloque para cambiarlo, o el más de un día para añadir uno. Nada cambia hasta que guarde y confirme; solo puede hacerlo un perfil con permiso para configurar.",
     ],
     programme: [
       "Lo que está en vigor y de dónde viene cada campo (nombres de servicio, textos, fuente de audio y avisos), los próximos cambios, la parrilla semanal y los eventos puntuales.",
@@ -296,6 +304,10 @@ const de: HelpTexts = {
       "Die Karte der DAB-Kette (Software-Encoder und -Multiplexer des Serverrechners) erscheint nur, wenn der Server sie auslesen soll; davon ist nichts auf Sendung. Ein fehlender Wert ist ein Strich.",
       "Meldet die Kette sie, zeigt die Karte auch die Pegel eines ZeroMQ-Encoders, die weiteren EDI-Ziele mit ihren Zählern und die ohne Anhalten übernommenen Änderungen.",
     ],
+    grid: [
+      "Ein Wochenkalender mit Feiertagen und Terminen für Namen, Texte, Tonquelle, RDS und Ausgangspegel. Ab Werk ist er aus; eingeschaltet geht er den früheren Zeitplänen vor.",
+      "Wählen Sie einen Block, um ihn zu ändern, oder das Plus eines Tages, um einen anzulegen. Erst Speichern und Bestätigen ändert etwas; das darf nur eine Rolle, die konfigurieren darf.",
+    ],
     programme: [
       "Was gerade gilt und woher jedes Feld kommt (Dienstnamen, Texte, Audioquelle und Durchsagen), die nächsten Änderungen, das Wochenraster und die einmaligen Ereignisse.",
       "Eine Rolle, die das Programm ändern darf, kann es befristet oder bis zur Freigabe übersteuern; eine Rolle mit Konfigurationsrecht bearbeitet den Zeitplan, und der Server nennt die gefundenen Konflikte. Er startet nie die Aussendung. Der Server sendet das Programm noch an keinen Encoder.",
@@ -412,6 +424,10 @@ const fr: HelpTexts = {
       "Pour chaque canal, tel que le serveur le signale : ensemble, services, sous-canaux, capacité en CU, ETI, EDI, horodatages et compteurs d'erreurs. Lecture seule.",
       "La fiche de la chaîne DAB (codeur et multiplexeur logiciels de l'ordinateur du serveur) n'apparaît que si le serveur est réglé pour la lire ; rien n'en est à l'antenne. Une valeur absente est un tiret.",
       "Quand la chaîne les signale, la carte montre aussi les niveaux d'un encodeur ZeroMQ, les autres destinations EDI avec leurs compteurs et les changements pris sans arrêt.",
+    ],
+    grid: [
+      "Un seul calendrier hebdomadaire avec jours fériés et événements datés pour les noms, les textes, la source audio, le RDS et le niveau de sortie. Il est désactivé d'usine ; actif, il passe avant les anciens horaires.",
+      "Choisissez une tranche pour la modifier, ou le plus d'un jour pour en ajouter une. Rien ne change avant l'enregistrement confirmé ; seul un rôle autorisé à configurer le peut.",
     ],
     programme: [
       "Ce qui est en vigueur et d'où vient chaque champ (noms de service, textes, source audio et annonces), les prochains changements, la grille hebdomadaire et les événements ponctuels.",
@@ -530,6 +546,10 @@ const it: HelpTexts = {
       "La scheda della catena DAB (codificatore e multiplatore software del computer del server) compare solo se il server è impostato per leggerla; nulla di essa è in onda. Un valore mancante è un trattino.",
       "Quando la catena li comunica, la scheda mostra anche i livelli di un codificatore ZeroMQ, le altre destinazioni EDI con i contatori e le modifiche accettate senza fermare.",
     ],
+    grid: [
+      "Un solo calendario settimanale con festivi ed eventi con data per nomi, testi, sorgente audio, RDS e livello di uscita. Di fabbrica è spento; acceso, precede gli orari di prima.",
+      "Scelga un blocco per modificarlo, o il più di un giorno per aggiungerne uno. Nulla cambia finché non salva e conferma; può farlo solo un ruolo che può configurare.",
+    ],
     programme: [
       "Ciò che è in vigore e da dove viene ogni campo (nomi del servizio, testi, sorgente audio e annunci), i prossimi cambi, la griglia settimanale e gli eventi singoli.",
       "Un ruolo che può cambiare il palinsesto può forzarlo per un tempo o fino al rilascio; un ruolo che può configurare modifica l'orario, e il server elenca i conflitti trovati. Non avvia mai la trasmissione. Il server non invia ancora il palinsesto a un codificatore.",
@@ -646,6 +666,10 @@ const ja: HelpTexts = {
       "チャンネルごとに、サーバーの報告どおり、アンサンブル、サービス、サブチャンネル、CU 単位の容量、ETI、EDI、時刻印、エラー数を表示します。読み取りのみです。",
       "DAB チェーンのカード（サーバー機のソフトウェア符号化器と多重化器）は、サーバーが読み取る設定のときだけ表示されます。いずれも放送されていません。値がない場合は「—」です。",
       "チェーンが通知する場合、ZeroMQ エンコーダーのレベル、追加の EDI 送信先とそのカウンター、停止せずに取り込んだ変更も表示します。",
+    ],
+    grid: [
+      "名称、テキスト、音声ソース、RDS、出力レベルをまとめる、祝日と日付指定の予定を持つ週間カレンダーです。出荷時はオフで、オンの間は以前の時刻表より優先されます。",
+      "枠を選ぶと変更でき、曜日のプラスで追加できます。保存して確認するまで何も変わりません。設定権限のある役割だけが操作できます。",
     ],
     programme: [
       "現在有効な内容と各項目の出どころ（サービス名、テキスト、音声ソース、告知）、次の変更、週間の枠、単発イベントを表示します。",
@@ -764,6 +788,10 @@ const zh: HelpTexts = {
       "DAB 链路卡片（服务器计算机上的软件编码器和复用器）仅在服务器配置为读取时显示；其中没有任何内容在播出。缺失的值显示为“—”。",
       "链路上报时，该卡片还显示 ZeroMQ 编码器电平、额外 EDI 目的地及其计数，以及不停机接收的修改。",
     ],
+    grid: [
+      "一个带节假日和指定日期活动的周历，统一管理名称、文本、音频源、RDS 和输出电平。出厂时关闭；开启期间优先于原有时间表。",
+      "选择一个时段即可修改，点某天的加号可新增时段。保存并确认之前不会改变任何内容；只有有配置权限的角色可以操作。",
+    ],
     programme: [
       "当前生效内容及各字段来源（业务名称、文本、音频源和通告）、下一次变更、每周节目表和一次性事件。",
       "可更改节目的角色能限时或直到解除地手动覆盖；可配置的角色可编辑时间表，服务器列出发现的冲突。它从不启动发射。服务器尚未将节目发送给编码器。",
@@ -880,6 +908,10 @@ const pt: HelpTexts = {
       "Por canal, tal como o servidor o comunica: ensemble, serviços, subcanais, capacidade em CU, ETI, EDI, marcas de tempo e contadores de erros. Apenas leitura.",
       "A ficha da cadeia DAB (codificador e multiplexador por software do computador do servidor) só aparece se o servidor estiver configurado para a ler; nada dela está no ar. Um valor em falta é um traço.",
       "Quando a cadeia os comunica, a ficha mostra também os níveis de um codificador ZeroMQ, os outros destinos EDI com os contadores e as alterações aceites sem parar.",
+    ],
+    grid: [
+      "Um só calendário semanal com feriados e eventos com data para nomes, textos, fonte de áudio, RDS e nível de saída. Vem desligado de fábrica; ligado, passa à frente dos horários anteriores.",
+      "Escolha um bloco para o alterar, ou o mais de um dia para acrescentar um. Nada muda até guardar e confirmar; só o pode fazer uma função com permissão para configurar.",
     ],
     programme: [
       "O que está em vigor e de onde vem cada campo (nomes de serviço, textos, fonte de áudio e avisos), as próximas alterações, a grelha semanal e os eventos pontuais.",
