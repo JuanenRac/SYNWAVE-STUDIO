@@ -196,10 +196,12 @@ export function AudioProcessor({ language, text, client, me, watch = watchProces
       <Simulated />
       <h1>{own.title}</h1>
       <p>{own.intro}</p>
-      <div className="proc-bands" role="tablist">
-        {bands.map((one) => (
-          <button key={one} type="button" role="tab" aria-selected={one === band} onClick={() => { setBand(one); setChosenPreset(""); }}>{one.toUpperCase()}</button>
-        ))}
+      <div className="proc-bands">
+        <span className="proc-tabs" role="tablist">
+          {bands.map((one) => (
+            <button key={one} type="button" role="tab" aria-selected={one === band} onClick={() => { setBand(one); setChosenPreset(""); }}>{one.toUpperCase()}</button>
+          ))}
+        </span>
         <span className="proc-channels">
           <span>{own.channel}</span>
           {view.units.filter((one) => one.band === band).map((one) => (

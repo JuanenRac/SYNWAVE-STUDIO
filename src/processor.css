@@ -2,7 +2,7 @@
    Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
    GPL-3.0-or-later - see LICENSE */
 /* The audio processor, as the front of a rack unit; everything takes the tokens of the theme. */
-.proc-bands, .proc-channels, .proc-front, .proc-save { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.proc-bands, .proc-tabs, .proc-channels, .proc-front, .proc-save { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
 .proc-bands { justify-content: space-between; margin-bottom: 0.8rem; }
 .proc-bands button, .proc-front button { margin: 0; }
 .proc-bands [aria-selected="true"], .proc-channels [aria-pressed="true"] { border: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 18%, transparent); }
