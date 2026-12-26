@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Operating system packages (Debian), for an administrator: check, the list of what would change, upgrade in two steps with a warning that the programme may be cut, restart pending and the log of apt.
+
 - Updates: besides the server and Studio, every program of the machine is listed with its installed version and can be searched on GitHub, uploaded (also the analyzer wheel), installed and taken back.
 
 - Live stations: choose the general loudness leveller and the one of each station, see which one levels each, and switch writing ETI and EDI to files on or off; the language list is the one of the station service.

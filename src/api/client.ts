@@ -10,7 +10,7 @@ import type { ChainNetwork } from "../chainNetwork";
 import {
   API_CODES, type Alarm, type Answer, type ApiCode, type Identity, type Reading, type ServerEvent, type Settings, type SystemView,
   type Transaction, type Transmitter,
-  type UpdateComponent, type UpdateView,
+  type UpdateComponent, type UpdateView, type SystemPackagesView,
   type Account, type AuditCheck, type AuditEntry, type BackupDocument, type UserList,
   type LogLine, type ServerInfo, type SystemInfo,
   type ProgrammeFields, type ProgrammePreview, type ProgrammeView, type StoredTimetable, type Timetable,
@@ -496,6 +496,18 @@ export class Client {
 
   revokeInputModule(id: string) {
     return this.order<InputModuleList>(`/api/v1/input-modules/${encodeURIComponent(id)}/revoke`, "modules.revoke", id);
+  }
+
+  systemPackages() {
+    return this.request<SystemPackagesView>("GET", "/api/admin/update/system");
+  }
+
+  systemPackagesCheck() {
+    return this.request<SystemPackagesView>("POST", "/api/admin/update/system/check", {});
+  }
+
+  systemPackagesApply(digest: string, confirmation?: string) {
+    return this.request<SystemPackagesView>("POST", "/api/admin/update/system/apply", { digest, confirm: true, confirmation });
   }
 
   updates() {

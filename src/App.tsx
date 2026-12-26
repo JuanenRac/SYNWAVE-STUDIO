@@ -19,6 +19,7 @@ import { Configuration } from "./views/Configuration";
 import { Dashboard } from "./views/Dashboard";
 import { Help, ScreenHelp } from "./views/Help";
 import { SystemPanel } from "./views/SystemPanel";
+import { SystemPackages } from "./views/SystemPackages";
 import { Login, type Credentials } from "./views/Login";
 import { BroadcastArea } from "./views/BroadcastArea";
 import { InputModules } from "./views/InputModules";
@@ -221,6 +222,7 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected, on
               <>
                 <SystemPanel language={language} text={text} client={client} onRestarted={() => onRejected("restarted")} />
                 <Updates text={text} client={client} />
+                <SystemPackages language={language} text={text} client={client} />
                 <Backup language={language} text={text} client={client} onRestored={onRestored} />
               </>
             ) : state.me?.role === "service" ? <Updates text={text} client={client} /> : <p>{text.updAdminOnly}</p>}
