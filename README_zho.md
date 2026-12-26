@@ -88,6 +88,18 @@ RDS 设置按每位用户所选的四个级别显示（基础、中级、高级�
 </p>
 
 <p align="center">
+  <img src="docs/screenshots/audio-processor.png" alt="音频处理器：输入和输出电平表、监听和所有处理级（模拟信号）" width="90%">
+  <br>
+  <sub>音频处理器：输入和输出电平表、监听和所有处理级（模拟信号）</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/grid.png" alt="节目时间表：一周的虚构节目" width="90%">
+  <br>
+  <sub>节目时间表：一周的虚构节目</sub>
+</p>
+
+<p align="center">
   <img src="docs/screenshots/analyzer-live.png" alt="射频分析仪的实时频谱和瀑布图（模拟信号，电平未校准）" width="90%">
   <br>
   <sub>射频分析仪的实时频谱和瀑布图（模拟信号，电平未校准）</sub>
@@ -340,6 +352,7 @@ npm test
 * **[SYNWAVE-SERVER](https://github.com/JuanenRac/SYNWAVE-SERVER)** - SYNWAVE 的服务器：客户端获取 API、状态和编排功能的唯一入口。
 * **SYNWAVE-STUDIO** (本仓库) - 用于在电脑上配置和操作 SYNWAVE 的 Web 应用。
 * **[SYNWAVE-HMI](https://github.com/JuanenRac/SYNWAVE-HMI)** - 设备的本地控制台，运行在 ESP32-P4 触摸屏上。
+* **[SYNWAVE-HMI-NETWORK](https://github.com/JuanenRac/SYNWAVE-HMI-NETWORK)** - 用于工作台或墙面的独立面板：10.1 英寸 ESP32-P4 触摸屏，可单独运行，通过以太网或 Wi-Fi 连接服务器。
 * **[SYNWAVE-ANDROID](https://github.com/JuanenRac/SYNWAVE-ANDROID)** - 用手机或平板监控和控制 SYNWAVE 的 Android 应用。
 * **[SYNWAVE-IOS](https://github.com/JuanenRac/SYNWAVE-IOS)** - 用于监控和控制 SYNWAVE 的 iPhone 应用，移植自 Android 版。
 * **[SYNWAVE-WATCH-ANDROID](https://github.com/JuanenRac/SYNWAVE-WATCH-ANDROID)** - 在手腕上查看警报和简要状态的 Wear OS 应用。

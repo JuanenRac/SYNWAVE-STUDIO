@@ -88,6 +88,18 @@ RDS 設定は利用者が選ぶ 4 段階（基本、中級、上級、すべて�
 </p>
 
 <p align="center">
+  <img src="docs/screenshots/audio-processor.png" alt="オーディオプロセッサー：入力と出力のメーター、試聴、すべての処理段（模擬信号）" width="90%">
+  <br>
+  <sub>オーディオプロセッサー：入力と出力のメーター、試聴、すべての処理段（模擬信号）</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/grid.png" alt="番組表：架空の番組の1週間" width="90%">
+  <br>
+  <sub>番組表：架空の番組の1週間</sub>
+</p>
+
+<p align="center">
   <img src="docs/screenshots/analyzer-live.png" alt="RF アナライザーのライブスペクトルとウォーターフォール（模擬信号、レベルは未校正）" width="90%">
   <br>
   <sub>RF アナライザーのライブスペクトルとウォーターフォール（模擬信号、レベルは未校正）</sub>
@@ -340,6 +352,7 @@ npm test
 * **[SYNWAVE-SERVER](https://github.com/JuanenRac/SYNWAVE-SERVER)** - SYNWAVE のサーバー。API、状態、オーケストレーションについてクライアントが接続する唯一の窓口です。
 * **SYNWAVE-STUDIO** (このリポジトリ) - コンピューターから SYNWAVE を設定・操作する Web アプリケーションです。
 * **[SYNWAVE-HMI](https://github.com/JuanenRac/SYNWAVE-HMI)** - ESP32-P4 タッチディスプレイ上の、装置のローカル操作卓です。
+* **[SYNWAVE-HMI-NETWORK](https://github.com/JuanenRac/SYNWAVE-HMI-NETWORK)** - 作業台や壁に置く独立型の操作パネルです。10.1 インチの ESP32-P4 タッチスクリーンが単独で動作し、Ethernet または Wi-Fi でサーバーに接続します。
 * **[SYNWAVE-ANDROID](https://github.com/JuanenRac/SYNWAVE-ANDROID)** - スマートフォンやタブレットから SYNWAVE を監視・操作する Android アプリです。
 * **[SYNWAVE-IOS](https://github.com/JuanenRac/SYNWAVE-IOS)** - SYNWAVE を監視・操作する iPhone アプリです。Android 版を移植したものです。
 * **[SYNWAVE-WATCH-ANDROID](https://github.com/JuanenRac/SYNWAVE-WATCH-ANDROID)** - 手首でアラートと簡単な状態を確認する Wear OS アプリです。

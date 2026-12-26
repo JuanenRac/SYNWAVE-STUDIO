@@ -88,6 +88,18 @@ Prises sur le Studio en fonctionnement face à SYNWAVE-SERVER et son sous-systè
 </p>
 
 <p align="center">
+  <img src="docs/screenshots/audio-processor.png" alt="Processeur audio : vumètres d&#x27;entrée et de sortie, écoute et tous les étages (signal simulé)" width="90%">
+  <br>
+  <sub>Processeur audio : vumètres d'entrée et de sortie, écoute et tous les étages (signal simulé)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/grid.png" alt="Grille des horaires : une semaine de programmes inventés" width="90%">
+  <br>
+  <sub>Grille des horaires : une semaine de programmes inventés</sub>
+</p>
+
+<p align="center">
   <img src="docs/screenshots/analyzer-live.png" alt="Spectre et cascade en direct de l&#x27;analyseur RF (signal simulé, niveaux non étalonnés)" width="90%">
   <br>
   <sub>Spectre et cascade en direct de l'analyseur RF (signal simulé, niveaux non étalonnés)</sub>
@@ -340,6 +352,7 @@ Rien n'émet par défaut. L'armement est distinct de la configuration, l'inhibit
 * **[SYNWAVE-SERVER](https://github.com/JuanenRac/SYNWAVE-SERVER)** - Le serveur de SYNWAVE : le point unique auquel les clients s'adressent pour l'API, l'état et l'orchestration.
 * **SYNWAVE-STUDIO** (ce dépôt) - L'application web pour configurer et exploiter SYNWAVE depuis un ordinateur.
 * **[SYNWAVE-HMI](https://github.com/JuanenRac/SYNWAVE-HMI)** - La console locale de l'équipement, sur un écran tactile ESP32-P4.
+* **[SYNWAVE-HMI-NETWORK](https://github.com/JuanenRac/SYNWAVE-HMI-NETWORK)** - Un panneau autonome pour l'établi ou le mur : un écran tactile ESP32-P4 de 10,1 pouces qui fonctionne seul et joint le serveur par Ethernet ou Wi-Fi.
 * **[SYNWAVE-ANDROID](https://github.com/JuanenRac/SYNWAVE-ANDROID)** - L'application Android pour superviser et piloter SYNWAVE depuis un téléphone ou une tablette.
 * **[SYNWAVE-IOS](https://github.com/JuanenRac/SYNWAVE-IOS)** - L'application iPhone pour superviser et piloter SYNWAVE, portage de l'application Android.
 * **[SYNWAVE-WATCH-ANDROID](https://github.com/JuanenRac/SYNWAVE-WATCH-ANDROID)** - L'application Wear OS pour les alertes et un bref résumé de l'état au poignet.
