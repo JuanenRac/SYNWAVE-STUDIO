@@ -19,6 +19,7 @@ import { SPECTRUM_TEXT } from "../spectrumText";
 import { TUNING_TEXT } from "../tuningText";
 import { Analyzer, fold, LIVE_POLL_MS } from "./Analyzer";
 import { NoticeChannels } from "./NoticeChannels";
+import { SimulationScope } from "./Simulated";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -74,7 +75,7 @@ async function render(element: (client: Client) => React.ReactElement, data: Rec
   document.body.append(box);
   root = createRoot(box);
   const client = new Client({ token: "t" }, "http://server.test", transport);
-  await act(async () => root.render(element(client)));
+  await act(async () => root.render(<SimulationScope language="en">{element(client)}</SimulationScope>));
   return { asked, fail: (status: number) => { failing = status; } };
 }
 
@@ -86,13 +87,13 @@ const facts = (name: string) => [...box.querySelectorAll(`[data-facts="${name}"]
 describe("the panel of the RF analyzer", () => {
   it("shows the measurement, marked as synthetic, with a dash for what was not measured", async () => {
     await render(analyzer(), answers());
-    expect(box.querySelector('[data-testid="origin"]')!.textContent).toContain(ANALYZER_TEXT.en.simulated);
+    expect(box.querySelectorAll('[data-testid="simulation-notice"]')).toHaveLength(1);
     expect(box.textContent).toContain("uncalibrated");
     expect(facts("channel").slice(0, 2)).toEqual(["227.360 MHz", "-12.3 dBFS"]);
     expect(facts("channel")[5]).toBe("—");
     expect(box.querySelector('[data-testid="mask-verdict"]')!.textContent).toContain(ANALYZER_TEXT.en.maskExceeded);
     expect(box.querySelectorAll(".plot polyline")).toHaveLength(0);
-    expect(box.querySelector('[data-testid="live-origin"]')!.textContent).toContain(SPECTRUM_TEXT.en.simulated);
+    expect(box.querySelector('[data-testid="live-origin"]')).toBeNull();
     expect(box.querySelector("canvas")!.getAttribute("data-rows")).toBe("2");
     expect(drawn).toBeGreaterThan(100);
     expect(box.querySelector('[data-testid="fm-status"]')!.textContent).toBe(ANALYZER_TEXT.en.status_not_an_fm_frequency);

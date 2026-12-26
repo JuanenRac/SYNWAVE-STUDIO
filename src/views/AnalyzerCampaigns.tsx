@@ -13,6 +13,7 @@ import { Mark } from "./Marks";
 import { MISSING } from "./snapshotParts";
 import { usePolled } from "./usePolled";
 import { Intro } from "./visual/Intro";
+import { Simulated } from "./Simulated";
 
 const object = (value: unknown): Record<string, unknown> => (typeof value === "object" && value !== null && !Array.isArray(value) ? (value as Record<string, unknown>) : {});
 const list = (value: unknown): Record<string, unknown>[] => (Array.isArray(value) ? value.map(object) : []);
@@ -125,7 +126,7 @@ export function AnalyzerCampaigns({ language, text, client, allowed }: { languag
               {runs.map((run) => (
                 <tr key={word(run.id)}>
                   <td>{word(run.campaign)}</td><td>{word(run.started_utc)}</td><td>{word(run.status)}</td><td>{word(run.points)}</td>
-                  <td>{run.simulated === false ? word(run.origin) : <Mark shape="triangle" sign="!" tone="attention" text={own.simulated} />}</td>
+                  <td>{run.simulated === false ? word(run.origin) : <><Simulated />{MISSING}</>}</td>
                   <td>
                     {(["csv", "pdf"] as const).map((format) => (
                       <button key={format} type="button" data-action={`run-${format}`} disabled={busy}

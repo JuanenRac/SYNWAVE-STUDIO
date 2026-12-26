@@ -13,10 +13,11 @@ import type { Area } from "../i18n";
 import { isFresh, shownReading, shownValue } from "../model";
 import type { StudioState } from "../useStudio";
 import { isReal, readingKey } from "../quantities";
-import { Mark, QualityMark } from "./Marks";
+import { QualityMark } from "./Marks";
 import { VISUAL_TEXT } from "../visualText";
 import { DashboardChains } from "./visual/DashboardChains";
 import { Glyph } from "./visual/Glyph";
+import { Simulated } from "./Simulated";
 
 export function Dashboard({ language, text, client, state, now, onChanged, onOpen }: {
   language: Language;
@@ -67,7 +68,7 @@ export function Dashboard({ language, text, client, state, now, onChanged, onOpe
             return (
               <tr key={readingKey(reading)} data-quality={shown.quality}>
                 <td><code>{readingKey(reading)}</code></td>
-                <td className={shown.quality === "VALID" ? undefined : "old"}>{value === null ? "—" : `${value} ${reading.unit}`}{value !== null && !isReal(reading) && <> <Mark shape="triangle" sign="!" tone="attention" text={text.simulatedReading} /></>}</td>
+                <td className={shown.quality === "VALID" ? undefined : "old"}>{value === null ? "—" : `${value} ${reading.unit}`}<Simulated when={value !== null && !isReal(reading)} /></td>
                 <td><QualityMark quality={shown.quality} text={label(text, "q", shown.quality)} /></td>
                 <td>{shown.ageMs === null || !Number.isFinite(shown.ageMs) ? "—" : `${Math.round(shown.ageMs / 1000)} s`}</td>
               </tr>

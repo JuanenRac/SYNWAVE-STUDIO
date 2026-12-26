@@ -9,10 +9,10 @@ import type { DabChain } from "../api/types";
 import { CHAIN_TEXT, type ChainTexts } from "../chainText";
 import { dbfsOfSample } from "../dabAudio";
 import type { Language, Texts } from "../i18n";
-import { Mark } from "./Marks";
 import { Facts, Level, MISSING } from "./snapshotParts";
 import { NETWORK_TEXT } from "../networkText";
 import { Intro } from "./visual/Intro";
+import { Simulated } from "./Simulated";
 
 const LINKS = ["ok", "stale", "unreadable", "invalid"] as const;
 
@@ -36,7 +36,7 @@ export function DabChainCard({ language, text, chain, old }: { language: Languag
     <article className="channel" data-testid="chain" data-link={old ? "old" : link}>
       <p className="row">
         <strong>{own.title}</strong>
-        <span data-testid="simulated"><Mark shape="triangle" sign="!" tone="attention" text={text.simulatedReading} /></span>
+        <Simulated />
       </p>
       <Intro language={language}>{own.intro}</Intro>
       <Facts name="chain" rows={[

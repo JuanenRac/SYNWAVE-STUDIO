@@ -38,7 +38,6 @@ ul.chips li { padding: 0.2rem 0.7rem; border: 1px solid color-mix(in srgb, var(-
 .chain { margin: 0 0 1rem; padding: 0.9rem 1rem; background: var(--surface); border: 1px solid color-mix(in srgb, var(--line) 60%, transparent); border-radius: 14px; }
 .chain header { position: static; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.9rem; padding: 0 0 0.6rem; border: 0; background: none; }
 .chain h3 { margin: 0; font-size: 0.95rem; }
-.chain-sim { padding: 0 0.5rem; border: 1px dashed var(--strong); border-radius: 4px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; }
 .chain-note { color: var(--muted); font-size: 0.85rem; }
 .chain ol { display: flex; flex-wrap: wrap; gap: 0.6rem 1.2rem; margin: 0; padding: 0; list-style: none; }
 .chain li { position: relative; display: flex; flex: 1 1 6.8rem; min-width: 0; }

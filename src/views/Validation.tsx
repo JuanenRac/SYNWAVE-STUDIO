@@ -12,6 +12,7 @@ import { LINK_TEXT } from "../linkText";
 import { Mark, type Shape } from "./Marks";
 import { useAsked } from "./useAsked";
 import { Ring } from "./visual/Ring";
+import { Simulated } from "./Simulated";
 
 const RESULT: Record<RuleResult, { shape: Shape; sign: string; tone: "plain" | "attention" | "alarm" }> = {
   PASS: { shape: "circle", sign: "✓", tone: "plain" },
@@ -38,7 +39,7 @@ export function Validation({ language, text, client }: { language: Language; tex
       {data && (
         <>
           <p role="status"><strong>{data.ready ? own.ready : own.notReady}</strong>{data.can_arm ? ` · ${own.canArm}` : ""}</p>
-          {data.simulated && <p className="hint">{own.simulated}</p>}
+          <Simulated when={data.simulated === true} />
           <div className="rings">
             <Ring label={label(text, "result", "PASS")} caption={label(text, "result", "PASS")} tone={data.checks.some((check) => check.result === "BLOCK") ? "alarm" : "accent"}
               share={data.checks.length === 0 ? null : data.checks.filter((check) => check.result === "PASS").length / data.checks.length}

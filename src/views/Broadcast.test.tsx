@@ -16,6 +16,7 @@ import { BROADCAST_TEXT } from "../broadcastText";
 import { LANGUAGE_NAMES, TEXT, type Language } from "../i18n";
 import { Dab } from "./Dab";
 import { Fm } from "./Fm";
+import { SimulationScope } from "./Simulated";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -58,7 +59,7 @@ async function render(panel: "fm" | "dab", channels: unknown[], language: Langua
   root = createRoot(box);
   const View = panel === "fm" ? Fm : Dab;
   const client = new Client({ token: "t" }, "http://server.test", transport);
-  await act(async () => root.render(<View language={language} text={TEXT[language]} client={client} />));
+  await act(async () => root.render(<SimulationScope language={language}><View language={language} text={TEXT[language]} client={client} /></SimulationScope>));
   return { fail: () => { failing = true; } };
 }
 const facts = (name: string) => [...box.querySelectorAll(`[data-facts="${name}"] dd`)].map((item) => item.textContent);
@@ -66,7 +67,7 @@ const facts = (name: string) => [...box.querySelectorAll(`[data-facts="${name}"]
 describe("the FM panel", () => {
   it("marks what is simulated and writes a dash for what is missing", async () => {
     await render("fm", [fm]);
-    expect(box.querySelector('[data-testid="simulated"]')!.textContent).toContain(TEXT.en.simulatedReading);
+    expect(box.querySelectorAll('[data-testid="simulation-notice"]')).toHaveLength(1);
     expect(facts("carrier")).toEqual(["100.50 MHz", "No"]);
     expect([...box.querySelectorAll('[data-testid="level-value"]')].map((item) => item.textContent)).toEqual(["-12 dBFS", "—"]);
     expect(box.querySelectorAll('[data-testid="vu"]')).toHaveLength(1);
@@ -80,7 +81,7 @@ describe("the FM panel", () => {
 
   it("shows no figure of a snapshot without quality", async () => {
     await render("fm", [{ ...fm, quality: "UNAVAILABLE", origin: "HARDWARE" }]);
-    expect(box.querySelector('[data-testid="simulated"]')).toBeNull();
+    expect(box.querySelector('[data-testid="simulation-notice"]')).toBeNull();
     expect(facts("mpx").every((value) => value === "—")).toBe(true);
     expect(box.querySelector(".spectrum")).toBeNull();
     expect(box.querySelector("meter")).toBeNull();
@@ -112,7 +113,7 @@ describe("the DAB panel", () => {
     expect(box.querySelector('[data-testid="services"] [data-sid="4FF1"]')!.textContent).toContain("-14 / — dBFS");
     expect(facts("eti")).toEqual(["Yes", "10", "6144", "10", "2", "0", "0"]);
     expect(facts("edi")).toEqual(["No", "—", "—", "—", "—", "—", "—", "—"]);
-    expect(box.querySelector('[data-testid="simulated"]')).not.toBeNull();
+    expect(box.querySelectorAll('[data-testid="simulation-notice"]')).toHaveLength(1);
   });
 
   it("is written in the eight languages without an empty text", async () => {
@@ -138,11 +139,11 @@ describe("the DAB chain card", () => {
     expect(box.querySelector('[data-testid="chain"]')).toBeNull();
   });
 
-  it("shows the ensemble, sub-channels, frames, restarts and age, marked as simulated", async () => {
+  it("shows the ensemble, sub-channels, frames, restarts and age, told by the one notice", async () => {
     await render("dab", [dab], "en", 200, { chain });
     expect(facts("chain")).toEqual(["Current", "1.5 s", "Running", "Laboratory", "—", "4FFF", "500", "3", "0", "0"]);
     expect(box.querySelector('[data-testid="chain-subchannels"] tbody tr')!.textContent).toBe("1Silence64Data arriving0—");
-    expect(box.querySelector('[data-testid="chain"] [data-testid="simulated"]')).not.toBeNull();
+    expect(box.querySelectorAll('[data-testid="simulation-notice"]')).toHaveLength(1);
   });
 
   it("shows the destinations, the live changes and the encoder levels only when they are reported", async () => {

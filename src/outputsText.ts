@@ -34,7 +34,7 @@ export interface OutputsTexts {
 
 export const OUTPUTS_TEXT: Record<Language, OutputsTexts> = {
   en: {
-    intro: "All outputs: 8 FM and 4 DAB multiplexes, each switched on or off. Everything is simulated; nothing is transmitted.",
+    intro: "All outputs: 8 FM and 4 DAB multiplexes, each switched on or off.",
     fm: "FM stations",
     dab: "DAB multiplexes",
     on: "On",
@@ -59,7 +59,7 @@ export const OUTPUTS_TEXT: Record<Language, OutputsTexts> = {
     tooOld: "This server has no overview of the outputs; update it.",
   },
   es: {
-    intro: "Todas las salidas: 8 FM y 4 múltiplex DAB, cada una se activa o desactiva. Todo es simulado; no se emite nada.",
+    intro: "Todas las salidas: 8 FM y 4 múltiplex DAB, cada una se activa o desactiva.",
     fm: "Emisoras FM",
     dab: "Múltiplex DAB",
     on: "Activa",
@@ -84,7 +84,7 @@ export const OUTPUTS_TEXT: Record<Language, OutputsTexts> = {
     tooOld: "Este servidor no tiene la vista de salidas; actualízalo.",
   },
   de: {
-    intro: "Alle Ausgänge: 8 UKW und 4 DAB-Multiplexe, jeder ein- oder ausschaltbar. Alles ist simuliert; nichts wird gesendet.",
+    intro: "Alle Ausgänge: 8 UKW und 4 DAB-Multiplexe, jeder ein- oder ausschaltbar.",
     fm: "UKW-Sender",
     dab: "DAB-Multiplexe",
     on: "Ein",
@@ -109,7 +109,7 @@ export const OUTPUTS_TEXT: Record<Language, OutputsTexts> = {
     tooOld: "Dieser Server hat keine Übersicht der Ausgänge; bitte aktualisieren.",
   },
   fr: {
-    intro: "Toutes les sorties : 8 FM et 4 multiplex DAB, chacune activable ou non. Tout est simulé ; rien n'est émis.",
+    intro: "Toutes les sorties : 8 FM et 4 multiplex DAB, chacune activable ou non.",
     fm: "Stations FM",
     dab: "Multiplex DAB",
     on: "Activée",
@@ -134,7 +134,7 @@ export const OUTPUTS_TEXT: Record<Language, OutputsTexts> = {
     tooOld: "Ce serveur n'a pas de vue des sorties ; mettez-le à jour.",
   },
   it: {
-    intro: "Tutte le uscite: 8 FM e 4 multiplex DAB, ognuna attivabile o no. Tutto è simulato; non viene trasmesso nulla.",
+    intro: "Tutte le uscite: 8 FM e 4 multiplex DAB, ognuna attivabile o no.",
     fm: "Stazioni FM",
     dab: "Multiplex DAB",
     on: "Attiva",
@@ -159,7 +159,7 @@ export const OUTPUTS_TEXT: Record<Language, OutputsTexts> = {
     tooOld: "Questo server non ha la vista delle uscite; aggiornalo.",
   },
   ja: {
-    intro: "すべての出力: FM 8 局と DAB マルチプレックス 4 系統を個別にオン/オフできます。すべて模擬で、何も送信しません。",
+    intro: "すべての出力: FM 8 局と DAB マルチプレックス 4 系統を個別にオン/オフできます。",
     fm: "FM 局",
     dab: "DAB マルチプレックス",
     on: "オン",
@@ -184,7 +184,7 @@ export const OUTPUTS_TEXT: Record<Language, OutputsTexts> = {
     tooOld: "このサーバーには出力の一覧がありません。更新してください。",
   },
   zh: {
-    intro: "全部输出：8 个调频电台和 4 个 DAB 复用，可分别开启或关闭。全部为模拟，不发射任何信号。",
+    intro: "全部输出：8 个调频电台和 4 个 DAB 复用，可分别开启或关闭。",
     fm: "调频电台",
     dab: "DAB 复用",
     on: "开启",
@@ -209,7 +209,7 @@ export const OUTPUTS_TEXT: Record<Language, OutputsTexts> = {
     tooOld: "此服务器没有输出总览，请更新。",
   },
   pt: {
-    intro: "Todas as saídas: 8 FM e 4 multiplex DAB, cada uma ativada ou desativada. Tudo é simulado; nada é emitido.",
+    intro: "Todas as saídas: 8 FM e 4 multiplex DAB, cada uma ativada ou desativada.",
     fm: "Estações FM",
     dab: "Multiplex DAB",
     on: "Ativa",

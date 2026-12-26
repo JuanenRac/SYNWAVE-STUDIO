@@ -19,6 +19,7 @@ import { Glyph, type GlyphName } from "./visual/Glyph";
 import { Intro } from "./visual/Intro";
 import { Panel } from "./visual/Panel";
 import { Steps } from "./visual/Steps";
+import { Simulated } from "./Simulated";
 
 export const CONTINUITY_POLL_MS = 3000;
 
@@ -120,7 +121,7 @@ export function Continuity({ language, text, client, me, onOpen }: {
       ) : (
         <>
           <p className="row">
-            {view.simulated && <Mark shape="triangle" sign="!" tone="attention" text={text.simulatedReading} />}
+            <Simulated when={view.simulated} />
             {!view.available && <span role="status">{own.noSupervisor}</span>}
             {view.available && view.link !== "ok" && <span role="status">{own.noAnswer}</span>}
           </p>
@@ -131,7 +132,7 @@ export function Continuity({ language, text, client, me, onOpen }: {
             <Offer own={own} id="standby" title={own.standby} glyph="swap" offer={view.standby} language={language} view={view} me={me} onOpen={onOpen} />
           </div>
           {view.was_on_air_at_cut === true && <p data-testid="was-on-air"><Mark shape="circle" sign="✓" text={own.wasOnAir} /></p>}
-          <ChainDiagram language={language} title={own.peers} simulated={view.simulated ? text.simulatedReading : undefined} nodes={[
+          <ChainDiagram language={language} title={own.peers} simulated={view.simulated} nodes={[
             {
               id: "this", glyph: "server", name: own.thisUnit, figure: view.peer.sends ? truth(view.peer.sent_ok) : "—", state: view.link === "ok" ? "ok" : "none",
               rows: [[own.sends, truth(view.peer.sends)], [own.sentOk, truth(view.peer.sent_ok)]],

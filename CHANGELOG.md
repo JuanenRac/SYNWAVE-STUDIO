@@ -18,6 +18,7 @@ All notable changes to this project are documented here.
 - Emission screen: the path browser, server, unit and destination as a diagram, and the time left of an arming as a ring.
 - RDS: the plan of the additional carriers of RDS2 is set and shown in the complete profile, with the order text an encoder would be given. Off as shipped, simulation only; shown when the server has it.
 - RDS data sources: a TCP line source and the filters that remove text in brackets, ignore short items and hide an item by a word. Shown when the server has them.
+- One notice of simulation, in a corner of every page, shown only while something does not come from hardware. It replaces the labels, chips and sentences about simulation repeated across the screens, in the eight languages; saved files still say it.
 
 ## [0.1.4] - Visual pages and emergency warning from the browser
 

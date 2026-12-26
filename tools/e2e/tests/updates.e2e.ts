@@ -18,7 +18,7 @@ test("a signed package is checked, installed only after confirming, and can be u
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
   await page.locator('nav button[data-area="maintenance"]').click();
   const updates = page.getByTestId("updates");
-  await expect(updates.getByText("Simulated update: nothing on the disk changes.")).toBeVisible();
+  await expect(updates.getByText("The update is only rehearsed: nothing on the disk changes.")).toBeVisible();
 
   // A server that asks twice answers with a second question; an older one does it at once.
   const confirmAgain = async (done: import("@playwright/test").Locator) => {

@@ -20,6 +20,7 @@ import { LevelCeilingPanel } from "./LevelCeilingPanel";
 import { MuteMark, OrderMark, RfMark } from "./Marks";
 import { VISUAL_TEXT } from "../visualText";
 import { Steps } from "./visual/Steps";
+import { Simulated } from "./Simulated";
 
 /** Whether the server takes arm and activate. */
 type Switch = "ON" | "OFF" | "TOO_OLD" | "UNKNOWN";
@@ -103,7 +104,7 @@ export function Emission({ language, text, client, state, now, onChanged }: {
   return (
     <section data-testid="emission">
       <h1>{own.title}</h1>
-      <p><strong>{own.simulated}</strong> {own.intro}</p>
+      <p>{own.intro}</p>
       {!fresh && <p role="alert" className="problem">{text.notFresh}</p>}
       {arming === "OFF" && <p role="status" data-testid="arming-off">{own.off}</p>}
       {arming === "TOO_OLD" && <p role="status">{own.tooOld}</p>}
@@ -115,7 +116,7 @@ export function Emission({ language, text, client, state, now, onChanged }: {
           { id: "armed", glyph: "power", name: VISUAL_TEXT[language].stepArmed },
           { id: "onAir", glyph: "transmitter", name: VISUAL_TEXT[language].stepOnAir },
         ]} />
-      <ChainDiagram language={language} title={SCREENS_TEXT[language].path} simulated={text.simulatedReading} nodes={[
+      <ChainDiagram language={language} title={SCREENS_TEXT[language].path} simulated nodes={[
         { id: "browser", glyph: "browser", name: VISUAL_TEXT[language].browser, figure: may(state.me, "arm") ? own.arm : "—", state: state.offline ? "warn" : "ok", rows: [[text.role, state.me ? label(text, "role", state.me.role) : "—"]] },
         { id: "server", glyph: "server", name: VISUAL_TEXT[language].server, figure: fresh ? VISUAL_TEXT[language].ok : "—", state: fresh ? "ok" : "none", rows: [[own.generation, fresh && state.system ? String(state.system.config_generation) : "—"]] },
         {
@@ -181,7 +182,8 @@ export function Emission({ language, text, client, state, now, onChanged }: {
             <Ring share={longest > 0 ? left / longest : null} figure={String(left)} label={`${SCREENS_TEXT[language].left}: ${left}`} caption={SCREENS_TEXT[language].left} />
           )}
           <dl className="facts" data-testid="arm-summary">
-            <div><dt>{own.mode}</dt><dd>{label(own, "mode", arm.summary.mode)}</dd></div>
+            <Simulated when={arm.summary.mode === "SIMULATION"} />
+            {arm.summary.mode !== "SIMULATION" && <div><dt>{own.mode}</dt><dd>{label(own, "mode", arm.summary.mode)}</dd></div>}
             <div><dt>{own.destination}</dt><dd>{label(own, "dest", arm.summary.destination)}</dd></div>
             <div><dt>{own.generation}</dt><dd>{arm.summary.config_generation}</dd></div>
             <div><dt>{own.warnings}</dt><dd>{arm.summary.warnings.length === 0 ? own.none : <code>{arm.summary.warnings.join(" ")}</code>}</dd></div>

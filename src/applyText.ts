@@ -9,7 +9,7 @@ import type { Language } from "./i18n";
 
 const en = {
   title: "Apply to the equipment",
-  intro: "Sends this multiplex to the DAB chain service of the server computer, which checks it, starts again with it and goes back by itself if it does not run. Simulation: nothing is transmitted.",
+  intro: "Sends this multiplex to the DAB chain service of the server computer, which checks it, starts again with it and goes back by itself if it does not run.",
   apply: "Apply this multiplex", revert: "Go back to the previous one",
   applyConfirm: "Apply this multiplex to the equipment? The DAB outputs stop for a moment.",
   revertConfirm: "Go back to the configuration that ran before? The DAB outputs stop for a moment.",
@@ -24,7 +24,7 @@ export type ApplyTexts = typeof en;
 
 const es: ApplyTexts = {
   title: "Aplicar al equipo",
-  intro: "Envía este múltiplex al servicio de la cadena DAB del equipo del servidor, que lo comprueba, arranca de nuevo con él y vuelve solo al anterior si no funciona. Simulación: no se emite nada.",
+  intro: "Envía este múltiplex al servicio de la cadena DAB del equipo del servidor, que lo comprueba, arranca de nuevo con él y vuelve solo al anterior si no funciona.",
   apply: "Aplicar este múltiplex", revert: "Volver al anterior",
   applyConfirm: "¿Aplicar este múltiplex al equipo? Las salidas DAB se paran un momento.",
   revertConfirm: "¿Volver a la configuración que funcionaba antes? Las salidas DAB se paran un momento.",
@@ -37,7 +37,7 @@ const es: ApplyTexts = {
 
 const de: ApplyTexts = {
   title: "Auf das Gerät anwenden",
-  intro: "Sendet diesen Multiplex an den DAB-Kettendienst des Serverrechners. Er prüft ihn, startet damit neu und kehrt selbst zum vorigen zurück, wenn er nicht läuft. Simulation: es wird nichts ausgesendet.",
+  intro: "Sendet diesen Multiplex an den DAB-Kettendienst des Serverrechners. Er prüft ihn, startet damit neu und kehrt selbst zum vorigen zurück, wenn er nicht läuft.",
   apply: "Diesen Multiplex anwenden", revert: "Zum vorigen zurück",
   applyConfirm: "Diesen Multiplex auf das Gerät anwenden? Die DAB-Ausgänge halten kurz an.",
   revertConfirm: "Zur vorher laufenden Konfiguration zurückkehren? Die DAB-Ausgänge halten kurz an.",
@@ -50,7 +50,7 @@ const de: ApplyTexts = {
 
 const fr: ApplyTexts = {
   title: "Appliquer à l'équipement",
-  intro: "Envoie ce multiplex au service de la chaîne DAB de l'ordinateur du serveur, qui le vérifie, redémarre avec lui et revient seul au précédent s'il ne fonctionne pas. Simulation : rien n'est émis.",
+  intro: "Envoie ce multiplex au service de la chaîne DAB de l'ordinateur du serveur, qui le vérifie, redémarre avec lui et revient seul au précédent s'il ne fonctionne pas.",
   apply: "Appliquer ce multiplex", revert: "Revenir au précédent",
   applyConfirm: "Appliquer ce multiplex à l'équipement ? Les sorties DAB s'arrêtent un instant.",
   revertConfirm: "Revenir à la configuration qui fonctionnait avant ? Les sorties DAB s'arrêtent un instant.",
@@ -63,7 +63,7 @@ const fr: ApplyTexts = {
 
 const it: ApplyTexts = {
   title: "Applica all'apparato",
-  intro: "Invia questo multiplex al servizio della catena DAB del computer del server, che lo controlla, riparte con esso e torna da solo al precedente se non funziona. Simulazione: non si trasmette nulla.",
+  intro: "Invia questo multiplex al servizio della catena DAB del computer del server, che lo controlla, riparte con esso e torna da solo al precedente se non funziona.",
   apply: "Applica questo multiplex", revert: "Torna al precedente",
   applyConfirm: "Applicare questo multiplex all'apparato? Le uscite DAB si fermano un momento.",
   revertConfirm: "Tornare alla configurazione che funzionava prima? Le uscite DAB si fermano un momento.",
@@ -76,7 +76,7 @@ const it: ApplyTexts = {
 
 const ja: ApplyTexts = {
   title: "装置に適用",
-  intro: "このマルチプレックスをサーバー機の DAB チェーンサービスに送ります。サービスは内容を確認して再起動し、動かない場合は自動で前の設定に戻します。シミュレーションであり、何も送信されません。",
+  intro: "このマルチプレックスをサーバー機の DAB チェーンサービスに送ります。サービスは内容を確認して再起動し、動かない場合は自動で前の設定に戻します。",
   apply: "このマルチプレックスを適用", revert: "前の設定に戻す",
   applyConfirm: "このマルチプレックスを装置に適用しますか？DAB 出力は一時的に止まります。",
   revertConfirm: "直前に動いていた設定に戻しますか？DAB 出力は一時的に止まります。",
@@ -89,7 +89,7 @@ const ja: ApplyTexts = {
 
 const zh: ApplyTexts = {
   title: "应用到设备",
-  intro: "将此复用发送给服务器计算机上的 DAB 链服务。服务先检查，再用它重新启动；若无法运行会自动退回上一个配置。仅为模拟：不发射任何信号。",
+  intro: "将此复用发送给服务器计算机上的 DAB 链服务。服务先检查，再用它重新启动；若无法运行会自动退回上一个配置。",
   apply: "应用此复用", revert: "退回上一个",
   applyConfirm: "要将此复用应用到设备吗？DAB 输出会短暂停止。",
   revertConfirm: "要退回此前运行的配置吗？DAB 输出会短暂停止。",
@@ -102,7 +102,7 @@ const zh: ApplyTexts = {
 
 const pt: ApplyTexts = {
   title: "Aplicar ao equipamento",
-  intro: "Envia este multiplex ao serviço da cadeia DAB do computador do servidor, que o verifica, arranca de novo com ele e volta sozinho ao anterior se não funcionar. Simulação: nada é emitido.",
+  intro: "Envia este multiplex ao serviço da cadeia DAB do computador do servidor, que o verifica, arranca de novo com ele e volta sozinho ao anterior se não funcionar.",
   apply: "Aplicar este multiplex", revert: "Voltar ao anterior",
   applyConfirm: "Aplicar este multiplex ao equipamento? As saídas DAB param por um momento.",
   revertConfirm: "Voltar à configuração que funcionava antes? As saídas DAB param por um momento.",

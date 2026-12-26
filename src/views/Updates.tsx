@@ -12,6 +12,7 @@ import { ApiFailure, type Client } from "../api/client";
 import type { UpdateComponent, UpdateView } from "../api/types";
 import { label, type Texts } from "../i18n";
 import { Intro } from "./visual/Intro";
+import { Simulated } from "./Simulated";
 
 /** The reason the server gives for a refusal, or the code when it gives none. */
 function problem(text: Texts, failure: unknown): string {
@@ -75,7 +76,7 @@ export function Updates({ text, client }: { text: Texts; client: Client }) {
       {error && <p role="alert" className="problem">{error}</p>}
       {view && (
         <>
-          {view.simulated && <p>{text.updSimulated}</p>}
+          {view.simulated && <p><Simulated />{text.updSimulated}</p>}
           {!view.upload && !view.github && <p data-testid="updates-off">{text.updOff}</p>}
           {(view.upload || view.github) && !view.key_configured && <p className="problem">{text.upd_no_key}</p>}
           <ul>

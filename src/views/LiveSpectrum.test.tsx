@@ -191,10 +191,12 @@ describe("the live spectrum", () => {
     expect(written).toContain(SPECTRUM_TEXT.en.simulated.toUpperCase());
   });
 
-  it("writes the origin on the picture in the eight languages, and nothing over received data", () => {
+  it("writes the origin on the saved picture only, in the eight languages, and nothing over received data", () => {
     for (const language of Object.keys(LANGUAGE_NAMES) as Language[]) {
       written = [];
       show(1, quiet, true, language);
+      expect(written).not.toContain(SPECTRUM_TEXT[language].simulated.toUpperCase());
+      press('[data-action="export-png"]');
       expect(written).toContain(SPECTRUM_TEXT[language].simulated.toUpperCase());
     }
     written = [];

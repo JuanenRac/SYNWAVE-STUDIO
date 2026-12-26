@@ -25,7 +25,6 @@
 .ins-state[data-state="audio"]::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: var(--ins-ok); box-shadow: 0 0 7px var(--ins-ok); }
 .ins-state[data-state="silent"] { color: var(--ins-warn); }
 .ins-badge { padding: 0 7px; border-radius: 4px; font-size: 0.62rem; font-weight: 800; letter-spacing: 0.1em; line-height: 1.5; text-transform: uppercase; }
-.ins-badge[data-kind="sim"] { border: 1px dashed var(--ins-warn); color: var(--ins-warn); }
 .ins-badge[data-kind="clip"] { background: var(--ins-over); color: #fff; box-shadow: 0 0 9px var(--ins-over); }
 .ins-meter button.ins-switch { min-height: 0; margin: 0; padding: 1px 8px; border: 1px solid #454c58; border-radius: 4px; background: transparent; color: var(--ins-ink); font-size: 0.62rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
 .ins-meter button.ins-switch[aria-pressed="true"] { border-color: #8c96a5; color: #fff; }

@@ -16,6 +16,7 @@ import { SecretInput } from "./SecretInput";
 import { Facts, MISSING } from "./snapshotParts";
 import { usePolled } from "./usePolled";
 import { Intro } from "./visual/Intro";
+import { Simulated } from "./Simulated";
 
 /** What is being asked for: to switch this Studio on, to launch or to end. */
 type Question = "allow" | "start" | "stop";
@@ -88,7 +89,7 @@ export function EwsPanel({ language, text, client, allowed }: { language: Langua
         {active ? <Mark shape="octagon" sign="×" tone="alarm" text={own.ewsActive} />
           : <Mark shape={data.enabled ? "circle" : "dashed"} sign={data.enabled ? "✓" : "…"} text={data.enabled ? own.ewsIdle : own.ewsDisabled} />}
       </p>
-      {data.simulated === true && <p><Mark shape="triangle" sign="!" tone="attention" text={own.simulated} /></p>}
+      <Simulated when={data.simulated === true} />
       {active && (
         <Facts name="ews" rows={[
           [own.ewsBy, data.actor ?? MISSING], [own.ewsUntil, typeof data.until === "string" ? new Date(data.until).toLocaleString(language) : MISSING],

@@ -13,6 +13,7 @@ import { still, token, useCanvas, type Surface } from "./canvas";
 import { dial, segments } from "./paint";
 import { chooseVuReference, showNeedles, useNeedles, useVuReference } from "./preferences";
 import { meterWords, type MeterWords } from "./words";
+import { Simulated } from "../views/Simulated";
 
 /** Readings that are not renewed for this long are not shown as current. */
 export const STALE_AFTER_MS = 5000;
@@ -181,7 +182,6 @@ export function LevelMeter({ channels, words: own, stamp, intervalMs, staleAfter
       {!compact && (
         <div className="ins-head">
           <span className="ins-state" data-state={state}>{state === "none" ? words.noData : state === "silent" ? words.silence : words.measured}</span>
-          {simulated && <span className="ins-badge" data-kind="sim">{words.simulated}</span>}
           {clipped && <span className="ins-badge" data-kind="clip">{words.clip}</span>}
           {needles && (
             <label className="ins-reference">0 VU =
@@ -214,7 +214,7 @@ export function LevelMeter({ channels, words: own, stamp, intervalMs, staleAfter
         </div>
       </div>
       {compact && state !== "audio" && <span className="ins-state" data-state={state}>{state === "none" ? words.noData : words.silence}</span>}
-      {compact && simulated && <span className="ins-badge" data-kind="sim">{words.simulated}</span>}
+      <Simulated when={simulated} />
     </div>
   );
 }

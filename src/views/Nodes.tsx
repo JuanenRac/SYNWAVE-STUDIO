@@ -14,6 +14,7 @@ import { NODE_TEXT, type NodeTexts } from "../nodeText";
 import { Mark } from "./Marks";
 import { Intro } from "./visual/Intro";
 import { Glyph } from "./visual/Glyph";
+import { Simulated } from "./Simulated";
 
 export const NODES_POLL_MS = 3000;
 
@@ -96,7 +97,7 @@ export function Nodes({ language, text, client, me }: { language: Language; text
       {missing && <p role="alert" className="problem">{own.tooOld}</p>}
       {old && <p role="status">{text.notFresh}</p>}
       {error && <p role="alert" className="problem">{error}</p>}
-      {list?.simulated && <p><Mark shape="triangle" sign="!" tone="attention" text={text.simulated} /></p>}
+      <Simulated when={list?.simulated === true} />
       {list && <p data-testid="nodes-summary">{fill(own.summary, enrolled.filter((node) => node.status === "online").length, enrolled.length, nodes.length - enrolled.length)}</p>}
       {list && !administrator && <p className="hint">{own.adminOnly}</p>}
       {asked && (

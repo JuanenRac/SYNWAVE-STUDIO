@@ -16,6 +16,7 @@ import { glanceFigure } from "./Glance";
 import { useTrend } from "../useTrend";
 import { readingKey } from "../quantities";
 import { VISUAL_TEXT } from "../visualText";
+import { Simulated } from "./Simulated";
 
 /** The figures received while the page is open, as a line; fewer than two draw nothing. */
 function Spark({ points, label: name }: { points: number[]; label: string }) {
@@ -46,15 +47,15 @@ export function Hero({ language, text, state, fresh, now, onOpen }: {
     const found = state.readings.find((item) => item.metric_id === metric);
     const value = found ? shownValue(shownReading(found, since)) : null;
     return value === null || !found
-      ? { value: "—", note: "" }
-      : { value: Object.values(glanceFigure(value, found.unit)).join(" "), note: isReal(found) ? "" : own.simulated };
+      ? { value: "—", note: "", simulated: false }
+      : { value: Object.values(glanceFigure(value, found.unit)).join(" "), note: "", simulated: !isReal(found) };
   };
   const trend = useTrend(state.readings, state.readingsAt);
   const history = (metric: string) => {
     const found = state.readings.find((item) => item.metric_id === metric);
     return found ? (trend.get(readingKey(found)) ?? []).filter((point): point is number => point !== null) : [];
   };
-  const tiles: { area: Area; name: string; value: string; note: string; alarm?: boolean; metric?: string }[] = [
+  const tiles: { area: Area; name: string; value: string; note: string; simulated?: boolean; alarm?: boolean; metric?: string }[] = [
     { area: "alarms", name: text.alarms, value: String(active), note: active === 0 ? own.noAlarms : own.activeNow, alarm: active > 0 },
     { area: "pa", name: own.forward, metric: "pa.forward_power", ...reading("pa.forward_power") },
     { area: "fm", name: own.deviation, metric: "fm.deviation_peak", ...reading("fm.deviation_peak") },
@@ -75,6 +76,7 @@ export function Hero({ language, text, state, fresh, now, onOpen }: {
           <strong>{transmitter ? label(text, "tx", transmitter.state) : "—"}</strong>
         </div>
       </section>
+      <Simulated when={tiles.some((tile) => tile.simulated)} />
       <div className="metric-strip">
         {tiles.map((tile, index) => (
           <button key={index} type="button" className="metric" data-alarm={tile.alarm || undefined} onClick={() => onOpen?.(tile.area)}>

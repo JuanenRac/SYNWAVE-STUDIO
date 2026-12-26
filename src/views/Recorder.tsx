@@ -18,6 +18,7 @@ import { Glyph } from "./visual/Glyph";
 import { Intro } from "./visual/Intro";
 import { Panel } from "./visual/Panel";
 import { Tile, Tiles } from "./visual/Tile";
+import { Simulated } from "./Simulated";
 
 export const RECORDER_POLL_MS = 5000;
 const PERIODS = [["h1", 1], ["h6", 6], ["h24", 24], ["d7", 168]] as const;
@@ -301,7 +302,7 @@ function BlackBox({ own, language, text, client, me }: { own: EquipmentTexts; la
                   <p><span className="hint">{own.written}</span> <time>{new Date(capture.written_at).toLocaleString(language)}</time></p>
                   <p className="row">
                     <span>{bytesText(capture.bytes)}</span>
-                    {capture.simulated !== false && <Mark shape="triangle" sign="!" tone="attention" text={own.simulated} />}
+                    <Simulated when={capture.simulated !== false} />
                     {capture.complete === false && <Mark shape="diamond" sign="×" tone="attention" text={own.incomplete} />}
                     {capture.kept && <Mark shape="circle" sign="✓" text={own.keptWord} />}
                   </p>
