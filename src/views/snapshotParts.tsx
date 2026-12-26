@@ -9,7 +9,8 @@ import type { ReactNode } from "react";
 import type { BroadcastTexts } from "../broadcastText";
 import type { Quality } from "../api/types";
 import { label, type Texts } from "../i18n";
-import { Mark, QualityMark } from "./Marks";
+import { QualityMark } from "./Marks";
+import { Simulated } from "./Simulated";
 
 export const MISSING = "—";
 
@@ -37,7 +38,7 @@ export function SnapshotHead({ text, title, quality, origin }: { text: Texts; ti
     <p className="row">
       <strong>{title}</strong>
       <QualityMark quality={quality} text={label(text, "q", quality)} />
-      {origin !== "HARDWARE" && <span data-testid="simulated"><Mark shape="triangle" sign="!" tone="attention" text={text.simulatedReading} /></span>}
+      <Simulated when={origin !== "HARDWARE"} />
     </p>
   );
 }

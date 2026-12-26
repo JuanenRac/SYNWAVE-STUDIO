@@ -170,7 +170,15 @@ export interface RdsExtra {
   presets: { name: string; settings: RdsPresetSettings }[];
 }
 
+/** The plan of the additional carriers of RDS2; simulation only. */
+export interface Rds2Plan { on: boolean; levels_khz: number[] }
+export interface Rds2View {
+  simulated: boolean; applied: boolean; capability: string; total_khz: number; order: string;
+  carriers: { number: number; khz: number; level_khz: number }[];
+}
 export interface RdsSettings extends Partial<RdsExtra> {
+  /** Absent with a server without the plan of RDS2. */
+  rds2?: Rds2Plan;
   enabled: boolean;
   pi: string;
   ps: string;
@@ -183,7 +191,7 @@ export interface RdsSettings extends Partial<RdsExtra> {
   follow_programme: boolean;
   other_stations: { pi: string; ps: string; pty: number; tp: boolean; af: number[] }[];
 }
-export type RdsPresetSettings = Omit<RdsSettings, "enabled" | "presets" | "timetable" | "switches">;
+export type RdsPresetSettings = Omit<RdsSettings, "enabled" | "presets" | "timetable" | "switches" | "rds2">;
 
 export interface RdsView {
   revision: number;
@@ -198,13 +206,16 @@ export interface RdsView {
   unsupported?: string[];
   clock?: { now: string; time_zone: string; synchronised: boolean };
   frequency_mhz?: number | null;
+  rds2?: Rds2View;
   active?: { preset: string; reason: "override" | "date" | "week" | "default" };
 }
 
 export interface RdsSource {
-  id: string; name: string; type: "mqtt" | "http" | "stream" | "file"; enabled: boolean; url: string; topic: string; path: string; file: string;
+  id: string; name: string; type: "mqtt" | "http" | "stream" | "tcp" | "file"; enabled: boolean; url: string; topic: string; path: string; file: string;
   username: string; password: string; insecure: boolean; ps_template: string; rt_template: string; priority: number; refresh_s: number;
   max_age_s: number; fallback_ps: string; fallback_rt: string; blocked_words: string[]; replacements: { from: string; to: string }[]; title_case: boolean;
+  /** Absent with a server without these filters. */
+  strip_brackets?: boolean; min_chars?: number; hide_words?: string[];
 }
 export interface RdsShown { raw: string; ps: string; radiotext: string }
 export interface RdsSourcesView {

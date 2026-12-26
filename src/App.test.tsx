@@ -64,6 +64,8 @@ async function start() {
   await flush();
 }
 
+const notices = () => host.querySelectorAll('[data-testid="simulation-notice"]').length;
+
 async function signIn(remember = false, token = "good-token") {
   await start();
   await click('input[name="by-token"]');
@@ -483,6 +485,21 @@ describe("the request to mute in the page", () => {
       expect(find('[data-testid="mute-state"]').getAttribute("data-mute")).toBe("REQUESTED");
     } finally {
       system.transmitter = before;
+    }
+  });
+});
+
+describe("the notice of something simulated", () => {
+  it("is written once, whatever area is open", async () => {
+    await signIn();
+    await until(() => expect(notices()).toBe(1));
+    for (const area of ["dashboard", "alarms", "rf", "fm", "dab", "nodes", "validation", "about"]) {
+      await click(`[data-area="${area}"]`);
+      expect(notices()).toBe(1);
+      // Its own words are the only ones about it on the page.
+      const page = host.querySelector("main")!.cloneNode(true) as HTMLElement;
+      for (const help of page.querySelectorAll("details")) help.remove();
+      expect(page.textContent).not.toMatch(/simulated/i);
     }
   });
 });

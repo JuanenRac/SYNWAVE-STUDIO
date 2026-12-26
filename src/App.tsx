@@ -56,6 +56,7 @@ import type { BackupRestored } from "./api/types";
 import { RestoredNotice } from "./views/Backup";
 import { SHELL_TEXT } from "./shellText";
 import "./shell.css";
+import { SimulationScope } from "./views/Simulated";
 import { useTableLabels } from "./views/visual/labelTables";
 
 interface Connections {
@@ -143,107 +144,108 @@ function Workspace({ client, language, picker, socket, onSignOut, onRejected, on
   };
 
   return (
-    <div className="shell" data-menu={collapsed ? "collapsed" : undefined}>
-      <header>
-        <div className="top-title" aria-hidden="true"><AreaIcon area={area} /><span>{text[area]}</span></div>
-        <div className="top-status">
-          {!closed && (
+    <SimulationScope language={language} always={state.system?.simulated === true}>
+      <div className="shell" data-menu={collapsed ? "collapsed" : undefined}>
+        <header>
+          <div className="top-title" aria-hidden="true"><AreaIcon area={area} /><span>{text[area]}</span></div>
+          <div className="top-status">
+            {!closed && (
+              <>
+                <span className="chip" role="status" data-testid="connection">
+                  {state.offline ? <Mark shape="octagon" sign="×" tone="alarm" text={text.offline} />
+                    : state.live ? <Mark shape="circle" sign="✓" text={text.connected} />
+                      : <Mark shape="dashed" sign="…" tone="attention" text={text.reconnecting} />}
+                </span>
+                <span className="chip" data-testid="transmitter">{text.transmitterState}: {transmitter ? label(text, "tx", transmitter.state) : "—"}</span>
+                <span className="chip" data-testid="rf" data-condition={condition}>{text.rfCondition}: <RfMark condition={condition} text={label(text, "rf", condition)} /></span>
+              </>
+            )}
+            {mute !== "NO_REPORT" && mute !== "UNKNOWN" && (
+              <span className="chip" data-testid="mute-state" data-mute={mute}>{text.muteState}: <MuteMark state={mute} text={label(text, "mute", mute)} /></span>
+            )}
+            {critical > 0 && <span className="chip chip-alarm"><SeverityMark severity="CRITICAL" text={`${text.criticalAlarms}: ${critical}`} /></span>}
+          </div>
+          {/* The requests that only take RF away, apart from everything else. */}
+          {may(state.me, "inhibit") && (
+            <div className="danger-zone">
+              <StopButton language={language} text={text} client={client} onChanged={changed} />
+              <RfMute text={text} client={client} onChanged={changed} />
+            </div>
+          )}
+          <div className="top-tools">
+            {picker}
+          </div>
+        </header>
+        <p className="banner">
+          <span>{text.noTransmit}</span>
+        </p>
+        <Sidebar brand={<Brand console={shell.console} />} toggle={{ collapsed, label: collapsed ? shell.expand : shell.collapse, onToggle: collapse }} language={language} text={text} areas={areas} area={area} onChoose={choose} />
+        <main ref={page}>
+          {area !== "help" && <ScreenHelp key={`help-${area}`} language={language} topic={area} />}
+          {area === "dashboard" && <Dashboard language={language} text={text} client={client} state={state} now={now} onChanged={changed} onOpen={choose} />}
+          {area === "outputs" && <Outputs language={language} text={text} client={client} me={state.me} onChanged={changed} />}
+          {area === "alarms" && (
             <>
-              <span className="chip" role="status" data-testid="connection">
-                {state.offline ? <Mark shape="octagon" sign="×" tone="alarm" text={text.offline} />
-                  : state.live ? <Mark shape="circle" sign="✓" text={text.connected} />
-                    : <Mark shape="dashed" sign="…" tone="attention" text={text.reconnecting} />}
-              </span>
-              <span className="chip" data-testid="transmitter">{text.transmitterState}: {transmitter ? label(text, "tx", transmitter.state) : "—"}</span>
-              <span className="chip" data-testid="rf" data-condition={condition}>{text.rfCondition}: <RfMark condition={condition} text={label(text, "rf", condition)} /></span>
+              <Alarms {...views} notices={notices} />
+              <NoticeChannels language={language} text={text} client={client} me={state.me} />
             </>
           )}
-          {mute !== "NO_REPORT" && mute !== "UNKNOWN" && (
-            <span className="chip" data-testid="mute-state" data-mute={mute}>{text.muteState}: <MuteMark state={mute} text={label(text, "mute", mute)} /></span>
+          {area === "analyzer" && <Analyzer language={language} text={text} client={client} me={state.me} />}
+          {(area === "pa" || area === "power") && (
+            <Equipment key={area} language={language} text={text} client={client} state={state} now={now} trend={trend} title={text[area]}
+              groups={area === "pa" ? PA_GROUPS : POWER_GROUPS} />
           )}
-          {critical > 0 && <span className="chip chip-alarm"><SeverityMark severity="CRITICAL" text={`${text.criticalAlarms}: ${critical}`} /></span>}
-        </div>
-        {/* The requests that only take RF away, apart from everything else. */}
-        {may(state.me, "inhibit") && (
-          <div className="danger-zone">
-            <StopButton language={language} text={text} client={client} onChanged={changed} />
-            <RfMute text={text} client={client} onChanged={changed} />
-          </div>
-        )}
-        <div className="top-tools">
-          {picker}
-        </div>
-      </header>
-      <p className="banner">
-        {state.system?.simulated && <Mark shape="triangle" sign="!" tone="attention" text={text.simulated} />}
-        <span>{text.noTransmit}</span>
-      </p>
-      <Sidebar brand={<Brand console={shell.console} />} toggle={{ collapsed, label: collapsed ? shell.expand : shell.collapse, onToggle: collapse }} language={language} text={text} areas={areas} area={area} onChoose={choose} />
-      <main ref={page}>
-        {area !== "help" && <ScreenHelp key={`help-${area}`} language={language} topic={area} />}
-        {area === "dashboard" && <Dashboard language={language} text={text} client={client} state={state} now={now} onChanged={changed} onOpen={choose} />}
-        {area === "outputs" && <Outputs language={language} text={text} client={client} me={state.me} onChanged={changed} />}
-        {area === "alarms" && (
-          <>
-            <Alarms {...views} notices={notices} />
-            <NoticeChannels language={language} text={text} client={client} me={state.me} />
-          </>
-        )}
-        {area === "analyzer" && <Analyzer language={language} text={text} client={client} me={state.me} />}
-        {(area === "pa" || area === "power") && (
-          <Equipment key={area} language={language} text={text} client={client} state={state} now={now} trend={trend} title={text[area]}
-            groups={area === "pa" ? PA_GROUPS : POWER_GROUPS} />
-        )}
-        {area === "pa" && <PowerTimetable language={language} text={text} client={client} me={state.me} />}
-        {area === "rf" && <Emission language={language} text={text} client={client} state={state} now={now} onChanged={changed} />}
-        {area === "fm" && <Fm language={language} text={text} client={client} transmitter={transmitter} />}
-        {area === "dab" && <Dab language={language} text={text} client={client} transmitter={transmitter} />}
-        {/* Stays mounted once opened, so that leaving the area does not lose changes not yet applied. */}
-        {settingsOpened && (
-          <div hidden={area !== "settings"}>
-            <ConfigurationArea language={language} text={text} client={client} me={state.me} onRestarted={() => onRejected("restarted")}>
-              <SettingsPanel language={language} text={text} client={client} me={state.me} generation={state.system?.config_generation} onChanged={changed} />
-            </ConfigurationArea>
-          </div>
-        )}
-        {area === "validation" && <Validation language={language} text={text} client={client} />}
-        {area === "sync" && <Sync language={language} text={text} client={client} state={state} onChanged={changed} />}
-        {area === "network" && <Network language={language} text={text} client={client} me={state.me} />}
-        {area === "nodes" && (
-          <>
-            <Nodes text={text} language={language} client={client} me={state.me} />
-            <InputModules text={text} language={language} client={client} me={state.me} />
-          </>
-        )}
-        {area === "broadcast" && <BroadcastArea language={language} text={text} client={client} me={state.me} />}
-        {programmeOpened && <div hidden={area !== "programme"}><Programme text={text} language={language} client={client} me={state.me} /></div>}
-        {rdsOpened && <div hidden={area !== "rds"}><Rds text={text} language={language} client={client} me={state.me} /></div>}
-        {/* Stays mounted, so that leaving the area does not lose an open transaction. */}
-        {!closed && <div hidden={area !== "profiles"}><Configuration {...views} /></div>}
-        {area === "maintenance" && (
-          <>
-            <h1>{text.maintenance}</h1>
-            {state.me?.role === "administrator" ? (
-              <>
-                <SystemPanel language={language} text={text} client={client} onRestarted={() => onRejected("restarted")} />
-                <Updates text={text} client={client} />
-                <SystemPackages language={language} text={text} client={client} />
-                <Backup language={language} text={text} client={client} onRestored={onRestored} />
-              </>
-            ) : state.me?.role === "service" ? <Updates text={text} client={client} /> : <p>{text.updAdminOnly}</p>}
-          </>
-        )}
-        {area === "security" && <Security text={text} client={client} me={state.me} language={language} />}
-        {area === "continuity" && <Continuity language={language} text={text} client={client} me={state.me} onOpen={() => choose("rf")} />}
-        {area === "recorder" && <Recorder language={language} text={text} client={client} me={state.me} />}
-        {area === "help" && <Help language={language} text={text} client={client} />}
-        {area === "about" && <About language={language} text={text} client={client} />}
-      </main>
-      <StatusBar language={language} client={client} linked={!state.offline && state.systemAt !== null} simulated={state.system?.simulated === true}>
-        {state.me && <span className="user" data-testid="user">{text.user}: {state.me.actor} ({label(text, "role", state.me.role)})</span>}
-        <button type="button" data-testid="sign-out" onClick={onSignOut}>{text.signOut}</button>
-      </StatusBar>
-    </div>
+          {area === "pa" && <PowerTimetable language={language} text={text} client={client} me={state.me} />}
+          {area === "rf" && <Emission language={language} text={text} client={client} state={state} now={now} onChanged={changed} />}
+          {area === "fm" && <Fm language={language} text={text} client={client} transmitter={transmitter} />}
+          {area === "dab" && <Dab language={language} text={text} client={client} transmitter={transmitter} />}
+          {/* Stays mounted once opened, so that leaving the area does not lose changes not yet applied. */}
+          {settingsOpened && (
+            <div hidden={area !== "settings"}>
+              <ConfigurationArea language={language} text={text} client={client} me={state.me} onRestarted={() => onRejected("restarted")}>
+                <SettingsPanel language={language} text={text} client={client} me={state.me} generation={state.system?.config_generation} onChanged={changed} />
+              </ConfigurationArea>
+            </div>
+          )}
+          {area === "validation" && <Validation language={language} text={text} client={client} />}
+          {area === "sync" && <Sync language={language} text={text} client={client} state={state} onChanged={changed} />}
+          {area === "network" && <Network language={language} text={text} client={client} me={state.me} />}
+          {area === "nodes" && (
+            <>
+              <Nodes text={text} language={language} client={client} me={state.me} />
+              <InputModules text={text} language={language} client={client} me={state.me} />
+            </>
+          )}
+          {area === "broadcast" && <BroadcastArea language={language} text={text} client={client} me={state.me} />}
+          {programmeOpened && <div hidden={area !== "programme"}><Programme text={text} language={language} client={client} me={state.me} /></div>}
+          {rdsOpened && <div hidden={area !== "rds"}><Rds text={text} language={language} client={client} me={state.me} /></div>}
+          {/* Stays mounted, so that leaving the area does not lose an open transaction. */}
+          {!closed && <div hidden={area !== "profiles"}><Configuration {...views} /></div>}
+          {area === "maintenance" && (
+            <>
+              <h1>{text.maintenance}</h1>
+              {state.me?.role === "administrator" ? (
+                <>
+                  <SystemPanel language={language} text={text} client={client} onRestarted={() => onRejected("restarted")} />
+                  <Updates text={text} client={client} />
+                  <SystemPackages language={language} text={text} client={client} />
+                  <Backup language={language} text={text} client={client} onRestored={onRestored} />
+                </>
+              ) : state.me?.role === "service" ? <Updates text={text} client={client} /> : <p>{text.updAdminOnly}</p>}
+            </>
+          )}
+          {area === "security" && <Security text={text} client={client} me={state.me} language={language} />}
+          {area === "continuity" && <Continuity language={language} text={text} client={client} me={state.me} onOpen={() => choose("rf")} />}
+          {area === "recorder" && <Recorder language={language} text={text} client={client} me={state.me} />}
+          {area === "help" && <Help language={language} text={text} client={client} />}
+          {area === "about" && <About language={language} text={text} client={client} />}
+        </main>
+        <StatusBar language={language} client={client} linked={!state.offline && state.systemAt !== null}>
+          {state.me && <span className="user" data-testid="user">{text.user}: {state.me.actor} ({label(text, "role", state.me.role)})</span>}
+          <button type="button" data-testid="sign-out" onClick={onSignOut}>{text.signOut}</button>
+        </StatusBar>
+      </div>
+    </SimulationScope>
   );
 }
 

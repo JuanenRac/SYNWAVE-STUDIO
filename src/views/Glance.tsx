@@ -12,7 +12,8 @@ import { GLANCE_TEXT, type GlanceKey } from "../glanceText";
 import { label, type Language, type Texts } from "../i18n";
 import { shownReading, shownValue } from "../model";
 import { isReal, readingKey, unitText } from "../quantities";
-import { Mark, QualityMark } from "./Marks";
+import { QualityMark } from "./Marks";
+import { Simulated } from "./Simulated";
 
 export const GLANCE_GROUPS: readonly { id: GlanceKey; tiles: readonly (readonly [metric: string, name: GlanceKey])[] }[] = [
   { id: "pa", tiles: [["pa.forward_power", "forward"], ["pa.reflected_power", "reflected"], ["pa.vswr", "vswr"], ["pa.module_temperature", "paTemp"]] },
@@ -62,7 +63,7 @@ export function Glance({ language, text, readings, since }: {
                     <span className="tile-name">{own[name]}{several && reading.instance !== undefined ? ` · ${reading.instance}` : ""}</span>
                     <span className="tile-value">{figure === null ? "—" : <>{figure.value} <small>{figure.unit}</small></>}</span>
                     {shown.quality !== "VALID" && <QualityMark quality={shown.quality} text={label(text, "q", shown.quality)} />}
-                    {figure !== null && !isReal(reading) && <span className="tile-origin"><Mark shape="triangle" sign="!" tone="attention" text={text.simulatedReading} /></span>}
+                    <Simulated when={figure !== null && !isReal(reading)} />
                   </div>
                 );
               })}

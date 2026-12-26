@@ -14,6 +14,7 @@ import { average, binAt, csv, frequencyAt, FULL, maxHold, merge, pan, shareOf, s
 import { Mark } from "./Marks";
 import { MISSING } from "./snapshotParts";
 import { draw, layout, type Scene } from "./spectrumCanvas";
+import { Simulated } from "./Simulated";
 
 const TOPS = [0, -10, -20, -30, -40, -50];
 const RANGES = [40, 60, 80, 100, 120];
@@ -146,6 +147,9 @@ export function LiveSpectrum({ language, spectrum, waterfall }: { language: Lang
     markers: markers.flatMap((hz, index) => (hz === null ? [] : [{ name: `M${index + 1}`, hz }])),
   };
 
+  // On the page the corner notice says it; the saved picture, which leaves the page, keeps the words on it.
+  const synthetic = stamp !== null && stamp === own.simulated;
+
   useEffect(() => {
     const element = canvas.current;
     const context = element?.getContext("2d");
@@ -155,7 +159,7 @@ export function LiveSpectrum({ language, spectrum, waterfall }: { language: Lang
     element.width = Math.round(width * ratio);
     element.height = Math.round(HEIGHT * ratio);
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
-    draw(context, width, HEIGHT, now, themed(element));
+    draw(context, width, HEIGHT, synthetic ? { ...now, stamp: null } : now, themed(element));
   });
 
   /** The share of the plot, from 0 to 1, under a point of the window. */
@@ -303,7 +307,8 @@ export function LiveSpectrum({ language, spectrum, waterfall }: { language: Lang
   return (
     <section className="live-spectrum" data-testid="live-spectrum" data-paused={paused} data-from={view.from.toFixed(4)} data-to={view.to.toFixed(4)}>
       <h2>{own.title}</h2>
-      {stamp !== null && <p data-testid="live-origin"><Mark shape="triangle" sign="!" tone="attention" text={stamp} /></p>}
+      <Simulated when={synthetic} />
+      {stamp !== null && !synthetic && <p data-testid="live-origin"><Mark shape="triangle" sign="!" tone="attention" text={stamp} /></p>}
       <div className="live-bar">
         <button type="button" data-action="pause" aria-pressed={paused} onClick={() => setPaused((old) => !old)}>{paused ? own.resume : own.pause}</button>
         <button type="button" data-action="zoom-in" onClick={() => closer(2)}>{own.zoomIn}</button>

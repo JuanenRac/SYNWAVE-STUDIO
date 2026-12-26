@@ -10,7 +10,7 @@ import type { Client } from "../api/client";
 import type { Language } from "../i18n";
 import { SHELL_TEXT } from "../shellText";
 
-export function StatusBar({ language, client, linked, simulated, children }: { language: Language; client: Client; linked: boolean; simulated: boolean; children: ReactNode }) {
+export function StatusBar({ language, client, linked, children }: { language: Language; client: Client; linked: boolean; children: ReactNode }) {
   const own = SHELL_TEXT[language];
   const [version, setVersion] = useState<string | null>(null);
   const [now, setNow] = useState(() => new Date());
@@ -30,7 +30,6 @@ export function StatusBar({ language, client, linked, simulated, children }: { l
       <span className="statusbar-host">{globalThis.location?.host}</span>
       <span className="statusbar-link" data-linked={linked}>{linked ? own.linked : own.unlinked}</span>
       {version && <span>{own.version} <strong>{version}</strong></span>}
-      {simulated && <span className="statusbar-sim">{own.simulation}</span>}
       <span className="statusbar-space" />
       {children}
       <time>{now.toLocaleTimeString(language)}</time>

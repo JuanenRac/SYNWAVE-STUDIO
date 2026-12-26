@@ -1,8 +1,11 @@
+// @vitest-environment jsdom
 // =============================================================================
 // SYNWAVE - src/views/Glance.test.tsx
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // GPL-3.0-or-later - see LICENSE
 // =============================================================================
+import { act } from "react";
+import { createRoot } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import type { Reading } from "../api/types";
@@ -10,6 +13,9 @@ import { GLANCE_TEXT } from "../glanceText";
 import { LANGUAGE_NAMES, TEXT, type Language } from "../i18n";
 import { reading } from "../testServer";
 import { Glance, glanceFigure, GLANCE_GROUPS } from "./Glance";
+import { SimulationScope } from "./Simulated";
+
+(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
 const sample = (metric: string, extra: Partial<Reading> = {}): Reading => ({ ...reading, metric_id: metric, ...extra });
 const drawn = (readings: Reading[], since = 0, language: Language = "en") =>
@@ -20,9 +26,19 @@ describe("the readings at a glance", () => {
     expect(drawn([sample("sim.other")])).toBe("");
   });
 
-  it("marks what does not come from hardware as simulated", () => {
-    expect(drawn([sample("pa.forward_power", { value: 40, unit: "W" })])).toContain(TEXT.en.simulatedReading);
-    expect(drawn([sample("pa.forward_power", { value: 40, unit: "W", origin: "HARDWARE" })])).not.toContain(TEXT.en.simulatedReading);
+  it("says once that something does not come from hardware", () => {
+    const notices = (extra: Partial<Reading>) => {
+      const box = document.createElement("div");
+      const root = createRoot(box);
+      act(() => root.render(
+        <SimulationScope language="en"><Glance language="en" text={TEXT.en} readings={[sample("pa.forward_power", { value: 40, unit: "W", ...extra })]} since={0} /></SimulationScope>,
+      ));
+      const count = box.querySelectorAll('[data-testid="simulation-notice"]').length;
+      act(() => root.unmount());
+      return count;
+    };
+    expect(notices({})).toBe(1);
+    expect(notices({ origin: "HARDWARE" })).toBe(0);
   });
 
   it("writes a dash, never a zero, for a reading without a value, and says an old one is old", () => {

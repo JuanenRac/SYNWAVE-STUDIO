@@ -11,7 +11,7 @@ import type { HistorySeries } from "../api/types";
 import { label, type Language, type Texts } from "../i18n";
 import { PANEL_TEXT } from "../panelText";
 import { unitText } from "../quantities";
-import { Mark } from "./Marks";
+import { Simulated } from "./Simulated";
 
 export interface HistoryChoice {
   key: string;
@@ -120,7 +120,7 @@ export function History({ language, text, client, choices }: { language: Languag
       {result !== null && (figures.length === 0 ? <p data-testid="history-empty">{own.noHistory}</p> : (
         <>
           <p>{result.name} ({unitText(result.series.unit)})</p>
-          {result.series.origin !== "HARDWARE" && <p><Mark shape="triangle" sign="!" tone="attention" text={text.simulatedReading} /></p>}
+          <Simulated when={result.series.origin !== "HARDWARE"} />
           <Graph series={result.series} name={result.name} />
           <p data-testid="history-range">{fill(own.range, Math.min(...figures), Math.max(...figures), when(result.series.from), when(result.series.to))}</p>
         </>

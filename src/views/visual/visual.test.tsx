@@ -16,6 +16,7 @@ import { Intro } from "./Intro";
 import { labelCells } from "./labelTables";
 import { Ring } from "./Ring";
 import { Steps } from "./Steps";
+import { SimulationScope } from "../Simulated";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -43,7 +44,7 @@ const nodes: ChainNode[] = [
 
 describe("chain diagram", () => {
   it("opens the figures of a block and closes them again", async () => {
-    const page = await draw(<ChainDiagram language="en" title="Chain" nodes={nodes} simulated="SIMULATED" />);
+    const page = await draw(<SimulationScope language="en"><ChainDiagram language="en" title="Chain" nodes={nodes} simulated /></SimulationScope>);
     const block = page.querySelector<HTMLButtonElement>('[data-block="source"]')!;
     expect(block.getAttribute("aria-expanded")).toBe("false");
     expect(page.querySelector("[data-detail]")).toBeNull();
@@ -52,7 +53,7 @@ describe("chain diagram", () => {
     expect(page.querySelector('[data-detail="source"]')!.textContent).toContain("-12 dBFS");
     await act(async () => block.click());
     expect(page.querySelector("[data-detail]")).toBeNull();
-    expect(page.textContent).toContain("SIMULATED");
+    expect(page.querySelectorAll('[data-testid="simulation-notice"]')).toHaveLength(1);
   });
 
   it("tells the state of a block with a word and not only a colour", async () => {

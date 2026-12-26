@@ -20,6 +20,7 @@ import type { StudioState } from "../useStudio";
 import { Equipment } from "./Equipment";
 import { ServiceLoads } from "./ServiceLoads";
 import { SERVICE_TEXT } from "../serviceText";
+import { SimulationScope } from "./Simulated";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -53,8 +54,10 @@ async function render(readings: Reading[], language: Language = "en", trend: Tre
   root = createRoot(box);
   const state = { readings, readingsAt: 1000, offline: false } as StudioState;
   await act(async () => root.render(
-    <Equipment language={language} text={TEXT[language]} client={new Client({ token: "t" }, "http://server.test", transport)} state={state}
-      now={1000} trend={trend} title="PA" groups={["pa"]} />,
+    <SimulationScope language={language}>
+      <Equipment language={language} text={TEXT[language]} client={new Client({ token: "t" }, "http://server.test", transport)} state={state}
+        now={1000} trend={trend} title="PA" groups={["pa"]} />
+    </SimulationScope>,
   ));
 }
 const card = (key: string) => box.querySelector(`[data-key="${key}"]`)!;
@@ -65,15 +68,14 @@ describe("a panel of readings", () => {
     const empty = card("pa.forward_power#1");
     expect(empty.querySelector('[data-testid="value"]')!.textContent).toBe("—");
     expect(empty.querySelector("meter")).toBeNull();
-    expect(empty.querySelector('[data-testid="simulated"]')!.textContent).toContain(TEXT.en.simulatedReading);
+    expect(box.querySelectorAll('[data-testid="simulation-notice"]')).toHaveLength(1);
     const hot = card("pa.module_temperature#1");
-    expect(hot.querySelector('[data-testid="simulated"]')).toBeNull();
     expect(hot.querySelector('[data-testid="level"]')!.textContent).toContain(PANEL_TEXT.en.high_alarm);
   });
 
   it("treats a reading without an origin as not real", async () => {
     await render([reading("pa.forward_power", 100, { origin: undefined })]);
-    expect(card("pa.forward_power#1").querySelector('[data-testid="simulated"]')).not.toBeNull();
+    expect(box.querySelectorAll('[data-testid="simulation-notice"]')).toHaveLength(1);
   });
 
   it("draws the graph of the session with a gap for what was not read", async () => {
@@ -136,14 +138,14 @@ describe("the history of a panel", () => {
     root = createRoot(box);
     const state = { readings: [reading("pa.forward_power", 100)], readingsAt: 1000, offline: false } as StudioState;
     await act(async () => root.render(
-      <Equipment language="en" text={TEXT.en} client={new Client({ token: "t" }, "http://server.test", transport)} state={state}
-        now={1000} trend={new Map()} title="PA" groups={["pa"]} />,
+      <SimulationScope language="en"><Equipment language="en" text={TEXT.en} client={new Client({ token: "t" }, "http://server.test", transport)} state={state}
+        now={1000} trend={new Map()} title="PA" groups={["pa"]} /></SimulationScope>,
     ));
     await act(async () => box.querySelector<HTMLButtonElement>('[data-action="show-history"]')!.click());
     expect(asked.at(-1)).toContain("/api/v1/history?metric_id=pa.forward_power&instance=1&from=");
     expect(box.querySelectorAll('[data-testid="history-graph"] polyline')).toHaveLength(2);
     expect(box.querySelector('[data-testid="history-range"]')!.textContent).toContain("Lowest 10, highest 17");
-    expect(box.querySelector(".history")!.textContent).toContain(TEXT.en.simulatedReading);
+    expect(box.querySelectorAll('[data-testid="simulation-notice"]')).toHaveLength(1);
   });
 });
 
@@ -154,7 +156,7 @@ describe("the service loads of the supervisor", () => {
     document.body.append(box);
     root = createRoot(box);
     await act(async () => root.render(
-      <ServiceLoads language="es" text={TEXT.es} client={new Client({ token: "t" }, "http://server.test", transport)} offline={offline} />,
+      <SimulationScope language="es"><ServiceLoads language="es" text={TEXT.es} client={new Client({ token: "t" }, "http://server.test", transport)} offline={offline} /></SimulationScope>,
     ));
   };
   const supervisor = { origin: "SIMULATED", service_usb: false, front_leds: null, fan_test: "passed", fans_saved: true, alarms: ["PWR_LOAD_SHED"] };
@@ -164,7 +166,7 @@ describe("the service loads of the supervisor", () => {
     await show({ readings: [], supervisor });
     expect([value("usb"), value("leds"), value("test")]).toEqual([SERVICE_TEXT.es.off, SERVICE_TEXT.es.unknown, SERVICE_TEXT.es.passed]);
     expect(value("notices")).toBe(SERVICE_TEXT.es.PWR_LOAD_SHED);
-    expect(box.textContent).toContain(TEXT.es.simulatedReading);
+    expect(box.querySelectorAll('[data-testid="simulation-notice"]')).toHaveLength(1);
   });
 
   it("shows nothing for a server without a supervisor, and unknown without a link", async () => {

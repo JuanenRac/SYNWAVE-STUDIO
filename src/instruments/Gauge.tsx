@@ -12,6 +12,7 @@ import { still, token, useCanvas, type Surface } from "./canvas";
 import { dial, segments } from "./paint";
 import { STALE_AFTER_MS } from "./LevelMeter";
 import { meterWords } from "./words";
+import { Simulated } from "../views/Simulated";
 
 export interface GaugeScale {
   min: number;
@@ -113,7 +114,7 @@ export function Gauge({ label, unit, value, scale, stamp, intervalMs, staleAfter
       role="meter" aria-label={label} aria-valuemin={scale.min} aria-valuemax={scale.max} aria-valuenow={now ?? scale.min} aria-valuetext={now === null ? words.noData : `${written} ${unit}`}>
       <div className="ins-gauge-head">
         <span className="ins-gauge-label">{label}</span>
-        {simulated && <span className="ins-badge" data-kind="sim">{words.simulated}</span>}
+        <Simulated when={simulated} />
         <span className="ins-gauge-value"><span>{written}</span> <small>{now === null ? "" : unit}</small></span>
       </div>
       <canvas ref={canvas} aria-hidden="true" />

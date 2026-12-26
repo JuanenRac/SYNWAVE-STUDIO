@@ -14,6 +14,7 @@ import type { StudioState } from "../useStudio";
 import { SeverityMark } from "./Marks";
 import { VISUAL_TEXT } from "../visualText";
 import { ChainDiagram } from "./visual/ChainDiagram";
+import { Simulated } from "./Simulated";
 
 const clock = (seconds: number) => `${Math.floor(seconds / 3600)}:${String(Math.floor(seconds / 60) % 60).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
 
@@ -38,7 +39,7 @@ export function Sync({ language, text, client, state, onChanged }: { language: L
   return (
     <section data-testid="sync">
       <h1>{text.sync}</h1>
-      {state.system?.simulated && <p className="hint">{own.simulated}</p>}
+      <Simulated when={state.system?.simulated === true} />
       <h2>{own.reference}</h2>
       {reference && (
         <ChainDiagram language={language} title={VISUAL_TEXT[language].chainTime} nodes={[

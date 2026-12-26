@@ -67,7 +67,7 @@ export function FmChainDiagram({ language, text, snapshot, old, transmitter }: {
     transmitterNode(text, language, transmitter),
   ];
   return <ChainDiagram language={language} title={`${words.chainFm} · ${fill(own.channel, snapshot.channel)}`} nodes={nodes}
-    simulated={snapshot.origin !== "HARDWARE" ? text.simulatedReading : undefined} />;
+    simulated={snapshot.origin !== "HARDWARE"} />;
 }
 
 export function DabChainDiagram({ language, text, snapshot, old, transmitter }: {
@@ -104,5 +104,5 @@ export function DabChainDiagram({ language, text, snapshot, old, transmitter }: 
     transmitterNode(text, language, transmitter),
   ];
   return <ChainDiagram language={language} title={`${words.chainDab} · ${fill(own.channel, snapshot.channel)}`} nodes={nodes}
-    simulated={snapshot.origin !== "HARDWARE" ? text.simulatedReading : undefined} />;
+    simulated={snapshot.origin !== "HARDWARE"} />;
 }

@@ -28,6 +28,7 @@ import { LiveSpectrum } from "./LiveSpectrum";
 import { Mark } from "./Marks";
 import { Facts, MISSING } from "./snapshotParts";
 import { Intro } from "./visual/Intro";
+import { Simulated } from "./Simulated";
 
 /** How often the server is asked: the spectrum is shown as soon as the server has a new one. */
 export const LIVE_POLL_MS = 500;
@@ -163,7 +164,8 @@ function Constellation({ i, q, name, caption }: { i: number[]; q: number[]; name
 
 function Origin({ own, simulated }: { own: AnalyzerTexts; simulated: unknown }) {
   if (simulated === false) return <span data-testid="origin"><Mark shape="circle" sign="✓" text={own.received} /></span>;
-  return <span data-testid="origin"><Mark shape="triangle" sign="!" tone="attention" text={simulated === true ? own.simulated : own.unknownOrigin} /></span>;
+  if (simulated === true) return <Simulated />;
+  return <span data-testid="origin"><Mark shape="triangle" sign="!" tone="attention" text={own.unknownOrigin} /></span>;
 }
 
 function MaskVerdict({ own, mask, language }: { own: AnalyzerTexts; mask: AnalyzerMask; language: Language }) {

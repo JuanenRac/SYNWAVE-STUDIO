@@ -77,7 +77,8 @@ The token stays in memory only. With "remember me" it is written to the storage 
 
 ## Meters and the frame
 
-- **Level meters.** A VU needle (300 ms) beside a peak bar (fast attack, 20 dB in 1.7 s) with peak hold, a clip lamp and a scale in dBFS. Without readings they show none; computed readings carry the simulated mark.
+- **Simulation.** When anything on the page does not come from hardware, one notice in a corner says so; nothing else is marked.
+- **Level meters.** A VU needle (300 ms) beside a peak bar (fast attack, 20 dB in 1.7 s) with peak hold, a clip lamp and a scale in dBFS. Without readings they show none.
 - **VU needles** and **0 VU =** are on the meter itself: the needles can be switched off (on from the factory) and 0 VU set to -20, -18, -14, -12 or -9 dBFS (-18 from the factory). Both are kept in this browser.
 - **Menu.** The arrow beside the logo folds the menu; the choice is kept in this browser.
 - **Levels console.** "Hide meters" on the dashboard switches it off (shown from the factory), kept in this browser.
@@ -108,7 +109,7 @@ keep their shapes, signs, words and patterns in all of them.
 | RF | Emission screen (simulated): arm towards the dummy load or the antenna, the arming summary with its time limit, activation; each order as requested, confirmed, not confirmed or refused. Needs the server with `SYNWAVE_ARM_ENABLED` and the permissions `arm` and `transmit` |
 | Dashboard | Transmitter status panel (state, RF condition, telemetry summary, time reference and time left without it, "local only" lock, active alarms with acknowledgement), subsystem health, configuration generation, transmit conditions not met, telemetry |
 | Profiles | Configuration transaction. Profiles themselves are not implemented |
-| FM | Per channel: frequency, input levels and peaks, processing, MPX spectrum, pilot, deviation and RDS data, as the server reports them. A missing value is a dash; simulated figures are marked. It only reads |
+| FM | Per channel: frequency, input levels and peaks, processing, MPX spectrum, pilot, deviation and RDS data, as the server reports them. A missing value is a dash. It only reads |
 | DAB | Per channel: ensemble, services, sub-channels, capacity in CU, ETI, EDI, time stamps and error counters, under the same rules. It only reads |
 | Settings | Every setting of the server catalog and the alarm limits, with search; a change is all or nothing, confirmed when it is not live, and the last one can be undone. Under the days of history kept it says how many the disk of the equipment has room for. What the role may not change is locked, and so is what needs RF off while that is not confirmed |
 | Analyzer | What the RF analyzer received, as the server passes it on: state of the link, channel figures, live spectrum and waterfall (zoom and drag with mouse, fingers or keys, two markers and their difference, pause, max hold, average, band names, PNG and CSV export), FM and DAB figures and the DAB mask alarm. Levels are relative and uncalibrated, a synthetic signal is marked, and a missing value is a dash. A tuner card changes the frequency, the width seen and the gain of the receiver (engineer, administrator or the maintenance account; reception only). The address of the analyzer is set on the server |

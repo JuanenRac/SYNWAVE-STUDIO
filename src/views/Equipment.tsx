@@ -19,6 +19,7 @@ import { ServiceLoads } from "./ServiceLoads";
 import { Mark, QualityMark } from "./Marks";
 import { Intro } from "./visual/Intro";
 import { Glyph, type GlyphName } from "./visual/Glyph";
+import { Simulated } from "./Simulated";
 
 const fill = (template: string, ...values: (string | number)[]) =>
   values.reduce<string>((done, value, index) => done.replace(`{${index}}`, String(value)), template);
@@ -89,7 +90,7 @@ function Card({ own, text, language, spec, reading, since, points }: {
       <span className="kind"><Glyph name={glyphOf(spec.id)} />{name}</span>
       <strong data-testid="value">{value}</strong>
       <span><QualityMark quality={shown.quality} text={label(text, "q", shown.quality)} /></span>
-      {!isReal(reading) && <span data-testid="simulated"><Mark shape="triangle" sign="!" tone="attention" text={text.simulatedReading} /></span>}
+      <Simulated when={!isReal(reading)} />
       {level !== null && (
         <span data-testid="level">
           <Mark shape={level.endsWith("alarm") ? "octagon" : "diamond"} sign="!" tone={level.endsWith("alarm") ? "alarm" : "attention"} text={own[level]} />

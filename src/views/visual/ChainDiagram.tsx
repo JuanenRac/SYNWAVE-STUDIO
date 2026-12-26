@@ -9,6 +9,7 @@ import { useId, useState } from "react";
 import type { Language } from "../../i18n";
 import { VISUAL_TEXT } from "../../visualText";
 import { Glyph, type GlyphName } from "./Glyph";
+import { Simulated } from "../Simulated";
 
 export type NodeState = "ok" | "off" | "warn" | "alarm" | "none";
 
@@ -29,7 +30,7 @@ export function ChainDiagram({ language, title, nodes, simulated, note }: {
   title: string;
   nodes: ChainNode[];
   /** Says that what is drawn does not come from hardware. */
-  simulated?: string;
+  simulated?: boolean;
   note?: string;
 }) {
   const own = VISUAL_TEXT[language];
@@ -40,7 +41,7 @@ export function ChainDiagram({ language, title, nodes, simulated, note }: {
     <section className="chain" aria-label={title}>
       <header>
         <h3>{title}</h3>
-        {simulated && <span className="chain-sim">{simulated}</span>}
+        <Simulated when={simulated === true} />
         {note && <span className="chain-note">{note}</span>}
       </header>
       <ol>

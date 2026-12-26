@@ -11,6 +11,7 @@ import { ABOUT_TEXT } from "../aboutText";
 import type { Client } from "../api/client";
 import type { Capabilities, UpdateView } from "../api/types";
 import type { Language, Texts } from "../i18n";
+import { Simulated } from "./Simulated";
 
 const REPOSITORIES = ["SYNWAVE-STUDIO", "SYNWAVE-SERVER", "SYNWAVE-CORE", "SYNWAVE-DOCS"];
 
@@ -45,7 +46,7 @@ export function About({ language, text, client }: { language: Language; text: Te
     <section data-testid="about">
       <h1>{text.about}</h1>
       <p>{own.intro}</p>
-      {capabilities?.simulated && <p role="status">{own.simulated}</p>}
+      <Simulated when={capabilities?.simulated === true} />
       <h2>{own.versions}</h2>
       <dl className="facts">
         <div><dt>Studio</dt><dd data-testid="about-studio">{studio.version}</dd></div>

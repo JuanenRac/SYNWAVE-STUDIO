@@ -15,6 +15,7 @@ import { LANGUAGE_NAMES, TEXT, type Language } from "../i18n";
 import { AnalyzerCampaigns, frequenciesOf } from "./AnalyzerCampaigns";
 import { AnalyzerCompare } from "./AnalyzerCompare";
 import { AnalyzerHistory } from "./AnalyzerHistory";
+import { SimulationScope } from "./Simulated";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -34,7 +35,7 @@ async function render(element: (client: Client) => React.ReactElement, data: Rec
   box = document.createElement("div");
   document.body.append(box);
   root = createRoot(box);
-  await act(async () => root.render(element(new Client({ token: "t" }, "http://server.test", transport))));
+  await act(async () => root.render(<SimulationScope language="en">{element(new Client({ token: "t" }, "http://server.test", transport))}</SimulationScope>));
 }
 
 const click = (selector: string) => act(async () => box.querySelector<HTMLElement>(selector)!.click());
@@ -75,7 +76,7 @@ describe("campaigns", () => {
     await render((client) => <AnalyzerCampaigns language="en" text={TEXT.en} client={client} allowed />, {
       "/api/analyzer/campaigns": { campaigns: { enabled: false, available: true, running: null, error: null, campaigns: [{ name: "route", frequencies: [1, 2] }],
         runs: [{ id: "r1", campaign: "route", started_utc: "2000-01-01T00:00:00Z", status: "done", simulated: true, points: 2 }] } } });
-    expect(box.querySelector('[data-testid="campaign-runs"]')!.textContent).toContain(EXTRA_TEXT.en.simulated);
+    expect(box.querySelectorAll('[data-testid="simulation-notice"]')).toHaveLength(1);
     expect(box.querySelector<HTMLButtonElement>('[data-action="campaign-run"]')!.disabled).toBe(true);
     await click('[data-action="campaigns-switch"]');
     expect(sent).toEqual([{ path: "/api/analyzer/campaigns", body: { action: "enable", enabled: true } }]);
