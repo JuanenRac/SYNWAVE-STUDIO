@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.1.6] - Station grid, multiplexer control, encoder source cards and RDS2 profile
+
 - Audio sources of the DAB chain: a card for each source, with a backup input and its times, a test signal (tone, sweep, noise, left and right) and a stereo alarm, each off until chosen and offered only when the chain service takes it; a test signal is warned of before applying.
 - Packet data sources can be chosen and edited by address, and the sources in use show the backup state and the stereo fault. Eight languages and tests.
 
