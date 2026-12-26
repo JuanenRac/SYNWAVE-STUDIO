@@ -6,6 +6,7 @@
 // Reads and orders of the server. The token travels only in the Authorization
 // header, never in an address. Only requestArm and requestActivate lead towards
 // emission, both simulated, and each is sent once for one action of a person.
+import type { AudioMeters, AudioPointId, AudioView } from "./audio";
 import type { ChainNetwork } from "../chainNetwork";
 import {
   API_CODES, type Alarm, type Answer, type ApiCode, type Identity, type Reading, type ServerEvent, type Settings, type SystemView,
@@ -554,6 +555,25 @@ export class Client {
 
   deleteProcessorPreset(id: string) {
     return this.request<ProcessorPreset[]>("POST", `/api/processor/presets/${encodeURIComponent(id)}/delete`, {});
+  }
+
+  audio() {
+    return this.request<AudioView>("GET", "/api/audio");
+  }
+
+  audioMeters(source: string) {
+    return this.request<AudioMeters>("GET", `/api/audio/meters?source=${encodeURIComponent(source)}`);
+  }
+
+  audioSettings(listen: boolean) {
+    return this.request<unknown>("POST", "/api/audio/settings", { listen });
+  }
+
+  /** The sound of one point of the audio path, until `signal` stops it. */
+  async pointAudio(source: string, point: AudioPointId, signal: AbortSignal): Promise<ReadableStream<Uint8Array>> {
+    const { body } = await this.raw(`/api/audio/listen?source=${encodeURIComponent(source)}&point=${point}`, signal);
+    if (!body) throw new ApiFailure("NETWORK");
+    return body;
   }
 
   inputModules() {

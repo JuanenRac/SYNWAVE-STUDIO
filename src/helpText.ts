@@ -72,6 +72,7 @@ const en: HelpTexts = {
     ],
     processor: [
       "The audio processor of each programme, FM and DAB apart, one unit for each channel: switch, bypass, presets, input and output meters, loudness, gain of each stage, spectrum, and deviation and MPX power in FM.",
+      "Listen and meters shows the levels at the stream, encoder and processor points, input and output together or apart, and plays one point at a time in this browser when listening is switched on (off as shipped). A warning mark says a point is not measured from real sound.",
       "Every unit is off as shipped. A change needs the permission of the programme. Simulation: the settings are not sent to synwave-fm nor to the multiplexer yet.",
     ],
     rds: [
@@ -197,6 +198,7 @@ const es: HelpTexts = {
     ],
     processor: [
       "El procesador de audio de cada programa, FM y DAB por separado, una unidad por canal: encendido, puente, preajustes, vúmetros de entrada y salida, sonoridad, ganancia de cada etapa, espectro y, en FM, desviación y potencia MPX.",
+      "Escucha y vúmetros enseña los niveles en los puntos de streaming, codificador y procesador, entrada y salida juntas o por separado, y reproduce un punto cada vez en este navegador si la escucha está encendida (apagada de fábrica). Una señal de aviso indica que un punto no se mide de sonido real.",
       "Todas las unidades vienen apagadas. Cambiar pide el permiso de programación. Simulación: los ajustes todavía no se envían a synwave-fm ni al multiplexor.",
     ],
     rds: [
@@ -322,6 +324,7 @@ const de: HelpTexts = {
     ],
     processor: [
       "Der Audioprozessor jedes Programms, FM und DAB getrennt, eine Einheit je Kanal: Ein/Aus, Bypass, Voreinstellungen, Ein- und Ausgangsanzeigen, Lautheit, Verstärkung je Stufe, Spektrum sowie Hub und MPX-Leistung bei FM.",
+      "Mithören und Pegel zeigt die Pegel an den Punkten Stream, Encoder und Prozessor, Eingang und Ausgang zusammen oder getrennt, und gibt jeweils einen Punkt in diesem Browser wieder, wenn das Mithören eingeschaltet ist (ab Werk aus). Ein Warnzeichen bedeutet, dass ein Punkt nicht an echtem Ton gemessen wird.",
       "Jede Einheit ist ab Werk ausgeschaltet. Änderungen brauchen das Recht für das Programm. Simulation: Die Einstellungen werden noch nicht an synwave-fm oder den Multiplexer gesendet.",
     ],
     rds: [
@@ -447,6 +450,7 @@ const fr: HelpTexts = {
     ],
     processor: [
       "Le processeur audio de chaque programme, FM et DAB séparément, une unité par canal : marche, contournement, préréglages, vumètres d'entrée et de sortie, sonie, gain de chaque étage, spectre et, en FM, excursion et puissance MPX.",
+      "Écoute et niveaux montre les niveaux aux points flux, encodeur et processeur, entrée et sortie ensemble ou séparément, et lit un point à la fois dans ce navigateur quand l'écoute est activée (désactivée d'origine). Un signe d'avertissement indique qu'un point n'est pas mesuré sur un son réel.",
       "Chaque unité est à l'arrêt en sortie d'usine. Modifier demande le droit sur le programme. Simulation : les réglages ne sont pas encore envoyés à synwave-fm ni au multiplexeur.",
     ],
     rds: [
@@ -572,6 +576,7 @@ const it: HelpTexts = {
     ],
     processor: [
       "Il processore audio di ogni programma, FM e DAB separati, un'unità per canale: accensione, bypass, preimpostazioni, indicatori di ingresso e uscita, sonorità, guadagno di ogni stadio, spettro e, in FM, deviazione e potenza MPX.",
+      "Ascolto e indicatori mostra i livelli nei punti flusso, codificatore e processore, ingresso e uscita insieme o separati, e riproduce un punto alla volta in questo browser quando l'ascolto è acceso (spento in fabbrica). Un segnale di avviso indica che un punto non è misurato da audio reale.",
       "Ogni unità è spenta di fabbrica. Modificare richiede il permesso sul programma. Simulazione: le impostazioni non vengono ancora inviate a synwave-fm né al multiplexer.",
     ],
     rds: [
@@ -697,6 +702,7 @@ const ja: HelpTexts = {
     ],
     processor: [
       "各番組の音声プロセッサー。FM と DAB は別々で、チャンネルごとに 1 台です。オン／オフ、バイパス、プリセット、入出力メーター、ラウドネス、各段の利得、スペクトル、FM では周波数偏移と MPX 電力を表示します。",
+      "「試聴とメーター」は、ストリーム、エンコーダー、プロセッサーの各点のレベルを入力と出力まとめて、または別々に表示し、試聴がオンのとき（出荷時はオフ）このブラウザーで一度に一点を再生します。警告の印は、実際の音声から測定していない点を示します。",
       "出荷時はすべてオフです。変更には番組の権限が必要です。シミュレーションであり、設定はまだ synwave-fm やマルチプレクサーに送られません。",
     ],
     rds: [
@@ -822,6 +828,7 @@ const zh: HelpTexts = {
     ],
     processor: [
       "每个节目的音频处理器，FM 与 DAB 分开，每个通道一台：开关、旁路、预设、输入输出电平表、响度、各级增益、频谱，FM 还显示频偏和 MPX 功率。",
+      "“监听与电平表”显示流、编码器和处理器各点的电平，输入和输出可同时或分别显示；开启监听后（出厂时关闭）在本浏览器中一次播放一个点。警告标记表示该点并非从真实声音测得。",
       "出厂时全部关闭。修改需要节目权限。模拟：设置尚未发送给 synwave-fm 或复用器。",
     ],
     rds: [
@@ -947,6 +954,7 @@ const pt: HelpTexts = {
     ],
     processor: [
       "O processador de áudio de cada programa, FM e DAB em separado, uma unidade por canal: ligar, desvio, predefinições, medidores de entrada e saída, sonoridade, ganho de cada andar, espetro e, em FM, desvio e potência MPX.",
+      "Escuta e medidores mostra os níveis nos pontos de fluxo, codificador e processador, entrada e saída em conjunto ou em separado, e reproduz um ponto de cada vez neste navegador quando a escuta está ligada (desligada de fábrica). Um sinal de aviso indica que um ponto não é medido a partir de som real.",
       "Todas as unidades vêm desligadas de fábrica. Alterar exige a permissão da programação. Simulação: os ajustes ainda não são enviados para o synwave-fm nem para o multiplexador.",
     ],
     rds: [
