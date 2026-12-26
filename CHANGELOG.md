@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- RDS: day and month names in ten more European languages.
+
 - Operating system packages (Debian), for an administrator: check, the list of what would change, upgrade in two steps with a warning that the programme may be cut, restart pending and the log of apt.
 
 - Updates: besides the server and Studio, every program of the machine is listed with its installed version and can be searched on GitHub, uploaded (also the analyzer wheel), installed and taken back.

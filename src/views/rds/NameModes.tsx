@@ -4,8 +4,7 @@
 // GPL-3.0-or-later - see LICENSE
 // =============================================================================
 // The ways of showing the station name, and what the placeholders stand for.
-import { LANGUAGE_NAMES } from "../../i18n";
-import { fill, PLACEHOLDERS, PS_ALIGNS, PS_MODES, STATION_LANGUAGES, type When } from "../../rds/model";
+import { fill, PLACEHOLDERS, PS_ALIGNS, PS_MODES, STATION_LANGUAGE_NAMES, STATION_LANGUAGES, type When } from "../../rds/model";
 import { changed, Check, Field, moved, Panel, Select } from "./Fields";
 import type { EditorProps } from "./form";
 
@@ -55,7 +54,7 @@ export function NameModes({ form, edit, t, when }: EditorProps & { when: When })
         </>
       )}
       <Field name="station_name" label={t.stationName} value={form.station_name ?? ""} max={32} onChange={(station_name) => edit({ station_name })} />
-      <Select name="station_language" label={t.stationLanguage} value={form.station_language ?? "en"} options={STATION_LANGUAGES.map((key) => [key, LANGUAGE_NAMES[key]])}
+      <Select name="station_language" label={t.stationLanguage} value={form.station_language ?? "en"} options={STATION_LANGUAGES.map((key) => [key, STATION_LANGUAGE_NAMES[key]])}
         onChange={(station_language) => edit({ station_language })} />
       <Field name="unknown_text" label={t.unknownText} value={form.unknown_text ?? ""} max={8} onChange={(unknown_text) => edit({ unknown_text })} />
       <Field name="frequency_mhz" label={t.frequency} type="number" min={0} max={107.9} step={0.1} value={form.frequency_mhz ?? 0} onChange={(value) => edit({ frequency_mhz: Number(value) })} />
