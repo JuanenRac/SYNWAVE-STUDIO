@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Audio processor page, FM and DAB apart, one unit for each channel: which processor is controlled, switch, bypass and presets, input and output meters, loudness, gain of each stage, spectrum, deviation and MPX power, and a card for each stage. Needs a server with `/api/processor`; off as shipped and over a simulated signal.
+
 ## [0.1.6] - Station grid, multiplexer control, encoder source cards and RDS2 profile
 
 - Audio sources of the DAB chain: a card for each source, with a backup input and its times, a test signal (tone, sweep, noise, left and right) and a stereo alarm, each off until chosen and offered only when the chain service takes it; a test signal is warned of before applying.

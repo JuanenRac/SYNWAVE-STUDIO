@@ -5,7 +5,7 @@
 export const en = {
   fm: "FM", dab: "DAB", settings: "Configuration", about: "About",
   outputs: "All outputs",
-  dashboard: "Dashboard", continuity: "Continuity", recorder: "Recorder",broadcast: "Broadcast", grid: "Schedule grid", programme: "Programme", rds: "RDS", nodes: "Nodes", profiles: "Profiles", validation: "Validation", rf: "RF", analyzer: "Analyzer",
+  dashboard: "Dashboard", continuity: "Continuity", recorder: "Recorder",broadcast: "Broadcast", processor: "Audio processor", grid: "Schedule grid", programme: "Programme", rds: "RDS", nodes: "Nodes", profiles: "Profiles", validation: "Validation", rf: "RF", analyzer: "Analyzer",
   pa: "Power amplifier", sync: "Synchronisation", power: "Power supply", network: "Network", alarms: "Alarms", maintenance: "Maintenance", help: "Help",
   security: "Security", language: "Language",
 

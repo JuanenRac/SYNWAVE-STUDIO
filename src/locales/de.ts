@@ -7,7 +7,7 @@ import type { Texts } from "./en";
 export const de: Texts = {
   fm: "UKW", dab: "DAB", settings: "Konfiguration", about: "Über",
   outputs: "Alle Ausgänge",
-  dashboard: "Übersicht", continuity: "Sendefortführung", recorder: "Rekorder",broadcast: "Ausstrahlung", grid: "Programmraster", programme: "Programmplan", rds: "RDS", nodes: "Knoten", profiles: "Profile", validation: "Prüfung", rf: "HF", analyzer: "Analysator",
+  dashboard: "Übersicht", continuity: "Sendefortführung", recorder: "Rekorder",broadcast: "Ausstrahlung", processor: "Audioprozessor", grid: "Programmraster", programme: "Programmplan", rds: "RDS", nodes: "Knoten", profiles: "Profile", validation: "Prüfung", rf: "HF", analyzer: "Analysator",
   pa: "Endstufe", sync: "Synchronisation", power: "Stromversorgung", network: "Netzwerk", alarms: "Alarme", maintenance: "Wartung", help: "Hilfe",
   security: "Sicherheit", language: "Sprache",
 
