@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.1.7] - Audio processor and listening, the signal chains and the clock of the screens
+
 - Simulated data: one yellow S in the top bar in place of the words in a corner; its words show on hover, a long press or keyboard focus.
 - Project manifest: maturity `functional` and evidence `bench`. The notes and the README files say what has been seen on real hardware and what is still simulated.
 - README: screenshots taken again from the current Studio with a simulated server, with new ones of the audio processor and the schedule grid.
