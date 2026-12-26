@@ -88,6 +88,18 @@ Prese dallo Studio in esecuzione contro SYNWAVE-SERVER con il suo sottosistema s
 </p>
 
 <p align="center">
+  <img src="docs/screenshots/audio-processor.png" alt="Processore audio: livelli in ingresso e in uscita, ascolto e tutti gli stadi (segnale simulato)" width="90%">
+  <br>
+  <sub>Processore audio: livelli in ingresso e in uscita, ascolto e tutti gli stadi (segnale simulato)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/grid.png" alt="Griglia oraria: una settimana di programmi inventati" width="90%">
+  <br>
+  <sub>Griglia oraria: una settimana di programmi inventati</sub>
+</p>
+
+<p align="center">
   <img src="docs/screenshots/analyzer-live.png" alt="Spettro e cascata dal vivo dell&#x27;analizzatore RF (segnale simulato, livelli non calibrati)" width="90%">
   <br>
   <sub>Spettro e cascata dal vivo dell'analizzatore RF (segnale simulato, livelli non calibrati)</sub>
@@ -340,6 +352,7 @@ Nulla trasmette per impostazione predefinita. Armare è distinto dal configurare
 * **[SYNWAVE-SERVER](https://github.com/JuanenRac/SYNWAVE-SERVER)** - Il server di SYNWAVE: il punto unico con cui parlano i client per API, stato e orchestrazione.
 * **SYNWAVE-STUDIO** (questo repository) - L'applicazione web per configurare e usare SYNWAVE da un computer.
 * **[SYNWAVE-HMI](https://github.com/JuanenRac/SYNWAVE-HMI)** - La console locale dell'apparato, su un display touch ESP32-P4.
+* **[SYNWAVE-HMI-NETWORK](https://github.com/JuanenRac/SYNWAVE-HMI-NETWORK)** - Un pannello autonomo per il banco o la parete: uno schermo touch ESP32-P4 da 10,1 pollici che funziona da solo e raggiunge il server via Ethernet o Wi-Fi.
 * **[SYNWAVE-ANDROID](https://github.com/JuanenRac/SYNWAVE-ANDROID)** - L'app Android per supervisionare e controllare SYNWAVE da telefono o tablet.
 * **[SYNWAVE-IOS](https://github.com/JuanenRac/SYNWAVE-IOS)** - L'app per iPhone per supervisionare e controllare SYNWAVE, adattamento di quella Android.
 * **[SYNWAVE-WATCH-ANDROID](https://github.com/JuanenRac/SYNWAVE-WATCH-ANDROID)** - L'app Wear OS per avvisi e un breve riepilogo dello stato al polso.

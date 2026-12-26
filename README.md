@@ -88,6 +88,18 @@ Taken from the running Studio against SYNWAVE-SERVER with its simulated subsyste
 </p>
 
 <p align="center">
+  <img src="docs/screenshots/audio-processor.png" alt="Audio processor: meters at input and output, listening and every stage (simulated signal)" width="90%">
+  <br>
+  <sub>Audio processor: meters at input and output, listening and every stage (simulated signal)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/grid.png" alt="Schedule grid: a week of made-up programmes" width="90%">
+  <br>
+  <sub>Schedule grid: a week of made-up programmes</sub>
+</p>
+
+<p align="center">
   <img src="docs/screenshots/analyzer-live.png" alt="Live spectrum and waterfall of the RF analyzer (simulated signal, levels not calibrated)" width="90%">
   <br>
   <sub>Live spectrum and waterfall of the RF analyzer (simulated signal, levels not calibrated)</sub>
@@ -340,6 +352,7 @@ Nothing transmits by default. Arming is separate from configuring, the independe
 * **[SYNWAVE-SERVER](https://github.com/JuanenRac/SYNWAVE-SERVER)** - The server of SYNWAVE: the single point that clients talk to for API, state and orchestration.
 * **SYNWAVE-STUDIO** (this repository) - The web application to configure and operate SYNWAVE from a computer.
 * **[SYNWAVE-HMI](https://github.com/JuanenRac/SYNWAVE-HMI)** - The local console of the equipment, on an ESP32-P4 touch display.
+* **[SYNWAVE-HMI-NETWORK](https://github.com/JuanenRac/SYNWAVE-HMI-NETWORK)** - A panel of its own for the bench or the wall: a 10.1 inch ESP32-P4 touch screen that works on its own and reaches the server over Ethernet or Wi-Fi.
 * **[SYNWAVE-ANDROID](https://github.com/JuanenRac/SYNWAVE-ANDROID)** - The Android application to supervise and control SYNWAVE from a phone or tablet.
 * **[SYNWAVE-IOS](https://github.com/JuanenRac/SYNWAVE-IOS)** - The iPhone application to supervise and control SYNWAVE, a port of the Android one.
 * **[SYNWAVE-WATCH-ANDROID](https://github.com/JuanenRac/SYNWAVE-WATCH-ANDROID)** - The Wear OS application for alerts and a short status summary on the wrist.
