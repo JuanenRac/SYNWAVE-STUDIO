@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "ecosystem": "SYNWAVE",
   "name": "SYNWAVE-STUDIO",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "role": "Configuration and operation from a computer",
   "stack": "React 19, TypeScript, Vite",
   "technologies": [
@@ -17,7 +17,7 @@
   "hardware_bound": false,
   "family": "Clients",
   "parent": "SYNWAVE-CORE",
-  "native_version": "0.1.6",
+  "native_version": "0.1.7",
   "build": "npm ci && npm run build && npm test",
   "notes": "Web console of SYNWAVE-SERVER with sign-in, roles, dashboard, alarms, events and configuration transactions in eight languages. Seen on a bench: it runs on a Raspberry Pi Compute Module 5 next to the server. The radio part is simulated: there is no FPGA, RF stage or transmitter and nothing is transmitted."
 }
