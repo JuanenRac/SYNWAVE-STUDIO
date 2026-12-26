@@ -4,6 +4,11 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Multiplexer remote control on the broadcast page, for who may configure or administer: what the multiplexer says it holds, one card for each service and sub-channel, and the orders the server passes on (names, programme type, announcements, inputs, output destinations, reading the file again and reconfiguring), each confirmed first. Off as shipped; shown when the server has it.
+- Input supervision on the FM page: the source in use, the counters of the output and one card for the primary and the backup input with its health. Shown when the server gives it.
+- Audio sources of the chain: the psychoacoustic model, the change of sample rate of a file and the rate of a raw file, offered when the chain service takes them; applying the list from Studio no longer removes them.
+- FM only or DAB only: the carrier frequency counts as FM, so a DAB unit no longer shows it, its group on the dashboard is not named after FM, and the list of all readings, the time left without reference, the RF analyzer (figures, history, comparison, limits and block list) and the help follow the profile.
+- More visual pages: bars for the figures of the RF analyzer and the output level ceiling, cards for the programme in force and the coming changes, the emission screen, the warning, the profile transaction, the account and the server settings; long explanations fold under "What is this".
 - Schedule grid: a new page for the single grid of the server, with the week and a holiday column as a board of blocks, what is in force and where it comes from, the next seven days, dated events, a year strip of holidays and the defaults. Turning it on or off, saving, discarding, deleting and taking a proposal from the earlier timetables are confirmed first; changing it needs the permission to configure. Shown when the server has it.
 - Equipment profile: on a unit fixed for FM only or DAB only the menu, pages, figures, outputs and settings of the other band are hidden, and a chip in the header says so; nothing is deleted. With no profile, or a mixed one, everything is shown. A profile the server cannot read is announced in the header. About shows the profile as a card.
 - The refusal MODE_NOT_SUPPORTED is told in words, and the permission factory is named in the roles.

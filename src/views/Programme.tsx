@@ -16,6 +16,8 @@ import { label, type Language, type Texts } from "../i18n";
 import { may } from "../model";
 import { PROGRAMME_TEXT, type ProgrammeTexts } from "../programmeText";
 import { Mark } from "./Marks";
+import { Glyph, type GlyphName } from "./visual/Glyph";
+import { Intro } from "./visual/Intro";
 import { Panel } from "./visual/Panel";
 import { WeekTimeline } from "./WeekTimeline";
 
@@ -32,6 +34,10 @@ const weekday = (language: string, day: number) =>
 
 const shown = (own: ProgrammeTexts, value: string | string[] | undefined): string =>
   Array.isArray(value) ? value.map((kind) => (own as Record<string, string>)[`an_${kind}`] ?? kind).join(", ") : value ?? "—";
+
+const FIELD_GLYPHS: Record<(typeof PROGRAMME_FIELDS)[number], GlyphName> = {
+  service_label: "stations", short_label: "list", radiotext: "rds", dls: "multiplex", audio_source: "source", announcements: "bell",
+};
 
 const localShown = (local: string) => local.replace("T", " ");
 
@@ -153,20 +159,23 @@ export function Programme({ text, language, client, me }: { text: Texts; languag
   return (
     <section data-testid="programme" className="programme">
       <h1>{text.programme}</h1>
-      <p>{own.intro}</p>
+      <Intro language={language}>{own.intro}</Intro>
       <p className="hint">{own.notLinked}</p>
       {error && <p role="alert" className="problem">{error}</p>}
       {view && (
         <Panel name="now" title={own.now} glyph="clock" badge={view.override ? <Mark shape="triangle" sign="!" tone="attention" text={own.active} /> : undefined}>
           <p>{own.localTime}: <span data-testid="local-time">{localShown(view.now_local)}</span> · {own.zone}: {view.time_zone}</p>
           {Object.keys(view.programme).length === 0 ? <p data-testid="in-force">{own.nothing}</p> : (
-            <table data-testid="in-force">
-              <tbody>
-                {PROGRAMME_FIELDS.filter((field) => view.programme[field] !== undefined).map((field) => (
-                  <tr key={field} data-field={field}><th>{own[field]}</th><td>{shown(own, view.programme[field])}</td><td>{own.source}: {nameOf(view.sources[field])}</td></tr>
-                ))}
-              </tbody>
-            </table>
+            <ul className="glyph-tiles" data-testid="in-force">
+              {PROGRAMME_FIELDS.filter((field) => view.programme[field] !== undefined).map((field) => (
+                <li key={field} data-field={field}>
+                  <Glyph name={FIELD_GLYPHS[field]} size={24} />
+                  <span className="glyph-tile-name">{own[field]}</span>
+                  <strong>{shown(own, view.programme[field])}</strong>
+                  <small>{own.source}: {nameOf(view.sources[field])}</small>
+                </li>
+              ))}
+            </ul>
           )}
           <p data-testid="next-change">{own.next}: {view.next ? `${localShown(view.next.local)} — ${summary(own, view.next.programme) || own.nothing}` : own.none}</p>
           {view.override && (
@@ -208,14 +217,11 @@ export function Programme({ text, language, client, me }: { text: Texts; languag
       {preview && (
         <>
           {preview.changes.length === 0 ? <p>{own.noChanges}</p> : (
-            <table data-testid="preview">
-              <thead><tr><th>{own.at}</th><th>{own.now}</th></tr></thead>
-              <tbody>
-                {preview.changes.map((item) => (
-                  <tr key={item.at_utc}><td>{localShown(item.local)}</td><td>{summary(own, item.programme) || own.nothing}</td></tr>
-                ))}
-              </tbody>
-            </table>
+            <ul data-testid="preview" className="event-cards">
+              {preview.changes.map((item) => (
+                <li key={item.at_utc}><Glyph name="clock" size={18} /><time>{localShown(item.local)}</time> <span>{summary(own, item.programme) || own.nothing}</span></li>
+              ))}
+            </ul>
           )}
           {preview.truncated && <p className="hint">{own.truncated}</p>}
           {preview.skipped.map((run) => (

@@ -121,6 +121,30 @@ function oneTimeCode(secret) {
   return String((mac.readUInt32BE(offset) & 0x7fffffff) % 1_000_000).padStart(6, "0");
 }
 
+/** The schedule grid with a week of made-up programmes; only the week is pictured, which shows no date. */
+async function gridPicture(page) {
+  const headers = { Authorization: `Bearer ${token}`, "Content-Type": "application/json" };
+  const current = await (await fetch(`${api}/api/grid`, { headers })).json();
+  const slot = (id, name, days, start, end) => ({ id, name, enabled: true, priority: 1, days, start, end, changes: { service_label: name } });
+  const week = [slot("w1", "Morning", [1, 2, 3, 4, 5], "07:00", "10:00"), slot("w2", "Music", [1, 2, 3, 4, 5], "10:00", "14:00"),
+    slot("w3", "Afternoon", [1, 2, 3, 4, 5], "16:00", "20:00"), slot("w4", "Weekend", [6, 7], "09:00", "14:00"),
+    slot("w5", "Night", [1, 2, 3, 4, 5, 6, 7], "22:00", "24:00"), slot("w6", "Holiday", [8], "10:00", "18:00")];
+  const response = await fetch(`${api}/api/grid`, {
+    method: "POST", headers,
+    body: JSON.stringify({ base_revision: current.data.revision, grid: { enabled: true, ramp_seconds: 0, holidays: [], defaults: {}, week, events: [] } }),
+  });
+  if (!response.ok) throw new Error(`grid: ${response.status} ${await response.text()}`);
+  await page.click('nav [data-area="grid"]');
+  const panel = page.locator('[data-panel="week"]');
+  await panel.locator("text=Morning").first().waitFor();
+  const size = page.viewportSize();
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.setViewportSize({ width: size.width, height: await page.evaluate(() => document.documentElement.scrollHeight) });
+  await page.waitForTimeout(700);
+  await panel.screenshot({ path: join(output, "grid.png") });
+  await page.setViewportSize(size);
+}
+
 let browser;
 try {
   await ready(`${api}/api/health`);
@@ -298,6 +322,8 @@ try {
   await page.locator('form:has(input[name="package"]) button[type="submit"]').click();
   await page.locator('[data-testid="update-plan"]').waitFor();
   await shot("maintenance");
+
+  await gridPicture(page);
 
   // Last, two simulated faults, so that the other pictures are not taken with alarms active.
   await fault("sensor_fault", true);

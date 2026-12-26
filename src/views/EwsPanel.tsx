@@ -16,6 +16,7 @@ import { SecretInput } from "./SecretInput";
 import { Facts, MISSING } from "./snapshotParts";
 import { usePolled } from "./usePolled";
 import { Intro } from "./visual/Intro";
+import { Glyph } from "./visual/Glyph";
 import { Simulated } from "./Simulated";
 
 /** What is being asked for: to switch this Studio on, to launch or to end. */
@@ -83,12 +84,13 @@ export function EwsPanel({ language, text, client, allowed }: { language: Langua
   const active = data.active === true;
   return (
     <section className="panel" data-testid="ews" data-active={active}>
-      <h2>{own.ewsTitle}</h2>
+      <h2 className="panel-title"><Glyph name="bell" size={22} />{own.ewsTitle}</h2>
       <Intro language={language}>{own.ewsHint}</Intro>
-      <p data-testid="ews-state">
+      <div className="ews-state" data-testid="ews-state">
+        <Glyph name={active ? "flag" : "bell"} size={32} />
         {active ? <Mark shape="octagon" sign="×" tone="alarm" text={own.ewsActive} />
           : <Mark shape={data.enabled ? "circle" : "dashed"} sign={data.enabled ? "✓" : "…"} text={data.enabled ? own.ewsIdle : own.ewsDisabled} />}
-      </p>
+      </div>
       <Simulated when={data.simulated === true} />
       {active && (
         <Facts name="ews" rows={[

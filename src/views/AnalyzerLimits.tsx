@@ -10,10 +10,14 @@ import { useCallback, useEffect, useState } from "react";
 import type { AnalyzerLimitsTexts } from "../analyzerLimitsText";
 import type { Client } from "../api/client";
 import type { AnalyzerCheck, AnalyzerDocument } from "../api/types";
+import { useProfile } from "../profile";
 import { Mark } from "./Marks";
 import { Intro } from "./visual/Intro";
 
 const POLL_MS = 2000;
+/** The band a check is about; the ones of no band hold for both. */
+const CHECK_BAND: Partial<Record<string, string>> = { deviation: "fm", fm_mask: "fm", pilot: "fm", dab_mask: "dab", echo: "dab", mer: "dab", tii: "dab" };
+const partBand = (part: string) => /^(fm|dab)_/.exec(part)?.[1];
 const object = (value: unknown): AnalyzerDocument => (typeof value === "object" && value !== null && !Array.isArray(value) ? (value as AnalyzerDocument) : {});
 type Words = Record<string, string>;
 
@@ -75,6 +79,7 @@ export function AnalyzerLimits({ own, client, options, allowed }: { own: Analyze
   const [checks, setChecks] = useState<AnalyzerCheck[] | null>(null);
   const [problem, setProblem] = useState(false);
   const words = own as unknown as Words;
+  const has = useProfile();
   const load = useCallback(async () => {
     try {
       const answer = (await client.analyzerAlarms()).data;
@@ -125,7 +130,7 @@ export function AnalyzerLimits({ own, client, options, allowed }: { own: Analyze
             <table>
               <thead><tr><th>{own.check}</th><th>{own.state}</th><th>{own.value}</th><th>{own.limits}</th></tr></thead>
               <tbody>
-                {checks.map((check) => (
+                {checks.filter((check) => has(CHECK_BAND[check.id])).map((check) => (
                   <Check key={check.id} own={own} check={check} allowed={allowed}
                     send={(changes) => void order(() => client.setAnalyzerAlarms({ [check.id]: changes }))} />
                 ))}
@@ -135,7 +140,7 @@ export function AnalyzerLimits({ own, client, options, allowed }: { own: Analyze
           {Object.keys(features).length > 0 && (
             <fieldset>
               <legend>{own.parts}</legend>
-              {Object.entries(features).map(([feature, on]) => (
+              {Object.entries(features).filter(([feature]) => has(partBand(feature))).map(([feature, on]) => (
                 <label key={feature}>
                   <input type="checkbox" name={feature} checked={on === true} disabled={!allowed}
                     onChange={(event) => void order(() => client.analyzerOptions({ features: { [feature]: event.target.checked } }))} /> {words[`part_${feature}`] ?? feature}

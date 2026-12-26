@@ -114,8 +114,7 @@ export function Configuration({ text, language, client, state, now, onChanged }:
   return (
     <>
       <h1>{text.configTitle}</h1>
-      <p>{text.configIntro}</p>
-      <Intro language={language}>{text.roleNote}</Intro>
+      <Intro language={language}>{text.configIntro} {text.roleNote}</Intro>
       {!fresh && <p role="alert" className="problem">{text.notFresh}</p>}
       <Steps label={words.lifecycle} at={roadAt}
         steps={ROAD.map((id) => ({ id, glyph: id === "CREATED" ? "file" : id === "STAGED" ? "download" : id === "VALIDATED" ? "shield" : id === "PREPARED" ? "clock" : "check", name: label(text, "cfg", id) }))} />
@@ -138,8 +137,8 @@ export function Configuration({ text, language, client, state, now, onChanged }:
         </div>
       )}
       {!may(state.me, "configure") ? <p data-testid="no-configure">{text.noConfigure}</p> : txn === null ? (
+        <Panel name="new-transaction" title={text.newTransaction} glyph="file">
         <form onSubmit={(event) => { event.preventDefault(); create(); }}>
-          <h2>{text.newTransaction}</h2>
           {rows.map((row, index) => (
             <div className="row" key={index}>
               <label>
@@ -172,9 +171,9 @@ export function Configuration({ text, language, client, state, now, onChanged }:
           <button type="button" onClick={() => setRows((old) => [...old, NEW_ROW])}>{text.addRow}</button>
           <button type="submit" disabled={busy || !fresh}>{text.create}</button>
         </form>
+        </Panel>
       ) : (
-        <section>
-          <h2>{text.transaction} <code>{txn.txn_id}</code></h2>
+        <Panel name="transaction" title={<>{text.transaction} <code>{txn.txn_id}</code></>} glyph="swap">
           <dl className="facts">
             <div><dt>{text.state}</dt>
             <dd data-testid="txn-state" data-state={txn.state}>{label(text, "cfg", txn.state)}</dd></div>
@@ -223,7 +222,7 @@ export function Configuration({ text, language, client, state, now, onChanged }:
               )}
             </div>
           )}
-        </section>
+        </Panel>
       )}
     </>
   );

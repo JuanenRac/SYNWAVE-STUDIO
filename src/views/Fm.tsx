@@ -14,6 +14,7 @@ import { Gauge, type GaugeScale } from "../instruments/Gauge";
 import { LevelMeter } from "../instruments/LevelMeter";
 import { DEVIATION_SCALE, POWER_SCALE } from "./LevelsConsole";
 import { Facts, MISSING, Problem, SnapshotHead, writer } from "./snapshotParts";
+import { Supervision } from "./Supervision";
 import { hasFigures, shownQuality, useSnapshots } from "./useSnapshots";
 import { Intro } from "./visual/Intro";
 import { FmChainDiagram } from "./visual/SignalChains";
@@ -110,6 +111,7 @@ export function Fm({ language, text, client, transmitter }: { language: Language
       {channels === null && problem === null && <p>{own.loading}</p>}
       {channels?.length === 0 && <p>{own.none}</p>}
       <div className="channels">{channels?.map((snapshot) => <Channel key={snapshot.channel} language={language} transmitter={transmitter} own={own} text={text} snapshot={snapshot} old={old} />)}</div>
+      <Supervision language={language} client={client} />
     </section>
   );
 }

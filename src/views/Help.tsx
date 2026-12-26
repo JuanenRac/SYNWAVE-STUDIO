@@ -10,6 +10,7 @@ import type { Client } from "../api/client";
 import { AREAS, type Area, type Language, type Texts } from "../i18n";
 import { HELP_TEXT, helpTitle, searchHelp, type HelpTopic } from "../helpText";
 import { SYSTEM_TEXT } from "../systemText";
+import { areaFeature, useProfile } from "../profile";
 import { Intro } from "./visual/Intro";
 import { AreaIcon } from "./AreaIcon";
 
@@ -38,7 +39,9 @@ export function ScreenHelp({ language, topic }: { language: Language; topic: Hel
 export function Help({ language, text, client }: { language: Language; text: Texts; client: Client }) {
   const own = SYSTEM_TEXT[language];
   const [search, setSearch] = useState("");
-  const found = searchHelp(language, search);
+  const has = useProfile();
+  // The help of a page the profile hides is not listed either.
+  const found = searchHelp(language, search).filter((topic) => has(areaFeature(topic)));
   const [server, setServer] = useState<string | null>(null);
 
   useEffect(() => {

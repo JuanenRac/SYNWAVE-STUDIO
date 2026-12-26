@@ -20,6 +20,8 @@ import { LevelCeilingPanel } from "./LevelCeilingPanel";
 import { MuteMark, OrderMark, RfMark } from "./Marks";
 import { VISUAL_TEXT } from "../visualText";
 import { Steps } from "./visual/Steps";
+import { Intro } from "./visual/Intro";
+import { Panel } from "./visual/Panel";
 import { Simulated } from "./Simulated";
 
 /** Whether the server takes arm and activate. */
@@ -104,7 +106,7 @@ export function Emission({ language, text, client, state, now, onChanged }: {
   return (
     <section data-testid="emission">
       <h1>{own.title}</h1>
-      <p>{own.intro}</p>
+      <Intro language={language}>{own.intro}</Intro>
       {!fresh && <p role="alert" className="problem">{text.notFresh}</p>}
       {arming === "OFF" && <p role="status" data-testid="arming-off">{own.off}</p>}
       {arming === "TOO_OLD" && <p role="status">{own.tooOld}</p>}
@@ -142,14 +144,12 @@ export function Emission({ language, text, client, state, now, onChanged }: {
           </>
         )}
         {status !== null && (
-          <>
-            <dt>{own.order}</dt>
+          <div><dt>{own.order}</dt>
             <dd data-testid="order" data-status={status}>
               {order && `${label(own, "kind", order.kind)}: `}
               <OrderMark state={status} text={label(own, "state", status)} />
               {status === "REFUSED" && order?.detail && <> <code>{order.detail}</code></>}
-            </dd>
-          </>
+            </dd></div>
         )}
       </dl>
       {failed !== null && (
@@ -160,6 +160,7 @@ export function Emission({ language, text, client, state, now, onChanged }: {
 
       {noCeiling && <p role="alert" className="problem" data-testid="ceiling-needed">{own.ceilingNeeded}</p>}
 
+      <Panel name="arm" title={arm === undefined ? own.arm : own.summary} glyph="power">
       {arm === undefined ? (
         may(state.me, "arm") ? (
           <>
@@ -176,7 +177,6 @@ export function Emission({ language, text, client, state, now, onChanged }: {
         ) : <p>{own.noArm}</p>
       ) : (
         <>
-          <h2>{own.summary}</h2>
           {left !== null && (
             // The full circle is the longest time left seen for this arming.
             <Ring share={longest > 0 ? left / longest : null} figure={String(left)} label={`${SCREENS_TEXT[language].left}: ${left}`} caption={SCREENS_TEXT[language].left} />
@@ -198,6 +198,7 @@ export function Emission({ language, text, client, state, now, onChanged }: {
           ) : <p>{own.noActivate}</p>}
         </>
       )}
+      </Panel>
       <LevelCeilingPanel own={own} text={text} client={client} state={state} fresh={fresh} onChanged={onChanged} />
     </section>
   );

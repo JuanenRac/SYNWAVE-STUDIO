@@ -11,6 +11,7 @@
 import { useState } from "react";
 import { ApiFailure, type Client, type FailureCode } from "../api/client";
 import { label, type Texts } from "../i18n";
+import { useProfile } from "../profile";
 import { isFresh, may, muteState, sortAlarms, summarizeReadings } from "../model";
 import type { StudioState } from "../useStudio";
 import { Mark, MuteMark, RfMark, SeverityMark } from "./Marks";
@@ -32,6 +33,7 @@ export function StatusPanel({ text, client, state, now, onChanged }: {
   now: number;
   onChanged: () => void;
 }) {
+  const has = useProfile();
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<FailureCode | null>(null);
   const [renewing, setRenewing] = useState(false);
@@ -100,9 +102,12 @@ export function StatusPanel({ text, client, state, now, onChanged }: {
               ? <Mark shape="dashed" sign="!" tone="attention" text={label(text, "ref", reference.source ?? "UNKNOWN")} />
               : <span>{label(text, "ref", reference.source)}</span>}
             {reference.lost_at !== null && reference.remaining_s.fm !== null && reference.remaining_s.dab !== null && (
-              <span>{text.holdoverLeft}: {text.holdoverFm} {clockText(reference.remaining_s.fm)} · {text.holdoverDab} {clockText(reference.remaining_s.dab)}</span>
+              <span>{text.holdoverLeft}: {[
+                has("fm") ? `${text.holdoverFm} ${clockText(reference.remaining_s.fm)}` : null,
+                has("dab") ? `${text.holdoverDab} ${clockText(reference.remaining_s.dab)}` : null,
+              ].filter(Boolean).join(" · ")}</span>
             )}
-            {reference.lost_at !== null && may(state.me, "arm") && (renewing ? (
+            {reference.lost_at !== null && has("fm") && may(state.me, "arm") && (renewing ? (
               <span className="confirm" role="alertdialog" aria-label={text.holdoverRenewConfirm}>
                 <span>{text.holdoverRenewConfirm}</span>
                 <button type="button" data-action="holdover-confirm" disabled={busy !== null} onClick={() => void renew()}>{text.confirm}</button>

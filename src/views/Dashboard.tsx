@@ -13,6 +13,7 @@ import type { Area } from "../i18n";
 import { isFresh, shownReading, shownValue } from "../model";
 import type { StudioState } from "../useStudio";
 import { isReal, readingKey } from "../quantities";
+import { metricFeature, useProfile } from "../profile";
 import { QualityMark } from "./Marks";
 import { VISUAL_TEXT } from "../visualText";
 import { DashboardChains } from "./visual/DashboardChains";
@@ -31,6 +32,8 @@ export function Dashboard({ language, text, client, state, now, onChanged, onOpe
 }) {
   const fresh = isFresh(state.systemAt, now) && !state.offline;
   const system = state.system;
+  const has = useProfile();
+  const readings = state.readings.filter((reading) => has(metricFeature(reading.metric_id)));
   const since = state.readingsAt === null ? Number.POSITIVE_INFINITY : now - state.readingsAt;
   return (
     <>
@@ -54,7 +57,7 @@ export function Dashboard({ language, text, client, state, now, onChanged, onOpe
         </dd></div>
       </dl>
       <details className="fold all-readings" data-testid="all-readings">
-      <summary><Glyph name="gauge" size={16} />{VISUAL_TEXT[language].allReadings} ({state.readings.length})</summary>
+      <summary><Glyph name="gauge" size={16} />{VISUAL_TEXT[language].allReadings} ({readings.length})</summary>
       <h2>{text.telemetry}</h2>
       <div className="telemetry">
       <table>
@@ -62,7 +65,7 @@ export function Dashboard({ language, text, client, state, now, onChanged, onOpe
           <tr><th>{text.metric}</th><th>{text.value}</th><th>{text.quality}</th><th>{text.age}</th></tr>
         </thead>
         <tbody>
-          {state.readings.map((reading) => {
+          {readings.map((reading) => {
             const shown = shownReading(reading, since);
             const value = shownValue(shown);
             return (
