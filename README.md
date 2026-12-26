@@ -27,12 +27,12 @@ GPL-3.0-or-later - see LICENSE
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-D90429.svg" alt="GPL-3.0-or-later">
   <img src="https://img.shields.io/badge/Language-React-5E656E.svg" alt="Language: React">
   <img src="https://img.shields.io/badge/Version-0.1.6-D90429.svg" alt="Version: 0.1.6">
-  <img src="https://img.shields.io/badge/Maturity-scaffolding-0B0B0D.svg" alt="Maturity: scaffolding">
+  <img src="https://img.shields.io/badge/Maturity-functional-0B0B0D.svg" alt="Maturity: functional">
 </p>
 
 ---
 
-**Honest status:** This repository is at an early stage. Only what is listed below is implemented, and nothing has run on real SYNWAVE hardware.
+**Honest status:** This repository is at an early stage. On a bench, it runs on a Raspberry Pi Compute Module 5 next to SYNWAVE-SERVER. The radio part is simulated: there is no FPGA, RF stage or transmitter, and nothing is transmitted.
 
 ---
 
@@ -41,7 +41,7 @@ GPL-3.0-or-later - see LICENSE
 | | |
 |---|---|
 | Version | `0.1.6` |
-| Maturity | Scaffolding |
+| Maturity | Functional |
 | Stack | React 19, TypeScript, Vite |
 | Target | Web browser |
 | License | GPL-3.0-or-later |
@@ -279,7 +279,7 @@ Taken from the running Studio against SYNWAVE-SERVER with its simulated subsyste
 |---|---|
 | Structure, tests and CI | 🟡 |
 | Features | 🟡 |
-| Validation on real hardware | 🔴 |
+| Validation on real hardware | 🟡 |
 
 🟡 started, 💡 planned, 🔴 not done.
 

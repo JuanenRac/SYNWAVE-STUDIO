@@ -27,12 +27,12 @@ GPL-3.0-or-later - see LICENSE
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-D90429.svg" alt="GPL-3.0-or-later">
   <img src="https://img.shields.io/badge/Language-React-5E656E.svg" alt="Language: React">
   <img src="https://img.shields.io/badge/Version-0.1.6-D90429.svg" alt="Version: 0.1.6">
-  <img src="https://img.shields.io/badge/Maturity-scaffolding-0B0B0D.svg" alt="Maturity: scaffolding">
+  <img src="https://img.shields.io/badge/Maturity-functional-0B0B0D.svg" alt="Maturity: functional">
 </p>
 
 ---
 
-**真实状态:** 本仓库处于初期阶段。仅实现了下列内容，也未在任何 SYNWAVE 实体硬件上运行过。
+**真实状态:** 本仓库处于初期阶段。在测试台上，它与 SYNWAVE-SERVER 一起运行于 Raspberry Pi Compute Module 5。无线部分为模拟：没有 FPGA、射频级或发射机，不会发射任何信号。
 
 ---
 
@@ -41,7 +41,7 @@ GPL-3.0-or-later - see LICENSE
 | | |
 |---|---|
 | 版本 | `0.1.6` |
-| 成熟度 | 初期阶段 |
+| 成熟度 | 可用 |
 | 技术栈 | React 19, TypeScript, Vite |
 | 目标环境 | 网页浏览器 |
 | 许可证 | GPL-3.0-or-later |
@@ -279,7 +279,7 @@ RDS 设置按每位用户所选的四个级别显示（基础、中级、高级�
 |---|---|
 | 结构、测试与 CI | 🟡 |
 | 功能 | 🟡 |
-| 实体硬件验证 | 🔴 |
+| 实体硬件验证 | 🟡 |
 
 🟡 已开始，💡 计划中，🔴 未进行。
 
