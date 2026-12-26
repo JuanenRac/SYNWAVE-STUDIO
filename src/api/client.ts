@@ -24,6 +24,7 @@ import {
   type BroadcastStatus, type EwsView,
   type EquipmentView, type GridData, type GridPreview, type GridProposal, type GridView,
 } from "./types";
+import type { ProcessorChange, ProcessorPreset, ProcessorUnit, ProcessorView, Value } from "./processor";
 import type { BlackBoxView, ContinuityView, RecorderMark, RecorderView, RolesView, Segment } from "./equipment";
 
 export type FailureCode = ApiCode | "NETWORK";
@@ -537,6 +538,22 @@ export class Client {
     const { body } = await this.raw(`/api/levels/stream?rate=${rate}`, signal);
     if (!body) throw new ApiFailure("NETWORK");
     return body;
+  }
+
+  processor() {
+    return this.request<ProcessorView>("GET", "/api/processor");
+  }
+
+  processorChange(unit: string, change: ProcessorChange) {
+    return this.request<ProcessorUnit>("POST", `/api/processor/units/${encodeURIComponent(unit)}`, change);
+  }
+
+  saveProcessorPreset(band: string, name: string, values: Record<string, Value>) {
+    return this.request<ProcessorPreset>("POST", "/api/processor/presets", { band, name, values });
+  }
+
+  deleteProcessorPreset(id: string) {
+    return this.request<ProcessorPreset[]>("POST", `/api/processor/presets/${encodeURIComponent(id)}/delete`, {});
   }
 
   inputModules() {

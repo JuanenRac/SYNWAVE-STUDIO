@@ -16,6 +16,7 @@ const PATHS: Record<Area, string> = {
   broadcast: "M12 12v9 M9 21h6 M8.5 8.5a5 5 0 0 0 0 7 M15.5 8.5a5 5 0 0 1 0 7 M5.5 5.5a9 9 0 0 0 0 13 M18.5 5.5a9 9 0 0 1 0 13 M12 12h.01",
   fm: "M2 12c2 0 2-7 4-7s2 14 4 14 2-14 4-14 2 14 4 14 2-7 4-7",
   dab: "M3 20V10 M7.5 20V4 M12 20v-7 M16.5 20V8 M21 20v-5",
+  processor: "M5 3v10 M5 17v4 M12 3v4 M12 11v10 M19 3v12 M19 19v2 M3 15h4 M10 9h4 M17 17h4",
   grid: "M3 4h18v16H3Z M3 9h18 M9 9v11 M15 9v11 M5 12h2v4H5Z M11 14h2v4h-2Z",
   programme: "M4 5h16v16H4Z M4 10h16 M8 3v4 M16 3v4",
   rds: "M4 5h16v14H4Z M8 10h8 M8 14h5",
