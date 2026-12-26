@@ -26,7 +26,7 @@ GPL-3.0-or-later - see LICENSE
 <p align="center">
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-D90429.svg" alt="GPL-3.0-or-later">
   <img src="https://img.shields.io/badge/Language-React-5E656E.svg" alt="Language: React">
-  <img src="https://img.shields.io/badge/Version-0.1.2-D90429.svg" alt="Version: 0.1.2">
+  <img src="https://img.shields.io/badge/Version-0.1.3-D90429.svg" alt="Version: 0.1.3">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-0B0B0D.svg" alt="Maturity: scaffolding">
 </p>
 
@@ -40,12 +40,12 @@ GPL-3.0-or-later - see LICENSE
 
 | | |
 |---|---|
-| Versión | `0.1.2` |
+| Versión | `0.1.3` |
 | Madurez | Fase inicial |
 | Tecnología | React 19, TypeScript, Vite |
 | Destino | Navegador web |
 | Licencia | GPL-3.0-or-later |
-| Pruebas | 471 (`vitest`) |
+| Pruebas | 509 (`vitest`) |
 
 ## 📡 Qué es
 
